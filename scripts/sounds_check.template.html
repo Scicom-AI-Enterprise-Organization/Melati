@@ -22,6 +22,7 @@
   --accent: #7fc3ad; --accent-ink: #0d1411; --right: #63cf97; --wrong: #f0897d; --unsure: #e0b257; color-scheme: dark } }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }   /* .card sets display, which would otherwise show a filtered-out card */
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 var(--sans); }
 .wrap { max-width: 780px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }

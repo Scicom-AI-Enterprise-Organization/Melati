@@ -5,6 +5,8 @@
     python serve/launch.py status --config serve/cluster.json
     python serve/launch.py down   --config serve/cluster.json [--only asr]
     python serve/launch.py restart --config serve/cluster.json --only tag   # one replica at a time, under load
+    python serve/launch.py drop   --config <a copy of a config> --only mos   # stop its last replica, for good
+    python serve/launch.py move   --config <a copy> --only tag --replicas 0 --gpus 2     # restart it on another GPU
 
 Every GPU model is a service; a service has replicas; a replica owns a list of GPUs. For a vLLM
 service the length of that list is its tensor-parallel size, so scaling is a config edit:
@@ -231,6 +233,45 @@ def down(cfg, only=None):
     write_endpoints(cfg)
 
 
+def drop(path: Path, cfg, only):
+    """Stop the LAST replica of each named service and take it out of the config file, so a watchdog's `up` does not
+    start it again: how a GPU that is running out of memory mid-run is relieved. A service keeps one replica."""
+    raw, run = json.loads(path.read_text()), Path(cfg["run_dir"])
+    for name in only or []:
+        reps = raw["services"][name]["replicas"]
+        if len(reps) < 2:
+            print(f"[drop] {name} has one replica: left alone")
+            continue
+        k = len(reps) - 1
+        raw["services"][name]["replicas"], cfg["services"][name]["replicas"] = reps[:k], cfg["services"][name]["replicas"][:k]
+        path.write_text(json.dumps(raw, indent=1))            # the config first: `up` reads it
+        pidf = run / f"{name}-{k}.pid"
+        if pidf.exists():
+            try:
+                os.killpg(int(pidf.read_text()), signal.SIGTERM)
+            except ProcessLookupError:
+                pass
+            pidf.unlink()
+        print(f"[drop] {name}#{k} gpus={reps[k]}")
+    time.sleep(5)
+    write_endpoints(cfg)
+
+
+def move(path: Path, cfg, only, which, gpus):
+    """Put the named replicas of one service on other GPUs: the config file is rewritten first (a watchdog's `up`
+    reads it), then each is restarted there. For a replica on a GPU that has run out of memory mid-run, or whose
+    GPU is busy while another idles. The number after a service's last replica starts a new one."""
+    assert only and len(only) == 1 and which and gpus, "move: --only <one service> --replicas <k ...> --gpus <g ...>"
+    raw = json.loads(path.read_text())
+    for k in which:
+        for c in (raw, cfg):                         # the replica after the last is a new one
+            reps = c["services"][only[0]]["replicas"]
+            reps[k:k + 1] = [list(gpus)]
+        print(f"[move] {only[0]}#{k} -> gpus={list(gpus)}")
+    path.write_text(json.dumps(raw, indent=1))
+    restart(cfg, only, which)
+
+
 def status(cfg):
     for name, svc, k, gpus, port in replicas(cfg):
         print(f"{name}#{k:<2} gpus={str(gpus):<10} :{port}  {'healthy' if healthy(port, svc, name) else 'DOWN'}")
@@ -238,14 +279,16 @@ def status(cfg):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("action", choices=["up", "down", "restart", "status"])
+    ap.add_argument("action", choices=["up", "down", "restart", "drop", "move", "status"])
     ap.add_argument("--config", type=Path, default=REPO / "serve" / "cluster.json")
     ap.add_argument("--only", nargs="*", default=None)
-    ap.add_argument("--replicas", nargs="*", type=int, default=None, help="restart: only these replica numbers")
+    ap.add_argument("--replicas", nargs="*", type=int, default=None, help="restart, move: only these replica numbers")
+    ap.add_argument("--gpus", nargs="*", type=int, default=None, help="move: the GPUs the replica goes to")
     args = ap.parse_args()
     cfg = load(args.config)
     {"up": lambda: up(cfg, args.only), "down": lambda: down(cfg, args.only), "restart": lambda: restart(cfg, args.only, args.replicas),
-     "status": lambda: status(cfg)}[args.action]()
+     "drop": lambda: drop(args.config, cfg, args.only),
+     "move": lambda: move(args.config, cfg, args.only, args.replicas, args.gpus), "status": lambda: status(cfg)}[args.action]()
 
 
 if __name__ == "__main__":

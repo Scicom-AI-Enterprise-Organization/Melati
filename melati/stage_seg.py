@@ -2,6 +2,8 @@
 
 Per recording, <work>/<rec>/segments.jsonl, one row per segment:
   {seg, rec, speaker, start, end, islands, forced_cut, overlap_s_removed, turn, prev, next}
+and vad.json, the speech islands themselves, for the conversation rows (melati/conversation.py): what no segment
+holds is found by taking the segments from them.
 
 Emilia-Pipe's segmentation (`cut_by_speaker_label` + Silero over pyannote turns) has three
 defects this stage is built against (docs/emilia_bugs.md):
@@ -258,9 +260,11 @@ def run_one(args):
         x, sr = sf.read(str(d / "speech16k.flac"), dtype="float32")
         assert sr == SR
         turns = [(s, e, k) for s, e, k in json.loads((d / "diar.json").read_text())["turns"]]
-        segs, stats = segment(rec_id, x, turns)
+        islands, probs = vad(x)
+        segs, stats = segment(rec_id, x, turns, islands, probs)
     except Exception as e:  # noqa: BLE001
         return rec_id, f"{type(e).__name__}: {str(e)[:160]}"
+    (d / "vad.json").write_text(json.dumps({"islands": [[round(a, 3), round(b, 3)] for a, b in islands]}))
     tmp = d / "segments.jsonl.part"
     with tmp.open("w") as fh:
         for r in segs:
@@ -268,6 +272,18 @@ def run_one(args):
     tmp.replace(d / "segments.jsonl")
     (d / "seg_stats.json").write_text(json.dumps(stats))
     return rec_id, None
+
+
+def islands_of(work, rec_id):
+    """A recording's speech islands: vad.json, or the VAD again for a recording segmented before it was kept."""
+    import soundfile as sf
+    d = Path(work) / rec_id
+    if (d / "vad.json").exists():
+        return json.loads((d / "vad.json").read_text())["islands"]
+    x, _ = sf.read(str(d / "speech16k.flac"), dtype="float32")
+    islands = [[round(a, 3), round(b, 3)] for a, b in vad(x)[0]]
+    (d / "vad.json").write_text(json.dumps({"islands": islands}))
+    return islands
 
 
 def main():

@@ -583,19 +583,20 @@ def nonverbal():
 
 
 def dataset():
-    """Melati v1 as published (scripts/build_hf_dataset.py's stats), the full run's throughput
-    (scripts/full_timeline.py) and the batched encoders' check (scripts/check_ssl_batching.py)."""
-    d = J("dataset/stats.json")
+    """The published dataset (its stats.json: a sample cut from the run's first shards, scripts/repack_release.py), the
+    run it was cut from, the check of the first release (deploy/box_release_check.sh; scripts/release_summary.py keeps
+    the counts), the full run's throughput (scripts/full_timeline.py) and the batched encoders' check
+    (scripts/check_ssl_batching.py)."""
+    num = lambda v, nd=1: f"{v:,.0f}" if v >= 100 else f"{v:.{nd}f}"            # noqa: E731
+    v1 = J("dataset/stats.json")                       # the first release: the run's first 108 shards
+    d = J("release/sample_stats.json") or v1
     if d:
         put("ds/recs", f"{d['release_recordings']:,}"); put("ds/src_recs", f"{d['source_recordings']:,}")
-        put("ds/complete", "yes" if d.get("complete") else "no"); put("ds/blocks", d["blocks"])
-        put("ds/src_h", f"{d['release_source_hours']:,.0f}"); put("ds/hours", f"{d['hours']:,.0f}")
-        put("ds/kept", pct(d["hours"] / d["release_source_hours"]))
-        put("ds/segments", f"{d['segments']:,}"); put("ds/speakers", f"{d['speakers']:,}")
+        put("ds/hours", num(d["hours"])); put("ds/segments", f"{d['segments']:,}"); put("ds/speakers", f"{d['speakers']:,}")
         if "windowed" in d:
-            put("ds/win/recs", f"{d['windowed']['recordings']:,}"); put("ds/win/h", f"{d['windowed']['hours']:,.0f}")
-        put("ds/empty", d["empty_source_files"]); put("ds/failed", len(d["failed_recordings"]))
-        put("ds/gib", f"{d['parquet_gib']:,.0f}"); put("ds/shards", d["shards"])
+            put("ds/win/recs", f"{d['windowed']['recordings']:,}"); put("ds/win/h", num(d["windowed"]["hours"], 0))
+        put("ds/empty", d["empty_source_files"])
+        put("ds/gib", num(d["parquet_gib"])); put("ds/shards", d["shards"])
         for k, h in d["hours_by_language"].items():
             put(f"ds/lang/{k}/h", f"{h:,.0f}" if h >= 10 else f"{h:.1f}")
             put(f"ds/lang/{k}/share", pct(h / d["hours"], 1))
@@ -607,17 +608,11 @@ def dataset():
         for k, v in d["emotion_spans"].items():
             put(f"ds/emo/{k}/ph", f"{v / d['hours']:.1f}")
         put("ds/laughs_over", pct(d["laughs_over_speech"] / max(d["events"].get("laughs", 0), 1)))
-        put("ds/emilia/h", f"{d['emilia_filter']['hours']:,.0f}"); put("ds/emilia/segs", f"{d['emilia_filter']['segments']:,}")
+        put("ds/emilia/h", num(d["emilia_filter"]["hours"])); put("ds/emilia/segs", f"{d['emilia_filter']['segments']:,}")
         put("ds/emilia/share", pct(d["emilia_filter"]["hours"] / d["hours"]))
         put("ds/mos50", f"{d['mos']['50']:.2f}"); put("ds/dnsmos50", f"{d['dnsmos']['50']:.2f}")
         put("ds/dur50", f"{d['duration_s']['50']:.1f}")
         put("ds/vocal", pct(d["audio_version"].get("vocal", 0) / d["segments"]))
-        lo = d.get("left_out") or {}               # rows the export leaves out (melati.stage_export.release_drop)
-        if lo:
-            n, h = sum(v["segments"] for v in lo.values()), sum(v["hours"] for v in lo.values())
-            put("ds/left/n", f"{n:,}"); put("ds/left/h", f"{h:.1f}"); put("ds/left/share", pct(n / (n + d["segments"]), 1))
-            for k, v in lo.items():
-                put(f"ds/left/{k}/n", f"{v['segments']:,}")
         if "squeezed" in d:
             put("ds/squeezed", pct(d["squeezed"]["segments"] / d["segments"], 1))
         snd, sn = d.get("sound_tags") or {}, d.get("sounds") or {}
@@ -627,9 +622,32 @@ def dataset():
             put("ds/snd/other/n", f"{sum(v for _, v in others):,}")
             put("ds/snd/other/kinds", ", ".join(f"{k} {v:,}" for k, v in others[:4])
                 + (f", and {len(others) - 4} more kinds" if len(others) > 4 else ""))
+            put("ds/snd/kinds", str(len(snd)))
             put("ds/snd/rows", f"{d['rows_with_sound_tags']:,}")
             put("ds/snd/music_share", pct(sn["music_rows"] / d["segments"]))
             put("ds/snd/music_mix_share", pct(sn["music_by_audio_version"].get("mix", 0) / max(sn["music_rows"], 1)))
+        # the run the sample was cut from: what was processed, and what the export left out of it by rule
+        pr = d.get("processed") or (v1 and {"recordings": v1["release_recordings"], "segments": v1["segments"],
+                                            "hours": v1["hours"], "source_hours": v1["release_source_hours"],
+                                            "left_out": v1.get("left_out") or {}})
+        if pr:
+            put("run/recs", f"{pr['recordings']:,}"); put("run/rows", f"{pr['segments']:,}")
+            put("run/hours", num(pr["hours"])); put("run/src_h", num(pr["source_hours"]))
+            put("run/kept", pct(pr["hours"] / pr["source_hours"]))
+            lo = pr.get("left_out") or {}
+            n, h = sum(v["segments"] for v in lo.values()), sum(v["hours"] for v in lo.values())
+            put("run/left/n", f"{n:,}"); put("run/left/h", f"{h:.1f}"); put("run/left/share", pct(n / (n + pr["segments"]), 1))
+            for k, v in lo.items():
+                put(f"run/left/{k}/n", f"{v['segments']:,}")
+        rp, lo = d.get("repack") or {}, d.get("left_out") or {}
+        if rp:                                     # what the re-pack changed in the sample's rows
+            put("ds/fix/text/n", f"{lo.get('text_not_clip', {}).get('segments', 0):,}")
+            put("ds/fix/fillers", f"{rp['fillers_split']:,}"); put("ds/fix/neighbours", f"{rp['neighbours_renamed']:,}")
+    if v1:                                         # the first release, as it was
+        put("v1/shards", v1["shards"]); put("v1/gib", f"{v1['parquet_gib']:,.0f}")
+        put("v1/speakers", f"{v1['speakers']:,}")
+    release_check()
+    emotion_retrain()
     t = J("dataset/timeline.json")
     if t:
         put("ds/run/wall_h", f"{t['wall_h']:.0f}"); put("ds/run/xrt", f"{t['x_realtime']:.0f}")
@@ -644,6 +662,121 @@ def dataset():
         put("ds/ssl/p", f"{max(v['prob_max_abs_diff'] for v in e.values()):.3f}")
 
 
+def conversations():
+    """The conversation rows: the published sample's recordings run again with the conv stage
+    (deploy/box_conv_sample.sh; scripts/conv_summary.py keeps the counts and the same rows under other settings)."""
+    d = J("conversations/sample.json")
+    if not d or not d["conversations"].get("rows"):
+        return
+    num = lambda v, nd=1: f"{v:,.0f}" if v >= 100 else f"{v:.{nd}f}"            # noqa: E731
+    c, sg = d["conversations"], d["segments"]
+    put("conv/recs", f"{sg['release_recordings']:,}"); put("conv/seg/n", f"{sg['segments']:,}")
+    put("conv/seg/h", num(sg["hours"])); put("conv/seg/dur50", f"{d['segment_duration_s']['50']:.1f}")
+    put("conv/rows", f"{c['rows']:,}"); put("conv/hours", num(c["hours"])); put("conv/in_recs", f"{c['recordings']:,}")
+    put("conv/share", pct(c["share_of_segment_hours"]))
+    for q in ("10", "50", "90"):
+        put(f"conv/dur{q}", f"{c['duration_s'][q]:.0f}"); put(f"conv/turns{q}", f"{c['turns'][q]:.0f}")
+    put("conv/multi/rows", f"{c['two_or_more']['rows']:,}"); put("conv/multi/h", num(c["two_or_more"]["hours"]))
+    put("conv/multi/share", pct(c["two_or_more"]["rows"] / c["rows"]))
+    put("conv/single/share", pct(1 - c["two_or_more"]["rows"] / c["rows"]))
+    put("conv/segs", f"{c['segments']:,}"); put("conv/added", f"{c['added_turns']:,}")
+    put("conv/overlaps", f"{c['overlaps']:,}"); put("conv/overlap/h", f"{c['overlap_hours']:.2f}")
+    put("conv/overlap/rows", pct(c["rows_with_overlap"] / c["rows"]))
+    put("conv/pause/h", num(c["pause_hours"])); put("conv/pause/share", pct(c["pause_hours"] / c["hours"]))
+    put("conv/pause/tags", f"{c['pauses_tagged']:,}"); put("conv/pause/ph", f"{c['pauses_tagged'] / c['hours']:.0f}")
+    be = c.get("between_events") or {}
+    put("conv/between/n", f"{sum(be.values()):,}")
+    noun = {"laughs": ("laugh", "laughs"), "breathes": ("breath", "breaths"), "coughs": ("cough", "coughs"),
+            "sniffs": ("sniff", "sniffs"), "clears throat": ("throat clearing", "throat clearings")}
+    said = [f"{v:,} {noun.get(k, (k, k))[v != 1]}" for k, v in sorted(be.items(), key=lambda kv: -kv[1])]
+    put("conv/between/kinds", (", ".join(said[:-1]) + " and " + said[-1]) if len(said) > 1 else (said[0] if said else "none"))
+    nw = c.get("not_written") or {}
+    refused = sum(v for k, v in nw.items() if k not in ("unowned", "overlap", "inside_a_row", "segment_left_out",
+                                                        "items", "items_in_rows"))
+    put("conv/piece/refused", f"{refused:,}"); put("conv/piece/unowned", f"{nw.get('unowned', 0):,}")
+    put("conv/piece/inside", f"{nw.get('inside_a_row', 0):,}"); put("conv/seg/left", f"{nw.get('segment_left_out', 0):,}")
+    for name, s in (d.get("settings") or {}).items():
+        put(f"conv/set/{name}/rows", f"{s['rows']:,}"); put(f"conv/set/{name}/h", num(s["hours"]))
+        put(f"conv/set/{name}/share", pct(s["share_of_segment_hours"])); put(f"conv/set/{name}/dur50", f"{s['duration_s']['50']:.0f}")
+        put(f"conv/set/{name}/multi", pct(sum(v for k, v in s["speakers"].items() if int(k) >= 2) / max(s["rows"], 1)))
+    r = d.get("run")
+    if r and r.get("stage_seconds"):
+        tot = sum(r["stage_seconds"].values())
+        put("conv/run/conv_share", pct(r["stage_seconds"].get("conv", 0) / max(tot, 1e-9), 1))
+
+
+def emotion_retrain():
+    """The five heads trained a second time from the same corpora (results/emotion/retrain/compare_v1.json): the
+    released heads are these, and the dataset was tagged with the first."""
+    c = J("emotion/retrain/compare_v1.json")
+    if not c:
+        return
+    old, new = c["old"], c["new"]
+    put("emo4/ens/uar", fx(new["average"]["seven"]["held_out_uar"]))
+    d = [abs(new["heads"][k]["held_out_all"] - old["heads"][k]["held_out_all"]) for k in old["heads"]]
+    put("emo4/head/maxdiff", fx(max(d)))
+    t0, t1 = old["average"]["seven"]["thresholds"], new["average"]["seven"]["thresholds"]
+    put("emo4/thr/maxdiff", fx(max(abs(t1[k] - t0[k]) for k in t0 if t0[k] is not None and t1.get(k) is not None), 2))
+
+
+def release_check():
+    """The check of the first release (results/release/, written by scripts/release_summary.py from the box's
+    release_check folder): the rows whose text is not what their audio says, what the ASR server does under load at each
+    --max-num-seqs, the same probe of the diarization server, the other faults, and how the sample was chosen."""
+    t = (J("release/text_check.json") or {}).get("release")
+    if t:
+        put("rc/suspect", f"{t['suspect_rows']:,}"); put("rc/suspect/bad", f"{t['suspect_rows_whose_text_is_not_their_clip']:,}")
+        put("rc/suspect/share", pct(t["suspect_rows_whose_text_is_not_their_clip"] / t["suspect_rows"]))
+        put("rc/control", f"{t['control_rows']:,}"); put("rc/control/bad", t["control_rows_whose_text_is_not_their_clip"])
+        put("rc/control/share", pct(t["control_rows_whose_text_is_not_their_clip"] / t["control_rows"], 1))
+        put("rc/rows", f"{d['rows']:,}" if (d := J("release/text_check.json")) else None)
+        put("rc/bad", f"{t['suspect_rows_whose_text_is_not_their_clip'] + t['control_rows_whose_text_is_not_their_clip']:,}")
+        put("rc/neighbour", f"{t['by_kind']['a neighbour\'s text'] + t['control_by_kind'].get('a neighbour\'s text', 0):,}")
+        put("rc/est/rows", f"{t['estimated_in_the_release']:,}"); put("rc/est/share", f"{t['estimated_share_of_rows_pct']:.1f}\\%")
+        for k, v in t["suspect_by_reason"].items():
+            put(f"rc/why/{k}", f"{v:,}"); put(f"rc/why/{k}/bad", f"{t['by_reason'][k]:,}")
+        ba = t["by_align_score"]
+        lo, hi = ba["0-0.3"], ba["0.8-1.01"]
+        put("rc/align/lo", pct(lo["not_their_clip"] / lo["suspect_rows"])); put("rc/align/hi", pct(hi["not_their_clip"] / hi["suspect_rows"]))
+        sw = t["stock_whisper_sides_with"]
+        put("rc/stock/clip", pct(sw["the clip"] / (sw["the clip"] + sw["the text"])))
+    f = J("release/followup.json")
+    if f:
+        put("rc/neigh_ids", f"{f['neighbour_ids_not_in_release']['rows_with_either']:,}")
+        put("rc/fillers_multi", f"{f['fillers_of_several_tokens']['words']:,}")
+        put("rc/repeated", f["repeated_recordings"]["recordings_that_repeat_another"])
+        e = f.get("emotion_by_speaker", {}).get("happy")
+        if e:
+            put("rc/happy/speakers", f"{e['big_speakers_over_half_tagged']:,}"); put("rc/happy/of", f"{f['emotion_by_speaker']['speakers_with_300_words']:,}")
+            put("rc/happy/share", f"{e['their_share_of_the_tag_pct']:.0f}\\%")
+    p = J("release/server_probe.json")
+    if p:
+        for name, v in p.items():
+            lv = v["levels"]
+            put(f"probe/{name}/asked", f"{v['clips'] * len(lv):,}")
+            put(f"probe/{name}/swapped", sum(x["of_them_another_clips_answer"] for x in lv.values()))
+            put(f"probe/{name}/s", f"{sum(x['seconds'] for x in lv.values()) / len(lv):.0f}")
+            for k, x in lv.items():
+                put(f"probe/{name}/{k}", x["of_them_another_clips_answer"])
+        v = p["seqs256"]
+        put("probe/clips", f"{v['clips']:,}"); put("probe/alone", f"{v['one_at_a_time_twice_identical']:,}")
+        put("probe/levels", " to ".join((min(v["levels"], key=int), max(v["levels"], key=int))))
+    dp = J("release/diar_probe.json")
+    if dp:
+        put("dprobe/clips", dp["clips"]); put("dprobe/alone", dp["one_at_a_time_twice_identical"])
+        put("dprobe/asked", f"{sum(x['asked'] for x in dp['levels'].values()):,}")
+        put("dprobe/swapped", sum(x["of_them_another_clips_answer"] for x in dp["levels"].values()))
+        put("dprobe/past", sum(x["ends_past_its_audio"] for x in dp["levels"].values()))
+    sel = J("release/selection.json")
+    if sel:
+        put("sel/labels", sel["holds"]["audioset_labels"]); put("sel/labels/all", sel["of"]["audioset_labels"])
+        put("sel/labels/chance", sel["by_chance"]["audioset_labels"])
+        put("sel/of_recs", f"{sel['of']['recordings']:,}"); put("sel/min_p", f"{sel['min_p']:g}")
+        put("sel/chance/h", f"{sel['by_chance']['hours']:.1f}")
+        put("sel/eff", f"{sel['holds']['audioset_labels_effective']:.1f}"); put("sel/eff/all", f"{sel['of']['audioset_labels_effective']:.1f}")
+        put("sel/tags", sel["holds"]["sound_tags"]); put("sel/tags/chance", sel["by_chance"]["sound_tags"])
+
+
 def write_numbers():
     lines = ["% generated by make_tables.py from results/; do not edit", r"\makeatletter",
              r"\newcommand{\val}[1]{\ifcsname v@#1\endcsname\csname v@#1\endcsname\else\textbf{??}"
@@ -651,8 +784,6 @@ def write_numbers():
     for k in sorted(NUM):
         lines.append(r"\expandafter\def\csname v@" + k + r"\endcsname{" + str(NUM[k]) + "}")
     lines.append(r"\makeatother")
-    # Melati v1's section is worded for the run under way until every shard is published (stats.json's complete)
-    lines += [r"\newif\ifdscomplete"] + ([r"\dscompletetrue"] if NUM.get("ds/complete") == "yes" else [])
     (HERE / "numbers.tex").write_text("\n".join(lines) + "\n")
     print(f"-> preprint/numbers.tex ({len(NUM)} values)")
 
@@ -796,6 +927,9 @@ def as_tagger():
         put("astag/dash/step", f"{ev[-1]['step']:,}"); put("astag/dash/epoch", f"{ev[-1]['epoch']:g}")
         put("astag/dash/epochs", f"{float(a['epochs']):g}"); put("astag/dash/every", f"{int(a['eval_every']):,}")
         put("astag/dash/last", fx(ev[-1]["map_ema"] - ev[-2]["map_ema"], 4))
+    voc = HERE.parent / "melati" / "sounds_inline.json"     # the inline sound tags' vocabulary (a setting)
+    if voc.exists():
+        put("snd/vocab", len(json.loads(voc.read_text())["classes"]))
     te, we = J("audioset/timing_eval.json"), J("audioset/window_eval.json")
     if te and we:                                  # what places a sound in time (audioset/timing_eval.py)
         put("astag/win/v4", fx(te["frame_map"]["v4, 2 s windows"], 4))
@@ -814,5 +948,6 @@ if __name__ == "__main__":
     audioset()
     as_tagger()
     dataset()
+    conversations()
     write_numbers()
     abstract_txt()

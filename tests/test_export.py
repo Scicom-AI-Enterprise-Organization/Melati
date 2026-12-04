@@ -2,7 +2,7 @@ import json
 
 import numpy as np
 
-from melati.stage_export import DEFAULTS, build, release_drop
+from melati.stage_export import DEFAULTS, build, gap_filler_words, release_drop, relink
 from melati.tags import well_formed
 
 
@@ -187,3 +187,39 @@ def test_audioset_sniffs_and_whispering_become_tags():
     assert well_formed(row["tagged_text"])
     ev = json.loads(row["annotation"])["events"]
     assert [e["kind"] for e in ev] == ["sniffs"] and ev[0]["source"] == "audioset"
+
+
+def test_an_event_timed_past_the_segment_ends_with_its_audio():
+    seg = {"seg": "r1_0006", "rec": "r1", "speaker": "S01", "start": 0.0, "end": 2.0}
+    al = {"words": [{"w": "okay", "s": 0.2, "e": 0.6, "c": 0.9}, {"w": "lah", "s": 0.7, "e": 1.5, "c": 0.9}],
+          "score": 0.9, "tail_s": 0.5}
+    au = {"fps": 10, "sniff": [0.0] * 30, "whisper": [0.0] * 30, "throat_clear": [0.0] * 30,
+          "laughter": [0.0] * 30}
+    au["sniff"][17:24] = [0.6] * 7                # 1.7 to 2.4 s: the PretrainedSED window reached past the segment
+    row, (a, b), _ = build(seg, {"text": "okay lah"}, al, {}, {"audioset": au}, {}, stems(), dict(DEFAULTS))
+    ev = json.loads(row["annotation"])["events"]
+    assert ev and all(0.0 <= e["start"] < e["end"] <= row["duration"] for e in ev), (ev, row["duration"])
+    assert abs(b - 2.0) < 1e-6 and ev[0]["end"] == round(2.0 - a, 3)
+
+
+def test_a_gap_read_as_several_fillers_is_one_word_a_filler():
+    # the ASR model writes two fillers with a comma, and opens some gaps with the dash of a new turn
+    assert gap_filler_words("Uh, uh.", 1.0, 1.6) == [{"w": "uh,", "s": 1.0, "e": 1.3}, {"w": "uh", "s": 1.3, "e": 1.6}]
+    assert gap_filler_words("- Hmm.", 2.0, 2.4) == [{"w": "hmm", "s": 2.0, "e": 2.4}]
+    assert [w["w"] for w in gap_filler_words("- Uh huh.", 0.0, 0.9)] == ["uh", "huh"]
+    assert gap_filler_words("Erm.", 2.1, 2.45) == [{"w": "erm", "s": 2.1, "e": 2.45}]
+    assert gap_filler_words(".", 0.0, 0.3) == [{"w": "erm", "s": 0.0, "e": 0.3}]
+    seg = {"seg": "r1_0002", "rec": "r1", "speaker": "S01", "start": 0.0, "end": 4.0}
+    al = {"words": [{"w": "ya", "s": 0.3, "e": 0.6, "c": 0.9}, {"w": "betul", "s": 2.0, "e": 2.5, "c": 0.9}],
+          "score": 0.9, "tail_s": 1.5}
+    fill = {"gaps": [{"s": 0.9, "e": 1.5, "text": "Uh, um.", "kind": "filler"}]}
+    row, _, _ = build(seg, {"text": "ya betul", "language": "ms"}, al, {}, {}, fill, stems(), dict(DEFAULTS))
+    assert row["text"] == "ya uh, um betul" and row["n_fillers"] == 2
+    assert row["tagged_text_hesitates"] == "ya [hesitates] [hesitates] betul"
+    assert all(" " not in w["text"] for w in json.loads(row["annotation"])["words"])
+
+
+def test_neighbours_are_rows_of_the_release():
+    rows = [{"id": "r1_0000", "prev": None, "next": "r1_0001"}, {"id": "r1_0002", "prev": "r1_0001", "next": None}]
+    relink(rows)                                  # r1_0001 was left out: its neighbours name each other
+    assert [(r["prev"], r["next"]) for r in rows] == [(None, "r1_0002"), ("r1_0000", None)]

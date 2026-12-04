@@ -1,0 +1,46 @@
+{
+ "recordings": 320,
+ "min_p": 0.5,
+ "per_hour": 0.5,
+ "of": {
+  "recordings": 6865,
+  "rows": 353857,
+  "hours": 589.6,
+  "audioset_labels": 249,
+  "audioset_labels_in_5_rows": 129,
+  "audioset_labels_in_20_rows": 54,
+  "audioset_labels_effective": 5.8,
+  "label_rows_per_100_rows": 50.2,
+  "sound_tags": 19,
+  "sound_tag_rows": 8763
+ },
+ "holds": {
+  "recordings": 320,
+  "rows": 47966,
+  "hours": 54.1,
+  "audioset_labels": 249,
+  "audioset_labels_in_5_rows": 106,
+  "audioset_labels_in_20_rows": 33,
+  "audioset_labels_effective": 12.0,
+  "label_rows_per_100_rows": 40.1,
+  "sound_tags": 19,
+  "sound_tag_rows": 421
+ },
+ "by_chance": {
+  "recordings": 320,
+  "rows": 13265,
+  "hours": 24.1,
+  "audioset_labels": 68,
+  "audioset_labels_in_5_rows": 21,
+  "audioset_labels_in_20_rows": 11,
+  "audioset_labels_effective": 5.1,
+  "label_rows_per_100_rows": 54.0,
+  "sound_tags": 5,
+  "sound_tag_rows": 416
+ },
+ "repeated_holds": {
+  "recordings": 21,
+  "segments": 498,
+  "hours": 0.68
+ }
+}

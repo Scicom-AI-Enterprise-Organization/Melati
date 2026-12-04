@@ -22,7 +22,10 @@ being separated, others are being transcribed, aligned and scored.
   sounds   which of AudioSet's 527 sounds each segment holds, from Melati's own AudioSet tagger
            (Scicom-intl/Melati-AudioSet-EAT-Large, serve/sounds_server.py), on the same speech and effects
   fill     each voiced gap transcribed alone: filler, dropped word, or nothing
-  export   FLAC + one manifest row per segment (melati.stage_export.build)
+  conv     the speech no segment holds (turns under a second, the speech of an overlap) transcribed and aligned
+           alone, and the gaps between segments searched for non-verbal sounds (melati.conversation)
+  export   FLAC + one manifest row per segment (melati.stage_export.build), and per stretch of conversation
+           (melati.conversation.build) where the conv stage has run
 """
 from __future__ import annotations
 
@@ -44,13 +47,14 @@ from melati import nv_gaps as NG
 from melati import sed as SED
 
 SR16, SR24, SR44 = 16000, 24000, 44100
-STAGES = ("front", "diar", "seg", "asr", "align", "quality", "tag", "sounds", "fill", "export")
+STAGES = ("front", "diar", "seg", "asr", "align", "quality", "tag", "sounds", "fill", "conv", "export")
 OUTPUT = {"front": "sep.json", "diar": "diar.json", "seg": "segments.jsonl", "asr": "asr.jsonl",
           "align": "align.jsonl", "quality": "mos.jsonl", "tag": "tags.jsonl", "sounds": "sounds.jsonl",
-          "fill": "fill.jsonl", "export": "export.jsonl"}
+          "fill": "fill.jsonl", "conv": "conv.json", "export": "export.jsonl"}
 # the services each stage calls through melati.client; seg and export need none
 SERVICES = {"front": ("front",), "diar": ("diar",), "seg": (), "asr": ("asr",), "align": ("align",),
-            "quality": ("mos", "tag"), "tag": ("tag",), "sounds": ("sounds",), "fill": ("asr",), "export": ()}
+            "quality": ("mos", "tag"), "tag": ("tag",), "sounds": ("sounds",), "fill": ("asr",),
+            "conv": ("asr", "align", "tag"), "export": ()}
 
 # Stage A separates only where PANNs hears background (music, singing, crowd, broadcast media, noise):
 # DBS-TIGER runs at 14 to 15x realtime per GPU whatever the batch (scripts/profile_sep.py), about 160
@@ -288,22 +292,71 @@ def lang_code(x):
     return WHISPER_NAMES.get(x, x if len(x) <= 3 else None)
 
 
-async def align(ctx: Ctx, rec, per_request: int = 16):
+# A guard against a transcript that is not the segment's own. vLLM's Whisper route has answered a request with the
+# transcript of another request in flight beside it, or with nothing (scripts/release_text_check.py --probe), and
+# 0.45% of Melati v1's rows carried another segment's words. Text the audio does not say fits it badly, so a segment
+# is transcribed again where its words align poorly, are squeezed into single frames, or are more letters than a
+# second of speech holds (the rows that check heard again), and where the first answer was empty. The second
+# transcript replaces the first only where it differs and fits the audio better by REASK_GAIN; asr.jsonl then keeps
+# the first as `asr_first`.
+REASK_ALIGN, REASK_SQUEEZED, REASK_CPS, REASK_GAIN = 0.7, 2, 25.0, 0.1
+SQUEEZED_S = 0.025                     # melati.stage_export.SQUEEZED_S: a word the aligner gave under one frame
+
+
+def in_doubt(text: str, seconds: float, al: dict | None) -> bool:
+    """A transcript to ask for again: none, or one that does not fit its audio."""
+    if not text or not al:
+        return True
+    words = al.get("words") or []
+    return ((al.get("score") or 0.0) < REASK_ALIGN or sum(w["e"] - w["s"] < SQUEEZED_S for w in words) >= REASK_SQUEEZED
+            or sum(ch.isalpha() for ch in text) / max(seconds, 0.1) > REASK_CPS)
+
+
+def _letters(text: str) -> str:
+    return "".join(ch.lower() for ch in text or "" if ch.isalnum())
+
+
+async def align(ctx: Ctx, rec, per_request: int = 16, reask: bool = True):
     d = ctx.work / rec["id"]
     x, _ = sf.read(str(d / "speech16k.flac"), dtype="float32")
     segs = {s["seg"]: s for s in read_jsonl(d / "segments.jsonl")}
-    items = [(a["seg"], x[int(segs[a["seg"]]["start"] * SR16):int(segs[a["seg"]]["end"] * SR16)], a["text"],
-              lang_code(a.get("language"))) for a in read_jsonl(d / "asr.jsonl") if a.get("text")]
-    chunks = [items[i:i + per_request] for i in range(0, len(items), per_request)]
-    results = await asyncio.gather(*[ctx.client.align([(c[1], c[2], c[3]) for c in ch]) for ch in chunks])
-    rows = []
-    for ch, res in zip(chunks, results):
-        for (sid, xx, _, _), r in zip(ch, res):
-            words = r.get("words") or []
-            rows.append({"seg": sid, "words": words, "score": r.get("score"), "error": r.get("error"),
-                         "first_word_s": words[0]["s"] if words else None,
-                         "tail_s": round(len(xx) / SR16 - words[-1]["e"], 3) if words else None})
-    write_jsonl(d / "align.jsonl", rows)
+    clip = lambda sid: x[int(segs[sid]["start"] * SR16):int(segs[sid]["end"] * SR16)]  # noqa: E731
+    asr_rows = read_jsonl(d / "asr.jsonl")
+
+    async def fit(items):
+        """[(segment, text, language)] -> {segment: its alignment row}."""
+        chunks = [items[i:i + per_request] for i in range(0, len(items), per_request)]
+        results = await asyncio.gather(*[ctx.client.align([(clip(c[0]), c[1], c[2]) for c in ch]) for ch in chunks])
+        out = {}
+        for ch, res in zip(chunks, results):
+            for (sid, _, _), r in zip(ch, res):
+                words = r.get("words") or []
+                out[sid] = {"seg": sid, "words": words, "score": r.get("score"), "error": r.get("error"),
+                            "first_word_s": words[0]["s"] if words else None,
+                            "tail_s": round(len(clip(sid)) / SR16 - words[-1]["e"], 3) if words else None}
+        return out
+
+    rows = await fit([(a["seg"], a["text"], lang_code(a.get("language"))) for a in asr_rows if a.get("text")])
+    doubt = [i for i, a in enumerate(asr_rows)
+             if in_doubt(a.get("text"), len(clip(a["seg"])) / SR16, rows.get(a["seg"]))] if reask else []
+    if doubt:
+        again = await asyncio.gather(*[transcribe(ctx, clip(asr_rows[i]["seg"])) for i in doubt])
+        other = [(i, b) for i, b in zip(doubt, again)
+                 if b.get("text") and _letters(b["text"]) != _letters(asr_rows[i].get("text"))]
+        refit = await fit([(asr_rows[i]["seg"], b["text"], lang_code(b.get("language"))) for i, b in other])
+        replaced = 0
+        for i, b in other:
+            sid = asr_rows[i]["seg"]
+            was = (rows.get(sid) or {}).get("score") if asr_rows[i].get("text") else None
+            if (refit[sid].get("score") or 0.0) >= (REASK_ALIGN if was is None else was + REASK_GAIN):
+                asr_rows[i] = dict(b, seg=sid, asr_first={"text": asr_rows[i].get("text"), "align_score": was})
+                rows[sid] = refit[sid]
+                replaced += 1
+        if replaced:
+            write_jsonl(d / "asr.jsonl", asr_rows)
+            print(f"[align] {rec['id']}: {len(doubt)} segments transcribed again, {replaced} transcripts replaced",
+                  flush=True)
+    write_jsonl(d / "align.jsonl", [rows[a["seg"]] for a in asr_rows if a["seg"] in rows])
 
 
 # ----------------------------------------------------------------------------- F. quality
@@ -530,6 +583,83 @@ async def fill(ctx: Ctx, rec, pad: float = 0.10):
     write_jsonl(d / "fill.jsonl", [{"seg": t["seg"], "gaps": by[t["seg"]]} for t in tags])
 
 
+# ----------------------------------------------------------------------------- conv
+def _conv_plan(work: str, rid: str):
+    """What the conv stage asks the models about, found on a CPU: the speech no segment holds and the gap candidates
+    between segments (melati.conversation)."""
+    import torch
+    torch.set_num_threads(1)
+    from melati import conversation as C
+    from melati.stage_seg import islands_of
+    d = Path(work) / rid
+    islands = islands_of(work, rid)
+    segs = read_jsonl(d / "segments.jsonl")
+    turns = json.loads((d / "diar.json").read_text())["turns"]
+    x, _ = sf.read(str(d / "vocal16k.flac"), dtype="float32")
+    dur = len(x) / SR16
+    pcs = C.pieces(rid, islands, segs, turns, dur)
+    al = by_seg(d / "align.jsonl")
+    words = sorted((s["start"] + w["s"], s["start"] + w["e"]) for s in segs
+                   for w in (al.get(s["seg"]) or {}).get("words") or [])
+    regions = C.between(segs)
+    cands = C.gap_candidates(x, SR16, regions, words, [(p["s"], p["e"]) for p in pcs], dur)
+    return islands, pcs, regions, cands
+
+
+async def conv(ctx: Ctx, rec, per_request: int = 16):
+    """What a conversation row needs beyond the segments, into conv.json: `pieces`, the speech no segment holds, each
+    transcribed and aligned alone exactly as a segment is (speech16k.flac, the language picked the same way); and
+    `between`, each gap between two segments' audio with the gap head's answer for its candidates and the frame
+    head's laugh and cough probabilities (vocal16k.flac, as the tag stage reads). The export decides what is written
+    (melati.conversation.piece_why) and what is tagged, at the thresholds a segment's own tags use."""
+    from melati import conversation as C
+    d = ctx.work / rec["id"]
+    islands, pcs, regions, cands = await ctx.cpu_(_conv_plan, str(ctx.work), rec["id"])
+    x, _ = await ctx.io_(_read16, d / "speech16k.flac")
+    v, _ = await ctx.io_(_read16, d / "vocal16k.flac")
+    clip = lambda p: x[int(p["clip"][0] * SR16):int(p["clip"][1] * SR16)]  # noqa: E731
+    ask = [p for p in pcs if p["kind"] != "unowned" and p["e"] - p["s"] <= C.PIECE_MAX_S]
+    for p, r in zip(ask, await asyncio.gather(*[transcribe(ctx, clip(p)) for p in ask])):
+        p.update(r)
+    said = [p for p in ask if p.get("text")]
+    chunks = [said[i:i + per_request] for i in range(0, len(said), per_request)]
+    fits = await asyncio.gather(*[ctx.client.align([(clip(p), p["text"], lang_code(p.get("language"))) for p in ch])
+                                  for ch in chunks])
+    for ch, res in zip(chunks, fits):
+        for p, r in zip(ch, res):
+            p.update(words=r.get("words") or [], score=r.get("score"), **({"error": r["error"]} if r.get("error") else {}))
+    out = [{"s": round(a, 3), "e": round(b, 3)} for a, b in regions]
+    jobs = [(k, span, cs) for k, (span, cs) in enumerate(cands) if cs]
+    if jobs and ctx.nv_models:
+        try:
+            labelled = await asyncio.gather(*[
+                NG.label_heads(ctx.client, v[int(span[0] * SR16):int(span[1] * SR16)], cs, ctx.nv_models)
+                for _, span, cs in jobs])
+            for (k, span, _), lab in zip(jobs, labelled):          # candidate times: the clip's -> the recording's
+                out[k]["cands"] = [dict(c, s=round(span[0] + c["s"], 3), e=round(span[0] + c["e"], 3)) for c in lab]
+        except ValueError as e:                    # a cluster that serves no non-verbal heads
+            print(f"[conv] {rec['id']}: non-verbal heads skipped: {str(e)[:120]}", flush=True)
+    wide = [k for k, (a, b) in enumerate(regions) if b - a >= 0.3]
+    for model in ctx.nv_frame_models:
+        chunks = [wide[i:i + 32] for i in range(0, len(wide), 32)]
+        cut = lambda k: (max(0.0, regions[k][0] - C.FRAME_CONTEXT_S), regions[k][1] + C.FRAME_CONTEXT_S)  # noqa: E731
+        try:
+            res = await asyncio.gather(*[ctx.client.frames(
+                model, [v[int(cut(k)[0] * SR16):int(cut(k)[1] * SR16)] for k in ch]) for ch in chunks])
+        except ValueError as e:                    # a cluster that serves no frame model
+            print(f"[conv] {rec['id']}: frames/{model} skipped: {str(e)[:120]}", flush=True)
+            continue
+        for ch, (arrs, classes, fps) in zip(chunks, res):
+            for k, a in zip(ch, arrs):
+                lead = int(round((regions[k][0] - cut(k)[0]) * fps))
+                n = max(1, int(round((regions[k][1] - regions[k][0]) * fps)))
+                out[k]["frames"] = {"model": model, "fps": fps, "t0": out[k]["s"],
+                                    **{c: [round(float(p), 3) for p in a[lead:lead + n, classes.index(c)]]
+                                       for c in FRAME_CLASSES}}
+        break                                      # one frame model is enough
+    write_atomic(d / "conv.json", json.dumps({"pieces": pcs, "between": out}, ensure_ascii=False))
+
+
 # ----------------------------------------------------------------------------- I. export
 def export_rows(work: Path, rec, cfg, audio: bool = True, dropped: dict | None = None):
     """Every exported segment of a recording as (manifest row, its 24 kHz audio). The export stage writes them as
@@ -537,7 +667,7 @@ def export_rows(work: Path, rec, cfg, audio: bool = True, dropped: dict | None =
     audio=False skips decoding (the audio is None) and leaves `lufs` and `peak_db` out. A row the release leaves out
     (melati.stage_export.release_drop) is not returned; `dropped` collects {reason: [rows, seconds]} for them."""
     from collections import Counter
-    from melati.stage_export import DEFAULTS, build, load_jsonl, release_drop
+    from melati.stage_export import DEFAULTS, build, load_jsonl, release_drop, relink
     cfg = dict(DEFAULTS, **(cfg or {}))
     d = work / rec["id"]
     segs = read_jsonl(d / "segments.jsonl")
@@ -576,6 +706,43 @@ def export_rows(work: Path, rec, cfg, audio: bool = True, dropped: dict | None =
         x = (mix if version == "mix" else speech)[int(ta * SR24):int(tb * SR24)]
         row.update(lufs=round(A.loudness(x, SR24), 2) if len(x) > 0.4 * SR24 else None, peak_db=round(A.peak_db(x), 2))
         out.append((row, x))
+    relink([row for row, _ in out])
+    return out
+
+
+def conversation_rows(work: Path, rec, cfg, seg_rows=None, audio: bool = True, stats: dict | None = None):
+    """A recording's conversation rows as (manifest row, its 24 kHz audio): a stretch of the recording as it ran,
+    every speaker in it (melati.conversation). `seg_rows`: its released segment rows where the caller has them
+    (export_rows); a recording the conv stage has not read gives none. The audio is the recording's own mix, or the
+    version with the music removed where one of the stretch's rows ships that."""
+    from collections import Counter
+    from melati import conversation as C
+    from melati.stage_export import DEFAULTS, load_jsonl
+    cfg = dict(DEFAULTS, **(cfg or {}))
+    d = work / rec["id"]
+    if not (d / "conv.json").exists():
+        return []
+    if seg_rows is None:
+        seg_rows = [row for row, _ in export_rows(work, rec, cfg, audio=False)]
+    said = [r for r in load_jsonl(d / "asr.jsonl").values() if r.get("text")]
+    heard = {k: v / len(said) for k, v in Counter(r.get("detected_language") for r in said).items()} if said else {}
+    built = C.rows(rec["id"], seg_rows, read_jsonl(d / "segments.jsonl"), json.loads((d / "conv.json").read_text()),
+                   json.loads((d / "diar.json").read_text())["turns"], cfg, heard, stats)
+    meta = json.loads((d / "sep.json").read_text())
+    mix = vocal = None
+    out = []
+    for row, (ta, tb), version in built:
+        row.update(audio=f"conversations/{rec['id']}/{row['id']}.flac", source_stem=rec.get("stem"))
+        if not audio:
+            out.append((row, None))
+            continue
+        if version == "mix" and mix is None:
+            mix = A.apply_gain(A.decode(Path(rec["path"]), sr=SR24)[0], meta["gain_db"])
+        if version == "vocal" and vocal is None:
+            vocal = sf.read(str(d / "vocal24k.flac"), dtype="float32")[0]
+        x = (mix if version == "mix" else vocal)[int(ta * SR24):int(tb * SR24)]
+        row.update(lufs=round(A.loudness(x, SR24), 2), peak_db=round(A.peak_db(x), 2))
+        out.append((row, x))
     return out
 
 
@@ -584,6 +751,12 @@ def _export(work: Path, out: Path, rec, cfg):
     for row, x in export_rows(work, rec, cfg):
         A.write_flac(out / row["audio"], x, SR24)
         rows.append(row)
+    talks = []
+    for row, x in conversation_rows(work, rec, cfg, seg_rows=rows):
+        A.write_flac(out / row["audio"], x, SR24)
+        talks.append(row)
+    if (work / rec["id"] / "conv.json").exists():
+        write_jsonl(work / rec["id"] / "conversations.jsonl", talks)
     write_jsonl(work / rec["id"] / "export.jsonl", rows)
     return len(rows)
 
@@ -593,7 +766,7 @@ async def export(ctx: Ctx, rec):
 
 
 FUNCS = {"front": front, "diar": diar, "seg": seg, "asr": asr, "align": align, "quality": quality,
-         "tag": tag, "sounds": sounds, "fill": fill, "export": export}
+         "tag": tag, "sounds": sounds, "fill": fill, "conv": conv, "export": export}
 
 
 async def run_recording(ctx: Ctx, rec, stages=STAGES):

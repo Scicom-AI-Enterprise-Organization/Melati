@@ -1,0 +1,94 @@
+{
+ "seqs256": {
+  "clips": 2000,
+  "one_at_a_time_s": 442.9,
+  "one_at_a_time_twice_differ": 0,
+  "one_at_a_time_twice_identical": 2000,
+  "levels": {
+   "128": {
+    "another_sentence": 5,
+    "of_them_another_clips_answer": 3,
+    "identical": 1856,
+    "seconds": 96.7
+   },
+   "256": {
+    "another_sentence": 4,
+    "of_them_another_clips_answer": 0,
+    "identical": 1874,
+    "seconds": 95.6
+   },
+   "384": {
+    "another_sentence": 14,
+    "of_them_another_clips_answer": 11,
+    "identical": 1858,
+    "seconds": 96.8
+   },
+   "512": {
+    "another_sentence": 16,
+    "of_them_another_clips_answer": 11,
+    "identical": 1859,
+    "seconds": 90.4
+   }
+  }
+ },
+ "seqs64": {
+  "clips": 2000,
+  "one_at_a_time": "as kept in server_probe_alone.json",
+  "levels": {
+   "128": {
+    "another_sentence": 7,
+    "of_them_another_clips_answer": 4,
+    "identical": 1855,
+    "seconds": 96.9
+   },
+   "256": {
+    "another_sentence": 6,
+    "of_them_another_clips_answer": 4,
+    "identical": 1864,
+    "seconds": 177.3
+   },
+   "384": {
+    "another_sentence": 13,
+    "of_them_another_clips_answer": 12,
+    "identical": 1873,
+    "seconds": 202.5
+   },
+   "512": {
+    "another_sentence": 9,
+    "of_them_another_clips_answer": 6,
+    "identical": 1862,
+    "seconds": 216.5
+   }
+  }
+ },
+ "seqs32": {
+  "clips": 2000,
+  "one_at_a_time": "as kept in server_probe_alone.json",
+  "levels": {
+   "128": {
+    "another_sentence": 3,
+    "of_them_another_clips_answer": 0,
+    "identical": 1882,
+    "seconds": 91.4
+   },
+   "256": {
+    "another_sentence": 3,
+    "of_them_another_clips_answer": 0,
+    "identical": 1869,
+    "seconds": 90.8
+   },
+   "384": {
+    "another_sentence": 2,
+    "of_them_another_clips_answer": 0,
+    "identical": 1875,
+    "seconds": 91.6
+   },
+   "512": {
+    "another_sentence": 1,
+    "of_them_another_clips_answer": 0,
+    "identical": 1878,
+    "seconds": 92.1
+   }
+  }
+ }
+}

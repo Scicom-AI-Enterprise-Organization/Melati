@@ -27,6 +27,9 @@ def ok(r):
     ann = json.loads(r["annotation"])
     good = sr == 24000 and abs(len(x) / sr - r["duration"]) < 0.05 and isinstance(ann.get("words"), list)
     good = good and all(f"[{e['kind']}]" in r["tagged_text"] for e in ann.get("events") or [])
+    # every time is inside the row's audio (an event the frame head timed past the segment once was not)
+    good = good and all(-0.01 <= x_["start"] <= x_["end"] <= r["duration"] + 0.01
+                        for x_ in (ann.get("words") or []) + (ann.get("events") or []))
     if not good:
         print("BAD", r["id"], sr, round(len(x) / sr, 3), r["duration"], (r["tagged_text"] or "")[:120])
     return good

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""One chart per file, for the preprint, drawn only from result files under ../results/.
+"""One chart per file, for the preprint, drawn only from result files under ../results/. The diagrams (the pipeline and
+the models) are in diagrams.py, which main() runs first.
 
     ../.venv/bin/python plot_figs.py
 
@@ -22,6 +23,9 @@ import matplotlib.patches  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 import matplotlib.ticker  # noqa: E402
 import numpy as np  # noqa: E402
+
+sys.path.insert(0, str(HERE))
+import diagrams  # noqa: E402
 
 RES = ROOT / "results"
 IMG = HERE / "img"
@@ -92,115 +96,6 @@ def box(ax, x, y, w, h, title, lines=(), colour=S1, title_size=8.2, line_size=6.
 def arrow(ax, x0, y0, x1, y1, colour=TEXT):
     ax.annotate("", xy=(x1, y1), xytext=(x0, y0), arrowprops=dict(arrowstyle="-|>", color=colour, lw=1.1,
                                                                   mutation_scale=10, shrinkA=0, shrinkB=0), zorder=5)
-
-
-def fig_pipeline():
-    """The stages, what each decides, and the model server behind it."""
-    stages = [("A. Front", ["one gain per recording", "events: PANNs", "separation only where", "background is heard"]),
-              ("B. Diarize", ["who spoke when", "Who-Spoke-When", "(vLLM)"]),
-              ("C. Segment", ["single speaker", "cut only in pauses", "overlap removed,", "edges backed off"]),
-              ("D. Transcribe", ["our whisper-large-v3", "merge (vLLM)", "loops re-decoded", "language checked"]),
-              ("E. Align", ["word start and end", "Where-Words-Begin-", "and-End"]),
-              ("F. Quality", ["SOTA-MOS, DNSMOS", "on the mix and on", "speech + effects"]),
-              ("G. Tag", ["emotion: our 5 heads,", "MERaLiON-SER and", "emotion2vec+; events:", "Qwen3-Omni"]),
-              ("H. Fill", ["voiced gaps", "transcribed alone:", "filler or dropped", "word"]),
-              ("I. Export", ["24 kHz FLAC", "one row per segment", "tags rendered", "Drama-3 style"])]
-    colours = [S1, S2, S2, S1, S2, S3, S5, S5, S4]
-    fig, ax = plt.subplots(figsize=(7.2, 3.3))
-    ax.set_xlim(0, 1); ax.set_ylim(0, 1); ax.axis("off")
-    w, h, gap = 0.162, 0.34, 0.042               # a gap wide enough to show the arrow between two stages
-    top, bottom = 0.62, 0.06
-    x_of = lambda col, row: 0.008 + col * (w + gap) + (0.5 * (w + gap) if row else 0)
-    for i, (t, ls) in enumerate(stages):
-        row, col = divmod(i, 5)
-        x, y = x_of(col, row), (top if row == 0 else bottom)
-        box(ax, x, y, w, h, t, ls, colour=colours[i], title_size=7.8, line_size=5.9)
-        if col < 4 and i < len(stages) - 1:
-            arrow(ax, x + w + 0.006, y + h / 2, x + w + gap - 0.006, y + h / 2)
-    # the turn from E (end of row 1) to F (start of row 2): down, across, down, an elbow rather than a diagonal
-    # that ran under F's border and hid its head
-    xe, xf = x_of(4, 0) + w / 2, x_of(0, 1) + w / 2
-    mid = (top + bottom + h) / 2
-    ax.plot([xe, xe, xf, xf], [top - 0.012, mid, mid, mid], color=TEXT, lw=1.1, zorder=5, solid_capstyle="round")
-    arrow(ax, xf, mid, xf, bottom + h + 0.014)
-    save(fig, "fig_pipeline.png")
-
-
-def fig_prefix():
-    """What the decoder reads at each position: at inference, in training with the bug, in training fixed."""
-    rows = [("inference", ["<|startoftranscript|>", "<|ms|>", "<|transcribe|>", "<|notimestamps|>", "And", "then"], 3),
-            ("training, bug", ["<|startoftranscript|>", "pad", "pad", "pad", "pad", "And"], 4),
-            ("training, fixed", ["<|startoftranscript|>", "<|ms|>", "<|transcribe|>", "<|notimestamps|>", "And", "then"], 3)]
-    fig, ax = plt.subplots(figsize=(7.2, 2.25))
-    ax.set_xlim(-1.55, 6); ax.set_ylim(-0.4, 3.0); ax.axis("off")
-    for r, (name, toks, first) in enumerate(rows):
-        y = 2.25 - r * 0.95
-        ax.text(-1.5, y + 0.22, name, ha="left", va="center", fontsize=8, color=FG, fontweight="semibold")
-        for k, t in enumerate(toks):
-            bad = t == "pad"
-            colour = S6 if bad else (S1 if t.startswith("<|") else S3)
-            ax.add_patch(matplotlib.patches.FancyBboxPatch((k * 0.98, y), 0.9, 0.44,
-                         boxstyle="round,pad=0.01,rounding_size=0.05", linewidth=0.9, edgecolor=colour,
-                         facecolor=BAND if bad else "white", zorder=2))
-            ax.text(k * 0.98 + 0.45, y + 0.22, t.replace("<|startoftranscript|>", "<|sot|>"), ha="center",
-                    va="center", fontsize=5.6 if len(t) > 12 else 6.6, color=S6 if bad else TEXT, zorder=3)
-        ax.annotate("first word predicted", xy=(first * 0.98 + 0.45, y), xytext=(first * 0.98 + 0.45, y - 0.28),
-                    ha="center", va="center", fontsize=6.2, color=MUTED,
-                    arrowprops=dict(arrowstyle="-|>", color=MUTED, lw=0.7))
-    for k in range(6):
-        ax.text(k * 0.98 + 0.45, 2.88, f"position {k}", ha="center", va="center", fontsize=6.4, color=MUTED)
-    save(fig, "fig_prefix.png")
-
-
-def fig_gapmethod():
-    """Illustration (synthetic signal): aligned words, the gaps between them, the candidates, the labels."""
-    rng = np.random.default_rng(3)
-    t = np.linspace(0, 4.0, 400)
-    env = np.full_like(t, -62.0) + rng.normal(0, 1.2, t.size)
-    words = [(0.25, 0.7, "so"), (0.78, 1.25, "we"), (1.95, 2.45, "went"), (2.5, 3.0, "home")]
-    for a, b, _ in words:
-        env[(t >= a) & (t < b)] = -24 + rng.normal(0, 2.0, ((t >= a) & (t < b)).sum())
-    env[(t >= 1.38) & (t < 1.80)] = -40 + rng.normal(0, 1.5, ((t >= 1.38) & (t < 1.80)).sum())   # a breath
-    env[(t >= 3.18) & (t < 3.62)] = -30 + rng.normal(0, 2.0, ((t >= 3.18) & (t < 3.62)).sum())   # a laugh
-    fig, ax = plt.subplots(figsize=(7.2, 2.45))
-    frame(ax, "time (s)", "frame level (dB)", axis="y")
-    ax.plot(t, env, color=TEXT, lw=0.9, zorder=3)
-    thr = -45
-    ax.axhline(thr, color=S4, lw=0.9, ls="--", zorder=2)
-    ax.text(0.02, thr + 1.0, "candidate level:\nspeech - 40 dB, noise floor + 6 dB", ha="left", va="bottom",
-            fontsize=6.0, color=S4)
-    for a, b, w in words:
-        ax.add_patch(matplotlib.patches.Rectangle((a, -14), b - a, 6, color=S1, alpha=0.9, zorder=3))
-        ax.text((a + b) / 2, -11, w, ha="center", va="center", fontsize=7, color="white", zorder=4)
-    for (a, b), lab in (((1.38, 1.80), "candidate:\nanswer C = breath"), ((3.18, 3.62), "candidate:\nanswer D = laugh")):
-        ax.axvspan(a, b, color=S5, alpha=0.12, zorder=1)
-        ax.text((a + b) / 2, -53, lab, ha="center", va="center", fontsize=6.3, color=S5)
-    ax.set_ylim(-70, -6)
-    save(fig, "fig_gapmethod.png")
-
-
-def fig_segment():
-    """Illustration (synthetic turns): cuts only in pauses, overlap removed from both speakers."""
-    fig, ax = plt.subplots(figsize=(7.2, 1.9))
-    ax.set_xlim(0, 20); ax.set_ylim(-0.6, 2.5); ax.axis("off")
-    a = [(0.3, 6.4), (7.0, 11.8), (14.6, 19.7)]
-    b = [(5.9, 7.3), (11.4, 14.9)]
-    for y, turns, c, name in ((1.6, a, S1, "speaker A"), (0.8, b, S2, "speaker B")):
-        ax.text(-0.05, y + 0.15, name, ha="right", va="center", fontsize=7.2, color=TEXT)
-        for s, e in turns:
-            ax.add_patch(matplotlib.patches.Rectangle((s, y), e - s, 0.3, color=c, zorder=2))
-    for s, e in ((5.9, 6.4), (7.0, 7.3), (11.4, 11.8), (14.6, 14.9)):
-        ax.add_patch(matplotlib.patches.Rectangle((s, 0.75), e - s, 1.2, color=S6, alpha=0.18, zorder=3))
-    ax.text(13.1, 2.15, "overlap: removed from both speakers", ha="center", fontsize=6.5, color=S6)
-    for x in (3.1, 9.4, 17.2):
-        ax.plot([x, x], [1.55, 1.95], color=FG, lw=1.0, zorder=4)
-    ax.text(3.1, 2.15, "cut in a pause", ha="center", fontsize=6.5, color=FG)
-    ax.plot([0, 20], [0.2, 0.2], color=RULE, lw=0.8)
-    for x in range(0, 21, 5):
-        ax.text(x, -0.15, f"{x} s", ha="center", fontsize=6.4, color=MUTED)
-    ax.text(10, -0.5, "illustration: segments end in pauses, fit Whisper's 30 s window, and never carry a "
-            "second voice", ha="center", fontsize=6.4, color=MUTED)
-    save(fig, "fig_segment.png")
 
 
 # ----------------------------------------------------------------------------------------------- audit
@@ -958,8 +853,8 @@ def fig_full_run():
 
 
 def fig_dataset_tags():
-    """Melati v1's tags per hour of exported speech (scripts/build_hf_dataset.py's stats)."""
-    d = J("dataset/stats.json")
+    """The published dataset's tags per hour of speech (its stats.json, through scripts/release_summary.py)."""
+    d = J("release/sample_stats.json") or J("dataset/stats.json")
     if not d:
         return
     ev, emo = d["events_per_hour"], d["emotion_spans"]
@@ -1126,7 +1021,7 @@ def fig_vox_dur(src="vox", name="fig_vox_dur.png"):
 
 
 def main():
-    fig_pipeline(); fig_segment(); fig_prefix(); fig_gapmethod()
+    diagrams.main()      # the pipeline and the models, drawn on one example (diagrams.py)
     fig_ltas(); fig_fullscale(); fig_stems(); fig_dnsmos()
     fig_suppress(); fig_halluc(); fig_stop_langs(); fig_false_stop(); fig_noise(); fig_runaway(); fig_sweep()
     fig_lid(); fig_lid("failed", "fig_failed.png", "clips failed (CER >= 0.8)", str)

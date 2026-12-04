@@ -64,76 +64,78 @@ urlcolor=scLink
 \maketitle
 
 \begin{abstract}
-Pipelines that turn podcasts into speech-synthesis data, Emilia-Pipe first among them, keep the words and lose
-what happens between them: laughs and fillers are separated away or never written, emotion is not labelled, and
-the transcript of a pause is whatever Whisper invents. We present Melati, a pipeline and a dataset of Malaysian
-podcast speech whose transcripts carry timed tags for non-verbal sounds, emotion spans and the fillers as spoken.
-Every model in it is a server. On VoxConverse, against the same recordings run through upstream Emilia-Pipe, it
-keeps \val{vox/melati_all/single} of the reference single-speaker speech against \val{vox/emilia/single}, puts a
-second speaker in \val{vox/melati_all/second} of its segments against \val{vox/emilia/second}, and starts mid-word
-in \val{vox/melati_all/firstcut} of them against \val{vox/emilia/firstcut}. Its transcriber, released on Hugging Face, is a merge
-of two whisper-large-v3 fine-tunes that writes text over \val{asr/merge/wild_words} of real voice-free audio
-against \val{asr/base/wild_words} for base, with lower error on Malaysian speech (\val{asr/merge/genuine_wer}
-against \val{asr/base/genuine_wer} WER) and on FLEURS. Measuring it as vLLM serves it exposed that Hugging Face's
-default decoding forbids an empty transcript, which hid both the fix and its cost: without replay of other
-languages, a fine-tune treats an unfamiliar language as non-speech and returns nothing for
-\val{asr/fix/fleurs_empty} of FLEURS. Emotion is tagged by seven models averaged, five of them heads we trained,
-reaching \val{emo2/ens/uar} unweighted recall on held-out corpora against \val{emo2/cur/uar} for the released
-classifiers. Breaths come from a classifier we trained on word-gap sounds, laughs and coughs from a frame-level
-head that hears them over speech too: on held-out podcasts, the pipeline finds
-\val{frm/sweep/ds/r1} of the laughs and \val{fill/nvw/inside/breath/r} of the breaths
-(\val{frm/sweep/ds/p} and \val{fill/nvw/lab/breath/p} precise where labelled); Qwen3-Omni finds
-\val{fill/rel/inside/laughter/r} of the laughs and no breaths. Every tag is kept only where its precision was measured. The source code of Melati is at
+Pipelines that turn in-the-wild recordings into speech-synthesis data, of which Emilia-Pipe is the most widely
+used, keep the words and discard much of what happens between them. Laughs and fillers are separated away or left
+unwritten, emotion is not labelled, and Whisper writes text over pauses. We present Melati, a pipeline and a
+dataset of Malaysian podcast speech whose transcripts carry timed tags for non-verbal sounds, emotion spans and
+fillers. Every model in the pipeline runs as a server. On VoxConverse, against upstream Emilia-Pipe on the same
+recordings, Melati keeps \val{vox/melati_all/single} of the reference single-speaker speech
+(\val{vox/emilia/single}), has a second speaker in \val{vox/melati_all/second} of its segments
+(\val{vox/emilia/second}) and starts inside a word in \val{vox/melati_all/firstcut}
+(\val{vox/emilia/firstcut}). Its transcriber merges two whisper-large-v3 fine-tunes and writes text over
+\val{asr/merge/wild_words} of real voice-free audio, against \val{asr/base/wild_words} for the base model, at
+\val{asr/merge/genuine_wer} WER on Malaysian speech (\val{asr/base/genuine_wer}). Scoring it as vLLM serves it
+showed that the default decoding in Hugging Face forbids an empty transcript, which had hidden the effect of the
+fine-tuning and its cost: without replay of other languages, the model returns nothing for
+\val{asr/fix/fleurs_empty} of FLEURS. Emotion is tagged by the average of seven models, five of them heads we
+trained, at \val{emo2/ens/uar} unweighted recall on held-out corpora (\val{emo2/cur/uar} for the released
+classifiers). A frame-level head and a classifier of word-gap sounds find \val{frm/sweep/ds/r1} of the laughs and
+\val{fill/nvw/inside/breath/r} of the breaths in held-out podcasts. A check of the first release estimated that
+\val{rc/est/share} of its rows carried text their audio does not contain, which we traced to the server returning
+another request's transcript under load, and the published dataset is a corrected sample. A second export keeps
+every speaker of a stretch, overlaps included, in \val{conv/rows} rows of 20 to 120 s. The source code is at
 \url{https://github.com/Scicom-AI-Enterprise-Organization/Melati}.
 \end{abstract}
 
 \section{Introduction}
 
-A speech-synthesis model can only say what its training transcripts write down. Emilia
+A speech-synthesis model can only produce what its training transcripts record. Emilia
 \citep{he2024emilia,he2025emilia} showed how to turn in-the-wild speech into such transcripts at scale, and its
-pipeline, Emilia-Pipe, has been run on Malaysian podcasts before (Malaysian-Emilia v1 and v2). Three things are
-missing from what it produces: the sounds between words (a laugh, a breath, a cough), the fillers ("erm",
-"emm"), and the emotion of a phrase. Modern speech generators read all three as inline tags
-\citep{han2026drama3}. Figure~\ref{fig:pipeline} is the pipeline we built to produce them.
+pipeline, Emilia-Pipe, has been run on Malaysian podcasts before (Malaysian-Emilia v1 and v2). Its output lacks
+three things that current speech generators read as inline tags \citep{han2026drama3}: the sounds between words,
+such as a laugh, a breath or a cough, the fillers, such as "erm" and "emm", and the emotion of a phrase. We built
+Melati-Pipe to produce them (Figure~\ref{fig:pipeline}).
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{img/fig_pipeline.png}
-\caption{Melati-Pipe. Nine stages, each a client of a model server (vLLM for the two Whisper-sized decoders,
-dynamic-batching servers for the rest). Stage letters are used throughout the paper.}
+\caption{Melati-Pipe, shown as one made-up recording after each of its ten stages. The audio is synthesised. The
+segmentation, the filler word and the tagged text are produced by the pipeline's own code run on it, and the
+answers of the models (speaker turns, transcript, word times, scores and probabilities) are stand-ins. The last
+tile gives the totals of the published dataset.}
 \label{fig:pipeline}
 \end{figure}
 
-What a row of the dataset looks like, in the tag format of Fish Audio Drama 3 \citep{han2026drama3}: point tags in
-square brackets act at a position, scoped tags in angle brackets act on the words they enclose, fillers stay
-words.
+A row of the dataset follows the tag format of Fish Audio Drama 3 \citep{han2026drama3}. A point tag in square
+brackets acts at a position, a scoped tag in angle brackets acts on the words it encloses, and fillers are written
+as the words spoken. The recording of Figure~\ref{fig:pipeline} gives the row below.
 
 \begin{center}
-\small\texttt{<happy>hello [coughs] sorry, um, I just got the results</happy> [laughs]}
+\small\texttt{<surprised>Wah serious lah,</surprised> [breathes] harga dia naik lagi, erm I just got the bill. [laughs]}
 \end{center}
 
-The tags are a rendering. The record underneath is timed: every word, filler and event has a start and an end,
-and every emotion span names the words it covers, so another format is a re-rendering, not a re-annotation.
+The tagged text is rendered from a timed record. Every word, filler and event has a start and an end, and every
+emotion span names the words it covers, so another tag format needs a new rendering and no new annotation.
 
-Our contributions:
+Our contributions are the following.
 
 \begin{itemize}
 \item An audit of what Emilia-Pipe does to the audio and to the text, measured on its released Malaysian output
   and on the same recordings run through it (Section~\ref{sec:audit}).
-\item A pipeline that keeps the expressive content and every model behind an API, with segmentation that cuts
-  only in pauses and backs off from removed overlaps (Section~\ref{sec:pipe}).
-\item A released whisper-large-v3 merge that does not hallucinate over non-speech; three defects in the training
-  recipe it follows; the finding that the default decoding hid both the fix and its cost, a model that stops on
-  languages it never heard; and a merge of two fine-tunes that is better than either (Section~\ref{sec:asr}).
-\item Emotion heads on five frozen encoders whose average tags five emotions at measured precision where the
-  released classifiers could tag three; a non-verbal classifier trained on the pipeline's own word-gap candidates,
-  a gap finder that reaches the breaths it missed, and a frame-level head for the laughs and coughs over speech,
-  where no gap holds them; filler tags with measured precision
-  (Section~\ref{sec:tags}).
-\item A released AudioSet clip tagger, distilled from the average of released ones and then of six teachers, two of them
-  its own earlier versions: \val{astag/s4} mAP on the same evaluation clips where the best released one scores
-  \val{astag/m/ced-base}. The six teachers' average is released too, at \val{astag/ens} (Section~\ref{sec:astagger}).
-\item A side-by-side run of both pipelines on the same recordings (Section~\ref{sec:cmp}).
+\item A pipeline in which every model is a server, with segmentation that cuts only in pauses and removes
+  overlapping speech from both speakers (Section~\ref{sec:pipe}), compared with Emilia-Pipe on the same
+  recordings (Section~\ref{sec:cmp}).
+\item A released whisper-large-v3 merge that writes nothing over non-speech, three defects in the training recipe
+  it follows, and the finding that the default decoding hid both the effect of the fine-tuning and its cost
+  (Section~\ref{sec:asr}).
+\item Tags kept only at a measured precision: emotion heads on five frozen encoders averaged with two released
+  classifiers, a classifier of word-gap sounds for breaths, a frame-level head for laughs and coughs over speech,
+  and fillers (Section~\ref{sec:tags}).
+\item A released AudioSet clip tagger distilled from six teachers, at \val{astag/s4} mAP where the best released
+  single model scores \val{astag/m/ced-base} on the same clips, and the teachers' average at \val{astag/ens}
+  (Section~\ref{sec:astagger}).
+\item A check of the first release that found transcripts exchanged between requests by the serving stack, the
+  setting that removes the fault, and a corrected dataset (Section~\ref{sec:dataset}).
 \end{itemize}
 
 \section{What Emilia-Pipe does to speech}
@@ -141,8 +143,8 @@ Our contributions:
 
 Emilia-Pipe standardises a recording, separates vocals with UVR-MDX \citep{kim2021mdx}, diarizes it with
 pyannote \citep{bredin2023pyannote}, cuts it with Silero VAD \citep{silero2024vad}, transcribes it with Whisper
-\citep{radford2023robust} and keeps the segments DNSMOS \citep{reddy2022dnsmos} scores at 3.0 or more. We read its
-code line by line (Table~\ref{tab:defects}) and measured \val{audit/v1/files} segments of each released
+\citep{radford2023robust} and keeps the segments that DNSMOS \citep{reddy2022dnsmos} scores at 3.0 or more. We
+read its code (Table~\ref{tab:defects}) and measured \val{audit/v1/files} segments of each released
 Malaysian-Emilia version.
 
 \begin{table}[H]
@@ -158,18 +160,18 @@ upstream & fork & Melati \\
 every segment peak-normalised to full scale & kept & one gain per recording \\
 VAD only on turns over 20 s; hard 30 s cuts & kept & cuts only in pauses, within Whisper's 30 s window \\
 overlapping speech kept in both speakers & kept & overlap removed from both \\
-separation everywhere, vocals stem only & kept & only where background is heard; speech + effects \\
+separation everywhere, vocals stem only & kept & only where background is detected; speech + effects \\
 DNSMOS $\geq 3$ applied before export & kept & every score a column, none filtered on \\
 language-ID confidence filters code-switching & kept & re-decode only outside the allowed languages \\
-transcription prompt full of fillers & kept & a Whisper trained not to write over non-speech \\
+transcription prompt full of fillers & kept & a Whisper trained to write nothing over non-speech \\
 one empty recording ends the whole run & fixed & every stage resumes from its own files \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-The export defect is the easiest to see. Figure~\ref{fig:ltas} is the long-term spectrum of the two releases:
-v1 stops at \val{audit/v1/cutoff} kHz (its MP3s are \val{audit/v1/kbps} kbit/s, Amphion issue \#436), v2
-reaches \val{audit/v2/cutoff} kHz.
+The export defect shows in the long-term spectrum of the two releases (Figure~\ref{fig:ltas}). The spectrum of v1
+ends at \val{audit/v1/cutoff} kHz because its MP3 files are \val{audit/v1/kbps} kbit/s (Amphion issue \#436), and
+that of v2 reaches \val{audit/v2/cutoff} kHz.
 
 \begin{figure}[H]
 \centering
@@ -178,8 +180,8 @@ reaches \val{audit/v2/cutoff} kHz.
 \label{fig:ltas}
 \end{figure}
 
-Peak normalisation makes the level of a segment follow its loudest transient, and MP3 then pushes some over
-full scale. Figure~\ref{fig:fullscale} counts the segments that touch it.
+Peak normalisation makes the level of a segment follow its loudest transient, and MP3 encoding then pushes some
+segments over full scale (Figure~\ref{fig:fullscale}).
 
 \begin{figure}[H]
 \centering
@@ -192,41 +194,40 @@ recordings through each pipeline (Section~\ref{sec:cmp}).}
 \section{Melati-Pipe}
 \label{sec:pipe}
 
-\subsection{Every model is a server}
+\subsection{Models as servers}
 
-No pipeline code touches a GPU. Whisper and the diarization model run on vLLM \citep{kwon2023efficient}; the
-separator, event detector, aligner, quality and emotion models run behind servers that batch requests as they
-arrive. A recording walks the stages as a client, and many recordings are in flight at once, so while one is
-being separated others are being transcribed and every server's batches stay full. Scaling is a replica count
-or a tensor-parallel size in one configuration file.
+No pipeline code uses a GPU directly. Whisper and the diarization model are served by vLLM
+\citep{kwon2023efficient}, and the separator, event detector, aligner, quality models and taggers run behind
+servers that batch requests as they arrive. A recording passes through the stages as a client. Many recordings are
+in flight at once and at different stages, so the batches of every server stay full. Capacity is changed by a
+replica count or a tensor-parallel size in one configuration file.
 
 \subsection{Separation that keeps the vocalisations}
 
-Separation exists to remove music. Two things decide where Melati applies it and what it keeps. First, it runs
-only where PANNs \citep{kong2020panns} hears background (music, singing, crowd, broadcast noise), because
-elsewhere the recording itself is cleaner than any separator's output. Second, what it keeps: DBS-TIGER
-\citep{li2025dbs,xu2025tiger}, trained on speech, music and effects \citep{petermann2022dnr}, files a laugh under
-effects. We placed \val{sep/n_stimuli} real vocalisations from FSD50K \citep{fonseca2020fsd50k} in the pause
-between two utterances of one Common Voice speaker \citep{ardila2020commonvoicemassivelymultilingualspeech} and
-measured where each separator puts it (Figure~\ref{fig:stems}).
+Separation is there to remove music, and Melati applies it only where PANNs \citep{kong2020panns} detects
+background (music, singing, crowd or broadcast noise), because elsewhere the recording is cleaner than the output
+of a separator. The separator is DBS-TIGER \citep{li2025dbs,xu2025tiger}, trained on speech, music and effects
+\citep{petermann2022dnr}, and it assigns a laugh to the effects stem. To measure this we placed
+\val{sep/n_stimuli} vocalisations from FSD50K \citep{fonseca2020fsd50k} in the pause between two utterances of one
+Common Voice speaker \citep{ardila2020commonvoicemassivelymultilingualspeech} and measured the share of each
+vocalisation's energy in every stem (Figure~\ref{fig:stems}).
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{img/fig_stems.png}
-\caption{Share of an injected vocalisation's energy in the stem each pipeline keeps, no music under it. The
-speech stem alone keeps at most \val{sep/speech_max}; speech plus effects keeps at least \val{sep/vocal_min};
+\caption{Share of an injected vocalisation's energy in the stem each pipeline keeps, with no music under it. The
+speech stem alone keeps at most \val{sep/speech_max}, speech plus effects keeps at least \val{sep/vocal_min}, and
 UVR-MDX keeps every class but breaths (\val{sep/uvr_breath}).}
 \label{fig:stems}
 \end{figure}
 
-So Melati's separated version is speech plus effects: only the music goes. Every later stage (quality, the
-taggers, export) reads that version; transcription, diarization and alignment read the speech stem, where a
-laugh only gets in the way of the words.
+The separated version Melati keeps is therefore speech plus effects, with only the music removed. The quality
+stage, the taggers and the export read that version. Transcription, diarization and alignment read the speech stem.
 
-The same stimuli show what a quality filter does to expressive speech. Adding the vocalisation lowers DNSMOS
+The same stimuli show the effect of a quality filter on expressive speech. Adding the vocalisation lowers DNSMOS
 OVRL by \val{sep/dnsmos_min} to \val{sep/dnsmos_max} and takes \val{sep/cross_min} to \val{sep/cross_max} of
-otherwise clean clips under Emilia's 3.0 threshold (Figure~\ref{fig:dnsmos}). A filter applied before export
-deletes segments for being expressive; Melati keeps every score as a column instead.
+otherwise clean clips under the 3.0 threshold of Emilia-Pipe (Figure~\ref{fig:dnsmos}). Melati keeps every score
+as a column and filters on none.
 
 \begin{figure}[H]
 \centering
@@ -238,130 +239,191 @@ deletes segments for being expressive; Melati keeps every score as a column inst
 
 \subsection{Speakers and segments}
 
-Stage B is Who-Spoke-When \citep{khaidukova2026who}, a Whisper-based end-to-end diarizer served by vLLM; a
-recording up to 45 minutes is one request (80 in the pilot; see Section~\ref{sec:v1}), a longer one is ten-minute
-windows overlapping by a minute. Stage C
-turns its turns into segments (Figure~\ref{fig:segment}): a cut falls only in a pause the VAD finds, a segment
-never exceeds Whisper's 30-second window, and wherever two speakers overlap the overlap is removed from both, so no segment carries
-a second voice. Removing an overlap cuts the first speaker off mid-word, so that edge moves back to the least
-speech-like frame within 1.5 s and gets no padding. On the podcast pilot that took the segments ending inside
-their last word from \val{pilb/melati_all/lastcut} to \val{pila/melati_all/lastcut}, for \val{pila/melati_all/hours}
-hours exported instead of \val{pilb/melati_all/hours} (same transcriber both times).
+The diarizer is Who-Spoke-When \citep{khaidukova2026who}, a Whisper-based end-to-end model served by vLLM. A
+recording of up to 45 minutes is one request, and a longer one is read in ten-minute windows that overlap by a
+minute. The segmentation stage turns the speaker turns into segments by rule (Figure~\ref{fig:segment}). A cut
+falls only in a pause that the voice activity detector finds, and a segment never exceeds the 30-second window of
+Whisper. Where the turns of two speakers overlap, the overlap is removed from both, so no segment carries a second
+voice. The removal cuts the first speaker inside a word, so that edge is moved to the least speech-like frame
+within 1.5 s and receives no padding. On the podcast pilot this reduced the segments that end inside their last
+word from \val{pilb/melati_all/lastcut} to \val{pila/melati_all/lastcut}, with \val{pila/melati_all/hours} hours
+exported instead of \val{pilb/melati_all/hours}.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{img/fig_segment.png}
-\caption{Segmentation, as an illustration: cuts in pauses, overlap removed from both speakers.}
+\caption{The segmentation stage run on the recording of Figure~\ref{fig:pipeline}. The turns and the voice
+activity are stand-ins for the answers of the diarizer and the detector, and the segments are what the stage
+returns for them. In a segment, the lighter ends are padding.}
 \label{fig:segment}
 \end{figure}
 
 \subsection{Words, times and quality}
 
-Stage D is our whisper-large-v3 fine-tune (Section~\ref{sec:asr}). A segment detected outside the allowed
-languages (Malay, English, Chinese, Tamil) is re-decoded with the allowed language Whisper ranks highest:
-base large-v3 wrote parliamentary English as Welsh on our development set. On podcasts that re-decode lands on Tamil
-for Arabic chant, songs and stray Malay, so export keeps Chinese and Tamil only where Whisper heard them itself, in a
-recording mostly in that language (Section~\ref{sec:v1}). Stage E aligns the transcript with
-Where-Words-Begin-and-End \citep{zolkepli2026where}, which also scores its own confidence. Stage F scores every
-segment twice, on the mix and on speech plus effects, with SOTA-MOS \citep{scicom2026sotamos} and DNSMOS, and
-export keeps the mix wherever the music is 25 dB under the voice and the scorer does not prefer the separated
-version. Export trims a segment to 0.15 s around its first and last sound, never past the pause it was cut in.
+A segment is transcribed by our whisper-large-v3 fine-tune (Section~\ref{sec:asr}). A segment detected outside
+the allowed languages (Malay, English, Chinese and Tamil) is decoded again with the allowed language that Whisper
+ranks highest, because base large-v3 wrote parliamentary English as Welsh on our development set. On podcasts that
+second decode selects Tamil for Arabic chant, songs and stray Malay, so the export keeps Chinese and Tamil only
+where Whisper detected them itself in a recording that is mostly in that language. The transcript is aligned with
+Where-Words-Begin-and-End \citep{zolkepli2026where}, which also reports a confidence. A transcript that does not
+fit its audio (an alignment score under 0.7, two or more words aligned into under 25 ms, more than 25 letters a
+second, or no text) is requested a second time, and the second answer is kept where it aligns better by 0.1
+(Section~\ref{sec:dataset} gives the reason). Every segment is scored twice, on the mix and on speech plus
+effects, with SOTA-MOS \citep{scicom2026sotamos} and DNSMOS. The export keeps the mix wherever the music is 25 dB
+under the voice and the scorer does not prefer the separated version, and trims a segment to 0.15 s around its
+first and last sound.
+
+\subsection{Tags and export}
+
+The tag stage adds emotion spans and non-verbal events, and the sounds stage adds the AudioSet labels of each
+segment (Section~\ref{sec:tags}). The fill stage transcribes on its own every voiced stretch that no aligned word
+accounts for. A filler read there becomes a word with its own times, and it depends on the fine-tuned transcriber,
+because a model that writes text over a breath would turn every such gap into a word. The export writes one row a
+segment with 24 kHz FLAC audio, the timed record and the tagged text rendered from it.
+
+\subsection{Conversation rows}
+\label{sec:conv}
+
+A segment row holds one speaker between two pauses. The speech of an overlap is in neither speaker's row, and the
+pause before the next row is in neither. Generators that read speaker tokens and produce several turns of dialogue
+in one pass are trained on longer stretches that keep every speaker \citep{liao2026s2,han2026drama3}. The export
+therefore writes a second kind of row, a stretch of the recording as it was recorded
+(Figure~\ref{fig:conversation}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{img/fig_conversation.png}
+\caption{A conversation row of the recording of Figure~\ref{fig:pipeline}, as the conversation code builds it. The
+transcripts and word times are stand-ins for the answers of the transcriber and the aligner. The 2.9 s that the
+segments leave out are transcribed alone, and each word is assigned to the speaker whose turn contains it.}
+\label{fig:conversation}
+\end{figure}
+
+The conversation stage first collects the speech that no segment holds. This consists of turns shorter than the
+one-second minimum of the segmentation stage, which are mostly backchannels, of the speech inside an overlap
+together with what the edge correction beside it gave up, and of speech that the diarizer assigned to no speaker.
+Each piece of at most 10 s that has a speaker is transcribed and aligned alone, in the same way as a segment. A
+piece enters a row only if its transcript fits its audio by the criteria of the second transcription (an
+alignment score of at least 0.7, fewer than two words aligned into under 25 ms, and at most 25 letters a second).
+Each of its words is assigned to the speaker whose turn contains the middle of the word. A word inside the turns of
+two speakers is marked as overlap and stays with the speaker of the words before it. The stage also applies the
+gap head and the frame head of Section~\ref{sec:tags} to the gaps of up to 6 s between consecutive segments, which
+no segment covers.
+
+The export joins the released segment rows and the accepted pieces, in time order, into stretches. A stretch ends
+at a pause longer than 3 s, at more than 0.3 s of voiced audio with neither an accepted transcript nor a tag, and at the edge of a
+diarization window, because speaker labels hold only within one window. A run longer than 120 s is divided at its
+longest pause after the first 60 s, and a stretch shorter than 20 s is not exported. The row holds the audio of
+the stretch, the words with their speakers and times, the tags of its segments, and a \texttt{[pause]} tag where
+one speaker is silent for at least 1 s between two of their own words. Its text has one line per turn, opened by a
+speaker token numbered by first appearance in the row, as in Drama 3. These settings define the row and are not
+measured precisions. The timed record allows a row to be rendered under another definition.
 
 \section{A Whisper that writes nothing over non-speech}
 \label{sec:asr}
 
 Base whisper-large-v3 writes words over \val{asr/base/silence_hr} of silent clips, \val{asr/base/music_hr} of
-music and \val{asr/base/wild_words} of real voice-free audio. In a pipeline that transcribes every gap between
-words to find fillers (stage H), that is a filler or a dropped word in every pause. We fine-tune it with the
-recipe of \citet{zolkepli2026hallucination}: voice-free audio with empty targets, spoken hallucination phrases
-with their true text, LoRA \citep{hu2022lora} rank 64 on the attention and MLP projections, 1,000 steps of 16
-clips. Its paper reports a multilingual loss (FLEURS CER up for every configuration), so we add Common Voice 22
-in the \val{asr/fix25/cv22_pool_langs} languages it shares with Whisper, replayed in the same batches. The mixes
-are \val{asr/fix/clips} clips (no replay, \val{asr/fix/blank} voice-free) and \val{asr/fix25/clips}
-(25\% replay).
+music and \val{asr/base/wild_words} of real voice-free audio. A pipeline that transcribes the gaps between words
+to find fillers would then write a filler or a word in every pause. We fine-tune the model with the recipe of
+\citet{zolkepli2026hallucination}, which trains on voice-free audio with empty targets and on spoken hallucination
+phrases with their true text, using LoRA \citep{hu2022lora} of rank 64 on the attention and MLP projections for
+1,000 steps of 16 clips. That paper reports a multilingual loss (a higher FLEURS CER for every configuration), so
+we add Common Voice 22 in the \val{asr/fix25/cv22_pool_langs} languages it shares with Whisper, replayed in the
+same batches. The mixes hold \val{asr/fix/clips} clips without replay (\val{asr/fix/blank} voice-free) and
+\val{asr/fix25/clips} clips with 25\% replay.
 
 \subsection{Three defects in the recipe}
 
-The first is in what the decoder reads. The recipe masks the four prompt tokens out of the loss by setting them
-to $-100$ in the labels, and lets Hugging Face build the decoder inputs from the labels. That builder shifts the
-labels right and replaces every $-100$ with the pad token. So in training the decoder never sees
-\tok{<|ms|><|transcribe|><|notimestamps|>}: it sees padding, and the text starts one position later than it
-will at inference (Figure~\ref{fig:prefix}).
+The first defect is in what the decoder reads. The recipe masks the four prompt tokens out of the loss by setting
+them to $-100$ in the labels, and lets Hugging Face build the decoder inputs from the labels. That builder shifts
+the labels right and replaces every $-100$ with the pad token. In training the decoder therefore reads padding in
+place of \tok{<|ms|><|transcribe|><|notimestamps|>}, and the text starts one position later than it does at
+inference (Figure~\ref{fig:prefix}).
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{img/fig_prefix.png}
-\caption{Decoder inputs for the same clip. Training with the bug never feeds the language and task tokens; the
-fix feeds them as inputs and keeps them out of the loss.}
+\caption{What the decoder reads and what it is trained to write at each position, for one clip whose text is
+"And then". As published, the inputs are the labels shifted right, so the language and task tokens are read as
+padding and the first word is predicted one position later than at inference. The fix feeds the prompt as input
+and keeps it out of the loss.}
 \label{fig:prefix}
 \end{figure}
 
-The second is in the full fine-tunes: the model is loaded in bfloat16 and trained in it. An AdamW step at a
-learning rate of $10^{-5}$ is about 0.05\% of a typical weight, and bfloat16 resolves about 0.4\%, so most
-updates round to nothing. Full fine-tunes keep fp32 master weights here (bfloat16 compute through autocast;
-reentrant gradient checkpointing then has to go, because it recomputes layers against autocast's cached weight
-casts).
+The second defect is in the full fine-tunes, where the model is loaded and trained in bfloat16. An AdamW step at a
+learning rate of $10^{-5}$ is about 0.05\% of a typical weight and bfloat16 resolves about 0.4\%, so most updates
+round to nothing. Our full fine-tunes keep fp32 master weights and compute in bfloat16 through autocast.
 
-The third is in what a checkpoint saves. Base's generation config forces \tok{<|transcribe|>}; the fine-tunes'
-came out without it, so a call that names no task left the task token to the model, and a fine-tune that has
-learned to obey its prompt sometimes chose \tok{<|translate|>} and wrote Yoruba as English. vLLM always states
-\tok{<|transcribe|>}; so does every number below, and so does the released model's config.
+The third defect is in what a checkpoint saves. The generation config of the base model forces
+\tok{<|transcribe|>}, and the fine-tunes were saved without it. A call that names no task then leaves the task
+token to the model, and a fine-tune that follows its prompt sometimes chose \tok{<|translate|>} and wrote Yoruba
+as English. vLLM always states \tok{<|transcribe|>}, as do every number below and the config of the released
+model.
 
-\subsection{Measured as it is served}
+\subsection{Decoding as served}
 
-Hugging Face's Whisper config forbids \tok{<|endoftext|>} as the first token generated after the prompt. With
-the prompt stated, that is the first word, so the model cannot return an empty transcript: on a silent clip it
-must write something, and a fine-tune that has learned to stop writes its second choice. vLLM, which serves the
-model in the pipeline, forbids nothing. The same checkpoints decoded both ways on the
-\val{asr/sup/n} voice-free clips (Figure~\ref{fig:suppress}):
+The Whisper config in Hugging Face forbids \tok{<|endoftext|>} as the first token generated after the prompt.
+With the prompt stated, that token is the first word, so the model cannot return an empty transcript. On a silent
+clip a fine-tune that has learned to stop writes its second choice. vLLM, which serves the model in the pipeline,
+forbids nothing (Figure~\ref{fig:decode}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{img/fig_decode.png}
+\caption{The first token generated on a voice-free clip, under the two decodings. The bars are illustrative. The
+share under each panel is measured on the \val{asr/sup/n} voice-free clips of Figure~\ref{fig:suppress}.}
+\label{fig:decode}
+\end{figure}
+
+We decoded the same checkpoints both ways on \val{asr/sup/n} voice-free clips (Figure~\ref{fig:suppress}). The
+base model writes over \val{asr/sup/base/hf} of them with the default and \val{asr/sup/base/vllm} as served, the
+difference being music notes that the default also suppresses. The fine-tune with 25\% replay writes over
+\val{asr/sup/fix25/hf} with the default and \val{asr/sup/fix25/vllm} as served. Under the default every clip
+receives some output (\val{asr/sup/fix25/hf_any}), most often a full stop or "you". Measured that way, replay and
+the language losses below appeared to undo half of the fix, and as served none of them did.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{img/fig_suppress.png}
-\caption{Voice-free clips (silence, music, other non-speech) with any text written, decoded with Hugging Face's
-default (no stop as the first token) and as vLLM serves (nothing forbidden). Under the default the fine-tunes'
-commonest outputs are a full stop, "you", "Thank you." and "Oh"; as served, nothing.}
+\caption{Voice-free clips (silence, music and other non-speech) with any text written, decoded with the default
+of Hugging Face and as vLLM serves.}
 \label{fig:suppress}
 \end{figure}
 
-Base writes over \val{asr/sup/base/hf} of them with the default and \val{asr/sup/base/vllm} as served (the
-difference is music notes, which the default also suppresses): it never wanted to stop. The fine-tune with 25\%
-replay writes over \val{asr/sup/fix25/hf} with the default and \val{asr/sup/fix25/vllm} as served. With the
-default every clip gets some output (\val{asr/sup/fix25/hf_any}), most often a full stop or "you". Measured that
-way, replay and the language losses below looked as if they gave back half of the fix; as served, none of them
-did.
-
-vLLM itself, run through its own detection and transcription prompts, wrote the same transcript as our decoding
-on \val{asr/vllm/blank_same} of the \val{asr/vllm/blank_n} voice-free clips, in float16 and in bfloat16. On the
+vLLM, run through its own detection and transcription prompts, wrote the same transcript as our decoding on
+\val{asr/vllm/blank_same} of the \val{asr/vllm/blank_n} voice-free clips, in float16 and in bfloat16. On the
 \val{asr/vllm/fleurs_n} FLEURS clips it detected the same language on \val{asr/vllm/fleurs_fp16_lang} and wrote
-the same transcript on \val{asr/vllm/fleurs_fp16_same} in float16 (\val{asr/vllm/fleurs_bf16_same} in
-bfloat16, which the pipeline serves); the long transcripts drift with the kernels' rounding, the error rate does
-not (macro CER \val{asr/vllm/fleurs_hf_cer} ours, \val{asr/vllm/fleurs_fp16_cer} and
-\val{asr/vllm/fleurs_bf16_cer} vLLM). Every number from here on is decoded as served.
+the same transcript on \val{asr/vllm/fleurs_fp16_same} in float16 (\val{asr/vllm/fleurs_bf16_same} in bfloat16,
+which the pipeline serves). Long transcripts differ with the rounding of the kernels and the error rate does not
+(macro CER \val{asr/vllm/fleurs_hf_cer} for our decoding, \val{asr/vllm/fleurs_fp16_cer} and
+\val{asr/vllm/fleurs_bf16_cer} for vLLM). Every number from here on is decoded as served.
 
 \subsection{Hallucination}
 
-As served, the fix holds (Figure~\ref{fig:halluc}). The recipe as published still writes over
-\val{asr/bug/silence_hr} of silent clips and \val{asr/bug/wild_words} of real voice-free audio; fed its prefix,
-the same recipe writes over \val{asr/fix/silence_hr} and \val{asr/fix/wild_words}.
+As served, the fine-tuning removes most of the text written over non-speech (Figure~\ref{fig:halluc}). The recipe
+as published still writes over \val{asr/bug/silence_hr} of silent clips and \val{asr/bug/wild_words} of real
+voice-free audio. Fed its prompt tokens, the same recipe writes over \val{asr/fix/silence_hr} and
+\val{asr/fix/wild_words}.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{img/fig_halluc.png}
 \caption{Clips with any text written, on four voice-free arms, decoded as served. "Real voice-free audio" is audio
-from the wild that a VAD confirms has no voice.}
+from the wild in which a VAD finds no voice.}
 \label{fig:halluc}
 \end{figure}
 
-\subsection{What stopping costs}
+\subsection{The cost of stopping}
 
-A model that has learned to stop can stop on speech. Without replay it stops on whole languages
-(Figure~\ref{fig:stoplangs}): fed its prefix, the fine-tune writes nothing for \val{asr/fix/fleurs_empty} of the
-FLEURS clips \citep{conneau2023fleurs} (\val{asr/fleurs_clips} clips in \val{asr/fleurs_langs} languages, none
-trained on), and for most of them in \val{asr/fix/fleurs_empty_top}. Its training speech was Malay, English and
-the spoken hallucination phrases, so a language it never heard sounds like non-speech. With 25\% Common Voice
-replayed it writes nothing for \val{asr/fix25/fleurs_empty}, and no language passes
-\val{asr/fix25/fleurs_empty_max}.
+A model that has learned to stop can also stop on speech. Without replay it does so on whole languages
+(Figure~\ref{fig:stoplangs}). Fed its prompt tokens, the fine-tune writes nothing for \val{asr/fix/fleurs_empty}
+of the FLEURS clips \citep{conneau2023fleurs} (\val{asr/fleurs_clips} clips in \val{asr/fleurs_langs} languages,
+none trained on), and for most of the clips in \val{asr/fix/fleurs_empty_top}. Its training speech was Malay,
+English and the spoken hallucination phrases, and it treats a language absent from them as non-speech. With 25\%
+Common Voice replayed it writes nothing for \val{asr/fix25/fleurs_empty}, and no language exceeds
+\val{asr/fix25/fleurs_empty_max}. This is the multilingual loss that the paper of the recipe reports, and it is
+larger than reported there, because under the default decoding the model could not stop and often wrote the right
+text.
 
 \begin{figure}[H]
 \centering
@@ -370,23 +432,20 @@ replayed it writes nothing for \val{asr/fix25/fleurs_empty}, and no language pas
 \label{fig:stoplangs}
 \end{figure}
 
-This is the multilingual loss the recipe's paper reports, and it is larger than reported: under the default
-decoding the model could not stop, so it wrote something, often the right thing.
-
-Over every speech arm (Figure~\ref{fig:falsestop}) replay keeps the empty share near zero. One more choice raised
-it. We had trained each voice-free clip under the language base detects on it, the token it meets at inference.
-Base detects English on \val{asr/blank_en} of them, so the model learned to stop after \tok{<|en|>}: it returned
-nothing for \val{asr/d25bl/ls_empty} of LibriSpeech, which is read English.
+Over every speech arm, replay keeps the empty share near zero (Figure~\ref{fig:falsestop}). One further choice
+raised it. We had trained each voice-free clip under the language that the base model detects on it, which is the
+token the model meets at inference. The base model detects English on \val{asr/blank_en} of them, so the model
+learned to stop after \tok{<|en|>} and returned nothing for \val{asr/d25bl/ls_empty} of LibriSpeech.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{img/fig_false_stop.png}
-\caption{Speech clips returned empty, per arm. Base always writes something: it cannot stop as its first token.}
+\caption{Speech clips returned empty, per arm. The base model always writes something.}
 \label{fig:falsestop}
 \end{figure}
 
-Noise is the other place a fine-tune stops (Figure~\ref{fig:noise}). With 25\% replay, \val{asr/fix25/noise20}
-of the speech at 20 dB SNR comes back empty, and \val{asr/fix25/noisem5} at $-5$ dB.
+A fine-tune also stops under noise (Figure~\ref{fig:noise}). With 25\% replay, \val{asr/fix25/noise20} of the
+speech at 20 dB SNR is returned empty, and \val{asr/fix25/noisem5} at $-5$ dB.
 
 \begin{figure}[H]
 \centering
@@ -395,82 +454,692 @@ of the speech at 20 dB SNR comes back empty, and \val{asr/fix25/noisem5} at $-5$
 \label{fig:noise}
 \end{figure}
 
-\subsection{The rest of the multilingual loss is language identification}
+\subsection{Language identification}
 
-Whisper predicts the language token from the start token alone. Masked out of the loss, that prediction drifts
-with every LoRA step, and a model that has learned to obey its prompt transcribes into whatever language it
-guessed. Forcing each clip's language separates the two (Figure~\ref{fig:lid}): forced, the replay models
-transcribe better than base (\val{asr/fix25/forced} with 25\% replay, \val{asr/base/forced} base); detected, they
-are level with it (\val{asr/fix25/det}, \val{asr/base/det}).
+The rest of the multilingual loss is language identification. Whisper predicts the language token from the start
+token alone. That prediction is masked out of the loss, so it drifts with every LoRA step, and the model then
+transcribes into the language it predicted. Forcing the language of each clip separates the two effects
+(Figure~\ref{fig:lid}). With the language forced, the replay models have a lower error than the base model
+(\val{asr/fix25/forced} with 25\% replay, \val{asr/base/forced} for the base model). With the language detected
+they are level with it (\val{asr/fix25/det} and \val{asr/base/det}).
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{img/fig_lid.png}
 \caption{FLEURS character error rate, mean over languages, with the language detected by the model and forced to
-the clip's own.}
+that of the clip.}
 \label{fig:lid}
 \end{figure}
 
-Replay alone lowers identification, to \val{asr/fix25/lid_acc} against base's \val{asr/base/lid_acc}
-(Figure~\ref{fig:lidacc}). Two losses hold it: a KL term keeping the first token's distribution over language
-tokens at base's (\val{asr/distill25/lid_acc} with replay), and supervising the language token on speech
-(\val{asr/label25/lid_acc}).
+Replay alone lowers identification to \val{asr/fix25/lid_acc}, against \val{asr/base/lid_acc} for the base model
+(Figure~\ref{fig:lidacc}). Two losses restore it, a KL term that keeps the distribution of the first token over
+the language tokens at that of the base model (\val{asr/distill25/lid_acc} with replay) and supervision of the
+language token on speech (\val{asr/label25/lid_acc}).
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.86\linewidth]{img/fig_lid_acc.png}
-\caption{FLEURS clips whose language the model identifies, every checkpoint. The dashed line is base.}
+\caption{FLEURS clips whose language the model identifies, for every checkpoint. The dashed line is the base
+model.}
 \label{fig:lidacc}
 \end{figure}
 
-Clips that fail outright (CER of 0.8 or more) tell the same story (Figure~\ref{fig:failed}).
+\subsection{The released model}
+
+Each fine-tune was best on a different measure. Replay with added Indic speech and the language KL term kept the
+languages, a full fine-tune at $5\times10^{-6}$ produced the fewest loops and the best LibriSpeech WER, and
+supervising the language token kept identification highest. Appendix~\ref{app:asr} compares LoRA with full
+fine-tuning, describes the loops and gives every merge we scored. The released model averages the weight changes
+of the first two with equal weights \citep{wortsman2022soups,ilharco2023task}. It has a lower error than either on
+Malaysian speech and on FLEURS, identifies languages better than the base model and loops on
+\val{asr/merge/runaway} of the clips in which one syllable is repeated (Table~\ref{tab:release}). It is released at
+\url{https://huggingface.co/Scicom-intl/Melati-Whisper-Large-V3}. Its generation config suppresses nothing and
+states the transcribe task, so \texttt{transformers} decodes it as vLLM does.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lrr}
+\toprule
+ & whisper-large-v3 & released \\
+\midrule
+Silence, music, other non-speech with text & \val{asr/base/silence_hr}, \val{asr/base/music_hr}, \val{asr/base/nonspeech_hr} & \val{asr/merge/silence_hr}, \val{asr/merge/music_hr}, \val{asr/merge/nonspeech_hr} \\
+Real voice-free audio with text & \val{asr/base/wild_words} & \val{asr/merge/wild_words} \\
+Spoken hallucination phrases transcribed & \val{asr/base/lexicon_recovered} & \val{asr/merge/lexicon_recovered} \\
+FLEURS CER, language detected / forced & \val{asr/base/det} / \val{asr/base/forced} & \val{asr/merge/det} / \val{asr/merge/forced} \\
+FLEURS language identified & \val{asr/base/lid_acc} & \val{asr/merge/lid_acc} \\
+Common Voice 22 CER & \val{asr/base/cv22} & \val{asr/merge/cv22} \\
+LibriSpeech test-clean WER & \val{asr/base/librispeech_wer} & \val{asr/merge/librispeech_wer} \\
+Malaysian speech WER & \val{asr/base/genuine_wer} & \val{asr/merge/genuine_wer} \\
+Returned empty: LibriSpeech, Malaysian, FLEURS & \val{asr/base/ls_empty}, \val{asr/base/my_empty}, \val{asr/base/fleurs_empty} & \val{asr/merge/ls_empty}, \val{asr/merge/my_empty}, \val{asr/merge/fleurs_empty} \\
+A syllable repeated: loops, nothing written & \val{asr/base/runaway}, \val{asr/base/redup_empty} & \val{asr/merge/runaway}, \val{asr/merge/redup_empty} \\
+\bottomrule
+\end{tabular}
+\caption{The released model against the base model, decoded as served. WER is over every reference word.}
+\label{tab:release}
+\end{table}
+
+Language by language, the released model is at or under the error of the base model for most of FLEURS
+(Figure~\ref{fig:perlang}).
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth]{img/fig_failed.png}
-\caption{FLEURS clips with a CER of 0.8 or more, out of \val{asr/fleurs_clips}.}
-\label{fig:failed}
+\includegraphics[width=0.74\linewidth]{img/fig_perlang.png}
+\caption{FLEURS CER per language, base (x) against the released merge (y), with the language detected and forced.}
+\label{fig:perlang}
 \end{figure}
 
-\subsection{LoRA or all parameters}
+\section{Tags kept at a measured precision}
+\label{sec:tags}
 
-The recipe's paper chose LoRA on the attention and MLP projections at $5\times10^{-4}$. On its mix, without
-replay, every variant treats some languages as non-speech (Figure~\ref{fig:sweep}): the full fine-tunes least
-(\val{asr/full5e-6/fleurs_empty} of FLEURS at $5\times10^{-6}$), LoRA on attention only nearly as much as the
-recipe. Replay matters more than the method.
+A tag in a training transcript is an instruction to a speech generator, and a wrong tag teaches the generator to
+produce a sound where none belongs. Every tag class is therefore kept only where its precision was measured on
+held-out labels, at the threshold which that measurement selects.
+
+\subsection{Emotion}
+
+The emotion of a phrase is the mean of seven classifiers (Figure~\ref{fig:emomodel}). Five are heads that we
+trained on frozen encoders, namely Whisper-large-v3 \citep{radford2023robust}, our own Whisper merge, w2v-BERT 2.0
+\citep{seamless2023}, WavLM-large \citep{chen2022wavlm} and the features of emotion2vec+
+\citep{ma2023emotion2vec}. A head takes a learned mix of the layers of its encoder, averages it over the clip and
+applies one hidden layer. The other two are released classifiers, MERaLiON-SER \citep{sailor2025meralionser},
+which was trained for English, Chinese, Malay and Tamil, and emotion2vec+ large.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{img/fig_emo_model.png}
+\caption{The emotion tagger on the first phrase of Figure~\ref{fig:pipeline}. The layer weights, the sizes, the
+unweighted average recall (UAR) of each model on the held-out clips and the thresholds are read from the trained
+heads and their results. The probabilities are stand-ins.}
+\label{fig:emomodel}
+\end{figure}
+
+The heads are trained on every corpus of EmoBox \citep{ma2024emobox} that can be downloaded without a signed
+agreement, on CAMEO \citep{christop2025cameo}, on Expresso and on the Expresso half of NonverbalTTS
+\citep{borisov2025nonverbaltts}. This gives \val{emo2/train_clips} clips from \val{emo2/train_corpora} corpora in
+\val{emo2/train_langs} languages, each corpus weighted equally in the loss. It includes \val{emo2/meld_n} clips of
+MELD \citep{poria2019meld}, which is television dialogue and the closest openly licensed material to conversation.
+
+emotion2vec+ was itself fine-tuned on EmoBox, whose corpora include \val{emo/seen} of the thirteen in CAMEO, so
+its accuracy on those corpora does not measure generalisation (Appendix~\ref{app:emo}). Models are compared and
+thresholds are chosen on the two corpora that no model here was trained on, nEMO \citep{christop2024nemo} (Polish,
+acted) and the VoxCeleb half of NonverbalTTS (English interviews), \val{emo2/held_clips} clips in total. On these
+the mean of the seven reaches \val{emo2/ens/uar} UAR, against \val{emo2/cur/uar} for the mean of the two released
+classifiers (Figure~\ref{fig:emoheads}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{img/fig_emo_heads.png}
+\caption{Unweighted average recall on the \val{emo2/held_clips} held-out clips, every model scored on the same
+clips. The seven are all the models we trained or adopted, with none selected on these clips.}
+\label{fig:emoheads}
+\end{figure}
+
+Acted corpora are balanced and podcasts are mostly neutral, so a threshold that is precise on the former is much
+less precise on the latter. Precision is therefore re-weighted to an assumed podcast rate for each label (happy
+\val{emo/prior/happy}, sad, angry and surprised \val{emo/prior/angry}, fearful and disgusted
+\val{emo/prior/fearful}), and a label is tagged only where the re-weighted precision reaches \val{emo/target}.
+Each threshold is chosen on one half of the held-out clips and its recall is measured on the other
+(Figure~\ref{fig:emorecall}). The two released classifiers reach that precision for happy, angry and surprised.
+The seven also reach it for sad and fearful. Disgust has no held-out examples and is never tagged. The probability
+of every label is kept in the dataset.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{img/fig_emo_recall.png}
+\caption{Recall at \val{emo/target} precision, re-weighted to podcast rates, on the held-out clips. The threshold
+is chosen on one half and measured on the other.}
+\label{fig:emorecall}
+\end{figure}
+
+The five heads are released at \url{https://huggingface.co/Scicom-intl/Melati-Emotion-Heads}. The released
+weights are a second training run on the same corpora. Their mean with the two classifiers scores
+\val{emo4/ens/uar}, no head moved by more than \val{emo4/head/maxdiff} and no threshold by more than
+\val{emo4/thr/maxdiff}. The dataset was tagged with the first run.
+
+\subsection{Non-verbal sounds}
+
+Non-verbal sounds are tagged by two heads on the frozen encoder of Whisper-large-v3
+(Figure~\ref{fig:nvmodel}). The frame head reads a whole segment and tags laughs and coughs, including those that
+lie over words. The gap head classifies short sounds found between words and tags breaths.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{img/fig_nv_model.png}
+\caption{The two non-verbal heads on the followed segment of Figure~\ref{fig:pipeline}. The layer sizes, the
+context of the convolutions, the layer weights of the gap head and the thresholds are those of the released model.
+The probabilities are stand-ins, and the event is what the pipeline's rule returns for them.}
+\label{fig:nvmodel}
+\end{figure}
+
+\paragraph{The gap finder.} The aligned words leave gaps. A gap is a candidate where its level stays, for 80 ms or
+more, above both a margin of 2 dB over the noise floor of the segment and a level 40 dB under its speech
+(Figure~\ref{fig:gapmethod}). The rule is evaluated on NonverbalTTS, which marks vocalisations at the word
+boundary where they occur. Its test split has \val{nv/ref/breath} breaths, and \val{gap/new/candr} of them have a
+candidate within one word.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{img/fig_gapmethod.png}
+\caption{The gap finder run on the followed segment of Figure~\ref{fig:pipeline}. The level, the two thresholds,
+the candidates and the voiced gaps are computed by the pipeline's code from the synthesised audio and stand-in
+word times. The notes give what each candidate becomes.}
+\label{fig:gapmethod}
+\end{figure}
+
+\paragraph{The gap head.} Each candidate is cut out, padded with 0.3 s of silence and classified by a head of the same
+design as the emotion heads, with outputs for speech, filler, breath, laugh, cough, sigh, sniff, throat clearing,
+sneeze, noise and a class for gap sounds that no annotator labelled. It is trained on candidates that the
+pipeline's own rule finds, in the CC BY episodes of PodcastFillers \citep{zhu2022podcastfillers} and in the
+meetings of AMI \citep{carletta2005ami} (\val{rel/n/amic} candidates that its transcribers marked and
+\val{rel/n/amiu} that they did not), with the coughs of COUGHVID \citep{orlandic2021coughvid} and Coswara
+\citep{bhattacharya2023coswara}. Only breaths are tagged from it. Its breath threshold, \val{rel/thr/breath}, is
+the lowest that gives \val{nv/target} precision on the validation episodes of PodcastFillers where they carry a
+label.
+
+\paragraph{The frame head.} A gap finder cannot reach a laugh that lies over words. In the test meetings of AMI,
+\val{ami/laugh/nocand_speech} of the \val{ami/laugh/n} marked laughs and \val{ami/cough/nocand_speech} of the
+\val{ami/cough/n} coughs lie over speech with no candidate. The frame head averages eight layers of the encoder to
+ten frames a second, mixes them with learned weights and applies four residual dilated convolutions over time.
+Every 0.1 s receives independent probabilities of laughter, a cough, another vocal sound and speech. AMI marks
+every word and every laugh of its conversations, so an unmarked frame there is a negative. The CC BY episodes of
+PodcastFillers add podcast audio, with a loss only inside the regions that its annotators labelled. A run of
+frames over a threshold is an event. On the test meetings of AMI the head finds \val{frm/ami/laugh/r} of the
+laughs at \val{frm/ami/laugh/p} precision (\val{frm/ami/laugh/rs} of those over speech) and \val{frm/ami/cough/r}
+of the coughs at \val{frm/ami/cough/p}.
+
+\paragraph{On podcasts.} PodcastFillers times every filler, laugh and breath of English podcasts by hand, inside
+the regions that its own detector proposed. We ran the pipeline on its \val{fill/episodes} test episodes and
+scored the tags inside the regions that Melati exports (Figure~\ref{fig:nvpf}). The gap head finds
+\val{fill/nvw/inside/breath/r} of the breaths, and \val{fill/nvw/lab/breath/p} of its breath tags are right where
+PodcastFillers has a label. Of its \val{fill/nvw/inside/breath/pred} breath tags, \val{fill/nvw/unl/breath} fall
+where there is no label. An AudioSet classifier assigns a gasp, a sigh or a snort as the top class to
+\val{audit/breath/unl} of those unlabelled tags, against \val{audit/breath/hand} of hand-labelled breaths and
+\val{audit/breath/words} of hand-labelled words.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{img/fig_nv_pf.png}
+\caption{PodcastFillers test episodes through the pipeline, inside the regions Melati exports. The released model
+takes breaths from its gap head and laughs from its frame head, at thresholds chosen on the validation episodes.
+The other bars are the alternatives of Appendix~\ref{app:nv}. Precision as scored counts a tag with no label as
+wrong, and precision where labelled counts only the tags that overlap a label.}
+\label{fig:nvpf}
+\end{figure}
+
+For laughs, the threshold trades recall against precision along one curve (Figure~\ref{fig:laughsweep}). The
+dataset uses \val{frm/ds/thr}, the threshold selected on the development meetings of AMI, which finds
+\val{frm/sweep/ds/r} of the test laughs at \val{frm/sweep/ds/p} precision where labelled. The threshold selected
+on the validation episodes of PodcastFillers, \val{frm/thr/laugh}, finds \val{frm/sweep/ship/r} at
+\val{frm/sweep/ship/p}. We chose the stricter one because a wrong laugh in a transcript is more harmful to a
+generator than a missing one.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\linewidth]{img/fig_laugh_sweep.png}
+\caption{Laughs in the PodcastFillers test episodes through the pipeline, at every threshold of the frame head,
+with two alternatives of Appendix~\ref{app:nv} at their own thresholds. Precision counts only the tags where
+PodcastFillers has a label.}
+\label{fig:laughsweep}
+\end{figure}
+
+\paragraph{Sounds from AudioSet taggers.} Three frame-level models that \citet{schmid2025effective} fine-tuned on
+the time-stamped labels of AudioSet \citep{gemmeke2017audioset}, BEATs, ATST-F and M2D, are averaged frame by
+frame for classes that neither head covers. They are evaluated on the \val{as/nvtts/clips} clips of NonverbalTTS
+(\val{as/nvtts/h} hours), with each threshold chosen on one half of the clips for 80\% precision and measured on
+the other (Figure~\ref{fig:audioset}). Sniffs, throat clearing and coughs pass and are tagged. On Expresso the
+whisper class marks \val{as/whisper/found} of the whispered utterances and \val{as/whisper/others} of the
+\val{as/whisper/n_others} utterances in other styles, so whispering is written as a scoped tag over the words it
+covers. Their laughs at \val{as/laugh/t} are added to those of the frame head, and together the two find
+\val{as/union/r} of the PodcastFillers test laughs at \val{as/union/p} precision where labelled. The classes
+that did not hold 80\% precision on both halves, or that fire on other sounds, are not tagged.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth]{img/fig_audioset.png}
+\caption{The AudioSet frame taggers on NonverbalTTS at the thresholds the dataset uses. The share found in each
+half of the clips is over the bar, with each threshold chosen on the other half for 80\% precision, and the
+precision is written in the bar. A tag is right within one word of a reference tag of its class.}
+\label{fig:audioset}
+\end{figure}
+
+The two heads are released as one checkpoint for non-commercial research, a restriction that follows from the
+licence of the PodcastFillers annotations, at
+\url{https://huggingface.co/Scicom-intl/Melati-NonVerbal-Whisper-Large-V3}. Appendix~\ref{app:nv} reports the
+alternatives that we measured before these heads, which are an event detector placed at word boundaries, an audio
+language model, and heads trained on hand-cut events, and it gives the licences that determined the training data.
+
+\subsection{Fillers}
+
+A filler reaches the transcript in two ways. Whisper writes it within a segment, or the fill stage transcribes a
+voiced gap on its own and the result is a filler. We ran the pipeline on the PodcastFillers test episodes twice,
+with base whisper-large-v3 and with the released model, and counted a filler as found when it lies within
+\val{fill/tol_ms} ms of a label (Figure~\ref{fig:fillers}). With the base model the pipeline finds
+\val{fill/base/inside/filler/r} of the fillers inside what it exports, at \val{fill/base/inside/filler/p}
+precision. With the released model it finds \val{fill/rel/inside/filler/r} at \val{fill/rel/inside/filler/p}.
+Over whole episodes the recall is \val{fill/rel/all/filler/r} of \val{fill/all/filler/ref} fillers, because the
+export leaves out overlapped speech, music and the edges of a cut.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\linewidth]{img/fig_fillers.png}
+\caption{PodcastFillers test episodes, inside the regions Melati exports. The fillers written by the pipeline are
+scored against the hand labels, with base Whisper and with the released model.}
+\label{fig:fillers}
+\end{figure}
+
+\subsection{An AudioSet tagger}
+\label{sec:astagger}
+
+The sounds around the speech are labelled by a clip tagger that we trained by distillation
+(Figure~\ref{fig:asstudent}). The student is EAT-large \citep{chen2024eat}. Its target for a clip is the mean of
+the probabilities of its teachers, class by class, and the loss is binary cross-entropy. The clip labels of
+AudioSet are not used, and no evaluation clip is trained on.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{img/fig_as_student.png}
+\caption{The distillation of the AudioSet tagger, on the first ten seconds of the recording of
+Figure~\ref{fig:pipeline}. The sizes are those of EAT-large and the mAP values are measured. The probabilities are
+stand-ins.}
+\label{fig:asstudent}
+\end{figure}
+
+All models are scored on the same \val{astag/clips} clips, the part of the AudioSet evaluation set that
+agkphysics/AudioSet holds today. Clips are removed from YouTube over time, so the copies used by different papers
+differ and published numbers are not comparable. Each model runs in fp32 with its own preprocessing. Among the
+released models CED-base \citep{dinkel2024ced} is the best at \val{astag/m/ced-base} mAP, followed by EAT-large at
+\val{astag/m/eat-large}, SSLAM \citep{alex2025sslam} at \val{astag/m/sslam} and BEATs \citep{chen2023beats} at
+\val{astag/m/beats} (Figure~\ref{fig:asmap}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth]{img/fig_as_map.png}
+\caption{AudioSet taggers on the same \val{astag/clips} evaluation clips, in fp32. The chart shows six released
+models, the two averages the student learned from (three teachers for stages 1 to 3, six for stage 4), the student
+after each stage, and stage 3 trained with a frame head beside it. The version each student was released as is in
+brackets.}
+\label{fig:asmap}
+\end{figure}
+
+The student was trained in four stages.
+\begin{enumerate}
+\item \val{astag/s1/epochs} epochs toward CED-base, EAT-large and SSLAM on the strongly labelled training clips of
+  AudioSet (\val{astag/pool/clean/strong}) and its balanced set (\val{astag/pool/clean/bal}), reaching
+  \val{astag/s1}.
+\item \val{astag/s2/epochs} epochs with \val{astag/pool/big/unbal} clips of the unbalanced set added
+  (\val{astag/pool/big/clips} clips, \val{astag/pool/big/h} hours), reaching \val{astag/s2}.
+\item \val{astag/s3/epochs} epochs on the first set without mixup, reaching \val{astag/s3}.
+\item \val{astag/s4/epochs} epochs on the second set without mixup, toward six teachers (the three, BEATs and two
+  earlier students), reaching \val{astag/s4}.
+\end{enumerate}
+
+The final student is \val{astag/gap} of a point under the average of its six teachers. It is released under the
+MIT licence at \url{https://huggingface.co/Scicom-intl/Melati-AudioSet-EAT-Large}, and the six-teacher average,
+which scores \val{astag/ens} when loaded from its repository, at
+\url{https://huggingface.co/Scicom-intl/Melati-AudioSet-Ensemble}. Appendix~\ref{app:as} reports the choice of
+teachers, a frame head trained beside the student, a larger student and the inference engine of the ensemble.
+
+\paragraph{The sounds stage.} The stage-3 student labels every segment in windows of 10.24 s taken every 5.12 s,
+and each label whose highest probability is 0.1 or more is stored in a column of the row. A clip tagger does not
+place a sound in time. Read off 2 s windows, it scores \val{astag/win/v4} frame mAP on the strongly labelled test
+clips of AudioSet, against \val{astag/win/clip} when every frame is given the probability of the whole clip. The
+time of a sound is therefore taken from the mean of the frame taggers of \citet{schmid2025effective} and a frame
+head of our own, which scores \val{astag/win/mean}. An inline tag such as \texttt{[music]} is written for the
+\val{snd/vocab} classes whose frame precision on those test clips is 0.9 or more at a threshold of at least 0.5,
+and only where the clip tagger also assigns the class to the segment. Music requires 0.8, because at 0.5 most
+tagged music was faint background under the voice.
+
+\section{Comparison with Emilia-Pipe}
+\label{sec:cmp}
+
+We ran upstream Emilia-Pipe, with its code unchanged, on two sets. The first is twelve VoxConverse recordings
+\citep{chung2020spot} (\val{vox/hours} hours of debates, news and talk shows), whose reference speaker turns allow
+purity to be measured. The second is 200 Malaysian podcast recordings. Melati filters at query time and Emilia-Pipe
+before export, so Melati is reported twice, as everything it exports and as the subset that the filter of
+Emilia-Pipe would keep.
+
+\subsection{VoxConverse}
+
+Emilia-Pipe keeps \val{vox/emilia/kept} of the input. Melati exports \val{vox/melati_all/kept}, and its filtered
+subset is \val{vox/melati_emilia_filter/kept} (Figure~\ref{fig:voxyield}). Of the speech in which exactly one
+reference speaker talks, Melati keeps \val{vox/melati_all/single} and Emilia-Pipe \val{vox/emilia/single}. The
+share of Melati depends on its transcriber, because the export drops a segment with an empty transcript. The
+released model leaves \val{drops/vox_rel/share} of the \val{drops/vox_rel/segments} segments empty, and one of the
+two fine-tunes it merges leaves \val{drops/vox_ft/share}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{img/fig_vox_yield.png}
+\caption{Hours kept, as a share of the input and of the reference single-speaker speech.}
+\label{fig:voxyield}
+\end{figure}
+
+Purity is measured against the reference turns by three measures (Figure~\ref{fig:voxpurity}), namely the share
+of the reference speech of a segment in which only its main speaker talks, the presence of a second speaker for
+half a second or more, and overlap of 0.2 s or more.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{img/fig_vox_purity.png}
+\caption{Segments that carry more than one voice, by three measures.}
+\label{fig:voxpurity}
+\end{figure}
+
+A segment that starts or ends inside a word pairs audio with text that it does not contain. We aligned the
+transcript of each pipeline to its own audio and measured where the first and last words fall
+(Figure~\ref{fig:voxcut}). Emilia-Pipe starts inside a word in \val{vox/emilia/firstcut} of its segments and
+Melati in \val{vox/melati_all/firstcut}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{img/fig_vox_cut.png}
+\caption{Segments whose first or last aligned word is within 20 ms of the cut.}
+\label{fig:voxcut}
+\end{figure}
+
+The segments of Melati are shorter, because it cuts in pauses and removes overlap where Emilia-Pipe keeps whole
+turns (Figure~\ref{fig:voxdur}). Of them, \val{vox/melati_all/lt3} are under three seconds, a length that the
+filter of Emilia-Pipe removes.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{img/fig_vox_dur.png}
+\caption{Segment length per pipeline.}
+\label{fig:voxdur}
+\end{figure}
+
+\subsection{Malaysian podcasts}
+
+On the 200 podcasts (\val{pil/hours} hours), Emilia-Pipe keeps \val{pil/emilia/kept} of the audio and Melati
+exports \val{pil/melati_all/kept}. The part of the export of Melati that the filter of Emilia-Pipe would pass is
+\val{pil/melati_emilia_filter/kept} (Figure~\ref{fig:pilyield}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{img/fig_pil_yield.png}
+\caption{Hours kept as a share of the input, 200 Malaysian podcasts.}
+\label{fig:pilyield}
+\end{figure}
+
+Emilia-Pipe writes MP3 at \val{pil/emilia/kbps} kbit/s, which ends the spectrum at \val{pil/emilia/cutoff} kHz.
+Melati writes FLAC, whose spectrum ends where that of the sources does, at \val{pil/melati_all/cutoff} kHz. The
+level normalisation of Emilia-Pipe leaves \val{pil/emilia/fullscale} of its segments at full scale and
+\val{pil/emilia/overfull} over it, and Melati leaves none.
+
+Emilia-Pipe starts inside a word in \val{pil/emilia/firstcut} of its segments and Melati in
+\val{pil/melati_all/firstcut} (Figure~\ref{fig:pilcut}). At the end of a segment the order is reversed, with
+\val{pil/emilia/lastcut} for Emilia-Pipe and \val{pil/melati_all/lastcut} for Melati. Podcast guests talk over
+each other more than the speakers of VoxConverse. Where an overlap is removed, the interrupted speaker is often
+inside a word even after the edge is moved, whereas Emilia-Pipe keeps the overlap and the second voice with it.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{img/fig_pil_cut.png}
+\caption{Segments whose first or last aligned word is within 20 ms of the cut, 200 Malaysian podcasts.}
+\label{fig:pilcut}
+\end{figure}
+
+Of the laughs that the event detector finds in the source recordings, \val{pil/melati_all/laugh_kept} are still
+audible in the export of Melati and \val{pil/emilia/laugh_kept} in that of Emilia-Pipe, and Melati tags
+\val{pil/melati_all/laugh_tagged} of them. English words make up \val{pil/melati_all/en_in_ms} of the words in
+the Malay segments of Melati and \val{pil/emilia/en_in_ms} in those of Emilia-Pipe. Neither pipeline forces a
+language, so both keep the code-switching. The segments of Melati are again shorter (Figure~\ref{fig:pildur}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{img/fig_pil_dur.png}
+\caption{Segment length per pipeline, 200 Malaysian podcasts.}
+\label{fig:pildur}
+\end{figure}
+
+\section{The dataset}
+\label{sec:v1}
+\label{sec:dataset}
+
+\subsection{The run and the first release}
+
+The source is the Malaysian podcast collection that Malaysian-Emilia was built from, \val{ds/src_recs}
+recordings. The pipeline processed \val{ds/run/recs} of them (\val{ds/run/audio_h} hours) in \val{ds/run/wall_h}
+hours on six shared GPUs, \val{ds/run/xrt} times real time (Appendix~\ref{app:run}). The first release packed
+\val{run/recs} of the finished recordings into \val{v1/shards} shards. From \val{run/src_h} hours of source audio
+they hold \val{run/hours} hours in \val{run/rows} rows, \val{run/kept} of the input. The export left out
+\val{run/left/n} segments (\val{run/left/share}) by rule. These are Chinese and Tamil segments whose language
+Whisper did not detect itself (\val{run/left/language_fallback/n}) or detected in a recording mostly in another
+language (\val{run/left/language_stray/n}), text mostly in a script that its language is not written in
+(\val{run/left/wrong_script/n}), and segments with no text (\val{run/left/no_text/n}). No row is removed for a
+score.
+
+\subsection{A check of the first release}
+
+We checked the first release against itself. Every row agreed with its own timed record, and the dataset card
+agreed with the rows. To check the text against the audio, we selected the \val{rc/suspect} rows that their own
+columns make suspect, which are an alignment score under 0.7 (\val{rc/why/align} rows), two or more words aligned
+into under 25 ms (\val{rc/why/squeezed}) or more than 25 letters a second (\val{rc/why/fast}), together with
+\val{rc/control} other rows drawn at random. Each was transcribed again, one request at a time, and its text was
+compared with the new transcript. A row counts as wrong where the two differ by a character error rate over 0.5.
+
+The text of \val{rc/suspect/bad} suspect rows (\val{rc/suspect/share}) and of \val{rc/control/bad} of the random
+rows (\val{rc/control/share}) was not what their audio contains. For \val{rc/neighbour} of these rows the text is
+the transcript of a neighbouring segment of the same recording. The alignment score separates such rows well at
+its lower end. Of the suspect rows with a score under 0.3, \val{rc/align/lo} carried wrong text, against
+\val{rc/align/hi} of those with a score of 0.8 or more. Extrapolated from the random rows, about \val{rc/est/rows}
+rows of the release (\val{rc/est/share}) carried text that their audio does not contain. As an independent
+transcriber, stock whisper-large-v3 agreed with the new transcript over the text of the row for
+\val{rc/stock/clip} of the rows counted as wrong.
+
+The check found three smaller faults. In \val{rc/neigh_ids} rows the columns that name the previous and next
+segment pointed to a segment that the export had left out. The fill stage had written \val{rc/fillers_multi}
+fillers that were one word made of several tokens. Finally, \val{rc/repeated} recordings repeated the audio of
+another recording, and these are excluded from the sample below.
+
+\subsection{Transcripts exchanged between requests}
+
+The wrong text comes from the server. vLLM 0.17.1 serves Whisper through its transcription route, and under load
+that route can answer one request with the transcript of another. We sent the same \val{probe/clips} clips to one
+server at \val{probe/levels} requests in flight and compared every answer with the answer the server gives to
+that clip alone (Table~\ref{tab:probe}). Sent one at a time, the server is deterministic, with \val{probe/alone}
+of \val{probe/clips} answers identical on a second pass. With \texttt{--max-num-seqs 256}, the setting of the run,
+\val{probe/seqs256/swapped} of \val{probe/seqs256/asked} answers were the transcript of another clip, often after
+the first word of the clip's own. With 32 sequences none was, at the same throughput. We did not find the cause.
+It is not the ratio of sequences to batched tokens, since 64 sequences with twice the token budget gave
+\val{probe/seqs64/swapped}.
+
+\begin{table}[H]
+\centering\small
+\caption{Answers that were another clip's transcript, of \val{probe/clips} clips sent to one Whisper server at
+each number of requests in flight, for three values of \texttt{--max-num-seqs}.}
+\label{tab:probe}
+\begin{tabular}{lrrrrr}
+\toprule
+\texttt{--max-num-seqs} & 128 & 256 & 384 & 512 & of \val{probe/seqs256/asked} \\
+\midrule
+256 (the run) & \val{probe/seqs256/128} & \val{probe/seqs256/256} & \val{probe/seqs256/384} & \val{probe/seqs256/512} & \val{probe/seqs256/swapped} \\
+64 & \val{probe/seqs64/128} & \val{probe/seqs64/256} & \val{probe/seqs64/384} & \val{probe/seqs64/512} & \val{probe/seqs64/swapped} \\
+32 & \val{probe/seqs32/128} & \val{probe/seqs32/256} & \val{probe/seqs32/384} & \val{probe/seqs32/512} & \val{probe/seqs32/swapped} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The transcription servers now run with 32 sequences, and the align stage requests a second transcript for any
+segment whose first does not fit its audio (Section~\ref{sec:pipe}). The diarization model is served by the same
+route of a later vLLM build with the default of 256 sequences. The same probe on it, with \val{dprobe/clips}
+stretches of 40 to 145 s and \val{dprobe/asked} requests at 16 to 128 in flight, found
+none that belonged to another clip (\val{dprobe/swapped} of \val{dprobe/asked}). Its answers are not exactly repeatable, however. Sent
+one at a time twice, \val{dprobe/alone} of the \val{dprobe/clips} are identical, and the others move a boundary by
+10 to 20 ms or split a turn.
+
+\subsection{The published sample}
+
+The published dataset is a sample of \val{ds/recs} recordings from the first release, re-packed with the faults
+corrected. It holds \val{ds/hours} hours in \val{ds/segments} segments from \val{ds/speakers} speakers, counted
+per recording, or per ten-minute window in the \val{ds/win/recs} recordings diarized in windows. Malay is
+\val{ds/lang/ms/share} of the hours and English \val{ds/lang/en/share}. The re-pack leaves out the
+\val{ds/fix/text/n} rows of these recordings whose text the check found wrong, splits \val{ds/fix/fillers}
+multi-token fillers into words, and rewrites \val{ds/fix/neighbours} neighbour pointers to name released rows.
+
+The recordings were chosen for the variety of their sounds. They are picked one at a time, each for what it adds
+to the sample, namely the logarithm of the number of rows that hold each AudioSet label at \val{sel/min_p} or
+more, each sound tag, non-verbal tag and emotion, with a bonus for a label that the sample does not yet hold, per
+square root of the recording's hours. The sample holds \val{sel/labels} of the \val{sel/labels/all} labels found
+anywhere in the first release, where the same number of recordings drawn at random holds
+\val{sel/labels/chance}.
+
+Per hour of speech the sample carries \val{ds/ev/breathes/ph} breath tags, \val{ds/ev/laughs/ph} laughs
+(\val{ds/laughs_over} of them over words), \val{ds/ev/coughs/ph} coughs, \val{ds/ev/sniffs/ph} sniffs,
+\val{ds/ev/throat/ph} throat clearings and \val{ds/fill/ph} fillers (Figure~\ref{fig:dstags}). Emotion spans
+range from \val{ds/emo/happy/ph} happy spans an hour to \val{ds/emo/sad/ph} sad ones. The sounds stage writes
+\val{ds/snd/music/ph} \texttt{[music]} tags an hour and \val{ds/snd/other/n} tags of \val{ds/snd/kinds} other
+kinds in total. The sounds column assigns music to \val{ds/snd/music_share} of the segments, and
+\val{ds/snd/music_mix_share} of those are exported from the unseparated recording, because separation runs only
+where PANNs detects background. That music is mostly faint under the voice, and the column allows such rows to be
+excluded.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{img/fig_dataset_tags.png}
+\caption{Tags per hour of speech in the published sample, for non-verbal sounds (blue), fillers (teal) and emotion
+spans (amber).}
+\label{fig:dstags}
+\end{figure}
+
+No score is filtered on. The core of the filter of Emilia-Pipe (3 to 30 s and a DNSMOS of at least 3) would keep
+\val{ds/emilia/h} hours of the sample. A column counts the words aligned into under 25 ms, and two or more such
+words occur in \val{ds/squeezed} of the segments. The dataset is published with the audio inline, under
+CC BY-NC 4.0 as its source is, at \url{https://huggingface.co/datasets/Scicom-intl/Melati}.
+
+\subsection{Conversation rows of the sample}
+
+The \val{conv/recs} recordings of the sample were processed a second time, with the conversation stage of
+Section~\ref{sec:conv}. The second run produced \val{conv/seg/n} segment rows (\val{conv/seg/h} hours). They are
+not the published rows, because the diarizer does not return identical boundaries on a second request and the
+transcription servers now run 32 sequences. From these segments the export built \val{conv/rows} conversation rows
+with \val{conv/hours} hours of audio. A conversation row has a median length of \val{conv/dur50} s, against
+\val{conv/seg/dur50} s for a segment row, and a median of \val{conv/turns50} turns. The rows contain
+\val{conv/share} of the segment hours. The other segments lie in stretches shorter than 20 s, or next to speech
+without an accepted transcript.
+
+Two or more speakers occur in \val{conv/multi/share} of the rows (\val{conv/multi/h} hours). The remaining rows
+hold one speaker who continues across pauses, which is common in this source. In addition to \val{conv/segs}
+segments, the rows hold \val{conv/added} stretches of speech that no segment contains, and \val{conv/overlaps}
+stretches spoken while two turns ran (\val{conv/overlap/h} hours, in \val{conv/overlap/rows} of the rows). Silence
+between segments and turns is \val{conv/pause/share} of the audio of the rows, and \val{conv/pause/tags} pauses
+of at least 1 s inside one speaker's turn are written as \texttt{[pause]}. The gap head and the frame head tagged
+\val{conv/between/n} sounds between segments (\val{conv/between/kinds}). Of the speech outside the segments,
+\val{conv/piece/refused} pieces were refused because their transcript did not fit the audio or was in a language
+that the export does not keep, and \val{conv/piece/unowned} had no speaker.
+
+Table~\ref{tab:convset} gives the same recordings under other settings. The length of the pause that ends a
+stretch changes little above 2 s. Leaving the overlapped speech unwritten, as the segment rows do, halves the
+rows, and the share of rows with two speakers or more falls from \val{conv/set/pause3/multi} to
+\val{conv/set/no_overlap/multi}, because a stretch then ends wherever two speakers talk at once.
+
+\begin{table}[H]
+\centering\small
+\caption{Conversation rows of the same recordings under other export settings. The first row is the setting used
+in the text. The share is the part of the segment hours that the conversation rows contain, and the last
+column the share of rows with two speakers or more.}
+\label{tab:convset}
+\begin{tabular}{lrrrrr}
+\toprule
+setting & rows & hours & share & median (s) & two speakers or more \\
+\midrule
+a stretch ends at a pause over 3 s & \val{conv/set/pause3/rows} & \val{conv/set/pause3/h} & \val{conv/set/pause3/share} & \val{conv/set/pause3/dur50} & \val{conv/set/pause3/multi} \\
+at a pause over 1 s & \val{conv/set/pause1/rows} & \val{conv/set/pause1/h} & \val{conv/set/pause1/share} & \val{conv/set/pause1/dur50} & \val{conv/set/pause1/multi} \\
+at a pause over 2 s & \val{conv/set/pause2/rows} & \val{conv/set/pause2/h} & \val{conv/set/pause2/share} & \val{conv/set/pause2/dur50} & \val{conv/set/pause2/multi} \\
+at a pause over 5 s & \val{conv/set/pause5/rows} & \val{conv/set/pause5/h} & \val{conv/set/pause5/share} & \val{conv/set/pause5/dur50} & \val{conv/set/pause5/multi} \\
+overlapped speech left unwritten & \val{conv/set/no_overlap/rows} & \val{conv/set/no_overlap/h} & \val{conv/set/no_overlap/share} & \val{conv/set/no_overlap/dur50} & \val{conv/set/no_overlap/multi} \\
+up to 1 s of unwritten speech allowed & \val{conv/set/unwritten1/rows} & \val{conv/set/unwritten1/h} & \val{conv/set/unwritten1/share} & \val{conv/set/unwritten1/dur50} & \val{conv/set/unwritten1/multi} \\
+rows of 30 s or more & \val{conv/set/min30/rows} & \val{conv/set/min30/h} & \val{conv/set/min30/share} & \val{conv/set/min30/dur50} & \val{conv/set/min30/multi} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+No precision was measured for the added speech, the overlap marks or the sounds between segments. They are
+produced by the models and thresholds of the segment rows, and Section~\ref{sec:tags} reports those on segments
+only. The conversation rows are not part of the published sample, because publishing them requires replacing its
+segment rows with those of the second run.
+
+\section{Limitations}
+
+The published dataset is a sample, and it was chosen for the variety of its sounds, so its tag rates are not
+those of the source. Its rows were transcribed before the server setting was corrected. The re-pack removes the
+rows that the check found, but the check transcribed again only the suspect rows and a random sample of the
+others, and \val{rc/control/share} of that random sample carried wrong text, so a similar share of the unchecked
+rows is likely to remain. The cause of the exchanged transcripts inside the server is not known.
+
+There are no held-out emotion or non-verbal labels in Malay that we know of. Every threshold was chosen on
+English and Polish speech, and the podcast rates behind the emotion thresholds are assumptions. A labelling set of
+\val{emo/my_sample} podcast segments, \val{emo/my_random} of them drawn at random, has been prepared and is not
+yet labelled. Emotion tags are concentrated in some speakers. In the first release, \val{rc/happy/speakers} of the
+\val{rc/happy/of} speakers with 300 words or more have over half of their words inside a happy span, and they
+hold \val{rc/happy/share} of all happy-tagged words, which suggests that the tagger responds partly to a
+speaker's habitual voice. The precision of the inline sound tags was measured on AudioSet and not on podcasts,
+where the tagged sounds are rarer. Cough tags have no licence-clean podcast test set.
+
+In a conversation row, a word spoken while two turns ran stays with the speaker of the words before it, so some
+overlap spans contain the other speaker's words. The speech added between segments and the sounds found there
+have no measured precision, and speaker labels in a recording diarized in windows restrict a row to one window.
+
+Laughter shared by two speakers is overlap and is removed from the segment rows. The released transcriber returns nothing for
+\val{asr/merge/my_empty} of Malaysian clips and for more of noisy speech, and it still writes text over
+\val{asr/merge/wild_words} of real voice-free audio. The merge was selected on the same test arms that it is
+reported on. Purity is measured on VoxConverse, which is not Malaysian. Speaker labels hold within a recording
+only. Throughput was measured on shared GPUs. The training audio of the transcriber includes Malaysian podcast
+speech licensed for non-commercial use, and the checkpoint carries the same restriction.
+
+\section{Conclusion}
+
+Melati-Pipe produces transcripts with timed non-verbal sounds, fillers and emotion spans from in-the-wild
+recordings, and keeps each tag class only at a measured precision. Two findings apply beyond this pipeline. A
+transcriber that is trained to return nothing must be evaluated with a decoding that permits an empty answer,
+because the default decoding hides both the benefit and the cost. A dataset produced through a batching server
+should be checked against its own audio after the run, because the serving stack exchanged transcripts between
+requests at a rate that no accuracy benchmark would reveal.
+
+\section*{Acknowledgement}
+
+We thank Scicom (MSC) Berhad for the compute and the time to build this.
+
+\appendix
+
+\section{Fine-tuning variants and merges}
+\label{app:asr}
+
+\paragraph{LoRA and full fine-tuning.} The recipe uses LoRA on the attention and MLP projections at
+$5\times10^{-4}$. On its mix, without replay, every variant we trained returns some languages empty
+(Figure~\ref{fig:sweep}). The full fine-tunes do so least (\val{asr/full5e-6/fleurs_empty} of FLEURS at
+$5\times10^{-6}$), and LoRA on attention only does so nearly as much as the recipe. Replay has a larger effect than
+the choice of method.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{img/fig_sweep.png}
-\caption{The same mix, no replay, five ways of training: FLEURS CER with the language detected, and the share of
-FLEURS clips returned empty.}
+\caption{The same mix without replay, trained five ways. The chart shows the FLEURS CER with the language detected
+and the share of FLEURS clips returned empty.}
 \label{fig:sweep}
 \end{figure}
 
-\subsection{Loops}
-
-Asked to transcribe a syllable said several times, the replay fine-tunes sometimes cannot stop
-(Figure~\ref{fig:runaway}): for "ta" said eight times, the model with 25\% replay and the language KL wrote "ta"
-until its 440-token limit. The loops were there before the decoding changed. Melati's ASR stage guards against them
-the way Whisper's own decoder does: a transcript that compresses like a loop (gzip ratio over 2.4) is decoded
-again at temperatures 0.2, 0.4 and 0.6, and every decode is capped at 15 tokens per second of audio.
+\paragraph{Loops.} The reduplication arm is a syllable said $n$ times. On it the replay fine-tunes sometimes fail
+to stop (Figure~\ref{fig:runaway}). For "ta" said eight times, the model with 25\% replay and the language KL term
+wrote "ta" up to its limit of 440 tokens. The loops occur under both decodings. The transcription stage guards
+against them as the decoder of Whisper does. A transcript that compresses like a loop (a gzip ratio over 2.4) is
+decoded again at temperatures 0.2, 0.4 and 0.6, and every decode is capped at 15 tokens per second of audio.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{img/fig_runaway.png}
-\caption{The reduplication arm (a syllable said $n$ times): clips where it is written more than $1.5n$ times, and
-clips where nothing is written.}
+\caption{The reduplication arm. The chart shows the clips where the syllable is written more than $1.5n$ times and
+the clips where nothing is written.}
 \label{fig:runaway}
 \end{figure}
 
-\subsection{Merging}
-
-Each fine-tune did one thing well. Replay with the Indic arm and the language KL kept the languages; the full
-fine-tune at $5\times10^{-6}$ barely loops and has the best LibriSpeech WER; supervising the language token held
-identification best. All are changes to the same base, so they can be added \citep{wortsman2022soups,ilharco2023task}.
-We rebuilt every LoRA change exactly from its fp32 adapter (the merged checkpoints were saved in bfloat16;
-re-merging the Indic + KL model alone in float16 gave the same numbers), averaged the changes with weights, and
-scored each merge on the arms that separate the fine-tunes (Table~\ref{tab:merge}).
+\paragraph{Merges.} The fine-tunes are changes to the same base model, so their weight changes can be added. We
+rebuilt every LoRA change from its fp32 adapter, averaged the changes with the weights of Table~\ref{tab:merge},
+and scored each merge on the arms that separate the fine-tunes. The equal merge of the Indic + KL model and the
+full fine-tune has a lower error than both on Malaysian speech and on FLEURS. Shifting the weights trades loops
+against FLEURS clips returned empty. Adding both changes at full strength, TIES \citep{yadav2023ties} and DARE
+\citep{yu2024dare} were worse, and averaging four replay models restored the loops.
 
 \begin{table}[H]
 \centering
@@ -493,700 +1162,240 @@ TIES, four models & \val{asr/m_ties/runaway} & \val{asr/m_ties/librispeech_wer} 
 DARE, three models & \val{asr/m_dare/runaway} & \val{asr/m_dare/librispeech_wer} & \val{asr/m_dare/genuine_wer} & \val{asr/m_dare/det} & \val{asr/m_dare/fleurs_empty} & \val{asr/m_dare/lid_acc} \\
 \bottomrule
 \end{tabular}
-\caption{Merges of the fine-tunes' weight changes, decoded as served. Loops: reduplication clips written past
-1.5$\times$. WER is over every reference word; FLEURS is CER with the language detected.}
+\caption{Merges of the weight changes of the fine-tunes, decoded as served. "Loops" is the share of reduplication
+clips written past 1.5$\times$. WER is over every reference word, and FLEURS is CER with the language detected.}
 \label{tab:merge}
 \end{table}
 
-Averaging the Indic + KL model with the full fine-tune, half each, beat both on Malaysian speech and FLEURS, kept
-language identification above base and cut the loops to \val{asr/merge/runaway}. Shifting the weights trades loops
-against FLEURS clips returned empty; adding both changes at full strength, TIES \citep{yadav2023ties} and DARE
-\citep{yu2024dare} were worse, and averaging the four replay models brought the loops back.
+\section{Emotion on seen corpora and on MER2023}
+\label{app:emo}
 
-\subsection{The released model}
-
-The released model is that half-and-half merge, at
-\url{https://huggingface.co/Scicom-intl/Melati-Whisper-Large-V3} (Table~\ref{tab:release}). Its generation config
-suppresses nothing and states the transcribe task, so \texttt{transformers} decodes it as vLLM does.
-
-\begin{table}[H]
-\centering
-\small
-\begin{tabular}{lrr}
-\toprule
- & whisper-large-v3 & released \\
-\midrule
-Silence, music, other non-speech with text & \val{asr/base/silence_hr}, \val{asr/base/music_hr}, \val{asr/base/nonspeech_hr} & \val{asr/merge/silence_hr}, \val{asr/merge/music_hr}, \val{asr/merge/nonspeech_hr} \\
-Real voice-free audio with text & \val{asr/base/wild_words} & \val{asr/merge/wild_words} \\
-Spoken hallucination phrases transcribed & \val{asr/base/lexicon_recovered} & \val{asr/merge/lexicon_recovered} \\
-FLEURS CER, language detected / forced & \val{asr/base/det} / \val{asr/base/forced} & \val{asr/merge/det} / \val{asr/merge/forced} \\
-FLEURS language identified & \val{asr/base/lid_acc} & \val{asr/merge/lid_acc} \\
-Common Voice 22 CER & \val{asr/base/cv22} & \val{asr/merge/cv22} \\
-LibriSpeech test-clean WER & \val{asr/base/librispeech_wer} & \val{asr/merge/librispeech_wer} \\
-Malaysian speech WER & \val{asr/base/genuine_wer} & \val{asr/merge/genuine_wer} \\
-Returned empty: LibriSpeech, Malaysian, FLEURS & \val{asr/base/ls_empty}, \val{asr/base/my_empty}, \val{asr/base/fleurs_empty} & \val{asr/merge/ls_empty}, \val{asr/merge/my_empty}, \val{asr/merge/fleurs_empty} \\
-Reduplication: loops, nothing written & \val{asr/base/runaway}, \val{asr/base/redup_empty} & \val{asr/merge/runaway}, \val{asr/merge/redup_empty} \\
-\bottomrule
-\end{tabular}
-\caption{The released model against base, decoded as served. WER is over every reference word.}
-\label{tab:release}
-\end{table}
-
-Language by language (Figure~\ref{fig:perlang}) it sits on or under base for most of FLEURS.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.74\linewidth]{img/fig_perlang.png}
-\caption{FLEURS CER per language, base (x) against the released merge (y), with the language detected and forced.}
-\label{fig:perlang}
-\end{figure}
-
-\section{Tags with measured precision}
-\label{sec:tags}
-
-A tag in a training transcript is an instruction to a speech generator, so a wrong tag is worse than a missing
-one. Every tag class here is kept only where its precision was measured on held-out labels, and the threshold
-is the one that measurement chose.
-
-\subsection{Emotion}
-
-We started from two released classifiers: MERaLiON-SER \citep{sailor2025meralionser}, trained for English,
-Chinese, Malay and Tamil, and emotion2vec+ large \citep{ma2023emotion2vec}. emotion2vec+ was fine-tuned on EmoBox
-\citep{ma2024emobox}, whose 32 corpora include \val{emo/seen} of CAMEO's thirteen \citep{christop2025cameo}, and on
-those it is near perfect (Figure~\ref{fig:emocorpus}). Only corpora outside every model's training data say
-anything: nEMO \citep{christop2024nemo} (Polish, acted) and the VoxCeleb half of NonverbalTTS
-\citep{borisov2025nonverbaltts} (English interviews), \val{emo2/held_clips} clips.
+emotion2vec+ large is close to perfect on the corpora of CAMEO that EmoBox contains (Figure~\ref{fig:emocorpus}),
+which is why only the two corpora outside the training data of every model are used for selection.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{img/fig_emo_corpus.png}
-\caption{Accuracy per corpus. The shaded corpora are held out from every model we know the training data of.}
+\caption{Accuracy per corpus. The shaded corpora are held out from every model whose training data we know.}
 \label{fig:emocorpus}
 \end{figure}
 
-\paragraph{Our own heads.} We trained a small head (a learned mix of the encoder's layers, mean-pooled over the
-clip, then one hidden layer) on five frozen encoders: Whisper-large-v3 \citep{radford2023robust}, the strongest
-backbone in EmoBox's benchmark; Melati's own Whisper fine-tune; w2v-BERT 2.0 \citep{seamless2023}; WavLM-large
-\citep{chen2022wavlm}; and emotion2vec+'s features. The training set
-is every corpus of EmoBox we could download without a signed agreement, CAMEO, Expresso and the Expresso half of
-NonverbalTTS: \val{emo2/train_clips} clips from \val{emo2/train_corpora} corpora in \val{emo2/train_langs}
-languages, with every corpus weighted equally in the loss. It includes \val{emo2/meld_n} clips of MELD
-\citep{poria2019meld}, TV dialogue, the nearest thing to conversation that is openly licensed. On the held-out
-clips the head on Whisper-large-v3 beats both released classifiers alone and averaged
-(Figure~\ref{fig:emoheads}); averaging all seven models does better still, \val{emo2/ens/uar} against
-\val{emo2/cur/uar}.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.86\linewidth]{img/fig_emo_heads.png}
-\caption{Unweighted average recall on the \val{emo2/held_clips} held-out clips, every model scored on the same
-clips. The seven are averaged as they are, not picked after the fact.}
-\label{fig:emoheads}
-\end{figure}
-
-\paragraph{When a label is tagged.} Acted corpora are balanced; podcasts are mostly neutral. A threshold with 0.8
-precision when a seventh of the clips are angry has far less when one in twenty is. So precision is re-weighted
-to an assumed podcast rate per label (happy \val{emo/prior/happy}, sad, angry and surprised
-\val{emo/prior/angry}, fearful and disgusted \val{emo/prior/fearful}), and a label is tagged only where that
-precision reaches \val{emo/target}. The threshold is chosen on one half of the held-out clips and its recall
-measured on the other (Figure~\ref{fig:emorecall}). The old tagger could tag happy, angry and surprised; the seven
-together also tag sad (\val{emo2/ens/sad/recall}) and fearful (\val{emo2/ens/fearful/recall}), and find more of
-the happy clips (\val{emo2/ens/happy/recall} against \val{emo2/cur/happy/recall}). Disgust has no held-out
-examples and is never tagged. Every label's probability stays in the dataset.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\linewidth]{img/fig_emo_recall.png}
-\caption{Recall at 0.75 precision, re-weighted to podcast rates, held-out clips; the threshold is chosen on one
-half and measured on the other.}
-\label{fig:emorecall}
-\end{figure}
-
-\paragraph{Mandarin film and TV.} MER2023 \citep{lian2023mer}, licensed for academic research, adds
-\val{emo3/mer/n} labelled clips of Mandarin film and television, "worried" folded into fearful as anxiety is.
-Left out of training, the head on Whisper-large-v3 scores \val{emo3/mer/loco/whisper} UAR on it (emotion2vec+'s
-features, which saw it during their own training, \val{emo3/mer/loco/e2v}) and hears \val{emo3/mer/fear/whisper}
-of the worried clips as fearful. Trained in, it moves the held-out average by less than one seed would
-(Figure~\ref{fig:emomer}): \val{emo3/ens/uar} against \val{emo2/ens/uar}, nEMO \val{emo3/nemo} against
-\val{emo2c/nemo}, NonverbalTTS \val{emo3/nvtts} against \val{emo2c/nvtts}. The tagger stays as it was.
+MER2023 \citep{lian2023mer}, which is licensed for academic research, has \val{emo3/mer/n} labelled clips of
+Mandarin film and television. We folded its "worried" label into fearful. With MER2023 left out of training, the
+head on Whisper-large-v3 scores \val{emo3/mer/loco/whisper} UAR on it and labels \val{emo3/mer/fear/whisper} of
+the worried clips as fearful. The head on the features of emotion2vec+, which were trained on MER2023, scores
+\val{emo3/mer/loco/e2v}. With MER2023 added to the training set, the held-out average is \val{emo3/ens/uar}
+against \val{emo2/ens/uar} (Figure~\ref{fig:emomer}), a difference smaller than that between seeds, so the tagger
+was left unchanged.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.92\linewidth]{img/fig_emo_mer.png}
-\caption{Each head on the held-out clips, as released and with MER2023 trained in, and on MER2023 when it is
-left out of training.}
+\caption{Each head on the held-out clips, as released and with MER2023 added to training, and on MER2023 when it
+is left out of training.}
 \label{fig:emomer}
 \end{figure}
 
-None of these held-out clips is Malaysian. \val{emo/my_sample} segments of the podcast pilot, \val{emo/my_random}
-of them drawn at random to measure how often each emotion really occurs, are ready for native speakers to label
-on a page that keeps the audio on our server; until they are, the precision on Malaysian podcasts is assumed.
+\section{Non-verbal sounds: the alternatives measured}
+\label{app:nv}
 
-\subsection{Non-verbal sounds}
-
-NonverbalTTS marks vocalisations inline, at the word boundary where they happen; its test split has
-\val{nv/ref/breath} breaths, \val{nv/ref/laugh} laughs and \val{nv/ref/cough} coughs in \val{nv/test_clips}
-clips. A tag counts when it lands within one word of a reference tag of its class. We tried three ways.
-
-An audio event detector, PANNs, placed at the nearest word boundary: precise and nearly blind
-(laughs \val{nv/panns/laugh/p} precision, \val{nv/panns/laugh/r} recall; breaths \val{nv/panns/breath/r} recall).
-An audio language model asked to transcribe and tag in one pass: Qwen3-Omni finds more, and its wording decides
-how much (with a prompt that asks for every breath, breath recall rises to \val{nv/omnis/breath/r}), but its tags
-land at the wrong word (\val{nv/omnis/breath/place} of its breath tags within one word) and it invents throat
-clearing (\val{nv/omnis/throat_clear/fp} clips with none).
-
-So we split the question (Figure~\ref{fig:gapmethod}). Where: the aligned words leave gaps, and a gap with sound
-above both the clip's noise floor and a level 40 dB under its speech is a candidate, with its own times. What:
-each candidate, cut out and padded with silence, goes to Qwen3-Omni with a closed list of sixteen labels as
-letters (speech, filler, breath, laugh, cough, sigh and so on, silence and noise included), and the probability
-of each letter is read from the first answer token. A class is tagged where its probability clears a threshold
-chosen on \val{nv/calib_clips} NonverbalTTS training clips for \val{nv/target} precision; the test split takes no
-part in that choice.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\linewidth]{img/fig_gapmethod.png}
-\caption{Where by acoustics, what by an audio language model. Illustration on a synthetic signal.}
-\label{fig:gapmethod}
-\end{figure}
-
-Figures~\ref{fig:nvprecision}, \ref{fig:nvrecall} and \ref{fig:nvplace} compare the approaches on the test
-split; the last of them, our own classifier, is described below.
+\paragraph{Three other methods.} The test split of NonverbalTTS has \val{nv/ref/breath} breaths,
+\val{nv/ref/laugh} laughs and \val{nv/ref/cough} coughs in \val{nv/test_clips} clips, and a tag counts when it
+lies within one word of a reference tag of its class. Figures~\ref{fig:nvprecision}, \ref{fig:nvrecall} and
+\ref{fig:nvplace} compare four methods on it. The first places the events of an audio event detector, PANNs, at
+the nearest word boundary. It is precise and finds little (laughs at \val{nv/panns/laugh/p} precision and
+\val{nv/panns/laugh/r} recall, breaths at \val{nv/panns/breath/r} recall). The second asks an audio language
+model, Qwen3-Omni \citep{xu2025qwen3omni}, to transcribe and tag in one pass. It finds more, but
+\val{nv/omnis/breath/place} of its breath tags lie within one word of a reference, and it writes throat clearing
+in \val{nv/omnis/throat_clear/fp} clips that have none. The third gives each gap candidate to Qwen3-Omni with a
+closed list of sixteen labels and reads the probability of each label from the first answer token, with a
+threshold chosen on \val{nv/calib_clips} training clips for \val{nv/target} precision. The fourth is a gap head
+trained as in Section~\ref{sec:tags}, with the candidates of NonverbalTTS in its training set.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{img/fig_nv_precision.png}
-\caption{Precision: of the clips a method says contain the sound, the share that do.}
+\caption{Precision, the share of the clips a method tags with a sound that contain it.}
 \label{fig:nvprecision}
 \end{figure}
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{img/fig_nv_recall.png}
-\caption{Recall: of the clips that contain the sound, the share a method finds.}
+\caption{Recall, the share of the clips that contain a sound which a method finds.}
 \label{fig:nvrecall}
 \end{figure}
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{img/fig_nv_place.png}
-\caption{Tags at the right word: the share of a method's tags within one word of a reference tag of their
-class.}
+\caption{Placement, the share of the tags of a method that lie within one word of a reference tag of their class.}
 \label{fig:nvplace}
 \end{figure}
 
-Qwen3-Omni tags laughs at \val{nv/gap/laugh/tagp} precision (threshold \val{nv/thr/laugh}) and coughs at
-\val{nv/gap/cough/tagp} (\val{nv/thr/cough}). Recall is the cost: \val{nv/gap/laugh/tagr} of laughs. A laugh over
-speech is not in a gap, but most are: \val{nv/gap/laugh/candr} of the reference laughs have a candidate at their
-boundary, so it is the labeller that passes most of them up. Its breaths never reach \val{nv/target} on the
-training clips (Figure~\ref{fig:nvcurves}), so it tags none.
+Qwen3-Omni on candidates tags laughs at \val{nv/gap/laugh/tagp} precision and coughs at \val{nv/gap/cough/tagp},
+with \val{nv/gap/laugh/tagr} of the laughs found, although \val{nv/gap/laugh/candr} of the reference laughs have a
+candidate at their boundary. Its breath probability does not reach \val{nv/target} precision on the training clips
+at any threshold (Figure~\ref{fig:nvcurves}), so it tags no breaths. On the same candidates the gap head tags
+\val{nvh/gap/whisper/laugh/tagr} of the laughs at \val{nvh/gap/whisper/laugh/tagp} precision,
+\val{nvh/gap/whisper/breath/tagr} of the breaths at \val{nvh/gap/whisper/breath/tagp} and
+\val{nvh/gap/whisper/cough/tagr} of the coughs at \val{nvh/gap/whisper/cough/tagp}. An average of three heads (on
+Whisper-large-v3, WavLM-large and AST \citep{gong2021ast}) was less precise on laughs
+(\val{nvh/gap/mix/laugh/tagp}), so one encoder is used.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.86\linewidth]{img/fig_nv_curves.png}
-\caption{Tag precision against threshold, training clips (dashed) and test clips (solid). The dotted line is the
-bar for tagging.}
+\caption{Tag precision against threshold for Qwen3-Omni on gap candidates, on training clips (dashed) and test
+clips (solid). The dotted line is the precision required for tagging.}
 \label{fig:nvcurves}
 \end{figure}
 
-\paragraph{Our own classifier.} So we replaced the labeller with the emotion heads' design (a learned mix of a
-frozen encoder's layers, mean-pooled over the clip, one hidden layer) and an output for each of speech, filler,
-breath, laugh, cough, sigh, sniff, throat clearing, sneeze, noise and \emph{other}, a gap sound no annotator tagged.
-Trained on hand-cut events alone, the training episodes of PodcastFillers \citep{zhu2022podcastfillers}
-(English podcasts with every filler, laugh and breath timed by hand) and VocalSound's \citep{gong2022vocalsound}
-recordings, the head on Whisper-large-v3 tells held-out events apart (macro F1 \val{nvhe/whisper/f1}) and real
-candidates badly: averaged with heads on WavLM-large and AST \citep{gong2021ast}, its laughs on NonverbalTTS are
-\val{nvhe/gap/mix/laugh/tagp} precise and its breaths almost never clear their threshold. A candidate is whatever
-an energy rule cuts out of a word gap, mostly word tails and clicks that no one cut by hand. So the training set
-gained the candidates themselves: \val{nvh/n/pfc} from PodcastFillers' training episodes, found by the pipeline's
-own rule over the word times its transcripts carry and labelled by the hand-timed event each overlaps, and
-\val{nvh/n/nvc} from NonverbalTTS training clips outside the 800 that choose the thresholds, labelled by the tag at
-their boundary or as \emph{other}; \val{nvh/n/train} clips in all (Figure~\ref{fig:nvheads}).
+\paragraph{Training on candidates.} A head trained only on hand-cut events, from the training episodes of
+PodcastFillers and from VocalSound \citep{gong2022vocalsound}, separates held-out events well (macro F1
+\val{nvhe/whisper/f1}, Figure~\ref{fig:nvheads}) and real candidates poorly. Its laugh tags on NonverbalTTS are
+\val{nvhe/gap/mix/laugh/tagp} precise. A candidate is whatever an energy rule cuts from a word gap, which is
+mostly word tails and clicks that no annotator cut out. Adding the candidates themselves to the training set
+(\val{nvh/n/pfc} from PodcastFillers and \val{nvh/n/nvc} from NonverbalTTS, \val{nvh/n/train} clips in total)
+gave the results above.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.86\linewidth]{img/fig_nv_heads.png}
-\caption{Each head on events nothing trained on: PodcastFillers' test episodes (shows no model here saw) and
-VocalSound's test speakers. F1 at the most probable class.}
+\caption{Each head on held-out hand-cut events, from the test episodes of PodcastFillers and the test speakers of
+VocalSound. F1 at the most probable class.}
 \label{fig:nvheads}
 \end{figure}
 
-On the same NonverbalTTS test candidates, with thresholds chosen the same way, the head on Whisper-large-v3 tags
-\val{nvh/gap/whisper/laugh/tagr} of the laughs at \val{nvh/gap/whisper/laugh/tagp} precision (Qwen3-Omni
-\val{nv/gap/laugh/tagr} at \val{nv/gap/laugh/tagp}), \val{nvh/gap/whisper/breath/tagr} of the breaths at
-\val{nvh/gap/whisper/breath/tagp}, and \val{nvh/gap/whisper/cough/tagr} of the coughs at
-\val{nvh/gap/whisper/cough/tagp} (Figures~\ref{fig:nvprecision} to~\ref{fig:nvplace}). The three heads averaged
-do worse (laughs \val{nvh/gap/mix/laugh/tagp} precise), so the pipeline runs the Whisper head alone: one encoder on
-the tag server where Qwen3-Omni took a GPU of its own.
-
-\paragraph{A finder for quiet breaths.} The rest of the breaths were lost before any labeller saw them: only
-\val{gap/old/found} of the test breaths had a candidate. Hardly any of the others lack a gap
-(\val{gap/old/nogap/n} of \val{nv/ref/breath}); they sit in real gaps, too brief above the level threshold
-(\val{gap/old/brief/n}) or under it (\val{gap/old/quiet/n}), by a median \val{gap/old/quiet_db} dB
-(Figure~\ref{fig:nvmiss}). The threshold that bound was the noise floor's, never the speech level's: these are
-interview recordings, and a breath is barely above the room. With the floor margin at 2 dB instead of 6,
-\val{gap/new/candr} of the test breaths have a candidate, at \val{gap/new/per_clip} candidates per clip instead of
-\val{gap/old/per_clip}. The head was retrained on what the looser rule finds, and the rule chosen on the
-calibration clips alone; it tags \val{nv3/breath/tagr} of the test breaths at \val{nv3/breath/tagp} precision,
-\val{nv3/cough/tagr} of the coughs at \val{nv3/cough/tagp}, and \val{nv3/laugh/tagr} of the laughs at
-\val{nv3/laugh/tagp} (Figure~\ref{fig:nvrules}).
+\paragraph{The floor margin.} With a margin of 6 dB over the noise floor, \val{gap/old/found} of the test breaths
+of NonverbalTTS had a candidate. Few of the others lack a gap (\val{gap/old/nogap/n} of \val{nv/ref/breath}). Most
+lie in a gap whose sound is above the threshold for under 80 ms (\val{gap/old/brief/n}) or under it
+(\val{gap/old/quiet/n}, by a median of \val{gap/old/quiet_db} dB), as Figure~\ref{fig:nvmiss} shows. With a margin
+of 2 dB, \val{gap/new/candr} have a candidate, at \val{gap/new/per_clip} candidates a clip against
+\val{gap/old/per_clip}. The rule was chosen on the calibration clips, and a head retrained on its candidates tags
+\val{nv3/breath/tagr} of the test breaths at \val{nv3/breath/tagp} precision (Figure~\ref{fig:nvrules}).
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.9\linewidth]{img/fig_nv_miss.png}
-\caption{The NonverbalTTS test breaths, by what the gap finder made of them: a candidate within one word, sound in
-the gap above the threshold for under 80 ms, sound under it, or no gap between the words at all.}
+\caption{The NonverbalTTS test breaths under the 6 dB rule, by outcome. A breath has a candidate within one word,
+sound in the gap above the threshold for under 80 ms, sound under the threshold, or no gap between the words.}
 \label{fig:nvmiss}
 \end{figure}
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.92\linewidth]{img/fig_nv_rules.png}
-\caption{Each candidate rule on the NonverbalTTS test breaths: the share with a candidate, and the share tagged by
-the head retrained on the loosest rule's candidates, at thresholds chosen on the calibration clips.}
+\caption{Each candidate rule on the NonverbalTTS test breaths. The chart shows the share with a candidate and the
+share tagged by the head retrained on the candidates of the loosest rule, at thresholds chosen on the calibration
+clips.}
 \label{fig:nvrules}
 \end{figure}
 
-\paragraph{The released model.} PodcastFillers' annotations are licensed for non-commercial research only, and
-the sources beside them must allow that in one set of weights: VocalSound is CC BY-SA, and so are 79 of
-PodcastFillers' own 199 episodes, with 20 more CC BY-ND. NonverbalTTS is the third: its metadata says Apache-2.0,
-but its README licenses the annotations CC BY-NC-SA, so the head above, which trained on its candidates, cannot be
-released. Without them, a head trained on PodcastFillers' CC BY episodes and COUGHVID's coughs
-\citep{orlandic2021coughvid} must raise its thresholds to \val{nonv/thr/laugh} to reach \val{nv/target} precision on
-NonverbalTTS's training clips, and then finds \val{nonv/nv/laugh/tagr} of the test laughs: those interviews are a
-domain of their own, which only their own candidates taught. So the released model is calibrated where Melati
-works, on podcasts: its breath threshold is the lowest giving \val{nv/target} precision where PodcastFillers'
-validation episodes have a label (\val{rel/thr/breath}). Its gap head trains on
-PodcastFillers' CC BY episodes, AMI's meetings \citep{carletta2005ami} (CC BY 4.0: \val{rel/n/amic} gap candidates
-its transcribers marked and \val{rel/n/amiu} they did not, as \emph{other}), and the coughs of COUGHVID and Coswara
-\citep{bhattacharya2023coswara} (CC BY 4.0). It tags breaths only. Its own laugh tags in podcasts come at twice the
-first head's rate for the same recall, and AudioSet's classifier hears the extra ones as gasps:
-\val{audit/laugh/gap/unl/gasp} of its unlabelled laugh tags have Gasp as their top class, and they score
-\val{audit/laugh/gap/unl} on Laughter against \val{audit/laugh/gap/hand} for hand-labelled laughs. On NonverbalTTS, now
-out of domain, it tags \val{rel/nv/breath/tagr} of the breaths at \val{rel/nv/breath/tagp} precision (the first
-head, trained there: \val{prev/nv/breath/tagr} at \val{prev/nv/breath/tagp}). Laughs and coughs come from a
-second head, below. Both are released as one checkpoint at
-\url{https://huggingface.co/Scicom-intl/Melati-NonVerbal-Whisper-Large-V3} for non-commercial research.
-
-\paragraph{Laughs and coughs over speech.} A gap finder only looks between words. In AMI's test meetings,
-\val{ami/laugh/nocand_speech} of the \val{ami/laugh/n} marked laughs and \val{ami/cough/nocand_speech} of the
-\val{ami/cough/n} coughs lie over someone's words with no candidate at all, and the first head found
-\val{ami/prev/laugh/r} of the laughs and none of the coughs. A frame-level head reads the whole segment instead:
-eight layers of the same frozen encoder averaged to ten frames a second, a learned mix of them, and four residual
-dilated convolutions over time (about 6 s of context), giving every 0.1 s an independent probability of laughter,
-a cough, another vocal sound and speech. AMI marks every word and every laugh of its conversations, so there a
-frame with no mark is a negative; PodcastFillers' CC BY training episodes add podcasts, their classes known only
-inside the regions its annotators labelled. A run of frames over the threshold is an event: laughs at
-\val{frm/thr/laugh}, chosen on PodcastFillers' validation episodes, and coughs at \val{frm/thr/cough}, chosen on
-AMI's dev meetings, since PodcastFillers labels none. It finds \val{frm/pf/laugh/r} of the \val{frm/pf/laugh/n}
-hand-timed laughs in PodcastFillers' test episodes, \val{frm/pf/laugh/p} precise where labelled; \val{frm/ami/laugh/r}
-of AMI's test laughs at \val{frm/ami/laugh/p} (\val{frm/ami/laugh/rs} of those over speech) and
-\val{frm/ami/cough/r} of its coughs at \val{frm/ami/cough/p}; and, out of domain, \val{frm/nv/laugh/r} of
-NonverbalTTS's laughs at \val{frm/nv/laugh/p} (Figure~\ref{fig:nvframes}). NonverbalTTS's coughs it does not find:
-it learnt coughs from meetings, and adding COUGHVID's and Coswara's phone recordings to its training lowered AMI's
-to \val{frm4/ami/cough/r} without reaching NonverbalTTS's. The pipeline takes laughs and coughs from this head,
-adding an event wherever the gap head tagged none of its kind within 0.3 s.
-
+\paragraph{Licences and the released model.} The annotations of PodcastFillers are licensed for non-commercial
+research only, and that restriction must apply to any weights trained on them. VocalSound is CC BY-SA, as are 79
+of the 199 episodes of PodcastFillers, with 20 more CC BY-ND, and the annotations of NonverbalTTS are CC BY-NC-SA.
+A ShareAlike licence does not permit the added restriction, so none of these can be combined with PodcastFillers
+in one set of weights. The released model therefore trains on the CC BY episodes of PodcastFillers, AMI, COUGHVID
+and Coswara, and NonverbalTTS is used only to score it. On NonverbalTTS, which is then out of domain, the released
+gap head tags \val{rel/nv/breath/tagr} of the breaths at \val{rel/nv/breath/tagp} precision, against
+\val{prev/nv/breath/tagr} at \val{prev/nv/breath/tagp} for the head trained on its candidates. With AMI in
+training, the gap head produced about twice as many laugh tags on podcasts for the same recall. An AudioSet
+classifier assigns Gasp as the top class to \val{audit/laugh/gap/unl/gasp} of its unlabelled laugh tags, so laughs
+are taken from the frame head. Figure~\ref{fig:nvframes} compares the two heads on AMI and NonverbalTTS. The frame
+head does not find the coughs of NonverbalTTS. Adding the phone recordings of COUGHVID and Coswara to its training
+lowered its cough recall on AMI to \val{frm4/ami/cough/r} without reaching those coughs. On the 200 Malaysian
+podcasts of Section~\ref{sec:cmp} the export carries \val{pev/head/breathes/h} breath tags and
+\val{pev/head/laughs/h} laugh tags an hour, and no cough tags from the frame head.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{img/fig_nv_frames.png}
-\caption{Laughs and coughs found by the first released head on gap candidates and by the frame-level head, each at
-the thresholds it ships with; precision written in the bar. AMI's test meetings: a tag is right where the
-transcribers marked its class within 0.1 s. NonverbalTTS's test split: within one word of a reference tag.}
+\caption{Laughs and coughs found by the head trained on NonverbalTTS candidates and by the frame head, each at its
+own thresholds, with the precision written in the bar. On the AMI test meetings a tag is right where the
+transcribers marked its class within 0.1 s. On the NonverbalTTS test split a tag is right within one word of a
+reference tag.}
 \label{fig:nvframes}
 \end{figure}
 
+\section{The AudioSet tagger: teachers, a frame head and a larger student}
+\label{app:as}
 
-On PodcastFillers' test episodes, through the whole pipeline (Figure~\ref{fig:nvpf}), the released model finds
-\val{fill/nvw/inside/laughter/r} of the laughs inside what Melati keeps (the first head
-\val{fill/nvp/inside/laughter/r}, Qwen3-Omni \val{fill/rel/inside/laughter/r}) and \val{fill/nvw/inside/breath/r}
-of the breaths (the first head \val{fill/nvp/inside/breath/r}). As scored,
-\val{fill/nvw/inside/laughter/p} of its laugh tags and \val{fill/nvw/inside/breath/p} of its breath tags are right,
-but PodcastFillers labels only the regions its own detector proposed, and \val{fill/nvw/unl/breath} of the
-\val{fill/nvw/inside/breath/pred} breath tags fall where it has no label at all. Where it has one,
-\val{fill/nvw/lab/laughter/p} of the laugh tags (Qwen3-Omni's \val{fill/rel/lab/laughter/p}) and
-\val{fill/nvw/lab/breath/p} of the breath tags are right. The unlabelled breath tags sound to AudioSet's own
-classifier like hand-labelled breaths: \val{audit/breath/unl} have a gasp, a sigh or a snort as its top class, against
-\val{audit/breath/hand} of hand-labelled breaths and \val{audit/breath/words} of hand-labelled words. The looser
-gap finder is what adds those: the old rule, with a head trained on VocalSound, made \val{fill/nvw2/inside/breath/pred}
-breath tags, \val{fill/nvw2/unl/breath} of them unlabelled, and found about as many of the breaths PodcastFillers did
-label as the first released head under the new rule (\val{fill/nvw2/inside/breath/r} against
-\val{fill/nvp/inside/breath/r}): the breaths its detector proposed are the louder ones, which the old rule already
-reached. The released model's gap head, calibrated on podcasts, finds more of them at the same precision. On the 200 Malaysian podcasts of Section~\ref{sec:cmp} the export
-carries \val{pev/head/breathes/h} breath tags an hour (the first head \val{pev/prev/breathes/h}, \val{pev/old/breathes/h}
-with the old rule; Qwen3-Omni tagged none) and \val{pev/head/laughs/h} laugh tags (the first head
-\val{pev/prev/laughs/h}, Qwen3-Omni \val{pev/qwen/laughs/h}), and no cough tags: the frame head's cough threshold,
-chosen on AMI's meetings, is never reached there (the first head tagged \val{pev/prev/coughs/h} an hour). Coughs
-remain the class no licence-clean source measures in podcasts.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.9\linewidth]{img/fig_nv_pf.png}
-\caption{PodcastFillers test episodes through the pipeline, inside the regions Melati exports: the same gap
-candidates labelled by Qwen3-Omni, by heads trained on hand-cut events only and by the first released head, each at
-thresholds chosen on NonverbalTTS training clips; and the released model, breaths from its gap head and laughs from
-its frame head, at thresholds chosen on PodcastFillers' validation episodes. Precision as scored counts a tag where
-PodcastFillers has no label as wrong; where labelled counts only the tags that overlap one of its labels.}
-\label{fig:nvpf}
-\end{figure}
-
-Melati v1 tags laughs at \val{frm/ds/thr}, the threshold AMI's dev meetings choose: on PodcastFillers' test episodes
-through the pipeline it finds \val{frm/sweep/ds/r} of the laughs, \val{frm/sweep/ds/p} precise where labelled, where
-the \val{frm/thr/laugh} the head ships with finds \val{frm/sweep/ship/r} at \val{frm/sweep/ship/p}. The first
-released head (\val{frm/sweep/prev/r} at \val{frm/sweep/prev/p}) and Qwen3-Omni (\val{frm/sweep/omni/r} at
-\val{frm/sweep/omni/p}) lie on the same curve (Figure~\ref{fig:laughsweep}): their higher precision is a stricter
-threshold, which this head reaches too. A wrong laugh teaches a voice to laugh at the wrong moment, where a missing
-one only teaches less, so the dataset takes the stricter threshold, and adds the laughs AudioSet's taggers hear (below).
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.62\linewidth]{img/fig_laugh_sweep.png}
-\caption{Laughs in PodcastFillers' test episodes through the pipeline, at every threshold of the frame head; the
-first released head and Qwen3-Omni at the thresholds they ship with. Precision counts only tags where PodcastFillers
-has a label.}
-\label{fig:laughsweep}
-\end{figure}
-
-\paragraph{AudioSet's taggers.} Three of the frame-level models \citet{schmid2025effective} fine-tuned on AudioSet's
-time-stamped labels \citep{gemmeke2017audioset}, BEATs, ATST-F and M2D (447 classes every 40 ms), averaged frame by
-frame, hear sounds no head here was trained for. On NonverbalTTS's \val{as/nvtts/clips} clips (\val{as/nvtts/h}
-hours, none of which they trained on), with each threshold chosen on one half for 80\% precision and measured on the
-other, sniffs at \val{as/sniff/t} are \val{as/sniff/p} precise and \val{as/sniff/r} found, throat clearing at
-\val{as/throat_clear/t} is \val{as/throat_clear/p} precise and \val{as/throat_clear/r} found, and coughs at
-\val{as/cough/t} are \val{as/cough/p} precise and \val{as/cough/r} found, where the frame head finds none of
-NonverbalTTS's coughs
-(Figure~\ref{fig:audioset}). On Expresso they mark \val{as/whisper/found} of the whispered utterances and
-\val{as/whisper/others} of the \val{as/whisper/n_others} in its other styles, so whispering is a delivery tag over
-the words it covers. Their laughs at \val{as/laugh/t}, added to the frame head's at \val{frm/ds/thr}, find
-\val{as/union/r} of PodcastFillers' test laughs through the pipeline, \val{as/union/p} precise where labelled: as
-many as the head alone at \val{frm/thr/laugh} (\val{frm/sweep/ship/r}), at its stricter precision. Sneezes and groans
-hold 80\% on neither half, gasps land on labelled breaths and laughs, breathing fires on every sound, and sighs,
-crying, humming, singing and shouting are almost never heard in the podcasts, so none of them is tagged.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.72\linewidth]{img/fig_audioset.png}
-\caption{AudioSet's taggers on NonverbalTTS at the thresholds Melati v1 tags at: found in each half of the clips
-(over the bar), each threshold chosen on the other half for 80\% precision; precision written in the bar. A tag is
-right within one word of a reference tag of its class.}
-\label{fig:audioset}
-\end{figure}
-
-\subsection{Fillers}
-
-A filler reaches the transcript two ways: Whisper writes it ("um", "erm"), or stage H transcribes a voiced gap
-on its own and the result is a filler. Stage H depends on the fine-tune: a model that writes text over a breath
-would turn every gap into a word.
-
-We scored them on PodcastFillers \citep{zhu2022podcastfillers}, English podcasts with every "uh" and "um",
-laugh and breath timed by hand. Melati ran on its \val{fill/episodes} test episodes (shows no model here trained
-on) twice, once with base whisper-large-v3 and once with the released model (Section~\ref{sec:asr}), everything else the same; a tag
-counts when it lands within \val{fill/tol_ms} ms of a label of its class (Figure~\ref{fig:fillers}).
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.9\linewidth]{img/fig_fillers.png}
-\caption{PodcastFillers test episodes, inside the regions Melati exports: the fillers it wrote, against the hand
-labels, with base Whisper and with the released model.}
-\label{fig:fillers}
-\end{figure}
-
-With base, Melati finds \val{fill/base/inside/filler/r} of the fillers inside what it keeps, at
-\val{fill/base/inside/filler/p} precision; with the released model, \val{fill/rel/inside/filler/r} at
-\val{fill/rel/inside/filler/p}: it writes the fillers base leaves out, at the same precision. Laughs and breaths
-are the non-verbal head's (Figure~\ref{fig:nvpf}). Over whole episodes filler recall is lower
-(\val{fill/rel/all/filler/r} of \val{fill/all/filler/ref} fillers), because export leaves out what it cannot keep
-cleanly: overlapped speech, music, the edges of a cut.
-
-\subsection{An AudioSet tagger}
-\label{sec:astagger}
-
-The dataset's AudioSet tags come from PretrainedSED's frame-level models (above). For tagging whole clips we also
-trained a tagger of our own, and released it. First we scored six released clip taggers on the same clips: the
-\val{astag/clips} clips of AudioSet's evaluation set that agkphysics/AudioSet holds today. YouTube removes clips over
-time, so every paper's copy differs and published numbers do not compare across papers. Each model ran in fp32 with
-its own preprocessing. CED-base \citep{dinkel2024ced} leads at \val{astag/m/ced-base} mAP, ahead of EAT-large
-\citep{chen2024eat} at \val{astag/m/eat-large} and SSLAM \citep{alex2025sslam} at \val{astag/m/sslam}, and the average of
-those three reaches \val{astag/avg} (Figure~\ref{fig:asmap}). BEATs \citep{chen2023beats} scores \val{astag/m/beats}.
-bf16 lowers each tagger's score by at most \val{astag/bf16gap} of a point, so training evaluates in bf16 and every
-number reported is fp32.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.72\linewidth]{img/fig_as_map.png}
-\caption{AudioSet taggers on the same \val{astag/clips} evaluation clips, in fp32: six released models, the two averages
-the student learned from (three teachers for stages 1 to 3, six for stage 4), the student after each stage of
-training, and stage 3 trained with the frame head beside it. In brackets, the version each student was released as.}
-\label{fig:asmap}
-\end{figure}
-
-The student is EAT-large, trained to its teachers' average probability for each class with binary cross-entropy:
-the three taggers above for three stages, and six for the fourth (below). AudioSet's own clip labels are not used,
-and no clip of the evaluation set is trained on. Four stages took it from EAT-large's own \val{astag/m/eat-large} to
-\val{astag/s4} (Figure~\ref{fig:astrain}):
-\begin{enumerate}
-\item \val{astag/s1/epochs} epochs on AudioSet's strongly labelled training clips (\val{astag/pool/clean/strong}, every
-  event timed by hand) and its balanced set (\val{astag/pool/clean/bal}): \val{astag/s1}, already above every released
-  model.
-\item \val{astag/s2/epochs} epochs with \val{astag/pool/big/unbal} clips of the unbalanced set added
-  (\val{astag/pool/big/clips} clips, \val{astag/pool/big/h} hours): \val{astag/s2}.
-\item \val{astag/s3/epochs} epochs on the first set again, without mixup: \val{astag/s3}.
-\item \val{astag/s4/epochs} epochs on the second set again, without mixup, toward six teachers: \val{astag/s4}.
-\end{enumerate}
+Figure~\ref{fig:astrain} gives the mAP of the student at each evaluation during the four stages. Evaluation
+during training is in bf16, which lowers the score of each tagger by at most \val{astag/bf16gap} of a point, and
+every reported number is fp32.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.72\linewidth]{img/fig_as_train.png}
-\caption{The student's mAP at each evaluation (bf16, the moving average of its weights), stage after stage. Grey
-dashes: stage 3 trained with the frame head beside it. Orange dashes: the best released model, in fp32. In brackets, the
-version each stage was released as.}
+\caption{The mAP of the student at each evaluation (bf16, the moving average of its weights), stage after stage.
+The grey dashes are stage 3 trained with the frame head beside it and the orange dashes are the best released
+model in fp32. The version each stage was released as is in brackets.}
 \label{fig:astrain}
 \end{figure}
 
-Stage 3 was first trained with a second head beside the first. That head reads the encoder's tokens every 160 ms
-and learns where each sound is from the hand-timed events. With it, the clip head reached \val{astag/fh/clip}.
-Trained again with only that loss switched off, stage 3 reaches \val{astag/s3}. So the timed events did not lift
-the clip head. The lift over stage 2 comes from the rest of the stage: another learning-rate cycle on the first set,
-without mixup. The frame head also places sounds less well than PretrainedSED: on the \val{astag/frm/clips}
-strongly labelled test clips its frame mAP is \val{astag/frm/ours}, against \val{astag/frm/psed} for PretrainedSED's
-average, over the \val{astag/frm/classes} classes both have. So stage 3 was released without the frame head.
+\paragraph{A frame head beside the student.} Stage 3 was also trained with a second head that reads the tokens of
+the encoder every 160 ms and learns the hand-timed events. With it the clip head reached \val{astag/fh/clip},
+against \val{astag/s3} with that loss switched off, so the timed events did not improve the clip head. On the
+\val{astag/frm/clips} strongly labelled test clips the frame mAP of this head is \val{astag/frm/ours}, against
+\val{astag/frm/psed} for the average of the frame taggers of \citet{schmid2025effective}, over the
+\val{astag/frm/classes} classes that both have. The mean of the two scores \val{astag/win/mean}, and weighting it
+by the clip probability of the student lowers it (\val{astag/win/gated}).
 
-A tag in a transcript also needs to know where its sound is. Read off 2 s windows, the stage 3 tagger scores
-\val{astag/win/v4} frame mAP on those test clips, barely above the \val{astag/win/clip} it scores by giving every
-160 ms its probability for the whole clip. The mean of PretrainedSED's taggers and the frame head scores
-\val{astag/win/mean}, above either alone. Weighting it by the stage 3 tagger's probability for the clip lowers it
-(\val{astag/win/gated} for PretrainedSED). So the dataset's sound tags take which sounds a segment holds from the
-stage 3 tagger, and where they are from that mean (Section~\ref{sec:dataset}).
+\paragraph{A larger student.} Dasheng-1.2B \citep{dinkel2024dasheng} is a self-supervised encoder nearly four
+times the size of EAT-large, with no AudioSet training of its own. With a new head and the same
+\val{astag/pool/big/clips} clips it reached \val{astag/dash} after \val{astag/dash/epoch} of
+\val{astag/dash/epochs} epochs, and its last \val{astag/dash/every} steps had added \val{astag/dash/last}, at
+which point we stopped it. EAT-large starts from a model already trained on AudioSet.
 
-A larger student did not help. Dasheng-1.2B \citep{dinkel2024dasheng} is a self-supervised encoder nearly four
-times EAT-large's size, with no AudioSet training of its own. Given a new head and the same \val{astag/pool/big/clips} clips, it
-reached \val{astag/dash} after \val{astag/dash/epoch} of its \val{astag/dash/epochs} epochs (step
-\val{astag/dash/step}), and we stopped it there: its last \val{astag/dash/every} steps had added
-\val{astag/dash/last}. EAT-large starts from a model already trained on AudioSet (\val{astag/m/eat-large} on its
-own).
+\paragraph{The choice of teachers.} Stage 3 ended \val{astag/gap3} of a point under the average of its three
+teachers, so a better average was needed for further gains. Adding the stage-3 student and its frame-head twin to
+the three raises the average to \val{astag/t/v3v4}. Adding BEATs, the weakest of the four released models alone,
+raises the three to \val{astag/t/beats}. The frame taggers of \citet{schmid2025effective}, read at clip level,
+score \val{astag/t/psed/lo} to \val{astag/t/psed/hi} and lower each of the \val{astag/t/psed/n} averages they
+join. All six average \val{astag/avg6}, and stage 4 trains toward that average.
 
-Better teachers did help. A student learns its teachers' average, and stage 3 ended \val{astag/gap3} of a point under
-the three's, so we looked for teachers that raise it. Stage 3 and its frame-head twin, added to the three, lift the
-average to \val{astag/t/v3v4}. BEATs, the weakest of them alone, lifts the three to \val{astag/t/beats}; it was
-pre-trained differently from the rest. PretrainedSED's frame taggers, read at clip level (each class's highest frame),
-score \val{astag/t/psed/lo} to \val{astag/t/psed/hi} and lower every one of the \val{astag/t/psed/n} averages they
-join (the three's to \val{astag/t/psed/three} at best). All six average \val{astag/avg6}. Stage 4 trains stage 3
-toward that average, reaching \val{astag/s4}: \val{astag/lift4} of a point above stage 3 and still \val{astag/gap} of a
-point under its teachers. That is v5, the current release, under MIT as EAT is:
-\url{https://huggingface.co/Scicom-intl/Melati-AudioSet-EAT-Large}. The earlier stages were released there before it:
-stages 1 and 2 as v1 and v2, stage 3's frame-head twin as v3 and stage 3 as v4.
+\paragraph{The released ensemble.} Loaded from its repository, the six-teacher average scores \val{astag/ens} in
+fp32 and \val{astag/ens/bf16} in bf16, with six forward passes and \val{astag/ens/params}B parameters. Left out
+one at a time, BEATs lowers it most (\val{astag/ens/add/beats}), then CED-base (\val{astag/ens/add/ced}), and
+EAT-large does not change it (\val{astag/ens/add/eat}). The members are reimplemented in plain PyTorch, so loading
+the ensemble fetches only their weights and runs no code from their repositories. The feature extractor of
+CED-base sets its decibel floor under the loudest clip of a batch, and the ensemble sets it under each clip's own
+maximum, which gives \val{astag/ens/ced1} for CED-base alone against \val{astag/m/ced-base} in batches of 64. An
+inference engine is released with the ensemble. Every GPU holds the six members in bf16, and the 10 s windows of
+concurrent requests are batched together. Through it the evaluation set scores \val{astag/eng/map} mAP at
+\val{astag/eng/multi} clips a second on \val{astag/eng/n} GPUs and \val{astag/eng/one} on one. A clip costs
+\val{astag/eng/tflop} TFLOP, so throughput is bound by the compute of the GPU.
 
-The six teachers' average is released as well, each model run with its own preprocessing:
-\url{https://huggingface.co/Scicom-intl/Melati-AudioSet-Ensemble}. Loaded back from the Hub it scores \val{astag/ens}
-in fp32 and \val{astag/ens/bf16} in bf16, for six forward passes and \val{astag/ens/params}B parameters; the
-\val{astag/avg6} above averages probabilities stored in 16 bits. CED-base's feature extractor sets its decibel floor
-under the loudest clip it is given, so there each clip's floor is set under its own, as for a clip given alone, and
-CED-base alone reads \val{astag/ens/ced1} (\val{astag/m/ced-base} in batches of 64).
-Left out one at a time, BEATs costs the ensemble most (\val{astag/ens/add/beats}), then CED-base
-(\val{astag/ens/add/ced}). EAT-large costs nothing (\val{astag/ens/add/eat}): without it the other five average
-\val{astag/ens/five}. Stage 3 and its twin were both trained from it.
+\section{Serving a whole corpus}
+\label{app:run}
 
-The members are rebuilt there in plain PyTorch, so loading the ensemble fetches only their weights and runs none of
-their repositories' code. An inference engine ships with it: every GPU holds all six members in bf16, and the 10 s
-windows of concurrent requests are batched together. Through it the evaluation set scores \val{astag/eng/map} mAP, at
-\val{astag/eng/multi} clips a second on \val{astag/eng/n} GPUs (\val{astag/eng/rt} times real time). One GPU tags
-\val{astag/eng/one} a second, about what the plain bf16 call does in batches of 64 (\val{astag/eng/ens64}): a clip
-costs \val{astag/eng/tflop} TFLOP, so the GPU's compute is the limit.
-
-\section{Against Emilia-Pipe on the same recordings}
-\label{sec:cmp}
-
-We ran upstream Emilia-Pipe, its code unchanged, on two sets: twelve VoxConverse recordings \citep{chung2020spot}
-(\val{vox/hours} hours of debates, news and talk shows), whose reference speaker turns measure purity, and 200
-Malaysian podcast recordings. Melati is read twice: everything it exports, and the subset upstream's filter
-would keep, because Melati filters by query rather than before export.
-
-\subsection{VoxConverse}
-
-Upstream keeps \val{vox/emilia/kept} of the input; Melati exports \val{vox/melati_all/kept}, and its
-Emilia-filtered subset \val{vox/melati_emilia_filter/kept} (Figure~\ref{fig:voxyield}). Of the speech in which
-exactly one reference speaker talks, Melati keeps \val{vox/melati_all/single}, upstream \val{vox/emilia/single}.
-Part of Melati's share is set by its transcriber, because export drops a segment whose transcript is empty: the
-released model leaves \val{drops/vox_rel/share} of the \val{drops/vox_rel/segments} segments empty, the Indic + KL
-model alone \val{drops/vox_ft/share}, most of them English speech it stopped on (Section~\ref{sec:asr}).
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.92\linewidth]{img/fig_vox_yield.png}
-\caption{Hours kept, as a share of the input, and of the reference single-speaker speech.}
-\label{fig:voxyield}
-\end{figure}
-
-Purity is measured against the reference turns (Figure~\ref{fig:voxpurity}): the share of a segment's reference
-speech in which only its main speaker talks, a second speaker present for half a second or more, and overlap of
-0.2 s or more.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.92\linewidth]{img/fig_vox_purity.png}
-\caption{Segments that carry more than one voice, by three measures.}
-\label{fig:voxpurity}
-\end{figure}
-
-A segment that starts or ends inside a word pairs audio with text it does not contain. Each pipeline's own
-transcript, aligned to its own audio, shows where the first and last words fall (Figure~\ref{fig:voxcut}):
-upstream starts mid-word in \val{vox/emilia/firstcut} of its segments, Melati in \val{vox/melati_all/firstcut}.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.92\linewidth]{img/fig_vox_cut.png}
-\caption{Segments whose first or last aligned word is within 20 ms of the cut.}
-\label{fig:voxcut}
-\end{figure}
-
-Melati's segments are shorter, because it cuts in pauses and drops overlap instead of keeping whole turns
-(Figure~\ref{fig:voxdur}); \val{vox/melati_all/lt3} of them are under three seconds, a length upstream's filter
-removes.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.86\linewidth]{img/fig_vox_dur.png}
-\caption{Segment length per pipeline.}
-\label{fig:voxdur}
-\end{figure}
-
-\subsection{Malaysian podcasts}
-
-On the 200 podcasts (\val{pil/hours} hours), upstream keeps \val{pil/emilia/kept} of the audio and Melati exports
-\val{pil/melati_all/kept}; the part of Melati's export that upstream's own filter would pass is
-\val{pil/melati_emilia_filter/kept} (Figure~\ref{fig:pilyield}).
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.8\linewidth]{img/fig_pil_yield.png}
-\caption{Hours kept as a share of the input, 200 Malaysian podcasts.}
-\label{fig:pilyield}
-\end{figure}
-
-Upstream writes MP3 at \val{pil/emilia/kbps} kbit/s, which cuts the spectrum at \val{pil/emilia/cutoff} kHz;
-Melati writes FLAC, whose spectrum ends where the sources' does, at \val{pil/melati_all/cutoff} kHz. Upstream's
-level normalisation leaves \val{pil/emilia/fullscale} of its segments at full scale and \val{pil/emilia/overfull}
-past it; Melati none.
-
-Words at the cut (Figure~\ref{fig:pilcut}): upstream starts inside a word in \val{pil/emilia/firstcut} of its
-segments and Melati in \val{pil/melati_all/firstcut}; at the end the order flips, \val{pil/emilia/lastcut} against
-\val{pil/melati_all/lastcut}. Podcast guests talk over each other far more than VoxConverse's speakers, and where
-an overlap is cut out the speaker it interrupts is often mid-word even after the back-off; upstream keeps the
-overlap, and with it the second voice.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.92\linewidth]{img/fig_pil_cut.png}
-\caption{Segments whose first or last aligned word is within 20 ms of the cut, 200 Malaysian podcasts.}
-\label{fig:pilcut}
-\end{figure}
-
-Of the laughs the event detector finds in the source recordings, \val{pil/melati_all/laugh_kept} are still audible
-in Melati's export and \val{pil/emilia/laugh_kept} in upstream's, and Melati tags \val{pil/melati_all/laugh_tagged}
-of them. English words make up \val{pil/melati_all/en_in_ms} of the words in Melati's Malay segments and
-\val{pil/emilia/en_in_ms} in upstream's: neither forces a language, so neither translates the code-switching away.
-Melati's segments are shorter (Figure~\ref{fig:pildur}), for the reasons they are on VoxConverse.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.86\linewidth]{img/fig_pil_dur.png}
-\caption{Segment length per pipeline, 200 Malaysian podcasts.}
-\label{fig:pildur}
-\end{figure}
-
-\section{Melati v1}
-\label{sec:v1}
-\label{sec:dataset}
-
-\ifdscomplete
-The whole podcast source went through the pipeline as described: \val{ds/src_recs} recordings,
-\val{ds/src_h} hours (\val{ds/empty} of its files are empty). Melati v1 holds
-\else
-The run is under way: \val{ds/run/recs} of the source's \val{ds/src_recs} recordings (\val{ds/run/audio_h} hours)
-have been through the pipeline so far, and the first \val{ds/shards} of Melati v1's \val{ds/blocks} shards are
-published. Their \val{ds/recs} recordings (\val{ds/src_h} hours) hold
-\fi
-\val{ds/hours} hours in \val{ds/segments} segments, \val{ds/kept} of the input, from \val{ds/speakers} speakers counted per recording, or
-per ten-minute window in the \val{ds/win/recs} recordings (\val{ds/win/h} hours) diarized in windows.
-Malay is \val{ds/lang/ms/share} of the hours and English \val{ds/lang/en/share}. Left out are the
-\val{ds/left/n} segments (\val{ds/left/h} hours, \val{ds/left/share} of all) whose transcript cannot be what was
-said: Chinese and Tamil that Whisper did not hear itself (\val{ds/left/language_fallback/n}) or heard in a recording
-mostly in another language (\val{ds/left/language_stray/n}), which on these podcasts is every one of them; text
-mostly in a script its language is not written in (\val{ds/left/wrong_script/n}, Quranic Arabic labelled Malay or
-English); and segments with no text (\val{ds/left/no_text/n}). No score is filtered on: the core of Emilia-Pipe's
-filter (3 to 30 s, DNSMOS at least 3) would keep \val{ds/emilia/h} hours of it, and a column counts the words
-aligned into under 25 ms, text the cut does not hold: two or more in \val{ds/squeezed} of the segments. It is published with the audio inline, under CC BY-NC 4.0 as its source
-is, at \url{https://huggingface.co/datasets/Scicom-intl/Melati}.
-
-Per hour of speech it tags \val{ds/ev/breathes/ph} breaths, \val{ds/ev/laughs/ph} laughs (\val{ds/laughs_over} of
-them over someone's words), \val{ds/ev/coughs/ph} coughs, \val{ds/ev/sniffs/ph} sniffs and \val{ds/ev/throat/ph}
-throat clearings, marks \val{ds/dlv/whisper/ph} whispered spans, and writes \val{ds/fill/ph} fillers
-(Figure~\ref{fig:dstags}). Emotion spans run from \val{ds/emo/happy/ph} happy ones an hour to
-\val{ds/emo/sad/ph} sad ones.
-It also writes the sounds around the speech that its AudioSet tagger hears (Section~\ref{sec:astagger}):
-\val{ds/snd/music/ph} \texttt{[music]} tags an hour, and \val{ds/snd/other/n} others in all
-(\val{ds/snd/other/kinds}). Every segment also carries the tagger's labels as a column, and that column hears music
-in \val{ds/snd/music_share} of the segments. \val{ds/snd/music_mix_share} of those are exported from the recording
-itself. The separator runs only where PANNs hears background, so these keep their music, mostly faint under the
-voice, and the column is how to leave them out.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.92\linewidth]{img/fig_dataset_tags.png}
-\caption{Melati v1's tags per hour of speech: non-verbal sounds (blue), fillers (teal), emotion spans (amber).}
-\label{fig:dstags}
-\end{figure}
-
-\paragraph{What a whole corpus taught the servers.} \ifdscomplete The run took \else So far the run has taken \fi
-\val{ds/run/wall_h} hours on six shared GPUs,
-\val{ds/run/xrt} times realtime overall (Figure~\ref{fig:fullrun}). The pilot's 200 recordings never showed which
-server a whole corpus waits on, and each fix moved the wait to the next one:
-\begin{enumerate}
-\item The w2v-BERT emotion head ran one clip at a time and was the slowest model in the tag server by far. Clips of
-  similar length batched, masked and pooled over each clip's own frames are the same arithmetic: on
-  \val{ds/ssl/clips} real clips the features agree at cosine \val{ds/ssl/cos} or better and the probabilities
-  within \val{ds/ssl/p}, and it ran \val{ds/ssl/w2v} times faster (WavLM \val{ds/ssl/wavlm}).
-\item Diarization reads a whole recording at once. Two long ones filled one server's KV cache while round-robin
-  queued most of the waiting recordings behind them and its sibling had room. The client now sends each call to the
-  replica with the fewest calls open, and diarization got two more replicas.
-\item vLLM's default batch budget starts five Whisper encoder passes a step, and the filler stage transcribes every
-  voiced gap alone, each a full 30-second pass. A larger budget and a third replica emptied its queue.
-\item A diarization pass over 45 minutes holds 35 to 45\% of a server's KV cache while it decodes at tens of
-  tokens a second. Three filled a replica and nothing behind them was admitted, so these passes outlasted the
-  client's half-hour timeout and failed five tries in a row, and giving them longer made it worse: a slow recording
-  keeps its place in the client, and every recording in flight ended up waiting on diarization. A recording over
-  45 minutes is now ten-minute windows, and a shorter pass that gets no answer in two tries is too.
-\end{enumerate}
+A pilot of 200 recordings did not show which server a whole corpus waits on. Figure~\ref{fig:fullrun} marks the
+changes made while the run was in progress. The four with the largest effect follow.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.92\linewidth]{img/fig_full_run.png}
-\caption{Hours of audio finished against hours of running, on six shared GPUs. Dashed: the changes made while it
-ran.}
+\caption{Hours of audio finished against hours of running, on six shared GPUs. The dashed lines are the changes
+made during the run.}
 \label{fig:fullrun}
 \end{figure}
 
-\section{Limitations}
-
-No held-out emotion or non-verbal labels in Malay exist that we know of: every threshold was chosen on English and
-Polish speech, and the podcast rates behind the emotion thresholds are assumptions until the labelling set is
-labelled. Laughter two people share is overlap and is cut out. The released transcriber returns nothing for \val{asr/merge/my_empty} of Malaysian clips and more of
-noisy speech, and still writes over \val{asr/merge/wild_words} of real voice-free audio; the merge was chosen on the
-arms that separate the fine-tunes, which a held-out set would make firmer. Purity is measured on VoxConverse, which
-is not Malaysian. Throughput was measured on shared GPUs only. The fine-tune's training audio includes Malaysian
-podcast speech licensed for non-commercial use, and so is the checkpoint.
-
-\section{Conclusion}
-
-What a speech dataset keeps between the words decides what a generator trained on it can do. Melati keeps the
-laughs, fillers and emotion of podcast speech where it can show they are right, and keeps the audio whole. The
-transcriber it needed taught a second lesson: a model allowed to stop has to be measured where it is allowed to
-stop, or the benchmark grades the decoder's constraints instead of the model.
-
-\section*{Acknowledgement}
-
-We thank Scicom (MSC) Berhad for the compute and the time to build this.
+\begin{enumerate}
+\item The w2v-BERT emotion head ran one clip at a time and was the slowest model in the tag server. Batching clips
+  of similar length, with masking and pooling over each clip's own frames, is the same computation. On
+  \val{ds/ssl/clips} real clips the features agree at a cosine of \val{ds/ssl/cos} or more and the probabilities
+  within \val{ds/ssl/p}, and the encoder runs \val{ds/ssl/w2v} times faster (WavLM \val{ds/ssl/wavlm}).
+\item Diarization reads a whole recording in one request. Two long recordings filled the KV cache of one server
+  while round-robin routing queued most waiting recordings behind them. The client now sends each call to the
+  replica with the fewest open calls, and diarization received two more replicas.
+\item The default batch budget of vLLM starts five Whisper encoder passes a step, and the fill stage transcribes
+  every voiced gap on its own as a full 30-second pass. A larger budget and a third replica emptied its queue.
+\item A diarization pass over 45 minutes holds 35 to 45\% of the KV cache of a server while it decodes at tens of
+  tokens a second. Three such passes filled a replica, later requests were not admitted, and the passes exceeded
+  the half-hour timeout of the client five times in a row. A recording over 45 minutes is now read in ten-minute
+  windows, as is a shorter one that receives no answer in two attempts.
+\end{enumerate}
 
 \bibliographystyle{plainnat}
 \bibliography{neurips_2023}

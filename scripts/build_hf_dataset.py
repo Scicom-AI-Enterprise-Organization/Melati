@@ -13,6 +13,10 @@ packs only the blocks finished since, and an upload sends only those. The rows a
 the export stage writes as files, here encoded in memory. <out>/stats.json (scripts/dataset_card.py turns it into the
 card and its figures) is recomputed over every shard on each run; <out>/export_config.json holds the thresholds every
 tag was decided at.
+
+Where the conv stage has run, the same block also becomes <out>/conversations/train-BBBBB.parquet: one row per
+stretch of conversation, every speaker in it, with its own audio (melati.pipeline.conversation_rows), the dataset's
+second configuration.
 """
 import argparse
 import io
@@ -33,6 +37,7 @@ EMPTY = 1024        # bytes: the source holds 50 four-byte placeholder files wit
 YT = re.compile(r"\s*\[([A-Za-z0-9_-]{11})\]$")
 WINDOWED = re.compile(r"_w\d+S\d+$")   # a speaker id of a recording diarized in ten-minute windows (melati/diarize.py)
 DROP = ("audio", "asr_no_speech_prob", "source_stem")       # rebuilt below, never filled, or split in two
+DIGIT, ACRONYM = re.compile(r"\d"), re.compile(r"\b[A-Z]{2,}\b")     # text a TTS front end has to spell out
 
 
 def features():
@@ -52,6 +57,42 @@ def features():
                  ("source_title", s), ("youtube_id", s)]:
         f[k] = t
     return Features(f)
+
+
+def conv_features():
+    from datasets import Audio, Features, Value
+    f = {"audio": Audio(sampling_rate=SR)}
+    s, d, i = Value("string"), Value("float64"), Value("int64")
+    for k, t in [("id", s), ("recording", s), ("start", d), ("end", d), ("duration", d), ("n_speakers", i),
+                 ("speakers", [s]), ("n_turns", i), ("language", s), ("languages", [s]), ("text", s),
+                 ("tagged_text", s), ("annotation", s), ("segments", [s]), ("n_segments", i), ("n_added_turns", i),
+                 ("n_overlaps", i), ("overlap_s", d), ("pause_s", d), ("longest_pause_s", d), ("unwritten_s", d),
+                 ("n_events", i), ("n_between_events", i), ("n_pauses", i), ("n_sound_tags", i), ("n_fillers", i),
+                 ("audio_version", s), ("mos", d), ("mos_min", d), ("align_score_min", d),
+                 ("sounds", [{"label": s, "p": d}]), ("lufs", d), ("peak_db", d), ("prev", s), ("next", s),
+                 ("source", s), ("source_title", s), ("youtube_id", s)]:
+        f[k] = t
+    return Features(f)
+
+
+def conv_row_of(r, flac: bytes):
+    stem = r.get("source_stem") or ""
+    m = YT.search(stem)
+    out = {k: v for k, v in r.items() if k not in ("audio", "source_stem")}
+    out.update(audio={"bytes": flac, "path": f"{r['recording']}/{r['id']}.flac"}, source=SOURCE,
+               source_title=YT.sub("", stem) if m else stem, youtube_id=m.group(1) if m else None)
+    return out
+
+
+def conv_path(out: Path, b: int) -> Path:
+    return out / "conversations" / f"train-{b:05d}.parquet"
+
+
+def flac_of(x) -> bytes:
+    import soundfile as sf
+    buf = io.BytesIO()
+    sf.write(buf, np.clip(x, -1.0, 1.0), SR, format="FLAC", subtype="PCM_16")
+    return buf.getvalue()
 
 
 def row_of(r, flac: bytes):
@@ -82,20 +123,28 @@ def pack(job):
     """One block -> one shard: every finished recording's segments, FLAC-encoded in memory."""
     import pyarrow as pa
     import pyarrow.parquet as pq
-    import soundfile as sf
-    from melati.pipeline import export_rows
+    from melati.pipeline import conversation_rows, export_rows
     b, recs, work, out = job
-    rows, dropped = [], {}
+    rows, dropped, talks, why, conv = [], {}, [], {}, False
     for rec in recs:
         if not (Path(work) / rec["id"] / "fill.jsonl").exists():
             continue
-        for r, x in export_rows(Path(work), rec, {}, dropped=dropped):
-            buf = io.BytesIO()
-            sf.write(buf, np.clip(x, -1.0, 1.0), SR, format="FLAC", subtype="PCM_16")
-            rows.append(row_of(r, buf.getvalue()))
+        mine = export_rows(Path(work), rec, {}, dropped=dropped)
+        rows += [row_of(r, flac_of(x)) for r, x in mine]
+        if (Path(work) / rec["id"] / "conv.json").exists():
+            conv = True
+            talks += [conv_row_of(r, flac_of(x)) for r, x in
+                      conversation_rows(Path(work), rec, {}, seg_rows=[r for r, _ in mine], stats=why)]
     left = left_out_path(Path(out), b)
     left.parent.mkdir(parents=True, exist_ok=True)
     left.write_text(json.dumps(dropped))
+    if conv:                                    # written before the segments' shard, which is what marks a block done
+        (Path(out) / "conversations").mkdir(exist_ok=True)
+        left.with_name(left.stem + ".conversations.json").write_text(json.dumps(why))
+        tmp = conv_path(Path(out), b).with_suffix(".part")
+        pq.write_table(pa.Table.from_pylist(talks, schema=conv_features().arrow_schema), tmp, compression="zstd",
+                       row_group_size=20)
+        tmp.replace(conv_path(Path(out), b))
     path = shard_path(Path(out), b)
     tmp = path.with_suffix(".part")
     pq.write_table(pa.Table.from_pylist(rows, schema=features().arrow_schema), tmp, compression="zstd",
@@ -134,6 +183,9 @@ def stats(rows, src):
     q = lambda key: [r[key] for r in rows if r.get(key) is not None]  # noqa: E731
     pct = lambda v, qs: {str(p): round(float(np.percentile(v, p)), 3) for p in qs} if len(v) else {}  # noqa: E731
     emilia = [r for r in rows if 3 <= r["duration"] <= 30 and (r["dnsmos"] or 0) >= 3]
+    # the strictest set the columns give: both scores, no word cut at an edge, no squeezed words, a sure alignment
+    strict = [r for r in emilia if (r["mos"] or 0) >= 3 and not r["edge_clip_start"] and not r["edge_clip_end"]
+              and (r.get("squeezed_words") or 0) < 2 and (r["align_score"] or 0) >= 0.8]
     windowed = {r["recording"] for r in rows if WINDOWED.search(r["speaker"])}     # speaker ids per window
     # real rows for the card's example: an emotion scope and a non-verbal tag in one short, well-scored segment
     rich = [r for r in rows if r["tagged_text"].startswith("<") and "[" in r["tagged_text"]
@@ -161,6 +213,9 @@ def stats(rows, src):
                      "hours": h([r["duration"] for r in rows if (r.get("squeezed_words") or 0) >= 2])},
         "edge_clipped": sum(bool(r["edge_clip_start"] or r["edge_clip_end"]) for r in rows),
         "emilia_filter": {"segments": len(emilia), "hours": h([r["duration"] for r in emilia])},
+        "strict_filter": {"segments": len(strict), "hours": h([r["duration"] for r in strict])},
+        "text_forms": {"with_digit": sum(bool(DIGIT.search(r["text"] or "")) for r in rows),
+                       "with_acronym": sum(bool(ACRONYM.search(r["text"] or "")) for r in rows)},
         "windowed": {"recordings": len(windowed), "hours": h([r["duration"] for r in rows if r["recording"] in windowed])},
         "examples": [{"id": r["id"], "tagged_text": r["tagged_text"]} for r in rich[:10]],
         "sound_tags": dict(snd.most_common()), "sound_tags_per_hour": {k: round(v / hours, 2) for k, v in snd.items()},
@@ -169,13 +224,62 @@ def stats(rows, src):
     })
 
 
+def conv_stats(talks, seg_s: dict, why: dict, files):
+    """The conversation rows, for the card: how long, how many speakers, and what they hold that no segment row does."""
+    if not talks:
+        return {"rows": 0}
+    dur = np.array([r["duration"] for r in talks])
+    hours = float(dur.sum() / 3600)
+    pct = lambda v, qs: {str(p): round(float(np.percentile(v, p)), 2) for p in qs}  # noqa: E731
+    ev, tok = Counter(), Counter()
+    for r in talks:
+        ann = json.loads(r["annotation"])
+        ev.update(e["kind"] for e in ann["events"] if e["source"].endswith("between"))
+        tok.update(w["text"].strip(".,!?").lower() for t in ann["turns"] for i in t["ids"] if "_p" in i
+                   for w in ann["words"][t["first"]:t["last"] + 1] if len(t["ids"]) == 1)
+    many = [r for r in talks if r["n_speakers"] >= 2]
+    rich = [r for r in many if 20 <= r["duration"] <= 45 and r["n_turns"] >= 4 and "[" in r["tagged_text"]
+            and r["language"] == "ms" and (r["mos"] or 0) >= 3 and len(r["tagged_text"]) <= 700]
+    rich.sort(key=lambda r: -(r["n_added_turns"] + r["n_between_events"] + (r["align_score_min"] or 0)))
+    return {
+        "rows": len(talks), "hours": round(hours, 1), "recordings": len({r["recording"] for r in talks}),
+        # how much of the segments' speech is also in a conversation row
+        "segment_hours": round(sum(seg_s[i] for r in talks for i in r["segments"]) / 3600, 1),
+        "share_of_segment_hours": round(sum(seg_s[i] for r in talks for i in r["segments"]) / max(sum(seg_s.values()), 1e-9), 3),
+        "duration_s": pct(dur, (1, 10, 50, 90, 99)), "duration_hist": np.histogram(dur, bins=np.arange(0, 131, 10))[0].tolist(),
+        "speakers": {str(k): v for k, v in sorted(Counter(r["n_speakers"] for r in talks).items())},
+        "hours_by_speakers": {str(k): round(sum(r["duration"] for r in talks if r["n_speakers"] == k) / 3600, 2)
+                              for k in sorted({r["n_speakers"] for r in talks})},
+        "two_or_more": {"rows": len(many), "hours": round(sum(r["duration"] for r in many) / 3600, 1)},
+        "turns": pct([r["n_turns"] for r in talks], (10, 50, 90)), "turns_total": sum(r["n_turns"] for r in talks),
+        "segments": sum(r["n_segments"] for r in talks), "added_turns": sum(r["n_added_turns"] for r in talks),
+        "overlaps": sum(r["n_overlaps"] for r in talks), "overlap_hours": round(sum(r["overlap_s"] for r in talks) / 3600, 2),
+        "rows_with_overlap": sum(r["n_overlaps"] > 0 for r in talks),
+        "pause_hours": round(sum(r["pause_s"] for r in talks) / 3600, 2), "pauses_tagged": sum(r["n_pauses"] for r in talks),
+        "longest_pause_s": pct([r["longest_pause_s"] for r in talks], (50, 90)),
+        "unwritten_hours": round(sum(r["unwritten_s"] for r in talks) / 3600, 3),
+        "between_events": dict(ev), "between_events_per_hour": {k: round(v / hours, 2) for k, v in ev.items()},
+        "events": sum(r["n_events"] for r in talks), "fillers": sum(r["n_fillers"] for r in talks),
+        "added_turn_words": dict(tok.most_common(20)),
+        "hours_by_language": {k: round(sum(r["duration"] for r in talks if r["language"] == k) / 3600, 2)
+                              for k in sorted({r["language"] or "none" for r in talks})},
+        "audio_version": dict(Counter(r["audio_version"] for r in talks)),
+        "mos": pct([r["mos"] for r in talks if r["mos"] is not None], (10, 50, 90)),
+        "not_written": dict(sorted(why.items())), "shards": len(files),
+        "parquet_gib": round(sum(f.stat().st_size for f in files) / 2 ** 30, 1),
+        "examples": [{"id": r["id"], "duration": r["duration"], "tagged_text": r["tagged_text"]} for r in rich[:5]],
+    }
+
+
 def sounds_stats(rows, h):
-    """The `sounds` column: how many rows carry it, the labels heard at 0.5 or more, and the rows with music in them,
-    by the audio version they are exported in."""
+    """The `sounds` column: how many rows carry it, the labels heard at 0.5 or more (the thirty most common, as
+    before, and every one), and the rows with music in them, by the audio version they are exported in."""
     have = [r for r in rows if r.get("sounds") is not None]
     heard = Counter(s["label"] for r in have for s in r["sounds"] if s["p"] >= 0.5)
     music = [r for r in have if any(s["label"] == "Music" and s["p"] >= 0.5 for s in r["sounds"])]
-    return {"rows": len(have), "heard_at_0.5": dict(heard.most_common(30)), "music_rows": len(music),
+    return {"rows": len(have), "heard_at_0.5": dict(heard.most_common(30)), "labels_heard": len(heard),
+            "labels_heard_in_5_rows": sum(n >= 5 for n in heard.values()), "heard": dict(heard.most_common()),
+            "music_rows": len(music),
             "music_hours": h([r["duration"] for r in music]),
             "music_by_audio_version": dict(Counter(r["audio_version"] for r in music))}
 
@@ -230,8 +334,20 @@ def main():
             left[why][1] += sec
     src["left_out"] = {k: {"segments": n, "hours": round(sec / 3600, 2)} for k, (n, sec) in sorted(left.items())}
     st = dict(stats(rows, src), shards=len(files), parquet_gib=round(sum(f.stat().st_size for f in files) / 2 ** 30, 1))
+    cfiles = [conv_path(args.out, b) for b in packed if conv_path(args.out, b).exists()]
+    if cfiles:
+        why = Counter()
+        for b in packed:
+            p = left_out_path(args.out, b).with_name(f"train-{b:05d}.conversations.json")
+            why.update(json.loads(p.read_text()) if p.exists() else {})
+        ccols = [c for c in conv_features() if c != "audio"]
+        talks = [r for f in cfiles for r in pq.read_table(f, columns=ccols).to_pylist()]
+        st["conversations"] = conv_stats(talks, {r["id"]: r["duration"] for r in rows}, why, cfiles)
     (args.out / "stats.json").write_text(json.dumps(st, indent=1))
     print(f"[hf] {json.dumps({k: st[k] for k in ('blocks_packed', 'segments', 'hours', 'speakers', 'parquet_gib')})}")
+    if cfiles:
+        c = st["conversations"]
+        print(f"[hf] conversations: {json.dumps({k: c.get(k) for k in ('rows', 'hours', 'duration_s', 'speakers', 'added_turns', 'overlaps', 'between_events', 'not_written')})}")
     print("HF_BUILD_DONE")
 
 

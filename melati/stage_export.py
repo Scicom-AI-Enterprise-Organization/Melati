@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from pathlib import Path
 
 import numpy as np
@@ -122,6 +123,15 @@ DEFAULTS = {
     "sounds_inline_gates": {k: v["gate"] for k, v in SOUNDS_INLINE["classes"].items()},
     "sounds_inline_low": 0.5,      # an event reaches as far as its frames stay over this share of the threshold
     "sounds_inline": {k: v["threshold"] for k, v in SOUNDS_INLINE["classes"].items()},
+    # conversation rows (melati/conversation.py): a stretch of a recording, every speaker, the pauses kept. A stretch
+    # ends at a pause longer than conv_max_pause_s or at more than conv_max_unwritten_s of speech nobody wrote, and a
+    # run is cut to conv_max_s at its longest pause after conv_prefer_s. A piece of speech no segment holds (a turn
+    # under a second, the speech of an overlap) is written where its own transcript aligns at conv_piece_align or
+    # more, the level under which the align stage asks for a transcript again; conv_overlap False leaves every
+    # overlap unwritten, so no stretch holds one. [pause] is a silence of conv_pause_tag_s within one speaker's turn
+    # (0 writes none). None of these is a measured precision: they are the row's definition.
+    "conv_min_s": 20.0, "conv_max_s": 120.0, "conv_prefer_s": 60.0, "conv_max_pause_s": 3.0,
+    "conv_max_unwritten_s": 0.3, "conv_piece_align": 0.7, "conv_overlap": True, "conv_pause_tag_s": 1.0,
 }
 
 SCRIPTS = ("LATIN", "CJK", "TAMIL", "ARABIC", "THAI", "DEVANAGARI", "CYRILLIC", "HANGUL", "HIRAGANA", "KATAKANA")
@@ -187,6 +197,27 @@ def sound_events(snd, a, b, cfg):
     return [e for e in out if not any(e["cls"] in anc[o["cls"]] and o["s"] < e["e"] and e["s"] < o["e"] for o in out)]
 
 
+_FILLER_TOKEN = re.compile(r"[^\s,.]+[,.]?")
+
+
+def gap_filler_words(text: str, s: float, e: float) -> list[dict]:
+    """A voiced gap the fill stage read as fillers -> one word a filler, the gap's time shared equally between them.
+    The ASR model writes "Uh, uh." for two of them and opens some with the dash of a new turn ("- Hmm."); written as
+    one word, that was a word of several tokens, which nothing downstream expects (is_filler says no to "uh, uh")."""
+    toks = [t for t in _FILLER_TOKEN.findall(text.strip(" .,!?").lower()) if t.strip("-.,!?")] or ["erm"]
+    cuts = [s] + [round(s + i * (e - s) / len(toks), 3) for i in range(1, len(toks))] + [e]
+    return [{"w": t, "s": cuts[i], "e": cuts[i + 1]} for i, t in enumerate(toks)]
+
+
+def relink(rows: list[dict]) -> None:
+    """`prev` and `next` name the neighbouring rows of the release. A segment left out of it (release_drop, or one
+    with no transcript) is a neighbour nobody can read, so the rows either side of it name each other. `rows`: one
+    recording's, in order."""
+    for i, r in enumerate(rows):
+        r["prev"] = rows[i - 1]["id"] if i else None
+        r["next"] = rows[i + 1]["id"] if i + 1 < len(rows) else None
+
+
 def build(seg, asr, al, mos, tag, fill, stems, cfg):
     """-> (row dict, (cut start, cut end) in recording time, audio version)."""
     words = [dict(w, src="align") for w in (al or {}).get("words") or []]
@@ -194,8 +225,7 @@ def build(seg, asr, al, mos, tag, fill, stems, cfg):
     # fillers recovered from voiced gaps become words with their own times
     for g in (fill or {}).get("gaps") or []:
         if g.get("kind") == "filler":
-            t = g["text"].strip(" .,!?").lower() or "erm"
-            words.append({"w": t, "s": g["s"], "e": g["e"], "c": 1.0, "filler": True, "src": "gap"})
+            words += [dict(w, c=1.0, filler=True, src="gap") for w in gap_filler_words(g["text"], g["s"], g["e"])]
     words.sort(key=lambda w: w["s"])
     # emotion phrases and rate spans index the ALIGNER's words; fillers inserted since shift them
     idx_map = [i for i, w in enumerate(words) if w["src"] == "align"]
@@ -267,8 +297,9 @@ def build(seg, asr, al, mos, tag, fill, stems, cfg):
         a, b = 0.0, dur
     for w in words:
         w["s"], w["e"] = round(w["s"] - a, 3), round(w["e"] - a, 3)
-    for e in events:
-        e["s"], e["e"] = round(e["s"] - a, 3), round(e["e"] - a, 3)
+    # an event the frame head or the AudioSet pass timed with context past the segment's audio ends where it does
+    events = [dict(e, s=round(max(e["s"] - a, 0.0), 3), e=round(min(e["e"] - a, b - a), 3)) for e in events
+              if min(e["e"], b) > max(e["s"], a)]
     # AudioSet sounds as point tags, added after the cut so a sound never widens it
     events += sound_events((tag or {}).get("sounds"), a, b, cfg)
 

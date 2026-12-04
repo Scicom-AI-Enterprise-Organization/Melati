@@ -1,0 +1,101 @@
+{
+ "rows": 355477,
+ "shards": 108,
+ "server": {
+  "clips": 800,
+  "one_at_a_time_s": 133.8,
+  "one_at_a_time_twice_differ": 0,
+  "one_at_a_time_twice_identical": 800,
+  "levels": {
+   "2": {
+    "another_sentence": 1,
+    "of_them_another_clips_answer": 0,
+    "identical": 754,
+    "seconds": 91.5
+   },
+   "8": {
+    "another_sentence": 1,
+    "of_them_another_clips_answer": 0,
+    "identical": 748,
+    "seconds": 49.0
+   },
+   "32": {
+    "another_sentence": 1,
+    "of_them_another_clips_answer": 0,
+    "identical": 748,
+    "seconds": 34.6
+   },
+   "128": {
+    "another_sentence": 3,
+    "of_them_another_clips_answer": 2,
+    "identical": 747,
+    "seconds": 33.3
+   }
+  }
+ },
+ "release": {
+  "suspect_rows": 10674,
+  "suspect_hours": 11.81,
+  "suspect_by_reason": {
+   "align": 6106,
+   "squeezed": 2973,
+   "fast": 1595
+  },
+  "suspect_rows_whose_text_is_not_their_clip": 1598,
+  "their_hours": 1.87,
+  "by_reason": {
+   "align": 1425,
+   "fast": 39,
+   "squeezed": 134
+  },
+  "by_kind": {
+   "nowhere near": 888,
+   "part of its own text": 47,
+   "a neighbour's text": 663
+  },
+  "control_rows": 3000,
+  "control_rows_whose_text_is_not_their_clip": 22,
+  "control_by_kind": {
+   "nowhere near": 21,
+   "a neighbour's text": 1
+  },
+  "estimated_in_the_rest": 2529,
+  "rest_rows": 344803,
+  "estimated_in_the_release": 4127,
+  "estimated_share_of_rows_pct": 1.161,
+  "by_align_score": {
+   "0-0.3": {
+    "suspect_rows": 406,
+    "not_their_clip": 365
+   },
+   "0.3-0.4": {
+    "suspect_rows": 332,
+    "not_their_clip": 221
+   },
+   "0.4-0.5": {
+    "suspect_rows": 552,
+    "not_their_clip": 240
+   },
+   "0.5-0.6": {
+    "suspect_rows": 1202,
+    "not_their_clip": 257
+   },
+   "0.6-0.7": {
+    "suspect_rows": 3614,
+    "not_their_clip": 342
+   },
+   "0.7-0.8": {
+    "suspect_rows": 637,
+    "not_their_clip": 82
+   },
+   "0.8-1.01": {
+    "suspect_rows": 3931,
+    "not_their_clip": 91
+   }
+  },
+  "stock_whisper_sides_with": {
+   "the text": 483,
+   "the clip": 1137
+  }
+ }
+}

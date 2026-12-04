@@ -1,0 +1,656 @@
+{
+ "segments": {
+  "segments": 48000,
+  "hours": 54.3,
+  "speakers": 1924,
+  "release_recordings": 320,
+  "source_recordings": 320
+ },
+ "segment_duration_s": {
+  "1": 1.066,
+  "10": 1.383,
+  "50": 2.726,
+  "90": 7.888,
+  "99": 23.68
+ },
+ "conversations": {
+  "rows": 4475,
+  "hours": 57.5,
+  "recordings": 299,
+  "segment_hours": 41.6,
+  "share_of_segment_hours": 0.767,
+  "duration_s": {
+   "1": 20.27,
+   "10": 22.39,
+   "50": 37.76,
+   "90": 85.38,
+   "99": 115.61
+  },
+  "duration_hist": [
+   0,
+   0,
+   1516,
+   885,
+   562,
+   413,
+   333,
+   225,
+   171,
+   139,
+   125,
+   106,
+   0
+  ],
+  "speakers": {
+   "1": 1173,
+   "2": 2255,
+   "3": 887,
+   "4": 135,
+   "5": 14,
+   "6": 9,
+   "8": 1,
+   "9": 1
+  },
+  "hours_by_speakers": {
+   "1": 16.75,
+   "2": 27.69,
+   "3": 10.89,
+   "4": 1.76,
+   "5": 0.2,
+   "6": 0.16,
+   "8": 0.02,
+   "9": 0.01
+  },
+  "two_or_more": {
+   "rows": 3302,
+   "hours": 40.7
+  },
+  "turns": {
+   "10": 1.0,
+   "50": 4.0,
+   "90": 11.0
+  },
+  "turns_total": 22920,
+  "segments": 32761,
+  "added_turns": 33080,
+  "overlaps": 15437,
+  "overlap_hours": 3.03,
+  "rows_with_overlap": 3186,
+  "pause_hours": 3.88,
+  "pauses_tagged": 4274,
+  "longest_pause_s": {
+   "50": 0.81,
+   "90": 1.8
+  },
+  "unwritten_hours": 0.142,
+  "between_events": {
+   "laughs": 185,
+   "breathes": 22,
+   "coughs": 1
+  },
+  "between_events_per_hour": {
+   "laughs": 3.22,
+   "breathes": 0.38,
+   "coughs": 0.02
+  },
+  "events": 4832,
+  "fillers": 13365,
+  "hours_by_language": {
+   "en": 3.18,
+   "ms": 54.32
+  },
+  "audio_version": {
+   "mix": 2490,
+   "vocal": 1985
+  },
+  "mos": {
+   "10": 2.52,
+   "50": 2.87,
+   "90": 3.19
+  },
+  "not_written": {
+   "align": 4890,
+   "inside_a_row": 2839,
+   "items": 119765,
+   "items_in_rows": 81278,
+   "language_fallback": 2010,
+   "language_stray": 459,
+   "no_text": 3463,
+   "segment_left_out": 3267,
+   "squeezed": 1762,
+   "too_fast": 24,
+   "unowned": 4984,
+   "wrong_script": 1
+  },
+  "shards": 5,
+  "parquet_gib": 4.9
+ },
+ "run": {
+  "passes": 1,
+  "wall_s": 12555.0,
+  "done": 289,
+  "failed_last": 0,
+  "stage_seconds": {
+   "diar": 24849.9,
+   "seg": 5058.5,
+   "quality": 79688.1,
+   "asr": 65534.7,
+   "align": 38235.8,
+   "tag": 230039.8,
+   "sounds": 898.4,
+   "fill": 30213.7,
+   "conv": 57154.9,
+   "front": 19728.0
+  }
+ },
+ "settings": {
+  "min30": {
+   "settings": {
+    "conv_min_s": 30.0,
+    "conv_max_s": 120.0,
+    "conv_prefer_s": 60.0,
+    "conv_max_pause_s": 3.0,
+    "conv_max_unwritten_s": 0.3,
+    "conv_piece_align": 0.7,
+    "conv_overlap": true,
+    "conv_pause_tag_s": 1.0
+   },
+   "recordings": 320,
+   "pieces": {
+    "unowned": 7173,
+    "turn": 12559,
+    "overlap": 27332
+   },
+   "piece_hours": {
+    "unowned": 0.883,
+    "turn": 2.453,
+    "overlap": 27.641
+   },
+   "not_written": {
+    "align": 4890,
+    "inside_a_row": 2839,
+    "items": 119765,
+    "items_in_rows": 62876,
+    "language_fallback": 2010,
+    "language_stray": 459,
+    "no_text": 3463,
+    "segment_left_out": 3267,
+    "squeezed": 1762,
+    "too_fast": 24,
+    "unowned": 4984,
+    "wrong_script": 1
+   },
+   "between": {
+    "candidates": 12948,
+    "gaps": 24517,
+    "tag:breathes/heads-between": 114,
+    "tag:coughs/frames-between": 1,
+    "tag:laughs/frames-between": 965,
+    "with_candidates": 10622
+   },
+   "segment_hours": 54.29,
+   "rows": 2959,
+   "hours": 47.13,
+   "segment_hours_in_rows": 35.11,
+   "share_of_segment_hours": 0.647,
+   "duration_s": {
+    "10": 32.8,
+    "50": 50.6,
+    "90": 95.1
+   },
+   "speakers": {
+    "1": 813,
+    "2": 1454,
+    "3": 574,
+    "4": 97,
+    "5": 12,
+    "6": 7,
+    "8": 1,
+    "9": 1
+   },
+   "turns_median": 5.0,
+   "segments_in_rows": 26171,
+   "added_turns": 25080,
+   "overlaps": 11625,
+   "between_events": 154,
+   "pauses": 3280,
+   "pause_hours": 2.99,
+   "unwritten_hours": 0.1031
+  },
+  "no_overlap": {
+   "settings": {
+    "conv_min_s": 20.0,
+    "conv_max_s": 120.0,
+    "conv_prefer_s": 60.0,
+    "conv_max_pause_s": 3.0,
+    "conv_max_unwritten_s": 0.3,
+    "conv_piece_align": 0.7,
+    "conv_overlap": false,
+    "conv_pause_tag_s": 1.0
+   },
+   "recordings": 320,
+   "pieces": {
+    "unowned": 7173,
+    "turn": 12559,
+    "overlap": 27332
+   },
+   "piece_hours": {
+    "unowned": 0.883,
+    "turn": 2.453,
+    "overlap": 27.641
+   },
+   "not_written": {
+    "align": 1771,
+    "inside_a_row": 2839,
+    "items": 55104,
+    "items_in_rows": 16784,
+    "language_fallback": 1262,
+    "language_stray": 283,
+    "no_text": 1477,
+    "overlap": 27331,
+    "segment_left_out": 3267,
+    "squeezed": 10,
+    "too_fast": 2,
+    "unowned": 4984,
+    "wrong_script": 1
+   },
+   "between": {
+    "candidates": 12948,
+    "gaps": 24517,
+    "tag:breathes/heads-between": 114,
+    "tag:coughs/frames-between": 1,
+    "tag:laughs/frames-between": 965,
+    "with_candidates": 10622
+   },
+   "segment_hours": 54.29,
+   "rows": 2120,
+   "hours": 26.46,
+   "segment_hours_in_rows": 24.51,
+   "share_of_segment_hours": 0.452,
+   "duration_s": {
+    "10": 21.8,
+    "50": 34.0,
+    "90": 89.2
+   },
+   "speakers": {
+    "1": 1533,
+    "2": 541,
+    "3": 41,
+    "4": 2,
+    "5": 2,
+    "6": 1
+   },
+   "turns_median": 1.0,
+   "segments_in_rows": 14909,
+   "added_turns": 1875,
+   "overlaps": 0,
+   "between_events": 21,
+   "pauses": 2058,
+   "pause_hours": 1.52,
+   "unwritten_hours": 0.0667
+  },
+  "pause1": {
+   "settings": {
+    "conv_min_s": 20.0,
+    "conv_max_s": 120.0,
+    "conv_prefer_s": 60.0,
+    "conv_max_pause_s": 1.0,
+    "conv_max_unwritten_s": 0.3,
+    "conv_piece_align": 0.7,
+    "conv_overlap": true,
+    "conv_pause_tag_s": 1.0
+   },
+   "recordings": 320,
+   "pieces": {
+    "unowned": 7173,
+    "turn": 12559,
+    "overlap": 27332
+   },
+   "piece_hours": {
+    "unowned": 0.883,
+    "turn": 2.453,
+    "overlap": 27.641
+   },
+   "not_written": {
+    "align": 4890,
+    "inside_a_row": 2839,
+    "items": 119765,
+    "items_in_rows": 67756,
+    "language_fallback": 2010,
+    "language_stray": 459,
+    "no_text": 3463,
+    "segment_left_out": 3267,
+    "squeezed": 1762,
+    "too_fast": 24,
+    "unowned": 4984,
+    "wrong_script": 1
+   },
+   "between": {
+    "candidates": 12948,
+    "gaps": 24517,
+    "tag:breathes/heads-between": 114,
+    "tag:coughs/frames-between": 1,
+    "tag:laughs/frames-between": 965,
+    "with_candidates": 10622
+   },
+   "segment_hours": 54.29,
+   "rows": 4093,
+   "hours": 48.94,
+   "segment_hours_in_rows": 36.65,
+   "share_of_segment_hours": 0.675,
+   "duration_s": {
+    "10": 22.0,
+    "50": 34.3,
+    "90": 79.0
+   },
+   "speakers": {
+    "1": 1197,
+    "2": 2025,
+    "3": 766,
+    "4": 93,
+    "5": 9,
+    "6": 3
+   },
+   "turns_median": 3.0,
+   "segments_in_rows": 26988,
+   "added_turns": 27490,
+   "overlaps": 13278,
+   "between_events": 118,
+   "pauses": 1750,
+   "pause_hours": 2.2,
+   "unwritten_hours": 0.105
+  },
+  "pause2": {
+   "settings": {
+    "conv_min_s": 20.0,
+    "conv_max_s": 120.0,
+    "conv_prefer_s": 60.0,
+    "conv_max_pause_s": 2.0,
+    "conv_max_unwritten_s": 0.3,
+    "conv_piece_align": 0.7,
+    "conv_overlap": true,
+    "conv_pause_tag_s": 1.0
+   },
+   "recordings": 320,
+   "pieces": {
+    "unowned": 7173,
+    "turn": 12559,
+    "overlap": 27332
+   },
+   "piece_hours": {
+    "unowned": 0.883,
+    "turn": 2.453,
+    "overlap": 27.641
+   },
+   "not_written": {
+    "align": 4890,
+    "inside_a_row": 2839,
+    "items": 119765,
+    "items_in_rows": 79315,
+    "language_fallback": 2010,
+    "language_stray": 459,
+    "no_text": 3463,
+    "segment_left_out": 3267,
+    "squeezed": 1762,
+    "too_fast": 24,
+    "unowned": 4984,
+    "wrong_script": 1
+   },
+   "between": {
+    "candidates": 12948,
+    "gaps": 24517,
+    "tag:breathes/heads-between": 114,
+    "tag:coughs/frames-between": 1,
+    "tag:laughs/frames-between": 965,
+    "with_candidates": 10622
+   },
+   "segment_hours": 54.29,
+   "rows": 4416,
+   "hours": 56.14,
+   "segment_hours_in_rows": 40.91,
+   "share_of_segment_hours": 0.754,
+   "duration_s": {
+    "10": 22.4,
+    "50": 37.3,
+    "90": 84.9
+   },
+   "speakers": {
+    "1": 1176,
+    "2": 2226,
+    "3": 870,
+    "4": 124,
+    "5": 13,
+    "6": 7
+   },
+   "turns_median": 4.0,
+   "segments_in_rows": 31947,
+   "added_turns": 32252,
+   "overlaps": 15116,
+   "between_events": 186,
+   "pauses": 3871,
+   "pause_hours": 3.52,
+   "unwritten_hours": 0.1371
+  },
+  "pause3": {
+   "settings": {
+    "conv_min_s": 20.0,
+    "conv_max_s": 120.0,
+    "conv_prefer_s": 60.0,
+    "conv_max_pause_s": 3.0,
+    "conv_max_unwritten_s": 0.3,
+    "conv_piece_align": 0.7,
+    "conv_overlap": true,
+    "conv_pause_tag_s": 1.0
+   },
+   "recordings": 320,
+   "pieces": {
+    "unowned": 7173,
+    "turn": 12559,
+    "overlap": 27332
+   },
+   "piece_hours": {
+    "unowned": 0.883,
+    "turn": 2.453,
+    "overlap": 27.641
+   },
+   "not_written": {
+    "align": 4890,
+    "inside_a_row": 2839,
+    "items": 119765,
+    "items_in_rows": 81278,
+    "language_fallback": 2010,
+    "language_stray": 459,
+    "no_text": 3463,
+    "segment_left_out": 3267,
+    "squeezed": 1762,
+    "too_fast": 24,
+    "unowned": 4984,
+    "wrong_script": 1
+   },
+   "between": {
+    "candidates": 12948,
+    "gaps": 24517,
+    "tag:breathes/heads-between": 114,
+    "tag:coughs/frames-between": 1,
+    "tag:laughs/frames-between": 965,
+    "with_candidates": 10622
+   },
+   "segment_hours": 54.29,
+   "rows": 4475,
+   "hours": 57.5,
+   "segment_hours_in_rows": 41.63,
+   "share_of_segment_hours": 0.767,
+   "duration_s": {
+    "10": 22.4,
+    "50": 37.8,
+    "90": 85.4
+   },
+   "speakers": {
+    "1": 1173,
+    "2": 2255,
+    "3": 887,
+    "4": 135,
+    "5": 14,
+    "6": 9,
+    "8": 1,
+    "9": 1
+   },
+   "turns_median": 4.0,
+   "segments_in_rows": 32761,
+   "added_turns": 33080,
+   "overlaps": 15437,
+   "between_events": 208,
+   "pauses": 4274,
+   "pause_hours": 3.88,
+   "unwritten_hours": 0.1421
+  },
+  "pause5": {
+   "settings": {
+    "conv_min_s": 20.0,
+    "conv_max_s": 120.0,
+    "conv_prefer_s": 60.0,
+    "conv_max_pause_s": 5.0,
+    "conv_max_unwritten_s": 0.3,
+    "conv_piece_align": 0.7,
+    "conv_overlap": true,
+    "conv_pause_tag_s": 1.0
+   },
+   "recordings": 320,
+   "pieces": {
+    "unowned": 7173,
+    "turn": 12559,
+    "overlap": 27332
+   },
+   "piece_hours": {
+    "unowned": 0.883,
+    "turn": 2.453,
+    "overlap": 27.641
+   },
+   "not_written": {
+    "align": 4890,
+    "inside_a_row": 2839,
+    "items": 119765,
+    "items_in_rows": 82406,
+    "language_fallback": 2010,
+    "language_stray": 459,
+    "no_text": 3463,
+    "segment_left_out": 3267,
+    "squeezed": 1762,
+    "too_fast": 24,
+    "unowned": 4984,
+    "wrong_script": 1
+   },
+   "between": {
+    "candidates": 12948,
+    "gaps": 24517,
+    "tag:breathes/heads-between": 114,
+    "tag:coughs/frames-between": 1,
+    "tag:laughs/frames-between": 965,
+    "with_candidates": 10622
+   },
+   "segment_hours": 54.29,
+   "rows": 4529,
+   "hours": 58.46,
+   "segment_hours_in_rows": 42.1,
+   "share_of_segment_hours": 0.776,
+   "duration_s": {
+    "10": 22.4,
+    "50": 37.9,
+    "90": 85.7
+   },
+   "speakers": {
+    "1": 1168,
+    "2": 2284,
+    "3": 906,
+    "4": 142,
+    "5": 15,
+    "6": 10,
+    "7": 1,
+    "8": 1,
+    "9": 2
+   },
+   "turns_median": 4.0,
+   "segments_in_rows": 33260,
+   "added_turns": 33529,
+   "overlaps": 15617,
+   "between_events": 219,
+   "pauses": 4521,
+   "pause_hours": 4.21,
+   "unwritten_hours": 0.1455
+  },
+  "unwritten1": {
+   "settings": {
+    "conv_min_s": 20.0,
+    "conv_max_s": 120.0,
+    "conv_prefer_s": 60.0,
+    "conv_max_pause_s": 3.0,
+    "conv_max_unwritten_s": 1.0,
+    "conv_piece_align": 0.7,
+    "conv_overlap": true,
+    "conv_pause_tag_s": 1.0
+   },
+   "recordings": 320,
+   "pieces": {
+    "unowned": 7173,
+    "turn": 12559,
+    "overlap": 27332
+   },
+   "piece_hours": {
+    "unowned": 0.883,
+    "turn": 2.453,
+    "overlap": 27.641
+   },
+   "not_written": {
+    "align": 4890,
+    "inside_a_row": 2839,
+    "items": 119765,
+    "items_in_rows": 93506,
+    "language_fallback": 2010,
+    "language_stray": 459,
+    "no_text": 3463,
+    "segment_left_out": 3267,
+    "squeezed": 1762,
+    "too_fast": 24,
+    "unowned": 4984,
+    "wrong_script": 1
+   },
+   "between": {
+    "candidates": 12948,
+    "gaps": 24517,
+    "tag:breathes/heads-between": 114,
+    "tag:coughs/frames-between": 1,
+    "tag:laughs/frames-between": 965,
+    "with_candidates": 10622
+   },
+   "segment_hours": 54.29,
+   "rows": 4457,
+   "hours": 65.36,
+   "segment_hours_in_rows": 46.26,
+   "share_of_segment_hours": 0.852,
+   "duration_s": {
+    "10": 23.1,
+    "50": 45.0,
+    "90": 97.0
+   },
+   "speakers": {
+    "1": 1022,
+    "2": 2232,
+    "3": 999,
+    "4": 169,
+    "5": 21,
+    "6": 10,
+    "7": 1,
+    "8": 2,
+    "9": 1
+   },
+   "turns_median": 5.0,
+   "segments_in_rows": 38238,
+   "added_turns": 37962,
+   "overlaps": 17306,
+   "between_events": 294,
+   "pauses": 4917,
+   "pause_hours": 5.46,
+   "unwritten_hours": 0.6626
+  }
+ }
+}

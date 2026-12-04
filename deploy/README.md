@@ -30,6 +30,10 @@ inside the script, so read one before running it on your own machine.
 | `box_full_clients_restart.sh` | restart the full run's clients onto the code now in the repo |
 | `box_full_publish.sh` | one publish of the full run (what `box_full_publish_loop.sh` repeats) |
 | `box_repack.sh` | re-pack and publish every shard after a change to the export |
+| `box_release_check.sh` | fetch the published dataset and run every release check on it, with a page to judge its tags by ear |
+| `box_release_sample.sh` | cut a sample release, picked for the variety of its sounds, from the one on the box; check it; with `PUBLISH=1` publish it in one commit that removes the shards it replaces |
+| `box_conv_sample.sh` | a set of recordings through every stage, the conv stage among them, on the GPUs named, into shards of segment rows and of conversation rows; nothing is uploaded |
+| `box_conv_report.sh` | what it packed, checked and counted: the conversation rows against their annotations and segment rows, the card, the same recordings under other export settings, one aggregate file for `results/`, a page to check by ear |
 | `box_refront.sh`, `box_reseg.sh` | re-run the front or the seg stage of a run, invalidating only what changed after it |
 | `full_run_events.txt` | changes made to the cluster during the full run, marked on the paper's throughput figure |
 

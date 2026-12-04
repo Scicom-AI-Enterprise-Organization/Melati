@@ -27,13 +27,17 @@
         null
       ],
       "gpu_memory_utilization": 0.17,
+      "env": {
+        "OMP_NUM_THREADS": 8,
+        "MKL_NUM_THREADS": 8
+      },
       "args": [
         "--revision",
         "cdbb981c6ce8d87b338ed9503ef9a51f24a2a6aa",
         "--tokenizer-revision",
         "cdbb981c6ce8d87b338ed9503ef9a51f24a2a6aa",
         "--max-num-seqs",
-        256,
+        32,
         "--dtype",
         "bfloat16",
         "--max-num-batched-tokens",
@@ -66,7 +70,9 @@
       "env": {
         "VLLM_MAX_AUDIO_DECODE_DURATION_S": 7200,
         "VLLM_MAX_AUDIO_CLIP_FILESIZE_MB": 256,
-        "VLLM_MAX_AUDIO_DECODE_BYTES": 536870912
+        "VLLM_MAX_AUDIO_DECODE_BYTES": 536870912,
+        "OMP_NUM_THREADS": 8,
+        "MKL_NUM_THREADS": 8
       },
       "args": [
         "--tokenizer-revision",

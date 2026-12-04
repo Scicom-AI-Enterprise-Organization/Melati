@@ -116,6 +116,12 @@ def assemble(args):
         pq.write_table(pa.Table.from_pylist(rows), args.out / "manifest" / f"part-{part:04d}.parquet",
                        compression="zstd")
     print(f"[assemble] {part + (1 if rows else 0)} parquet parts -> {args.out / 'manifest'}")
+    talks = [row for r in recs for row in P.read_jsonl(args.work / r["id"] / "conversations.jsonl")]
+    if talks:                                           # the conversation rows, where the conv stage has run
+        (args.out / "manifest_conversations").mkdir(exist_ok=True)
+        pq.write_table(pa.Table.from_pylist(talks), args.out / "manifest_conversations" / "part-0000.parquet",
+                       compression="zstd")
+        print(f"[assemble] {len(talks)} conversation rows -> {args.out / 'manifest_conversations'}")
 
 
 def main():

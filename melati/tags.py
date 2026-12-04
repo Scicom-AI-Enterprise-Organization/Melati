@@ -22,6 +22,10 @@ Rules this module enforces, so every rendering is well formed:
   * AudioSet sounds ([music], [applause], [dog]) are point tags too, placed the same way. Their names are
     AudioSet's (melati/sounds_inline.json), so an event from the sounds stage carries source "sounds"
     rather than a kind from NONVERBAL.
+
+A conversation row (melati/conversation.py) renders each speaker's turn through the same function and adds two
+things a single segment never holds: [pause], a silence of a second or more between two words of one turn, and
+<overlap> ... </overlap>, the words said while another speaker was talking too.
 """
 from __future__ import annotations
 
@@ -34,6 +38,7 @@ NONVERBAL = ("laughs", "chuckles", "sighs", "gasps", "coughs", "sneezes", "sniff
              "breathes", "cries", "yawns", "hums", "screams", "groans")
 EMOTIONS = ("happy", "sad", "angry", "surprised", "fearful", "disgusted")
 DELIVERY = ("fast", "slow", "whisper", "shout")
+PAUSE, OVERLAP = "pause", "overlap"     # a conversation row's own: a point tag, and a scope written like a delivery
 FILLERS = {"um", "umm", "uh", "uhh", "er", "erm", "err", "ah", "ahh", "eh", "ehh", "hmm", "hm", "mm",
            "mmm", "emm", "em", "aaa", "aa", "eee", "ee", "uhm", "ehm", "huh",
            "嗯", "呃", "啊", "额", "那个"}
@@ -107,6 +112,14 @@ def event_slot(ev: Event, words: list[Word]) -> int:
     return min(range(len(bounds)), key=lambda i: abs(bounds[i] - ev.start))
 
 
+def gap_slot(ev: Event, words: list[Word]) -> int:
+    """The boundary a sound that lies between words belongs at: after every word whose middle comes before its own.
+    event_slot goes by the onset, which is right for a sound that starts inside a word and wrong for a long silence
+    after a short one (its onset is nearer the short word's other side)."""
+    mid = (ev.start + ev.end) / 2
+    return sum((w.start + w.end) / 2 < mid for w in words)
+
+
 def overlap_fraction(ev: Event, words: list[Word]) -> float:
     dur = max(ev.end - ev.start, 1e-6)
     inside = sum(max(0.0, min(ev.end, w.end) - max(ev.start, w.start)) for w in words)
@@ -136,7 +149,8 @@ def render(ann: Annotation, emotions: bool = True, delivery: bool = True, events
     words = ann.words
     n = len(words)
     emo = _normalise_spans([s for s in ann.emotion if s.label in EMOTIONS], n) if emotions else []
-    dlv = _normalise_spans([s for s in ann.delivery if s.label in DELIVERY], n) if delivery else []
+    dlv = _normalise_spans([s for s in ann.delivery if s.label in DELIVERY or s.label == OVERLAP], n) \
+        if delivery else []
 
     # delivery spans are split wherever they would cross an emotion boundary
     if emo and dlv:
@@ -166,7 +180,9 @@ def render(ann: Annotation, emotions: bool = True, delivery: bool = True, events
     points = [[] for _ in range(n + 1)]
     if events:
         for ev in sorted(ann.events, key=lambda e: e.start):
-            if ev.kind in NONVERBAL or (sounds and ev.source == "sounds"):
+            if ev.kind == PAUSE or ev.source.endswith("between"):       # a conversation row's: found in a gap
+                points[gap_slot(ev, words)].append(f"[{ev.kind}]")
+            elif ev.kind in NONVERBAL or (sounds and ev.source == "sounds"):
                 points[event_slot(ev, words)].append(f"[{ev.kind}]")
 
     out = []
@@ -184,7 +200,7 @@ def render(ann: Annotation, emotions: bool = True, delivery: bool = True, events
             out.append("[hesitates]" if (w.filler and fillers_as == "tag") else w.text)
     text = " ".join(out)
     # tidy: no space just inside a scope, none before punctuation
-    for lab in set(EMOTIONS) | set(DELIVERY):
+    for lab in set(EMOTIONS) | set(DELIVERY) | {OVERLAP}:
         text = text.replace(f"<{lab}> ", f"<{lab}>").replace(f" </{lab}>", f"</{lab}>")
     for p in (" ,", " .", " ?", " !", " ;", " :"):
         text = text.replace(p, p[1:])

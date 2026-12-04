@@ -1,0 +1,33 @@
+{
+ "clips": 320,
+ "one_at_a_time_s": 100.6,
+ "one_at_a_time_twice_identical": 276,
+ "one_at_a_time_twice_another_answer": 4,
+ "one_at_a_time_ends_past_its_audio": 0,
+ "levels": {
+  "16": {
+   "asked": 1280,
+   "identical": 836,
+   "another_answer": 52,
+   "of_them_another_clips_answer": 0,
+   "ends_past_its_audio": 0,
+   "seconds": 100.3
+  },
+  "64": {
+   "asked": 1280,
+   "identical": 805,
+   "another_answer": 50,
+   "of_them_another_clips_answer": 0,
+   "ends_past_its_audio": 0,
+   "seconds": 84.7
+  },
+  "128": {
+   "asked": 1280,
+   "identical": 770,
+   "another_answer": 52,
+   "of_them_another_clips_answer": 0,
+   "ends_past_its_audio": 0,
+   "seconds": 83.5
+  }
+ }
+}

@@ -34,3 +34,21 @@ def test_a_config_naming_an_unset_variable_stops(tmp_path, monkeypatch):
         assert "NOT_SET_ANYWHERE" in str(e)
     else:
         raise AssertionError("an unset variable was let through")
+
+
+def test_a_dropped_replica_leaves_the_config_and_a_moved_one_changes_gpu(tmp_path, monkeypatch):
+    import json
+    monkeypatch.setattr(launch.time, "sleep", lambda s: None)
+    monkeypatch.setattr(launch, "healthy", lambda *a, **k: False)
+    path = tmp_path / "cluster.json"
+    path.write_text(json.dumps({"run_dir": str(tmp_path / "serve"), "endpoints": str(tmp_path / "serve" / "endpoints.json"),
+                                "services": {"mos": {"port": 1, "replicas": [[0], [3]]}, "tag": {"port": 9, "replicas": [[1]]}}}))
+    (tmp_path / "serve").mkdir()
+    launch.drop(path, launch.load(path), ["mos", "tag"])
+    left = json.loads(path.read_text())["services"]
+    assert left["mos"]["replicas"] == [[0]] and left["tag"]["replicas"] == [[1]]      # a service keeps one
+    started = []
+    monkeypatch.setattr(launch, "restart", lambda cfg, only, which: started.append((only, which)))
+    launch.move(path, launch.load(path), ["tag"], [0, 1], [4])
+    assert json.loads(path.read_text())["services"]["tag"]["replicas"] == [[4], [4]]    # the one after the last is new
+    assert started == [(["tag"], [0, 1])]

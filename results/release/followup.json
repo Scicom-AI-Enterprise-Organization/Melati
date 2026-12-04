@@ -1,0 +1,147 @@
+{
+ "repeated_recordings": {
+  "pairs": 21,
+  "recordings_that_repeat_another": 21,
+  "their_hours": 0.7,
+  "their_rows": 502
+ },
+ "text_too_long_for_audio": {
+  "rows_over_25_chars_a_second": 2149,
+  "hours": 1.13,
+  "with_squeezed_ge_1": 862,
+  "with_squeezed_ge_2": 489,
+  "with_no_squeezed_word": 1287,
+  "over_35": 166,
+  "over_35_with_no_squeezed_word": 12,
+  "duration_s": {
+   "10": 1.06,
+   "50": 1.54,
+   "90": 3.08
+  }
+ },
+ "squeezed": {
+  "rows_ge_1": 18217,
+  "hours_ge_1": 37.8,
+  "rows_ge_2": 4057,
+  "hours_ge_2": 8.4
+ },
+ "overlapping_neighbours": {
+  "pairs": 59877,
+  "seconds": 3266.0,
+  "same_speaker_pct": 93.8,
+  "over_0.31s": 0,
+  "over_1s": 0,
+  "max_s": 0.25,
+  "s": {
+   "50": 0.05,
+   "90": 0.08,
+   "99": 0.24
+  }
+ },
+ "fillers_of_several_tokens": {
+  "words": 1024
+ },
+ "neighbour_ids_not_in_release": {
+  "prev": 8940,
+  "next": 9144,
+  "rows_with_either": 17057
+ },
+ "emotion_by_speaker": {
+  "speakers_with_300_words": 7777,
+  "happy": {
+   "tagged_words": 928775,
+   "speakers_with_any": 9928,
+   "speakers_holding_half_of_it": 1231,
+   "big_speakers_over_half_tagged": 547,
+   "their_share_of_the_tag_pct": 25.4,
+   "big_speakers_over_30pct_tagged": 1339,
+   "their_share_pct": 47.4,
+   "big_speakers_tagged_share": {
+    "50": 0.075,
+    "90": 0.423,
+    "99": 0.856
+   },
+   "span_words": {
+    "10": 4,
+    "50": 11,
+    "90": 34
+   }
+  },
+  "angry": {
+   "tagged_words": 234528,
+   "speakers_with_any": 4410,
+   "speakers_holding_half_of_it": 393,
+   "big_speakers_over_half_tagged": 72,
+   "their_share_of_the_tag_pct": 15.4,
+   "big_speakers_over_30pct_tagged": 220,
+   "their_share_pct": 34.0,
+   "big_speakers_tagged_share": {
+    "50": 0.0,
+    "90": 0.103,
+    "99": 0.491
+   },
+   "span_words": {
+    "10": 4,
+    "50": 8,
+    "90": 24
+   }
+  },
+  "surprised": {
+   "tagged_words": 18657,
+   "speakers_with_any": 1942,
+   "speakers_holding_half_of_it": 362,
+   "big_speakers_over_half_tagged": 0,
+   "their_share_of_the_tag_pct": 0.0,
+   "big_speakers_over_30pct_tagged": 0,
+   "their_share_pct": 0.0,
+   "big_speakers_tagged_share": {
+    "50": 0.0,
+    "90": 0.009,
+    "99": 0.041
+   },
+   "span_words": {
+    "10": 2,
+    "50": 5,
+    "90": 9
+   }
+  },
+  "fearful": {
+   "tagged_words": 19801,
+   "speakers_with_any": 1298,
+   "speakers_holding_half_of_it": 203,
+   "big_speakers_over_half_tagged": 0,
+   "their_share_of_the_tag_pct": 0.0,
+   "big_speakers_over_30pct_tagged": 0,
+   "their_share_pct": 0.0,
+   "big_speakers_tagged_share": {
+    "50": 0.0,
+    "90": 0.008,
+    "99": 0.056
+   },
+   "span_words": {
+    "10": 4,
+    "50": 7,
+    "90": 13
+   }
+  },
+  "sad": {
+   "tagged_words": 2354,
+   "speakers_with_any": 260,
+   "speakers_holding_half_of_it": 44,
+   "big_speakers_over_half_tagged": 1,
+   "their_share_of_the_tag_pct": 7.6,
+   "big_speakers_over_30pct_tagged": 1,
+   "their_share_pct": 7.6,
+   "big_speakers_tagged_share": {
+    "50": 0.0,
+    "90": 0.0,
+    "99": 0.009
+   },
+   "span_words": {
+    "10": 2,
+    "50": 5,
+    "90": 13
+   }
+  }
+ }
+}

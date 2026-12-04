@@ -14,10 +14,13 @@ import io
 import json
 import random
 import re
+import sys
 from pathlib import Path
 
 import numpy as np
 import soundfile as sf
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 SR = 24000
 PUNCT = re.compile(r"[^\w\s']", re.UNICODE)
@@ -57,9 +60,11 @@ def edge_db(x):
 
 
 async def melati_asr(rows, urls):
+    """Each row's clip through the ASR servers, ONE request in flight on each: with many at once the server can answer
+    a request with another request's transcript (release_text_check.py), which reads here as a text that is wrong."""
     import aiohttp
     from scipy.signal import resample_poly
-    sem = asyncio.Semaphore(96)
+    sems = [asyncio.Semaphore(1) for _ in urls]
 
     async def one(i, r):
         buf = io.BytesIO()
@@ -70,7 +75,7 @@ async def melati_asr(rows, urls):
         f.add_field("response_format", "json")
         f.add_field("temperature", "0.0")
         f.add_field("language", r["language"])
-        async with sem, session.post(f"{urls[i % len(urls)]}/v1/audio/transcriptions", data=f) as resp:
+        async with sems[i % len(urls)], session.post(f"{urls[i % len(urls)]}/v1/audio/transcriptions", data=f) as resp:
             body = await resp.json(content_type=None)
         return (body.get("text") or "").strip() if isinstance(body, dict) else ""
 
