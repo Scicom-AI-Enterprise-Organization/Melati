@@ -790,6 +790,58 @@ head of our own, which scores \val{astag/win/mean}. An inline tag such as \textt
 and only where the clip tagger also assigns the class to the segment. Music requires 0.8, because at 0.5 most
 tagged music was faint background under the voice.
 
+\subsection{Agreement with another labeller}
+\label{sec:nvspeech}
+
+The thresholds above were chosen on English and Polish corpora, and no labelled Malay set exists to check them.
+A second check compares the tags with those of an independent labeller on the same audio. NVSpeech
+\citep{liao2025nvspeech} released Emilia-NV, \val{nvc/total} Mandarin clips whose transcripts carry the tags of its
+own paralinguistic recogniser without a human check. We ran \val{nvc/clips} of these clips through Melati-Pipe,
+each clip as a recording of its own, and compared the two labellers clip by clip on the five sounds that both
+write, which are laughter, breathing, coughs, sighs and crying. Positions are not compared, because NVSpeech places
+a tag between Chinese characters and Melati places it between aligned words. Neither labeller serves as the
+reference, so the agreement is given as Cohen's kappa \citep{cohen1960coefficient}, which is 0 for agreement at
+the rate expected by chance and 1 for agreement on every clip, beside the share of each labeller's tags that the
+other also writes (Table~\ref{tab:nvspeech}).
+
+\begin{table}[H]
+\centering\small
+\caption{Melati and NVSpeech on the same \val{nvc/clips} clips of Emilia-NV. The rates are the share of clips that
+each labeller tags with the sound. Confirmed is the share of Melati's tagged clips that NVSpeech also tags, and
+found the share of NVSpeech's tagged clips that Melati also tags. The dataset's settings are those of the
+published rows; the looser settings also tag sighs (AudioSet threshold \val{nvc/cand/thr/sigh}) and crying
+(\val{nvc/cand/thr/cry}) and lower the cough threshold to \val{nvc/cand/thr/cough}. A clip for which Melati exported
+no row (\val{nvc/norows}) counts as untagged.}
+\label{tab:nvspeech}
+\begin{tabular}{llrrrrr}
+\toprule
+sound & settings & NVSpeech & Melati & confirmed & found & kappa \\
+\midrule
+laughter & dataset & \val{nvc/rel/laughs/nr} & \val{nvc/rel/laughs/mr} & \val{nvc/rel/laughs/p} & \val{nvc/rel/laughs/r} & \val{nvc/rel/laughs/k} \\
+breathing & dataset & \val{nvc/rel/breathes/nr} & \val{nvc/rel/breathes/mr} & \val{nvc/rel/breathes/p} & \val{nvc/rel/breathes/r} & \val{nvc/rel/breathes/k} \\
+coughs & dataset & \val{nvc/rel/coughs/nr} & \val{nvc/rel/coughs/mr} & \val{nvc/rel/coughs/p} & \val{nvc/rel/coughs/r} & \val{nvc/rel/coughs/k} \\
+coughs & looser & \val{nvc/cand/coughs/nr} & \val{nvc/cand/coughs/mr} & \val{nvc/cand/coughs/p} & \val{nvc/cand/coughs/r} & \val{nvc/cand/coughs/k} \\
+sighs & looser & \val{nvc/cand/sighs/nr} & \val{nvc/cand/sighs/mr} & \val{nvc/cand/sighs/p} & \val{nvc/cand/sighs/r} & \val{nvc/cand/sighs/k} \\
+crying & looser & \val{nvc/cand/cries/nr} & \val{nvc/cand/cries/mr} & \val{nvc/cand/cries/p} & \val{nvc/cand/cries/r} & \val{nvc/cand/cries/k} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Laughter and breathing, the two sounds that the dataset tags most often, reach a kappa of
+\val{nvc/rel/laughs/k} and \val{nvc/rel/breathes/k}, which is moderate agreement on the scale of
+\citet{landis1977measurement}. Melati tags fewer clips than NVSpeech with either sound, and NVSpeech also tags
+\val{nvc/rel/laughs/p} of Melati's laughter and \val{nvc/rel/breathes/p} of its breathing, which is the balance
+that the thresholds were chosen for. On the clips that NVSpeech marks with laughter, \val{nvc/laugh_happy} carry a
+happy span from Melati, \val{nvc/laugh_happy_lift} times its rate over all clips.
+
+Coughs agree only slightly. At the dataset's threshold Melati tags \val{nvc/rel/coughs/mr} of the clips with a
+cough, against \val{nvc/rel/coughs/nr} for NVSpeech. Part of the difference lies in the categories, since on the
+clips that NVSpeech marks with a cough Melati writes throat clearing \val{nvc/cough_throat_lift} times as often as
+over all clips. Sighs and crying are not tagged in the dataset. At the looser thresholds Melati writes a sigh
+\val{nvc/cand/sigh_lift} times as often on NVSpeech's sighs as elsewhere, but the kappa of sighs and of crying
+stays at \val{nvc/cand/sighs/k} and \val{nvc/cand/cries/k}, which supports leaving both out. The comparison is in
+Mandarin, against a labeller that is itself automatic, so it bounds the agreement on Malay podcasts only loosely.
+
 \section{Comparison with Emilia-Pipe}
 \label{sec:cmp}
 
@@ -1074,7 +1126,8 @@ English and Polish speech, and the podcast rates behind the emotion thresholds a
 yet labelled. Emotion tags are concentrated in some speakers. In the first release, \val{rc/happy/speakers} of the
 \val{rc/happy/of} speakers with 300 words or more have over half of their words inside a happy span, and they
 hold \val{rc/happy/share} of all happy-tagged words, which suggests that the tagger responds partly to a
-speaker's habitual voice. The precision of the inline sound tags was measured on AudioSet and not on podcasts,
+speaker's habitual voice. The agreement with NVSpeech in Section~\ref{sec:nvspeech} was measured on Mandarin
+clips and against another automatic labeller, so it is no substitute for Malay labels. The precision of the inline sound tags was measured on AudioSet and not on podcasts,
 where the tagged sounds are rarer. Cough tags have no licence-clean podcast test set.
 
 In a conversation row, a word spoken while two turns ran stays with the speaker of the words before it, so some
@@ -1091,7 +1144,9 @@ speech licensed for non-commercial use, and the checkpoint carries the same rest
 \section{Conclusion}
 
 Melati-Pipe produces transcripts with timed non-verbal sounds, fillers and emotion spans from in-the-wild
-recordings, and keeps each tag class only at a measured precision. Two findings apply beyond this pipeline. A
+recordings, and keeps each tag class only at a measured precision. On speech that none of its taggers was tuned
+for, its laughter and breathing tags agree moderately with an independent labeller (kappa \val{nvc/rel/laughs/k}
+and \val{nvc/rel/breathes/k}), and its coughs only slightly. Two findings apply beyond this pipeline. A
 transcriber that is trained to return nothing must be evaluated with a decoding that permits an empty answer,
 because the default decoding hides both the benefit and the cost. A dataset produced through a batching server
 should be checked against its own audio after the run, because the serving stack exchanged transcripts between
