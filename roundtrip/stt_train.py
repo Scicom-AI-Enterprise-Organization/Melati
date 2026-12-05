@@ -17,13 +17,17 @@ import torch
 from transformers import (Seq2SeqTrainer, Seq2SeqTrainingArguments, WhisperFeatureExtractor,
                           WhisperForConditionalGeneration, WhisperTokenizer)
 
+from roundtrip.tags import fold, repeats
+
 MAX_LABEL = 440
 
 
 class Rows(torch.utils.data.Dataset):
-    def __init__(self, rt: Path, split: str, model: str):
-        meta = pq.read_table(rt / "meta.parquet", columns=["id", "language", "tagged_text", "split"]).to_pylist()
-        meta = {r["id"]: r for r in meta if r["split"] == split}
+    def __init__(self, rt: Path, split: str, model: str, floor: int = 0, hold_out: str = ""):
+        cols = ["id", "recording", "language", "tagged_text", "split"]
+        meta = pq.read_table(rt / "meta.parquet", columns=cols).to_pylist()
+        i, n = map(int, hold_out.split("/")) if hold_out else (-1, 1)
+        meta = {r["id"]: r for r in meta if r["split"] == split and fold(r["recording"], n) != i}
         self.rows, self.files = [], {}
         for j in sorted((rt / "pcm").glob("*.json")):
             idx = json.load(open(j))
@@ -31,6 +35,8 @@ class Rows(torch.utils.data.Dataset):
             for rid, off, n in zip(idx["ids"], idx["offsets"], idx["lengths"]):
                 if rid in meta:
                     self.rows.append((j.stem, off, n, meta[rid]["language"], meta[rid]["tagged_text"]))
+        # rows holding a rare kind shown more than once (roundtrip.tags.repeats)
+        self.rows = [r for r, k in zip(self.rows, repeats([r[4] for r in self.rows], floor)) for _ in range(k)]
         self.fe = WhisperFeatureExtractor.from_pretrained(model)
         self.tok = WhisperTokenizer.from_pretrained(model)
         self.maps = {}
@@ -70,6 +76,8 @@ if __name__ == "__main__":
     ap.add_argument("--batch", type=int, default=32)
     ap.add_argument("--accum", type=int, default=1)
     ap.add_argument("--warmup", type=int, default=500)
+    ap.add_argument("--oversample", type=int, default=0, help="show rows of a kind with fewer tags about this often")
+    ap.add_argument("--hold-out", default="", help="i/n: leave out the train recordings of fold i (roundtrip.tags.fold)")
     ap.add_argument("--workers", type=int, default=12)
     ap.add_argument("--max-steps", type=int, default=-1, help="a smoke test")
     ap.add_argument("--save-steps", type=int, default=1000)
@@ -81,7 +89,7 @@ if __name__ == "__main__":
     model.config.forced_decoder_ids = None
     # large-v3 suppresses 88 symbol tokens at decoding, "[" and "<" among them: left in, no tag could ever be written
     model.generation_config.suppress_tokens = None
-    ds =Rows(args.rt, "train", args.model)
+    ds = Rows(args.rt, "train", args.model, args.oversample, args.hold_out)
     sot = model.config.decoder_start_token_id
     ta = Seq2SeqTrainingArguments(
         output_dir=str(args.out), num_train_epochs=args.epochs, max_steps=args.max_steps, learning_rate=args.lr, weight_decay=0.01,

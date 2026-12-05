@@ -19,6 +19,8 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 from transformers import AutoTokenizer
 
+from roundtrip.tags import repeats
+
 ap = argparse.ArgumentParser()
 ap.add_argument("--rt", type=Path, required=True)
 ap.add_argument("--model", default="Scicom-intl/Multilingual-Expressive-TTS-1.7B")
@@ -26,6 +28,8 @@ ap.add_argument("--block", type=int, default=10240)
 ap.add_argument("--per-file", type=int, default=2000, help="blocks a file")
 ap.add_argument("--seed", type=int, default=0)
 ap.add_argument("--out", type=Path, default=None, help="default <rt>/pack")
+ap.add_argument("--oversample", type=int, default=0, help="show rows of a kind with fewer tags about this often")
+ap.add_argument("--oversample-cap", type=int, default=8, help="but a row at most this many times")
 args = ap.parse_args()
 
 tok = AutoTokenizer.from_pretrained(args.model)
@@ -42,6 +46,7 @@ for p in sorted((args.rt / "codes").glob("*.parquet")):
 ids = sorted(i for i in codes if i in meta)
 missing = len(meta) - len(ids)
 
+ids = [i for i, k in zip(ids, repeats([meta[i]["tagged_text"] for i in ids], args.oversample, args.oversample_cap)) for _ in range(k)]
 prompts = [f"<|im_start|>melati_{meta[i]['speaker']}: {meta[i]['tagged_text']}<|speech_start|>" for i in ids]
 docs, text_tokens = [], 0
 for k in range(0, len(ids), 4096):

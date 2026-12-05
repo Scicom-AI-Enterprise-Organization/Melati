@@ -5,14 +5,18 @@
 Point tags are `[...]` (a sound at a place); scopes are `<name>...</name>` (emotion, whisper). A scope counts once, by
 its name; a point tag once per occurrence. Words are what is left with every tag removed.
 """
+import hashlib
 import re
 from collections import Counter
 
 POINT = re.compile(r"\[([a-z][a-z ]*[a-z])\]")
 OPEN = re.compile(r"<([a-z]+)>")
 ANY = re.compile(r"\[[a-z][a-z ]*[a-z]\]|</?[a-z]+>")
-EMOTIONS = ("happy", "sad", "angry", "surprised", "fearful")
-KINDS = ["breathes", "laughs", "sniffs", "coughs", "clears throat", "whisper", *EMOTIONS]
+EMOTIONS = ("happy", "sad", "angry", "surprised", "fearful", "disgusted")
+SOUNDS = ("breathes", "laughs", "sniffs", "coughs", "clears throat", "sighs", "gasps", "sneezes", "cries", "hums",
+          "screams", "groans", "pause")
+DELIVERY = ("whisper", "shout", "fast", "slow", "loud", "soft")
+KINDS = [*SOUNDS, *DELIVERY, *EMOTIONS]
 
 
 def tags(text: str) -> Counter:
@@ -35,3 +39,21 @@ def match(ref: Counter, hyp: Counter):
     for k in set(ref) | set(hyp):
         out[k] = (min(ref[k], hyp[k]), ref[k], hyp[k])
     return out
+
+
+def repeats(texts, floor: int = 0, cap: int = 8) -> list[int]:
+    """How many times to show each row so a kind with fewer than `floor` tags is seen about `floor` times, at most
+    `cap` times a row (a row with several kinds takes its rarest kind's factor). floor 0: every row once."""
+    if not floor:
+        return [1] * len(texts)
+    per = [tags(t) for t in texts]
+    total = Counter()
+    for c in per:
+        total.update(c)
+    factor = {k: max(1, min(cap, -(-floor // n))) for k, n in total.items()}
+    return [max([factor[k] for k in c] or [1]) for c in per]
+
+
+def fold(recording: str, n: int) -> int:
+    """A recording's fold of n, stable across runs and machines."""
+    return int(hashlib.md5(recording.encode()).hexdigest(), 16) % n

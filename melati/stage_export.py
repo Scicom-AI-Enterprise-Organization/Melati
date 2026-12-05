@@ -287,10 +287,20 @@ def build(seg, asr, al, mos, tag, fill, stems, cfg):
             if len(cover) >= 2:
                 delivery.append(Span(TO_DELIVERY[e["label"]], cover[0], cover[-1], e["p"], "sed"))
 
-    # the cut: from the first sound to the last, never past Stage C's pauses
+    # [pause]: a silence of pause_tag_s or more between two words that no event fills (None writes none)
+    if cfg.get("pause_tag_s"):
+        for w0, w1 in zip(words, words[1:]):
+            if w1["s"] - w0["e"] >= cfg["pause_tag_s"] and not any(e["s"] < w1["s"] and e["e"] > w0["e"] for e in events):
+                events.append({"kind": "pause", "s": w0["e"], "e": w1["s"], "p": round(w1["s"] - w0["e"], 3),
+                               "src": "between"})
+    # the cut: from the first sound to the last, never past Stage C's pauses; or a cut given in recording time
+    # (fixed_cuts, {segment: [start, end]}), so tags drawn again under another config keep a row's audio
     sounds = [(w["s"], w["e"]) for w in words] + [(e["s"], e["e"]) for e in events]
     dur = seg["end"] - seg["start"]
-    if sounds:
+    fixed = (cfg.get("fixed_cuts") or {}).get(seg["seg"])
+    if fixed:
+        a, b = fixed[0] - s0, fixed[1] - s0
+    elif sounds:
         a = max(0.0, min(s for s, _ in sounds) - cfg["edge_pad_s"])
         b = min(dur, max(e for _, e in sounds) + cfg["edge_pad_s"])
     else:

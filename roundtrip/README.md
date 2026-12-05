@@ -71,3 +71,43 @@ the other three are the 1,741 round-trip rows spoken by a TTS and transcribed by
 - Word CER (tags removed): real 0.037, ft_tagged 0.104, ft_plain 0.120, base_tagged 0.086.
 - **Large-v3's generation config suppresses 88 symbol tokens, `[` and `<` among them**: decoded with it, the
   fine-tuned Whisper wrote no tag at all. `stt_train.py` and `stt_eval.py` clear the list.
+
+## Round 2: wider candidates (`roundtrip/candidates.json`, `results/roundtrip/score_round2.json`)
+
+Every row's tags drawn again from the signals the pipeline stored (`roundtrip/scan.py`, `roundtrip/candidates.py`):
+23 kinds instead of 11, thresholds about twice as loose, the same split and audio; both trainings show a kind with
+under 3,000 tags up to 8 times. On the 2,672 round-trip rows, per kind: how often the STT writes the kind on a row
+given it, on the recorded audio (`real`), on the TTS given the tags (`tagged`) and on the TTS given the same text
+without them (`plain`); and on 60 untagged rows given one tag of the kind at a random place (`inserted`).
+
+| kind | rows | real | tagged | plain | inserted |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| laughs | 409 | 0.92 | 0.57 | 0.00 | 0.28 |
+| breathes | 553 | 0.77 | 0.54 | 0.11 | 0.17 |
+| happy | 847 | 0.80 | 0.49 | 0.14 | 0.10 |
+| sniffs | 205 | 0.76 | 0.36 | 0.01 | 0.12 |
+| clears throat | 53 | 0.66 | 0.25 | 0.00 | 0.05 |
+| pause | 218 | 0.40 | 0.12 | 0.02 | 0.07 |
+| angry | 220 | 0.50 | 0.09 | 0.02 | 0.07 |
+| gasps | 150 | 0.52 | 0.03 | 0.00 | 0.00 |
+| coughs | 195 | 0.43 | 0.05 | 0.00 | 0.00 |
+| sneezes | 52 | 0.29 | 0.02 | 0.00 | 0.00 |
+| sighs | 24 | 0.25 | 0.08 | 0.04 | 0.02 |
+| cries | 83 | 0.23 | 0.02 | 0.00 | 0.00 |
+| surprised | 203 | 0.11 | 0.09 | 0.03 | 0.02 |
+| fearful | 231 | 0.13 | 0.04 | 0.02 | 0.02 |
+| sad | 211 | 0.08 | 0.02 | 0.01 | 0.00 |
+| disgusted | 194 | 0.07 | 0.00 | 0.00 | 0.00 |
+| slow / fast | 211 / 37 | 0.03 / 0.00 | 0.03 / 0.00 | 0.01 / 0.00 | 0.00 |
+
+Whispering, shouting, screams, groans and hums have under 15 test rows each and are not heard in any condition.
+
+- **Three groups.** Both directions work: laughs, breaths, happiness, sniffs, throat clearing (and partly pauses,
+  anger). The STT hears it but the TTS rarely performs it: gasps, coughs, sneezes, sighs, crying, which hold 250 to
+  2,200 training tags each. Neither: sadness, fear, surprise, disgust and the rate spans; their labels do not follow
+  the audio closely enough to be learnt from 4,000 to 13,000 examples.
+- **Oversampling helped the STT** on the rare sounds it already had: on real audio sniffs 0.36 to 0.72 recall
+  (precision 1.00 to 0.88), coughs 0.16 to 0.43, throat clearing 0.36 to 0.66, at about the same precision for the
+  common kinds (all tags: 0.52 recall, 0.82 precision over 4,499 tags).
+- **A tag placed at random is followed half as often as one where it was heard** (laughs 0.28 against 0.57): the TTS
+  learnt the tags with their contexts, so it performs them best where a speaker would.

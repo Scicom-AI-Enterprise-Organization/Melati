@@ -27,12 +27,13 @@ ap.add_argument("--tp", type=int, default=1)
 ap.add_argument("--limit", type=int, default=None, help="the first N rows, a smoke test")
 ap.add_argument("--mem", type=float, default=0.85, help="the share of each GPU vLLM may take")
 ap.add_argument("--max-tokens", type=int, default=2000, help="40 s of speech")
+ap.add_argument("--rows", default="roundtrip.jsonl", help="in --rt: roundtrip.jsonl, or roundtrip/pick.py's inserted.jsonl")
 args = ap.parse_args()
 
 from transformers import AutoTokenizer  # noqa: E402
 from vllm import LLM, SamplingParams  # noqa: E402
 
-rows = [json.loads(x) for x in open(args.rt / "roundtrip.jsonl")][:args.limit]
+rows = [json.loads(x) for x in open(args.rt / args.rows)][:args.limit]
 tok = AutoTokenizer.from_pretrained(args.model)
 prompts = []
 for r in rows:

@@ -1,0 +1,10 @@
+{
+ "_doc": "Round 2's candidate tags: every kind the stored signals hold, at thresholds about twice as loose as the release's; the round trip decides which survive. Counts over the 1,685 h at these settings are in roundtrip/README.md.",
+ "audioset_thresholds": {"laugh": 0.3, "cough": 0.3, "sniff": 0.15, "throat_clear": 0.15, "sigh": 0.15, "gasp": 0.15,
+                         "sneeze": 0.15, "cry": 0.15, "hum": 0.15, "scream": 0.15, "groan": 0.15},
+ "audioset_delivery": {"whisper": 0.15, "shout": 0.15},
+ "nv_thresholds": {"heads": {"breath": 0.7, "cough": 0.7}, "omni": {"laugh": 0.05, "cough": 0.95}},
+ "emotion_thresholds": {"happy": 0.45, "sad": 0.5, "angry": 0.45, "surprised": 0.3, "fearful": 0.4, "disgusted": 0.4},
+ "rate_spans": true,
+ "pause_tag_s": 0.75
+}

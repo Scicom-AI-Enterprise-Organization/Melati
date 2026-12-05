@@ -21,13 +21,22 @@ from pathlib import Path
 def load_items(rt: Path, source: str, n_random: int):
     import pyarrow.parquet as pq
 
-    if source in ("real", "random"):
+    if source in ("real", "random") or source.startswith(("fold:", "split:")):
         if source == "real":
             want = {json.loads(x)["id"] for x in open(rt / "roundtrip.jsonl")}
-        else:
+        elif source == "random":
             meta = pq.read_table(rt / "meta.parquet", columns=["id", "split", "duration"]).to_pylist()
             pool = sorted(r["id"] for r in meta if r["split"] == "test" and r["duration"] <= 30)
             want = set(random.Random(1).sample(pool, n_random))
+        elif source.startswith("split:"):
+            meta = pq.read_table(rt / "meta.parquet", columns=["id", "split"]).to_pylist()
+            want = {r["id"] for r in meta if r["split"] == source.split(":", 1)[1]}
+        else:
+            # the train rows of one fold (roundtrip.tags.fold), for a model trained with --hold-out on that fold
+            from roundtrip.tags import fold
+            i, n = map(int, source.split(":", 1)[1].split("/"))
+            meta = pq.read_table(rt / "meta.parquet", columns=["id", "recording", "split"]).to_pylist()
+            want = {r["id"] for r in meta if r["split"] == "train" and fold(r["recording"], n) == i}
         meta = {r["id"]: r for r in pq.read_table(rt / "meta.parquet", columns=["id", "language", "tagged_text"])
                 .to_pylist() if r["id"] in want}
         items = []
@@ -124,7 +133,7 @@ if __name__ == "__main__":
     mp.set_start_method("spawn")
     scores = json.load(open(d / "score.json")) if (d / "score.json").exists() else {}
     for source in args.source:
-        out = d / f"{source.replace(':', '_')}.jsonl"
+        out = d / f"{source.replace(':', '_').replace('/', 'of')}.jsonl"
         items = load_items(args.rt, source, args.random)
         procs = [mp.Process(target=worker, args=(r, gpus, items, args.stt, out, args.batch)) for r in range(len(gpus))]
         for p in procs:
