@@ -311,3 +311,82 @@ that a model's reading of the audio is steadier across the films than the thresh
 at the same place, for every kind some pair agrees on at kappa 0.4 or more. A sound both Whispers write where the
 thresholds missed it is kept, and a candidate neither writes is dropped. The podcast rows have one held-out Whisper
 each and keep round 3's tags.
+
+What the vote changed on the films and cartoons (`results/expressive/vote.json`; round 5's merge of the same rows in
+brackets): sad 2,497 (1,350), surprised 2,224 (1,186), pause 1,651 (856), fearful 987 (370), gasps 745 (204),
+disgusted 453 (133), cries 397 (125), coughs 248 (0), sighs 180 (47), shout 85 (33), screams 71 (0). Of the kept
+gasps 507 of 745 were written by the two Whispers alone, of the cries 229 of 397, of the fear 507 of 987, of the
+screams 63 of 71; of the laughs 579 of 5,698. Hums, sneezes and whispering have no pair at 0.4 and are dropped. The
+join with round 3's podcast rows has the same split as round 5; `pick.py` took 2,617 round-trip rows and
+`pack.py` wrote 1,125,872 documents, 225,690 naming no speaker (`round6_{join,pick,pack}.json`). Both models were
+trained as in round 5: the TTS 3 epochs from the released model, the Whisper one epoch from round 3's.
+
+Recall / precision on round 6's 2,617 round-trip rows, judged by round 6's Whisper (`score_round6.json`), columns as
+in round 5:
+
+| kind | given | real | clean voices | carrying voices | no speaker named | plain, no speaker |
+| --- | ---: | --- | --- | --- | --- | ---: |
+| happy | 825 | 0.91 / 0.92 | 0.52 / 0.79 | 0.67 / 0.73 | 0.71 / 0.78 | 291 |
+| breathes | 590 | 0.87 / 0.91 | 0.53 / 0.57 | 0.62 / 0.65 | 0.72 / 0.68 | 76 |
+| laughs | 432 | 0.91 / 0.94 | 0.57 / 0.89 | 0.69 / 0.90 | 0.60 / 0.93 | 8 |
+| angry | 230 | 0.84 / 0.96 | 0.10 / 0.67 | 0.37 / 0.66 | 0.47 / 0.75 | 49 |
+| pause | 205 | 0.52 / 0.88 | 0.11 / 0.52 | 0.13 / 0.47 | 0.13 / 0.47 | 4 |
+| sad | 202 | 0.71 / 0.92 | 0.08 / 0.76 | 0.16 / 0.92 | 0.41 / 0.92 | 6 |
+| sniffs | 200 | 0.83 / 0.99 | 0.55 / 0.87 | 0.62 / 0.89 | 0.58 / 0.91 | 4 |
+| gasps | 156 | 0.70 / 0.89 | 0.04 / 0.75 | 0.06 / 0.83 | 0.08 / 0.60 | 0 |
+| coughs | 118 | 0.62 / 0.92 | 0.14 / 0.81 | 0.26 / 0.84 | 0.12 / 0.64 | 1 |
+| surprised | 66 | 0.80 / 1.00 | 0.29 / 0.90 | 0.44 / 0.94 | 0.45 / 0.83 | 10 |
+| cries | 39 | 0.64 / 0.83 | 0.13 / 0.71 | 0.05 / 0.67 | 0.19 / 0.58 | 0 |
+| fearful | 39 | 0.72 / 0.80 | 0.05 / 0.50 | 0.23 / 0.75 | 0.10 / 0.27 | 3 |
+| clears throat | 34 | 0.74 / 0.81 | 0.26 / 0.60 | 0.35 / 0.71 | 0.21 / 0.88 | 1 |
+| sighs | 27 | 0.85 / 1.00 | 0.22 / 0.60 | 0.56 / 1.00 | 0.41 / 0.73 | 4 |
+| disgusted | 24 | 0.75 / 0.90 | 0.00 / 0.00 | 0.04 / 1.00 | 0.54 / 0.87 | 0 |
+| all but delivery | 3,195 | 0.82 / 0.92 | 0.38 / 0.73 | 0.50 / 0.74 | 0.53 / 0.76 | 458 |
+
+Round 5's rows spoken with no speaker named, so that only the training labels differ between the first two columns
+(`score_round5.json`, `score_round6_stt5.json`, `score_round6.json`):
+
+| kind | given | round 5's TTS, round 5's Whisper | round 6's TTS, round 5's Whisper | round 6's TTS, round 6's Whisper |
+| --- | ---: | --- | --- | --- |
+| happy | 761 | 0.68 / 0.78 | 0.71 / 0.78 | 0.70 / 0.79 |
+| breathes | 540 | 0.70 / 0.71 | 0.71 / 0.68 | 0.72 / 0.69 |
+| laughs | 399 | 0.58 / 0.92 | 0.61 / 0.93 | 0.60 / 0.94 |
+| angry | 225 | 0.43 / 0.82 | 0.48 / 0.79 | 0.47 / 0.80 |
+| pause | 202 | 0.14 / 0.61 | 0.12 / 0.67 | 0.11 / 0.52 |
+| sad | 200 | 0.41 / 0.99 | 0.30 / 0.98 | 0.41 / 0.94 |
+| sniffs | 196 | 0.57 / 0.97 | 0.59 / 0.94 | 0.59 / 0.92 |
+| gasps | 108 | 0.10 / 0.85 | 0.05 / 1.00 | 0.08 / 0.90 |
+| coughs | 97 | 0.20 / 0.83 | 0.10 / 0.83 | 0.12 / 0.75 |
+| surprised | 51 | 0.57 / 0.94 | 0.45 / 0.88 | 0.61 / 0.86 |
+| clears throat | 33 | 0.24 / 0.62 | 0.27 / 0.82 | 0.21 / 0.88 |
+| cries | 30 | 0.10 / 0.60 | 0.13 / 0.67 | 0.17 / 0.62 |
+| disgusted | 18 | 0.28 / 1.00 | 0.28 / 0.83 | 0.61 / 0.85 |
+| fearful | 13 | 0.00 / 0.00 | 0.15 / 0.50 | 0.15 / 0.17 |
+| sighs | 13 | 0.62 / 1.00 | 0.46 / 0.55 | 0.38 / 0.45 |
+| all but delivery | 2,889 | 0.53 / 0.80 | 0.53 / 0.78 | 0.54 / 0.78 |
+
+- **The vote did not change what the TTS performs.** On round 5's rows under round 5's Whisper round 6's TTS returns
+  0.38 / 0.72 in the clean voices (round 5's TTS 0.39 / 0.74), 0.47 / 0.75 in carrying voices (0.47 / 0.74) and
+  0.53 / 0.78 with no speaker (0.53 / 0.80). On round 4's rows and seven kinds under round 4's Whisper, no speaker:
+  0.61 / 0.82 against 0.61 / 0.81 (`score_round6_stt4.json`). The films and cartoons give two to four times the
+  labels of gasps, crying, fear and pauses, and coughs where the merge kept none, and these are still performed in
+  0.08 to 0.19 of the rows that ask for them.
+- **The vote did change the Whisper.** Recorded audio, round 5's rows and round 5's tags: round 5's Whisper 0.80 /
+  0.91, round 6's 0.81 / 0.90 (`score_round5_stt6.json`), with sadness 0.56 to 0.66, pauses 0.40 to 0.49 and sniffs
+  0.78 to 0.83, judged against round 5's tags. On round 6's rows round 5's Whisper returns
+  0.77 / 0.92 and round 6's 0.82 / 0.92: gasps 0.51 to 0.70, coughs 0.48 to 0.62, crying 0.49 to 0.64, sadness 0.56
+  to 0.71, fear 0.33 to 0.72 (39 rows). Those rows' tags come from the vote, in which two Whispers of the same recipe
+  hold two of three votes, so the second pair of numbers is agreement with a rule the model was trained on.
+- **The judge moves a kind by as much as a round does.** Round 6's TTS on round 5's sad rows is 0.30 by round 5's
+  Whisper and 0.41 by round 6's; surprise 0.45 and 0.61; disgust 0.28 and 0.61 (18 rows). Compare rounds under one
+  Whisper, and read a difference of 0.1 on a kind with under 200 rows as noise.
+- **Inserted tags** (60 rows a kind, 22 kinds, each round's Whisper): 0.11 / 0.28 in the clean voices and 0.16 /
+  0.29 with no speaker, against round 5's 0.11 / 0.23 and 0.16 / 0.28.
+- **Delivery** (`delivery_round6*.json`), tagged minus plain, median: clean voices `<fast>` +0.95 syllables a second
+  (78% of rows), `<slow>` -0.92 (79%), `<loud>` +2.4 dB (83%), `<soft>` -3.0 dB (86%); carrying voices +0.90, -0.92,
+  +4.6 dB (91%), -5.4 dB (91%); no speaker +1.05 (78%), -1.23 (87%), +3.9 dB (84%), -9.7 dB (94%).
+- **So the labels are no longer what limits the round trip.** Three rounds of cleaner or more labels (the merge, the
+  floor, the vote) each left the TTS where it was, and each change of how the voice is given (clean, carrying, none)
+  moved it. The sounds that fail are short events between words; the kinds that work colour whole phrases. What is
+  left to try is on the TTS side: more showings of the short events, or a loss that weighs the frames where they
+  happen.

@@ -945,6 +945,24 @@ def roundtrip():
         put("rt5/low/min", fx(low[0], 2)); put("rt5/low/max", fx(low[-1], 2))
         lowr = sorted(s5["real"]["per_kind"][k]["both"] / s5["real"]["per_kind"][k]["ref"] for k in ("gasps", "pause", "cries", "coughs"))
         put("rt5/low/real/min", fx(lowr[0], 2)); put("rt5/low/real/max", fx(lowr[-1], 2))
+    # the labels of the films and cartoons by a vote of the candidates and two recognisers; the pair trained on them
+    # beside the pair before, on the rows and the tags of the pair before
+    vt, mg = J("expressive/vote.json"), J("expressive/merge.json")
+    s65, s56, s6 = J("roundtrip/score_round6_stt5.json"), J("roundtrip/score_round5_stt6.json"), J("roundtrip/score_round6.json")
+    if vt and mg and s65 and s56 and s6 and s5:
+        for k in ("sad", "gasps", "cries"):
+            put(f"rt6/kappa/{k}", fx(vt["kinds"][k]["kappa"]["stt_a~stt_b"], 2))
+            put(f"rt6/kappa/{k}/cand", fx(vt["kinds"][k]["kappa"]["pseudo~stt_a"], 2))
+            put(f"rt6/vote/{k}", f"{vt['kinds'][k]['after']:,}"); put(f"rt6/merge/{k}", f"{mg['kinds'][k]['after']:,}")
+        heard = [k for k, d in s5["real"]["per_kind"].items() if d["ref"] and k not in ("fast", "slow", "loud", "soft")]
+        rec = lambda v, kinds=heard: (lambda t: fx(t["both"] / t["ref"], 2))(tot(v, kinds))   # noqa: E731
+        put("rt6/real/r5", rec(s5["real"])); put("rt6/real/r6", rec(s56["real"]))
+        put("rt6/real/sad/r5", rec(s5["real"], ["sad"])); put("rt6/real/sad/r6", rec(s56["real"], ["sad"]))
+        put("rt6/free/r5", rec(s5["gen:nv_tagged"])); put("rt6/free/r6", rec(s65["gen:r5nv_tagged"]))
+        put("rt6/free/own", rec(s6["gen:r5nv_tagged"]))
+        low = sorted(s65[c]["per_kind"][k]["both"] / s65[c]["per_kind"][k]["ref"] for k in ("gasps", "pause", "cries", "coughs")
+                     for c in ("gen:r5_tagged", "gen:r5vm_tagged", "gen:r5nv_tagged"))
+        put("rt6/low/min", fx(low[0], 2)); put("rt6/low/max", fx(low[-1], 2))
     for name, f in (("clean", "roundtrip/delivery_round4.json"), ("carry", "roundtrip/delivery_round4_voiced.json"),
                     ("free", "roundtrip/delivery_round5_novoice.json")):
         d = J(f)

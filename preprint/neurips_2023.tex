@@ -1299,6 +1299,22 @@ from leaving the choice of voice to the model. Without a name the tagged rows di
 returned at \val{rt5/low/min} to \val{rt5/low/max} in every condition, although the recogniser recovers
 \val{rt5/low/real/min} to \val{rt5/low/real/max} of them from recorded audio.
 
+The labels of the film and cartoon rows were then drawn by a vote. A second recogniser, trained on the other
+half of the podcasts, transcribed the same rows. The two recognisers agree with each other at a kappa of
+\val{rt6/kappa/sad} for sadness, \val{rt6/kappa/gasps} for gasps and \val{rt6/kappa/cries} for crying, against
+\val{rt6/kappa/sad/cand}, \val{rt6/kappa/gasps/cand} and \val{rt6/kappa/cries/cand} between one recogniser and
+the candidate tags. Both were trained on tags of the same recipe, so this agreement is a measure of consistency.
+A tag was kept where two of the three sources placed the same kind at the same position. The vote kept
+\val{rt6/vote/sad} sad spans, \val{rt6/vote/gasps} gasps and \val{rt6/vote/cries} cries, against
+\val{rt6/merge/sad}, \val{rt6/merge/gasps} and \val{rt6/merge/cries} under the earlier rule. A synthesiser and
+a recogniser trained on the voted labels were compared with the previous pair on the previous rows and tags. On
+recorded audio the new recogniser returns \val{rt6/real/r6} of the tags against \val{rt6/real/r5}, and
+\val{rt6/real/sad/r6} of the sad spans against \val{rt6/real/sad/r5}. The new synthesiser, asked without a name
+and judged by the previous recogniser, returns \val{rt6/free/r6} of the tags against \val{rt6/free/r5}, and
+gasps, pauses, crying and coughs remain between \val{rt6/low/min} and \val{rt6/low/max}. The additional labels
+changed the recogniser and left the synthesiser where it was, as the confirmed labels and the kappa floor had
+before them.
+
 \section{Limitations}
 
 The transcript check was run on the first release and has not been repeated on the full release, whose rows
