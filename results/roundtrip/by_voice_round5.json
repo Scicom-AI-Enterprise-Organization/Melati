@@ -1,0 +1,754 @@
+{
+ "train_rows": 1036603,
+ "speakers": 54286,
+ "kinds": {
+  "breathes": {
+   "rows": 60635,
+   "row_rate": 0.0585,
+   "own_speaker_rate": 0.2498,
+   "lift": 4.3,
+   "from_speakers_over_half": 0.1377
+  },
+  "laughs": {
+   "rows": 40013,
+   "row_rate": 0.0386,
+   "own_speaker_rate": 0.095,
+   "lift": 2.5,
+   "from_speakers_over_half": 0.0039
+  },
+  "sniffs": {
+   "rows": 657,
+   "row_rate": 0.0006,
+   "own_speaker_rate": 0.0078,
+   "lift": 12.3,
+   "from_speakers_over_half": 0.0
+  },
+  "coughs": {
+   "rows": 350,
+   "row_rate": 0.0003,
+   "own_speaker_rate": 0.0028,
+   "lift": 8.4,
+   "from_speakers_over_half": 0.0
+  },
+  "clears throat": {
+   "rows": 100,
+   "row_rate": 0.0001,
+   "own_speaker_rate": 0.0032,
+   "lift": 32.8,
+   "from_speakers_over_half": 0.0
+  },
+  "sighs": {
+   "rows": 125,
+   "row_rate": 0.0001,
+   "own_speaker_rate": 0.0016,
+   "lift": 13.4,
+   "from_speakers_over_half": 0.0
+  },
+  "gasps": {
+   "rows": 1214,
+   "row_rate": 0.0012,
+   "own_speaker_rate": 0.0079,
+   "lift": 6.7,
+   "from_speakers_over_half": 0.0
+  },
+  "cries": {
+   "rows": 493,
+   "row_rate": 0.0005,
+   "own_speaker_rate": 0.0077,
+   "lift": 16.3,
+   "from_speakers_over_half": 0.0
+  },
+  "screams": {
+   "rows": 25,
+   "row_rate": 0.0,
+   "own_speaker_rate": 0.0111,
+   "lift": 460.7,
+   "from_speakers_over_half": 0.0
+  },
+  "groans": {
+   "rows": 46,
+   "row_rate": 0.0,
+   "own_speaker_rate": 0.0,
+   "lift": 0.0,
+   "from_speakers_over_half": 0.0
+  },
+  "pause": {
+   "rows": 4345,
+   "row_rate": 0.0042,
+   "own_speaker_rate": 0.0131,
+   "lift": 3.1,
+   "from_speakers_over_half": 0.0
+  },
+  "shout": {
+   "rows": 69,
+   "row_rate": 0.0001,
+   "own_speaker_rate": 0.0063,
+   "lift": 94.1,
+   "from_speakers_over_half": 0.0
+  },
+  "fast": {
+   "rows": 34401,
+   "row_rate": 0.0332,
+   "own_speaker_rate": 0.0784,
+   "lift": 2.4,
+   "from_speakers_over_half": 0.0
+  },
+  "slow": {
+   "rows": 35443,
+   "row_rate": 0.0342,
+   "own_speaker_rate": 0.0914,
+   "lift": 2.7,
+   "from_speakers_over_half": 0.012
+  },
+  "loud": {
+   "rows": 9948,
+   "row_rate": 0.0096,
+   "own_speaker_rate": 0.0776,
+   "lift": 8.1,
+   "from_speakers_over_half": 0.0
+  },
+  "soft": {
+   "rows": 15859,
+   "row_rate": 0.0153,
+   "own_speaker_rate": 0.0664,
+   "lift": 4.3,
+   "from_speakers_over_half": 0.0
+  },
+  "happy": {
+   "rows": 203227,
+   "row_rate": 0.1961,
+   "own_speaker_rate": 0.3595,
+   "lift": 1.8,
+   "from_speakers_over_half": 0.2601
+  },
+  "sad": {
+   "rows": 1768,
+   "row_rate": 0.0017,
+   "own_speaker_rate": 0.089,
+   "lift": 52.2,
+   "from_speakers_over_half": 0.0
+  },
+  "angry": {
+   "rows": 60924,
+   "row_rate": 0.0588,
+   "own_speaker_rate": 0.2558,
+   "lift": 4.4,
+   "from_speakers_over_half": 0.1366
+  },
+  "surprised": {
+   "rows": 1113,
+   "row_rate": 0.0011,
+   "own_speaker_rate": 0.0211,
+   "lift": 19.6,
+   "from_speakers_over_half": 0.0
+  },
+  "fearful": {
+   "rows": 352,
+   "row_rate": 0.0003,
+   "own_speaker_rate": 0.0155,
+   "lift": 45.5,
+   "from_speakers_over_half": 0.0
+  },
+  "disgusted": {
+   "rows": 115,
+   "row_rate": 0.0001,
+   "own_speaker_rate": 0.0102,
+   "lift": 91.7,
+   "from_speakers_over_half": 0.0
+  }
+ },
+ "round_trip": {
+  "ft_tagged": {
+   "angry": {
+    "voice_has": {
+     "given": 0,
+     "returned": 0,
+     "share": null,
+     "unasked": null
+    },
+    "voice_lacks": {
+     "given": 221,
+     "returned": 25,
+     "share": 0.113,
+     "unasked": 0.005
+    }
+   },
+   "breathes": {
+    "voice_has": {
+     "given": 146,
+     "returned": 121,
+     "share": 0.829,
+     "unasked": 0.247
+    },
+    "voice_lacks": {
+     "given": 265,
+     "returned": 117,
+     "share": 0.442,
+     "unasked": 0.019
+    }
+   },
+   "clears throat": {
+    "voice_has": {
+     "given": 0,
+     "returned": 0,
+     "share": null,
+     "unasked": null
+    },
+    "voice_lacks": {
+     "given": 33,
+     "returned": 11,
+     "share": 0.333,
+     "unasked": 0.0
+    }
+   },
+   "coughs": {
+    "voice_has": {
+     "given": 0,
+     "returned": 0,
+     "share": null,
+     "unasked": null
+    },
+    "voice_lacks": {
+     "given": 96,
+     "returned": 12,
+     "share": 0.125,
+     "unasked": 0.0
+    }
+   },
+   "cries": {
+    "voice_has": {
+     "given": 0,
+     "returned": 0,
+     "share": null,
+     "unasked": null
+    },
+    "voice_lacks": {
+     "given": 27,
+     "returned": 2,
+     "share": 0.074,
+     "unasked": 0.0
+    }
+   },
+   "disgusted": {
+    "voice_has": {
+     "given": 0,
+     "returned": 0,
+     "share": null,
+     "unasked": null
+    },
+    "voice_lacks": {
+     "given": 18,
+     "returned": 0,
+     "share": 0.0,
+     "unasked": 0.0
+    }
+   },
+   "fast": {
+    "voice_has": {
+     "given": 53,
+     "returned": 26,
+     "share": 0.491,
+     "unasked": 0.208
+    },
+    "voice_lacks": {
+     "given": 218,
+     "returned": 45,
+     "share": 0.206,
+     "unasked": 0.083
+    }
+   },
+   "fearful": {
+    "voice_has": {
+     "given": 0,
+     "returned": 0,
+     "share": null,
+     "unasked": null
+    },
+    "voice_lacks": {
+     "given": 13,
+     "returned": 1,
+     "share": 0.077,
+     "unasked": 0.0
+    }
+   },
+   "gasps": {
+    "voice_has": {
+     "given": 7,
+     "returned": 0,
+     "share": 0.0,
+     "unasked": 0.0
+    },
+    "voice_lacks": {
+     "given": 100,
+     "returned": 7,
+     "share": 0.07,
+     "unasked": 0.0
+    }
+   },
+   "groans": {
+    "voice_has": {
+     "given": 2,
+     "returned": 2,
+     "share": 1.0,
+     "unasked": 0.0
+    },
+    "voice_lacks": {
+     "given": 0,
+     "returned": 0,
+     "share": null,
+     "unasked": null
+    }
+   },
+   "happy": {
+    "voice_has": {
+     "given": 0,
+     "returned": 0,
+     "share": null,
+     "unasked": null
+    },
+    "voice_lacks": {
+     "given": 750,
+     "returned": 396,
+     "share": 0.528,
+     "unasked": 0.136
+    }
+   },
+   "laughs": {
+    "voice_has": {
+     "given": 0,
+     "returned": 0,
+     "share": null,
+     "unasked": null
+    },
+    "voice_lacks": {
+     "given": 340,
+     "returned": 222,
+     "share": 0.653,
+     "unasked": 0.009
+    }
+   },
+   "loud": {
+    "voice_has": {
+     "given": 14,
+     "returned": 1,
+     "share": 0.071,
+     "unasked": 0.0
+    },
+    "voice_lacks": {
+     "given": 206,
+     "returned": 12,
+     "share": 0.058,
+     "unasked": 0.005
+    }
+   },
+   "pause": {
+    "voice_has": {
+     "given": 36,
+     "returned": 7,
+     "share": 0.194,
+     "unasked": 0.0
+    },
+    "voice_lacks": {
+     "given": 163,
+     "returned": 21,
+     "share": 0.129,
+     "unasked": 0.012
+    }
+   },
+   "sad": {
+    "voice_has": {
+     "given": 12,
+     "returned": 0,
+     "share": 0.0,
+     "unasked": 0.0
+    },
+    "voice_lacks": {
+     "given": 188,
+     "returned": 14,
+     "share": 0.074,
+     "unasked": 0.0
+    }
+   },
+   "shout": {
+    "voice_has": {
+     "given": 0,
+     "returned": 0,
+     "share": null,
+     "unasked": null
+    },
+    "voice_lacks": {
+     "given": 1,
+     "returned": 0,
+     "share": 0.0,
+     "unasked": 0.0
+    }
+   },
+   "sighs": {
+    "voice_has": {
+     "given": 0,
+     "returned": 0,
+     "share": null,
+     "unasked": null
+    },
+    "voice_lacks": {
+     "given": 13,
+     "returned": 4,
+     "share": 0.308,
+     "unasked": 0.0
+    }
+   },
+   "slow": {
+    "voice_has": {
+     "given": 121,
+     "returned": 73,
+     "share": 0.603,
+     "unasked": 0.256
+    },
+    "voice_lacks": {
+     "given": 134,
+     "returned": 82,
+     "share": 0.612,
+     "unasked": 0.254
+    }
+   },
+   "sniffs": {
+    "voice_has": {
+     "given": 23,
+     "returned": 12,
+     "share": 0.522,
+     "unasked": 0.0
+    },
+    "voice_lacks": {
+     "given": 170,
+     "returned": 77,
+     "share": 0.453,
+     "unasked": 0.006
+    }
+   },
+   "soft": {
+    "voice_has": {
+     "given": 41,
+     "returned": 6,
+     "share": 0.146,
+     "unasked": 0.0
+    },
+    "voice_lacks": {
+     "given": 166,
+     "returned": 23,
+     "share": 0.139,
+     "unasked": 0.012
+    }
+   },
+   "surprised": {
+    "voice_has": {
+     "given": 0,
+     "returned": 0,
+     "share": null,
+     "unasked": null
+    },
+    "voice_lacks": {
+     "given": 51,
+     "returned": 15,
+     "share": 0.294,
+     "unasked": 0.039
+    }
+   }
+  },
+  "vm_tagged": {
+   "angry": {
+    "voice_has": {
+     "given": 178,
+     "returned": 63,
+     "share": 0.354,
+     "unasked": 0.107
+    },
+    "voice_lacks": {
+     "given": 43,
+     "returned": 5,
+     "share": 0.116,
+     "unasked": 0.0
+    }
+   },
+   "breathes": {
+    "voice_has": {
+     "given": 180,
+     "returned": 137,
+     "share": 0.761,
+     "unasked": 0.189
+    },
+    "voice_lacks": {
+     "given": 231,
+     "returned": 136,
+     "share": 0.589,
+     "unasked": 0.03
+    }
+   },
+   "clears throat": {
+    "voice_has": {
+     "given": 33,
+     "returned": 13,
+     "share": 0.394,
+     "unasked": 0.0
+    },
+    "voice_lacks": {
+     "given": 0,
+     "returned": 0,
+     "share": null,
+     "unasked": null
+    }
+   },
+   "coughs": {
+    "voice_has": {
+     "given": 96,
+     "returned": 18,
+     "share": 0.188,
+     "unasked": 0.0
+    },
+    "voice_lacks": {
+     "given": 0,
+     "returned": 0,
+     "share": null,
+     "unasked": null
+    }
+   },
+   "cries": {
+    "voice_has": {
+     "given": 27,
+     "returned": 2,
+     "share": 0.074,
+     "unasked": 0.0
+    },
+    "voice_lacks": {
+     "given": 0,
+     "returned": 0,
+     "share": null,
+     "unasked": null
+    }
+   },
+   "disgusted": {
+    "voice_has": {
+     "given": 0,
+     "returned": 0,
+     "share": null,
+     "unasked": null
+    },
+    "voice_lacks": {
+     "given": 18,
+     "returned": 1,
+     "share": 0.056,
+     "unasked": 0.0
+    }
+   },
+   "fast": {
+    "voice_has": {
+     "given": 257,
+     "returned": 94,
+     "share": 0.366,
+     "unasked": 0.128
+    },
+    "voice_lacks": {
+     "given": 14,
+     "returned": 5,
+     "share": 0.357,
+     "unasked": 0.143
+    }
+   },
+   "fearful": {
+    "voice_has": {
+     "given": 13,
+     "returned": 3,
+     "share": 0.231,
+     "unasked": 0.0
+    },
+    "voice_lacks": {
+     "given": 0,
+     "returned": 0,
+     "share": null,
+     "unasked": null
+    }
+   },
+   "gasps": {
+    "voice_has": {
+     "given": 104,
+     "returned": 6,
+     "share": 0.058,
+     "unasked": 0.0
+    },
+    "voice_lacks": {
+     "given": 3,
+     "returned": 0,
+     "share": 0.0,
+     "unasked": 0.0
+    }
+   },
+   "groans": {
+    "voice_has": {
+     "given": 2,
+     "returned": 1,
+     "share": 0.5,
+     "unasked": 0.0
+    },
+    "voice_lacks": {
+     "given": 0,
+     "returned": 0,
+     "share": null,
+     "unasked": null
+    }
+   },
+   "happy": {
+    "voice_has": {
+     "given": 466,
+     "returned": 337,
+     "share": 0.723,
+     "unasked": 0.251
+    },
+    "voice_lacks": {
+     "given": 284,
+     "returned": 143,
+     "share": 0.504,
+     "unasked": 0.067
+    }
+   },
+   "laughs": {
+    "voice_has": {
+     "given": 266,
+     "returned": 184,
+     "share": 0.692,
+     "unasked": 0.015
+    },
+    "voice_lacks": {
+     "given": 74,
+     "returned": 48,
+     "share": 0.649,
+     "unasked": 0.0
+    }
+   },
+   "loud": {
+    "voice_has": {
+     "given": 206,
+     "returned": 24,
+     "share": 0.117,
+     "unasked": 0.005
+    },
+    "voice_lacks": {
+     "given": 14,
+     "returned": 2,
+     "share": 0.143,
+     "unasked": 0.0
+    }
+   },
+   "pause": {
+    "voice_has": {
+     "given": 194,
+     "returned": 19,
+     "share": 0.098,
+     "unasked": 0.01
+    },
+    "voice_lacks": {
+     "given": 5,
+     "returned": 0,
+     "share": 0.0,
+     "unasked": 0.0
+    }
+   },
+   "sad": {
+    "voice_has": {
+     "given": 197,
+     "returned": 24,
+     "share": 0.122,
+     "unasked": 0.0
+    },
+    "voice_lacks": {
+     "given": 3,
+     "returned": 0,
+     "share": 0.0,
+     "unasked": 0.0
+    }
+   },
+   "shout": {
+    "voice_has": {
+     "given": 1,
+     "returned": 0,
+     "share": 0.0,
+     "unasked": 0.0
+    },
+    "voice_lacks": {
+     "given": 0,
+     "returned": 0,
+     "share": null,
+     "unasked": null
+    }
+   },
+   "sighs": {
+    "voice_has": {
+     "given": 13,
+     "returned": 9,
+     "share": 0.692,
+     "unasked": 0.0
+    },
+    "voice_lacks": {
+     "given": 0,
+     "returned": 0,
+     "share": null,
+     "unasked": null
+    }
+   },
+   "slow": {
+    "voice_has": {
+     "given": 212,
+     "returned": 143,
+     "share": 0.675,
+     "unasked": 0.373
+    },
+    "voice_lacks": {
+     "given": 43,
+     "returned": 29,
+     "share": 0.674,
+     "unasked": 0.326
+    }
+   },
+   "sniffs": {
+    "voice_has": {
+     "given": 193,
+     "returned": 121,
+     "share": 0.627,
+     "unasked": 0.0
+    },
+    "voice_lacks": {
+     "given": 0,
+     "returned": 0,
+     "share": null,
+     "unasked": null
+    }
+   },
+   "soft": {
+    "voice_has": {
+     "given": 199,
+     "returned": 38,
+     "share": 0.191,
+     "unasked": 0.025
+    },
+    "voice_lacks": {
+     "given": 8,
+     "returned": 2,
+     "share": 0.25,
+     "unasked": 0.0
+    }
+   },
+   "surprised": {
+    "voice_has": {
+     "given": 51,
+     "returned": 27,
+     "share": 0.529,
+     "unasked": 0.176
+    },
+    "voice_lacks": {
+     "given": 0,
+     "returned": 0,
+     "share": null,
+     "unasked": null
+    }
+   }
+  }
+ }
+}

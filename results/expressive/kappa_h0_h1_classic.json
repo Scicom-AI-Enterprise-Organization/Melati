@@ -1,0 +1,221 @@
+{
+ "rows": 88559,
+ "kinds": {
+  "angry": {
+   "both": 10502,
+   "pseudo_only": 1195,
+   "stt_only": 1742,
+   "pseudo_rows": 11697,
+   "stt_rows": 12244,
+   "kappa": 0.8582,
+   "band": "almost perfect"
+  },
+  "happy": {
+   "both": 8019,
+   "pseudo_only": 2127,
+   "stt_only": 1329,
+   "pseudo_rows": 10146,
+   "stt_rows": 9348,
+   "kappa": 0.8008,
+   "band": "almost perfect"
+  },
+  "breathes": {
+   "both": 4645,
+   "pseudo_only": 591,
+   "stt_only": 632,
+   "pseudo_rows": 5236,
+   "stt_rows": 5277,
+   "kappa": 0.8763,
+   "band": "almost perfect"
+  },
+  "sad": {
+   "both": 2730,
+   "pseudo_only": 929,
+   "stt_only": 997,
+   "pseudo_rows": 3659,
+   "stt_rows": 3727,
+   "kappa": 0.7279,
+   "band": "substantial"
+  },
+  "laughs": {
+   "both": 1846,
+   "pseudo_only": 138,
+   "stt_only": 169,
+   "pseudo_rows": 1984,
+   "stt_rows": 2015,
+   "kappa": 0.9215,
+   "band": "almost perfect"
+  },
+  "pause": {
+   "both": 707,
+   "pseudo_only": 436,
+   "stt_only": 245,
+   "pseudo_rows": 1143,
+   "stt_rows": 952,
+   "kappa": 0.6711,
+   "band": "substantial"
+  },
+  "fearful": {
+   "both": 583,
+   "pseudo_only": 487,
+   "stt_only": 338,
+   "pseudo_rows": 1070,
+   "stt_rows": 921,
+   "kappa": 0.581,
+   "band": "moderate"
+  },
+  "surprised": {
+   "both": 517,
+   "pseudo_only": 251,
+   "stt_only": 316,
+   "pseudo_rows": 768,
+   "stt_rows": 833,
+   "kappa": 0.6426,
+   "band": "substantial"
+  },
+  "cries": {
+   "both": 144,
+   "pseudo_only": 77,
+   "stt_only": 66,
+   "pseudo_rows": 221,
+   "stt_rows": 210,
+   "kappa": 0.6674,
+   "band": "substantial"
+  },
+  "coughs": {
+   "both": 62,
+   "pseudo_only": 133,
+   "stt_only": 116,
+   "pseudo_rows": 195,
+   "stt_rows": 178,
+   "kappa": 0.331,
+   "band": "fair"
+  },
+  "shout": {
+   "both": 82,
+   "pseudo_only": 68,
+   "stt_only": 53,
+   "pseudo_rows": 150,
+   "stt_rows": 135,
+   "kappa": 0.5748,
+   "band": "moderate"
+  },
+  "gasps": {
+   "both": 93,
+   "pseudo_only": 55,
+   "stt_only": 55,
+   "pseudo_rows": 148,
+   "stt_rows": 148,
+   "kappa": 0.6278,
+   "band": "substantial"
+  },
+  "disgusted": {
+   "both": 40,
+   "pseudo_only": 53,
+   "stt_only": 36,
+   "pseudo_rows": 93,
+   "stt_rows": 76,
+   "kappa": 0.4729,
+   "band": "moderate"
+  },
+  "sighs": {
+   "both": 26,
+   "pseudo_only": 12,
+   "stt_only": 34,
+   "pseudo_rows": 38,
+   "stt_rows": 60,
+   "kappa": 0.5304,
+   "band": "moderate"
+  },
+  "sniffs": {
+   "both": 17,
+   "pseudo_only": 10,
+   "stt_only": 4,
+   "pseudo_rows": 27,
+   "stt_rows": 21,
+   "kappa": 0.7083,
+   "band": "substantial"
+  },
+  "screams": {
+   "both": 12,
+   "pseudo_only": 12,
+   "stt_only": 26,
+   "pseudo_rows": 24,
+   "stt_rows": 38,
+   "kappa": 0.3869,
+   "band": "fair"
+  },
+  "groans": {
+   "both": 10,
+   "pseudo_only": 9,
+   "stt_only": 8,
+   "pseudo_rows": 19,
+   "stt_rows": 18,
+   "kappa": 0.5404,
+   "band": "moderate"
+  },
+  "whisper": {
+   "both": 0,
+   "pseudo_only": 18,
+   "stt_only": 2,
+   "pseudo_rows": 18,
+   "stt_rows": 2,
+   "kappa": -0.0,
+   "band": "none"
+  },
+  "slow": {
+   "both": 10,
+   "pseudo_only": 8,
+   "stt_only": 14,
+   "pseudo_rows": 18,
+   "stt_rows": 24,
+   "kappa": 0.4761,
+   "band": "moderate"
+  },
+  "sneezes": {
+   "both": 6,
+   "pseudo_only": 9,
+   "stt_only": 17,
+   "pseudo_rows": 15,
+   "stt_rows": 23,
+   "kappa": 0.3156,
+   "band": "fair"
+  },
+  "hums": {
+   "both": 5,
+   "pseudo_only": 10,
+   "stt_only": 13,
+   "pseudo_rows": 15,
+   "stt_rows": 18,
+   "kappa": 0.3029,
+   "band": "fair"
+  },
+  "clears throat": {
+   "both": 4,
+   "pseudo_only": 0,
+   "stt_only": 3,
+   "pseudo_rows": 4,
+   "stt_rows": 7,
+   "kappa": 0.7273,
+   "band": "substantial"
+  },
+  "fast": {
+   "both": 2,
+   "pseudo_only": 1,
+   "stt_only": 4,
+   "pseudo_rows": 3,
+   "stt_rows": 6,
+   "kappa": 0.4444,
+   "band": "moderate"
+  },
+  "s": {
+   "both": 0,
+   "pseudo_only": 1,
+   "stt_only": 0,
+   "pseudo_rows": 1,
+   "stt_rows": 0,
+   "kappa": 0.0,
+   "band": "slight"
+  }
+ }
+}

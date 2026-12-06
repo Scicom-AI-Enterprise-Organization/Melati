@@ -2216,6 +2216,9 @@
 \expandafter\def\csname v@rt/all/clean\endcsname{0.43 / 0.74}
 \expandafter\def\csname v@rt/all/clean/precision\endcsname{0.74}
 \expandafter\def\csname v@rt/all/clean/recall\endcsname{0.43}
+\expandafter\def\csname v@rt/all/free\endcsname{0.61 / 0.81}
+\expandafter\def\csname v@rt/all/free/precision\endcsname{0.81}
+\expandafter\def\csname v@rt/all/free/recall\endcsname{0.61}
 \expandafter\def\csname v@rt/all/given\endcsname{1,897}
 \expandafter\def\csname v@rt/all/real\endcsname{0.87 / 0.93}
 \expandafter\def\csname v@rt/all/real/precision\endcsname{0.93}
@@ -2224,6 +2227,9 @@
 \expandafter\def\csname v@rt/angry/carry/share\endcsname{30\%}
 \expandafter\def\csname v@rt/angry/carry/unasked\endcsname{9\%}
 \expandafter\def\csname v@rt/angry/clean\endcsname{0.08 / 0.71}
+\expandafter\def\csname v@rt/angry/clean/recall\endcsname{0.08}
+\expandafter\def\csname v@rt/angry/free\endcsname{0.48 / 0.88}
+\expandafter\def\csname v@rt/angry/free/recall\endcsname{0.48}
 \expandafter\def\csname v@rt/angry/given\endcsname{206}
 \expandafter\def\csname v@rt/angry/kappa\endcsname{0.62}
 \expandafter\def\csname v@rt/angry/lift\endcsname{5.2}
@@ -2232,12 +2238,14 @@
 \expandafter\def\csname v@rt/angry/real\endcsname{0.80 / 0.96}
 \expandafter\def\csname v@rt/breathes/carry\endcsname{0.59 / 0.65}
 \expandafter\def\csname v@rt/breathes/clean\endcsname{0.54 / 0.59}
+\expandafter\def\csname v@rt/breathes/free\endcsname{0.72 / 0.71}
 \expandafter\def\csname v@rt/breathes/given\endcsname{426}
 \expandafter\def\csname v@rt/breathes/kappa\endcsname{0.78}
 \expandafter\def\csname v@rt/breathes/lift\endcsname{4.2}
 \expandafter\def\csname v@rt/breathes/real\endcsname{0.88 / 0.91}
 \expandafter\def\csname v@rt/clears_throat/carry\endcsname{0.42 / 0.93}
 \expandafter\def\csname v@rt/clears_throat/clean\endcsname{0.27 / 0.90}
+\expandafter\def\csname v@rt/clears_throat/free\endcsname{0.33 / 0.85}
 \expandafter\def\csname v@rt/clears_throat/given\endcsname{33}
 \expandafter\def\csname v@rt/clears_throat/kappa\endcsname{0.42}
 \expandafter\def\csname v@rt/clears_throat/lift\endcsname{27.8}
@@ -2262,14 +2270,26 @@
 \expandafter\def\csname v@rt/del/clean/slow/share\endcsname{83\%}
 \expandafter\def\csname v@rt/del/clean/soft\endcsname{$-$3.1}
 \expandafter\def\csname v@rt/del/clean/soft/share\endcsname{87\%}
+\expandafter\def\csname v@rt/del/free/fast\endcsname{$+$0.93}
+\expandafter\def\csname v@rt/del/free/fast/share\endcsname{76\%}
+\expandafter\def\csname v@rt/del/free/loud\endcsname{$+$4.0}
+\expandafter\def\csname v@rt/del/free/loud/share\endcsname{84\%}
+\expandafter\def\csname v@rt/del/free/none/loud\endcsname{$+$0.0}
+\expandafter\def\csname v@rt/del/free/none/rate\endcsname{$-$0.18}
+\expandafter\def\csname v@rt/del/free/slow\endcsname{$-$1.01}
+\expandafter\def\csname v@rt/del/free/slow/share\endcsname{84\%}
+\expandafter\def\csname v@rt/del/free/soft\endcsname{$-$8.8}
+\expandafter\def\csname v@rt/del/free/soft/share\endcsname{92\%}
 \expandafter\def\csname v@rt/gasps/carry\endcsname{0.07 / 0.78}
 \expandafter\def\csname v@rt/gasps/clean\endcsname{0.04 / 1.00}
+\expandafter\def\csname v@rt/gasps/free\endcsname{0.10 / 1.00}
 \expandafter\def\csname v@rt/gasps/given\endcsname{94}
 \expandafter\def\csname v@rt/gasps/kappa\endcsname{0.47}
 \expandafter\def\csname v@rt/gasps/lift\endcsname{6.7}
 \expandafter\def\csname v@rt/gasps/real\endcsname{0.66 / 0.87}
 \expandafter\def\csname v@rt/happy/carry\endcsname{0.62 / 0.75}
 \expandafter\def\csname v@rt/happy/clean\endcsname{0.49 / 0.75}
+\expandafter\def\csname v@rt/happy/free\endcsname{0.70 / 0.77}
 \expandafter\def\csname v@rt/happy/given\endcsname{590}
 \expandafter\def\csname v@rt/happy/kappa\endcsname{0.69}
 \expandafter\def\csname v@rt/happy/lift\endcsname{1.8}
@@ -2288,12 +2308,14 @@
 \expandafter\def\csname v@rt/kappa/sighs\endcsname{0.30}
 \expandafter\def\csname v@rt/laughs/carry\endcsname{0.60 / 0.96}
 \expandafter\def\csname v@rt/laughs/clean\endcsname{0.49 / 0.96}
+\expandafter\def\csname v@rt/laughs/free\endcsname{0.60 / 0.97}
 \expandafter\def\csname v@rt/laughs/given\endcsname{356}
 \expandafter\def\csname v@rt/laughs/kappa\endcsname{0.91}
 \expandafter\def\csname v@rt/laughs/lift\endcsname{2.4}
 \expandafter\def\csname v@rt/laughs/real\endcsname{0.92 / 0.93}
 \expandafter\def\csname v@rt/plain/carry\endcsname{303}
 \expandafter\def\csname v@rt/plain/clean\endcsname{238}
+\expandafter\def\csname v@rt/plain/free\endcsname{283}
 \expandafter\def\csname v@rt/r2/carry/all\endcsname{0.33}
 \expandafter\def\csname v@rt/r2/clean/all\endcsname{0.27}
 \expandafter\def\csname v@rt/r2/disgusted/carry\endcsname{0.01}
@@ -2307,14 +2329,21 @@
 \expandafter\def\csname v@rt/r2/surprised/real\endcsname{0.11}
 \expandafter\def\csname v@rt/r3/carry/all\endcsname{0.46}
 \expandafter\def\csname v@rt/r3/clean/all\endcsname{0.36}
+\expandafter\def\csname v@rt/r3/free/all\endcsname{0.53}
 \expandafter\def\csname v@rt/r3/kinds\endcsname{16}
 \expandafter\def\csname v@rt/r3/precision\endcsname{0.68}
 \expandafter\def\csname v@rt/r3/recall\endcsname{0.43}
 \expandafter\def\csname v@rt/r4/precision\endcsname{0.73}
 \expandafter\def\csname v@rt/r4/recall\endcsname{0.43}
+\expandafter\def\csname v@rt/r5/carry/all\endcsname{0.46}
+\expandafter\def\csname v@rt/r5/clean/all\endcsname{0.38}
 \expandafter\def\csname v@rt/rows\endcsname{1,900}
+\expandafter\def\csname v@rt/sad/carry\endcsname{0.22}
+\expandafter\def\csname v@rt/sad/clean\endcsname{0.10}
+\expandafter\def\csname v@rt/sad/free\endcsname{0.41}
 \expandafter\def\csname v@rt/sniffs/carry\endcsname{0.74 / 0.93}
 \expandafter\def\csname v@rt/sniffs/clean\endcsname{0.52 / 0.91}
+\expandafter\def\csname v@rt/sniffs/free\endcsname{0.55 / 0.96}
 \expandafter\def\csname v@rt/sniffs/given\endcsname{192}
 \expandafter\def\csname v@rt/sniffs/kappa\endcsname{0.61}
 \expandafter\def\csname v@rt/sniffs/lift\endcsname{10.9}
@@ -2324,6 +2353,13 @@
 \expandafter\def\csname v@rt/test/rows\endcsname{56,895}
 \expandafter\def\csname v@rt/train/h\endcsname{1,524}
 \expandafter\def\csname v@rt/train/rows\endcsname{880,369}
+\expandafter\def\csname v@rt5/low/max\endcsname{0.20}
+\expandafter\def\csname v@rt5/low/min\endcsname{0.06}
+\expandafter\def\csname v@rt5/low/real/max\endcsname{0.69}
+\expandafter\def\csname v@rt5/low/real/min\endcsname{0.40}
+\expandafter\def\csname v@rt5/train/h\endcsname{1,680}
+\expandafter\def\csname v@rt5/train/rows\endcsname{1,036,603}
+\expandafter\def\csname v@rt5/unnamed/share\endcsname{20\%}
 \expandafter\def\csname v@run/hours\endcsname{591}
 \expandafter\def\csname v@run/kept\endcsname{71\%}
 \expandafter\def\csname v@run/left/h\endcsname{4.6}

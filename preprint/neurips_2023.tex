@@ -84,7 +84,7 @@ classifiers). A frame-level head and a classifier of word-gap sounds find \val{f
 \val{rc/est/share} of its rows carried text their audio does not contain, which we traced to the server returning
 another request's transcript under load. The corrected pipeline produced the published dataset of
 \val{full/hours} hours, and \val{full/conv/rows} conversation rows that keep every speaker. A synthesiser
-and a recogniser fine-tuned on its tags return \val{rt/all/carry/recall} of seven tag kinds through a round trip. The
+and a recogniser fine-tuned on its tags return \val{rt/all/free/recall} of seven tag kinds through a round trip. The
 source code is at
 \url{https://github.com/Scicom-AI-Enterprise-Organization/Melati}.
 \end{abstract}
@@ -1210,24 +1210,25 @@ from the signals that the pipeline stores.
 \caption{The round trip on \val{rt/rows} test rows, as recall / precision of the tags that the fine-tuned
 recogniser writes. Kappa is the agreement between the dataset's tags and a recogniser that was not trained on the
 recording. The clean voices are the 16 training speakers with the most clean speech, and the carrying voices are
-the training speakers who hold the kind most often.}
+the training speakers who hold the kind most often. The last column is a later synthesiser, trained on documents
+of which a fifth name no speaker, and asked without a name.}
 \label{tab:roundtrip}
 \small
-\begin{tabular}{lrrccc}
+\begin{tabular}{lrrcccc}
 \toprule
- & & & & \multicolumn{2}{c}{synthesised from tagged text} \\
-\cmidrule(lr){5-6}
-kind & kappa & given & recorded audio & clean voices & carrying voices \\
+ & & & & \multicolumn{3}{c}{synthesised from tagged text} \\
+\cmidrule(lr){5-7}
+kind & kappa & given & recorded audio & clean voices & carrying voices & no speaker named \\
 \midrule
-laughs & \val{rt/laughs/kappa} & \val{rt/laughs/given} & \val{rt/laughs/real} & \val{rt/laughs/clean} & \val{rt/laughs/carry} \\
-breathes & \val{rt/breathes/kappa} & \val{rt/breathes/given} & \val{rt/breathes/real} & \val{rt/breathes/clean} & \val{rt/breathes/carry} \\
-happy & \val{rt/happy/kappa} & \val{rt/happy/given} & \val{rt/happy/real} & \val{rt/happy/clean} & \val{rt/happy/carry} \\
-angry & \val{rt/angry/kappa} & \val{rt/angry/given} & \val{rt/angry/real} & \val{rt/angry/clean} & \val{rt/angry/carry} \\
-sniffs & \val{rt/sniffs/kappa} & \val{rt/sniffs/given} & \val{rt/sniffs/real} & \val{rt/sniffs/clean} & \val{rt/sniffs/carry} \\
-gasps & \val{rt/gasps/kappa} & \val{rt/gasps/given} & \val{rt/gasps/real} & \val{rt/gasps/clean} & \val{rt/gasps/carry} \\
-clears throat & \val{rt/clears_throat/kappa} & \val{rt/clears_throat/given} & \val{rt/clears_throat/real} & \val{rt/clears_throat/clean} & \val{rt/clears_throat/carry} \\
+laughs & \val{rt/laughs/kappa} & \val{rt/laughs/given} & \val{rt/laughs/real} & \val{rt/laughs/clean} & \val{rt/laughs/carry} & \val{rt/laughs/free} \\
+breathes & \val{rt/breathes/kappa} & \val{rt/breathes/given} & \val{rt/breathes/real} & \val{rt/breathes/clean} & \val{rt/breathes/carry} & \val{rt/breathes/free} \\
+happy & \val{rt/happy/kappa} & \val{rt/happy/given} & \val{rt/happy/real} & \val{rt/happy/clean} & \val{rt/happy/carry} & \val{rt/happy/free} \\
+angry & \val{rt/angry/kappa} & \val{rt/angry/given} & \val{rt/angry/real} & \val{rt/angry/clean} & \val{rt/angry/carry} & \val{rt/angry/free} \\
+sniffs & \val{rt/sniffs/kappa} & \val{rt/sniffs/given} & \val{rt/sniffs/real} & \val{rt/sniffs/clean} & \val{rt/sniffs/carry} & \val{rt/sniffs/free} \\
+gasps & \val{rt/gasps/kappa} & \val{rt/gasps/given} & \val{rt/gasps/real} & \val{rt/gasps/clean} & \val{rt/gasps/carry} & \val{rt/gasps/free} \\
+clears throat & \val{rt/clears_throat/kappa} & \val{rt/clears_throat/given} & \val{rt/clears_throat/real} & \val{rt/clears_throat/clean} & \val{rt/clears_throat/carry} & \val{rt/clears_throat/free} \\
 \midrule
-all seven & & \val{rt/all/given} & \val{rt/all/real} & \val{rt/all/clean} & \val{rt/all/carry} \\
+all seven & & \val{rt/all/given} & \val{rt/all/real} & \val{rt/all/clean} & \val{rt/all/carry} & \val{rt/all/free} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1283,6 +1284,21 @@ the podcasts. Crying (\val{ex/kappa/cries}), sighs (\val{ex/kappa/sighs}), shout
 coughs (\val{ex/kappa/coughs}) remain low, so a more expressive source alone does not make these labels
 consistent.
 
+A synthesiser that is given no voice can choose one. A further synthesiser was trained from the released model
+on the podcast rows together with the film and cartoon rows (\val{rt5/train/rows} rows, \val{rt5/train/h} hours),
+with the speaker's name left out of \val{rt5/unnamed/share} of its documents. Asked without a name, it returns
+\val{rt/all/free/recall} of the tags of Table~\ref{tab:roundtrip} at \val{rt/all/free/precision} precision, and
+the recall of anger rises from \val{rt/angry/clean/recall} in the clean voices to \val{rt/angry/free/recall}. On
+the rows and kinds of the confirmed tags it returns \val{rt/r3/free/all}, against \val{rt/r3/clean/all} and
+\val{rt/r3/carry/all} for the earlier synthesiser in clean and carrying voices, and the recall of sadness rises
+from \val{rt/sad/clean} to \val{rt/sad/free}. In named voices the later synthesiser returns
+\val{rt/r5/clean/all} and \val{rt/r5/carry/all} on the same rows, the level of the earlier one, so the gain comes
+from leaving the choice of voice to the model. Without a name the tagged rows differ from the untagged ones by
+\val{rt/del/free/fast} and \val{rt/del/free/slow} syllables a second for fast and slow, and by
+\val{rt/del/free/loud} dB and \val{rt/del/free/soft} dB for loud and soft. Gasps, pauses, crying and coughs are
+returned at \val{rt5/low/min} to \val{rt5/low/max} in every condition, although the recogniser recovers
+\val{rt5/low/real/min} to \val{rt5/low/real/max} of them from recorded audio.
+
 \section{Limitations}
 
 The transcript check was run on the first release and has not been repeated on the full release, whose rows
@@ -1294,6 +1310,8 @@ the server is not known.
 The round trip measures whether the tags are consistent enough for two models to learn, and both models are
 trained on the same labels, so a systematic error shared by the labels would pass it. Its recogniser was scored
 against the dataset's own tags on recorded audio, and its result depends on the voices that the test speaks in.
+The highest recall was obtained with no speaker named, so control of a tag in a voice chosen by the user is not
+shown.
 
 There are no held-out emotion or non-verbal labels in Malay that we know of. Every threshold was chosen on
 English and Polish speech, and the podcast rates behind the emotion thresholds are assumptions. A labelling set of
@@ -1322,8 +1340,8 @@ Melati-Pipe produces transcripts with timed non-verbal sounds, fillers and emoti
 recordings, and keeps each tag class only at a measured precision. On speech that none of its taggers was tuned
 for, its laughter and breathing tags agree moderately with an independent labeller (kappa \val{nvc/rel/laughs/k}
 and \val{nvc/rel/breathes/k}), and its coughs only slightly. A synthesiser and a recogniser fine-tuned on the
-dataset return \val{rt/all/carry/recall} of seven tag kinds through a round trip when a row is spoken in a voice
-that carries its tag. Two findings apply beyond this pipeline. A
+dataset return \val{rt/all/free/recall} of seven tag kinds through a round trip when the synthesiser is left to
+choose the voice, and \val{rt/all/clean/recall} in voices that seldom carry the tags. Two findings apply beyond this pipeline. A
 transcriber that is trained to return nothing must be evaluated with a decoding that permits an empty answer,
 because the default decoding hides both the benefit and the cost. A dataset produced through a batching server
 should be checked against its own audio after the run, because the serving stack exchanged transcripts between

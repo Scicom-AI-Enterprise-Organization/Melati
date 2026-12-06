@@ -917,7 +917,36 @@ def roundtrip():
             put(f"rt/r2/{k}/real", fx(d["both"] / d["ref"], 2))
             d = s2["gen:vm_tagged"]["per_kind"][k]
             put(f"rt/r2/{k}/carry", fx(d["both"] / d["ref"], 2))
-    for name, f in (("clean", "roundtrip/delivery_round4.json"), ("carry", "roundtrip/delivery_round4_voiced.json")):
+    # the next synthesiser (films and cartoons added, a fifth of its documents naming no speaker), asked with no name
+    s54, s53, s5 = J("roundtrip/score_round5_stt4.json"), J("roundtrip/score_round5_stt3.json"), J("roundtrip/score_round5.json")
+    jn, pk = J("roundtrip/round5_join.json"), J("roundtrip/round5_pack.json")
+    if s54 and s53 and s5 and s3 and jn and pk:
+        for k in RT_KINDS:
+            put(f"rt/{k.replace(' ', '_')}/free", rp(s54["gen:r4nv_tagged"]["per_kind"][k]))
+        t = tot(s54["gen:r4nv_tagged"])
+        put("rt/all/free", rp(t)); put("rt/all/free/recall", fx(t["both"] / t["ref"], 2))
+        put("rt/all/free/precision", fx(t["both"] / t["hyp"], 2))
+        put("rt/plain/free", str(tot(s54["gen:r4nv_plain"])["hyp"]))
+        kinds = [k for k, d in s3["gen:ft_tagged"]["per_kind"].items() if d["ref"]]
+        for name, v in (("r3/free/all", s53["gen:r3nv_tagged"]), ("r5/clean/all", s53["gen:r3_tagged"]),
+                        ("r5/carry/all", s53["gen:r3vm_tagged"])):
+            t = tot(v, kinds)
+            put(f"rt/{name}", fx(t["both"] / t["ref"], 2))
+        rec = lambda d: fx(d["both"] / d["ref"], 2)   # noqa: E731
+        put("rt/sad/clean", rec(s3["gen:ft_tagged"]["per_kind"]["sad"])); put("rt/sad/carry", rec(s3["gen:vm_tagged"]["per_kind"]["sad"]))
+        put("rt/sad/free", rec(s53["gen:r3nv_tagged"]["per_kind"]["sad"]))
+        put("rt/angry/clean/recall", rec(s4["gen:ft_tagged"]["per_kind"]["angry"]))
+        put("rt/angry/free/recall", rec(s54["gen:r4nv_tagged"]["per_kind"]["angry"]))
+        put("rt5/train/rows", f"{sum(v['train']['rows'] for v in jn.values()):,}")
+        put("rt5/train/h", f"{sum(v['train']['hours'] for v in jn.values()):,.0f}")
+        put("rt5/unnamed/share", pct(pk["unnamed"] / pk["documents"]))
+        low = [s5[c]["per_kind"][k] for k in ("gasps", "pause", "cries", "coughs") for c in ("gen:ft_tagged", "gen:vm_tagged", "gen:nv_tagged")]
+        low = sorted(d["both"] / d["ref"] for d in low)
+        put("rt5/low/min", fx(low[0], 2)); put("rt5/low/max", fx(low[-1], 2))
+        lowr = sorted(s5["real"]["per_kind"][k]["both"] / s5["real"]["per_kind"][k]["ref"] for k in ("gasps", "pause", "cries", "coughs"))
+        put("rt5/low/real/min", fx(lowr[0], 2)); put("rt5/low/real/max", fx(lowr[-1], 2))
+    for name, f in (("clean", "roundtrip/delivery_round4.json"), ("carry", "roundtrip/delivery_round4_voiced.json"),
+                    ("free", "roundtrip/delivery_round5_novoice.json")):
         d = J(f)
         if not d:
             continue

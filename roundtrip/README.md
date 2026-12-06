@@ -216,3 +216,98 @@ a round trained, the 16 clean voices against the carrying voices, each round's o
   round trip is one the TTS learnt as part of some voices, and it needs voices that carry it, at test and in
   training.
 - Gasps stay under 0.1 in any voice (heard at 0.66 in real speech): 1,035 training rows are not enough for the TTS.
+
+## Round 5: films and cartoons, and documents that name no speaker (`roundtrip/join.py`, `pack.py --no-voice`)
+
+Two changes. The podcast rows of round 3 were joined with 165,514 rows from Malay films and cartoons (164 h, run
+through the same pipeline, their candidate tags merged with a held-out Whisper's as in round 3): train 1,036,603
+rows, 1,680 h. And a fifth of the TTS's training documents name no speaker (`<|im_start|>melati: ...`), so that the
+text and its tags are all that decide the delivery there; `tts_generate.py --voice melati` asks for it. The TTS
+trained 3 epochs from the released model, the Whisper one epoch from round 3's.
+
+The films and cartoons were merged by round 3's rule, not round 4's floor. On them the held-out Whisper (podcasts
+only) agrees with the candidates at kappa 0.87 for laughs, 0.68 breaths, 0.67 happy, 0.65 angry and 0.50 for
+sadness (podcasts 0.28); crying 0.26, sighs 0.29, shouting 0.24 and coughs 0.17 stay low
+(`results/expressive/kappa_h0.json`), so a floor of 0.4 would have added sadness alone.
+
+Recall / precision on round 5's 2,499 round-trip rows, judged by round 5's Whisper (`score_round5.json`). The three
+generated columns are the same rows in the 16 clean voices, in voices that carry each row's rarest kind, and with
+no speaker named; the last column counts the tags written when the no-speaker rows are spoken with no tag.
+
+| kind | given | real | clean voices | carrying voices | no speaker named | plain, no speaker |
+| --- | ---: | --- | --- | --- | --- | ---: |
+| happy | 761 | 0.90 / 0.91 | 0.52 / 0.77 | 0.63 / 0.71 | 0.68 / 0.78 | 267 |
+| breathes | 540 | 0.88 / 0.88 | 0.52 / 0.59 | 0.58 / 0.64 | 0.70 / 0.71 | 67 |
+| laughs | 399 | 0.93 / 0.91 | 0.60 / 0.92 | 0.63 / 0.91 | 0.58 / 0.92 | 5 |
+| angry | 225 | 0.81 / 0.96 | 0.11 / 0.69 | 0.30 / 0.69 | 0.43 / 0.82 | 45 |
+| pause | 202 | 0.40 / 0.89 | 0.14 / 0.62 | 0.09 / 0.59 | 0.14 / 0.61 | 7 |
+| sad | 200 | 0.56 / 0.96 | 0.07 / 0.82 | 0.12 / 0.92 | 0.41 / 0.99 | 4 |
+| sniffs | 196 | 0.78 / 0.99 | 0.46 / 0.83 | 0.62 / 0.92 | 0.57 / 0.97 | 2 |
+| gasps | 108 | 0.69 / 0.88 | 0.06 / 0.64 | 0.06 / 0.67 | 0.10 / 0.85 | 2 |
+| coughs | 97 | 0.55 / 0.95 | 0.12 / 0.92 | 0.19 / 0.75 | 0.20 / 0.83 | 0 |
+| surprised | 51 | 0.90 / 1.00 | 0.29 / 0.94 | 0.53 / 1.00 | 0.57 / 0.94 | 5 |
+| clears throat | 33 | 0.79 / 0.87 | 0.33 / 0.85 | 0.39 / 0.57 | 0.24 / 0.62 | 1 |
+| cries | 30 | 0.57 / 0.85 | 0.07 / 1.00 | 0.07 / 0.29 | 0.10 / 0.60 | 0 |
+| disgusted | 18 | 0.83 / 0.94 | 0.00 / 0.00 | 0.06 / 1.00 | 0.28 / 1.00 | 0 |
+| fearful | 13 | 0.62 / 0.89 | 0.08 / 1.00 | 0.23 / 0.75 | 0.00 / 0.00 | 3 |
+| sighs | 13 | 0.85 / 0.92 | 0.31 / 0.57 | 0.69 / 0.75 | 0.62 / 1.00 | 4 |
+| all but delivery | 2,889 | 0.80 / 0.91 | 0.39 / 0.74 | 0.47 / 0.74 | 0.53 / 0.80 | 412 |
+
+- **Naming no speaker returns more tags than any named voice.** On round 4's rows and seven kinds, judged by round
+  4's Whisper (`score_round5_stt4.json`): round 4's TTS 0.43 / 0.74 in the clean voices and 0.55 / 0.78 in carrying
+  voices, round 5's TTS with no speaker 0.61 / 0.81. On round 3's rows and 16 kinds, judged by round 3's Whisper
+  (`score_round5_stt3.json`): 0.36 / 0.72, 0.46 / 0.74, and 0.53 / 0.78.
+- **In a named voice round 5's TTS is round 3's.** On round 3's rows it returns 0.38 / 0.73 in the clean voices
+  (round 3: 0.36 / 0.72) and 0.46 / 0.74 in carrying voices (0.46 / 0.74). So the new sources and the unnamed
+  documents did not change what a named voice does; the gain is in leaving the voice to the model.
+- **The emotions gain most**: anger 0.08 (round 4, clean) and 0.26 (carrying) to 0.48 at 0.88 precision; sadness on
+  round 3's rows 0.10 and 0.22 to 0.41 at 0.95; `<soft>` 0.12 and 0.26 to 0.42. Breaths 0.54 to 0.72, happiness
+  0.49 to 0.70. Laughs do as well in a carrying voice (0.60) and sniffs better (0.74 against 0.55).
+- **Still not performed in any condition**: gasps (0.10), pauses (0.14), crying (0.10), and coughs (0.20). Each is
+  recognised in recorded audio (0.40 to 0.69), so the TTS is what fails.
+- **A tag put on text that had none** (`ins_tagged`, 60 rows a kind, 22 kinds) returns on 0.11 of rows in the clean
+  voices and 0.16 with no speaker, at 0.23 and 0.28 precision. Sniffs (0.43), breaths (0.62) and happiness (0.48)
+  lead; the precision is low because breaths and happiness are also written unasked.
+- **Delivery** (`delivery_round5*.json`), tagged minus plain, median: clean voices `<fast>` +0.72 syllables a second
+  (73% of rows), `<slow>` -0.99 (84%), `<loud>` +2.5 dB (85%), `<soft>` -3.2 dB (86%); carrying voices +0.89, -0.90,
+  +5.1 dB (88%), -4.9 dB (93%); no speaker +0.93 (76%), -1.01 (84%), +4.0 dB (84%), -8.8 dB (92%). Rows with no
+  delivery tag move by -0.2 syllables a second and under 0.4 dB.
+- **What the real column is worth here**: the test rows' tags were merged with a held-out Whisper's labels like the
+  train rows', so `real` for sadness, surprise, disgust and fear (0.56 to 0.90) is agreement between two Whispers
+  on tags one of them confirmed, and is an upper reading.
+- With no speaker named the model chooses the voice, and it is free to choose one that fits the tag. That shows the
+  tags were learnt; it is not yet control of a tag in a voice the user chose.
+
+## Round 6: a vote of three labellers (`roundtrip/vote.py`, `results/expressive/kappa_h0_h1.json`)
+
+The second cross-fold Whisper labelled the films and cartoons too, so every one of their 165,514 rows has three
+labellers: the candidates and two Whispers, each trained on half the podcasts and on none of this source. Cohen's
+kappa over rows, for each pair, and the rows where both Whispers write the kind:
+
+| kind | candidates and Whisper A | candidates and Whisper B | the two Whispers | rows both write |
+| --- | ---: | ---: | ---: | ---: |
+| laughs | 0.87 | 0.87 | 0.93 | 5,809 |
+| breathes | 0.68 | 0.69 | 0.86 | 9,306 |
+| happy | 0.67 | 0.68 | 0.86 | 45,066 |
+| angry | 0.65 | 0.66 | 0.85 | 18,812 |
+| sad | 0.50 | 0.46 | 0.72 | 3,350 |
+| surprised | 0.37 | 0.39 | 0.70 | 2,253 |
+| gasps | 0.28 | 0.29 | 0.69 | 806 |
+| pause | 0.35 | 0.35 | 0.65 | 1,358 |
+| cries | 0.26 | 0.27 | 0.60 | 384 |
+| fearful | 0.26 | 0.28 | 0.59 | 1,026 |
+| disgusted | 0.22 | 0.21 | 0.57 | 447 |
+| sighs | 0.29 | 0.30 | 0.58 | 187 |
+| screams | 0.05 | 0.04 | 0.50 | 112 |
+| shout | 0.24 | 0.21 | 0.48 | 125 |
+| coughs | 0.17 | 0.18 | 0.46 | 245 |
+| groans | 0.32 | 0.25 | 0.44 | 66 |
+
+The two Whispers agree with each other far more than either agrees with the candidates: sadness 0.72 against 0.50,
+surprise 0.70 against 0.37, gasps 0.69 against 0.28, crying 0.60 against 0.26, screams 0.50 against 0.05. Both were
+trained on the candidates' recipe on podcasts, so they share what that recipe taught them; what the number says is
+that a model's reading of the audio is steadier across the films than the thresholds the candidates are drawn at.
+`vote.py` therefore makes the pseudo-label one voter of three: a tag stays where two of the three put the same kind
+at the same place, for every kind some pair agrees on at kappa 0.4 or more. A sound both Whispers write where the
+thresholds missed it is kept, and a candidate neither writes is dropped. The podcast rows have one held-out Whisper
+each and keep round 3's tags.
