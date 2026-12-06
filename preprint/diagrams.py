@@ -304,8 +304,8 @@ def level_db(x, frame=0.01):
 
 
 def _dataset():
-    """The published dataset's totals and tags an hour (results/release/sample_stats.json, else the run's stats)."""
-    return J("release/sample_stats.json") or J("dataset/stats.json")
+    """The published dataset's totals and tags an hour (results/release/full_stats.json, else the sample's)."""
+    return J("release/full_stats.json") or J("release/sample_stats.json") or J("dataset/stats.json")
 
 
 # ---- Figure 1: the pipeline ------------------------------------------------------------------------------------------
@@ -344,7 +344,7 @@ def fig_pipeline():
              ("Export", "tags rendered from\nthe timed events", "24 kHz FLAC, a row a segment", OUT),
              ("Melati v1", "", "", OUT)]
     if st:
-        tiles[-1] = ("Melati v1", f"{st['hours']:,.0f} h, {st['segments']:,} segments,\n{st['release_recordings']:,} recordings",
+        tiles[-1] = ("Melati v1", f"{st['hours']:,.0f} h, {st['segments']:,} segments,\n{st.get('recordings_with_rows', st['release_recordings']):,} recordings",
                      "tags an hour of speech", OUT)
     groups = [(0, 1, A, "the recording"), (2, 3, WHO, "speakers and segments"), (4, 5, WORDS, "words and their times"),
               (6, 6, Q, "scores"), (7, 9, TAG, "tags, each kept only at a measured precision"), (10, 11, OUT, "the output")]

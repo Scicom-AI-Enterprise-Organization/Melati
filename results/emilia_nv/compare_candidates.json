@@ -1,0 +1,940 @@
+{
+ "clips": 174179,
+ "unfinished": 0,
+ "errors": 0,
+ "no_rows": 3785,
+ "shared": {
+  "laughs": {
+   "both": 8526,
+   "nv_only": 11334,
+   "melati_only": 1588,
+   "neither": 152731,
+   "nv_rate": 0.114,
+   "melati_rate": 0.0581,
+   "melati_precision": 0.843,
+   "melati_recall": 0.4293,
+   "kappa": 0.533
+  },
+  "breathes": {
+   "both": 41696,
+   "nv_only": 28179,
+   "melati_only": 19073,
+   "neither": 85231,
+   "nv_rate": 0.4012,
+   "melati_rate": 0.3489,
+   "melati_precision": 0.6861,
+   "melati_recall": 0.5967,
+   "kappa": 0.423
+  },
+  "coughs": {
+   "both": 676,
+   "nv_only": 2923,
+   "melati_only": 948,
+   "neither": 169632,
+   "nv_rate": 0.0207,
+   "melati_rate": 0.0093,
+   "melati_precision": 0.4163,
+   "melati_recall": 0.1878,
+   "kappa": 0.2492
+  },
+  "sighs": {
+   "both": 881,
+   "nv_only": 6665,
+   "melati_only": 1555,
+   "neither": 165078,
+   "nv_rate": 0.0433,
+   "melati_rate": 0.014,
+   "melati_precision": 0.3617,
+   "melati_recall": 0.1168,
+   "kappa": 0.1587
+  },
+  "cries": {
+   "both": 18,
+   "nv_only": 1270,
+   "melati_only": 611,
+   "neither": 172280,
+   "nv_rate": 0.0074,
+   "melati_rate": 0.0036,
+   "melati_precision": 0.0286,
+   "melati_recall": 0.014,
+   "kappa": 0.014
+  }
+ },
+ "melati_rate": {
+  "breathes": 0.3489,
+  "happy": 0.3298,
+  "angry": 0.2214,
+  "surprised": 0.2105,
+  "laughs": 0.0581,
+  "pause": 0.0433,
+  "sad": 0.0323,
+  "fearful": 0.0223,
+  "slow": 0.0176,
+  "sighs": 0.014,
+  "gasps": 0.0129,
+  "coughs": 0.0093,
+  "disgusted": 0.0059,
+  "sniffs": 0.0042,
+  "cries": 0.0036,
+  "clears throat": 0.0025,
+  "sneezes": 0.0011,
+  "whisper": 0.0009,
+  "groans": 0.0009,
+  "shout": 0.0005,
+  "hums": 0.0001,
+  "fast": 0.0,
+  "screams": 0.0
+ },
+ "nv_rate": {
+  "Breathing": 0.4012,
+  "Surprise-oh": 0.1205,
+  "Laughter": 0.114,
+  "Confirmation-en": 0.0843,
+  "Uhm": 0.0814,
+  "Surprise-ah": 0.0564,
+  "Sigh": 0.0433,
+  "Surprise-wa": 0.0419,
+  "Question-ei": 0.0379,
+  "Dissatisfaction-hnn": 0.0338,
+  "Cough": 0.0207,
+  "Question-ah": 0.0185,
+  "Question-en": 0.0091,
+  "Surprise-yo": 0.0091,
+  "Crying": 0.0074,
+  "Question-oh": 0.0071,
+  "Question-yi": 0.0071,
+  "Shh": 0.0023
+ },
+ "melati_under_nv_tag": {
+  "Breathing": {
+   "clips": 69875,
+   "melati": {
+    "breathes": {
+     "rate": 0.5967,
+     "lift": 1.71
+    },
+    "happy": {
+     "rate": 0.3016,
+     "lift": 0.91
+    },
+    "angry": {
+     "rate": 0.1467,
+     "lift": 0.66
+    },
+    "surprised": {
+     "rate": 0.2002,
+     "lift": 0.95
+    },
+    "laughs": {
+     "rate": 0.0108,
+     "lift": 0.19
+    },
+    "pause": {
+     "rate": 0.0514,
+     "lift": 1.19
+    },
+    "sad": {
+     "rate": 0.0333,
+     "lift": 1.03
+    },
+    "fearful": {
+     "rate": 0.0276,
+     "lift": 1.24
+    },
+    "slow": {
+     "rate": 0.0106,
+     "lift": 0.6
+    },
+    "sighs": {
+     "rate": 0.0117,
+     "lift": 0.84
+    },
+    "gasps": {
+     "rate": 0.0104,
+     "lift": 0.81
+    }
+   }
+  },
+  "Surprise-oh": {
+   "clips": 20994,
+   "melati": {
+    "breathes": {
+     "rate": 0.1737,
+     "lift": 0.5
+    },
+    "happy": {
+     "rate": 0.3301,
+     "lift": 1.0
+    },
+    "angry": {
+     "rate": 0.3181,
+     "lift": 1.44
+    },
+    "surprised": {
+     "rate": 0.2847,
+     "lift": 1.35
+    },
+    "laughs": {
+     "rate": 0.0307,
+     "lift": 0.53
+    },
+    "pause": {
+     "rate": 0.0321,
+     "lift": 0.74
+    },
+    "sad": {
+     "rate": 0.022,
+     "lift": 0.68
+    },
+    "fearful": {
+     "rate": 0.0197,
+     "lift": 0.88
+    },
+    "slow": {
+     "rate": 0.0209,
+     "lift": 1.19
+    }
+   }
+  },
+  "Laughter": {
+   "clips": 19860,
+   "melati": {
+    "breathes": {
+     "rate": 0.2613,
+     "lift": 0.75
+    },
+    "happy": {
+     "rate": 0.6385,
+     "lift": 1.94
+    },
+    "angry": {
+     "rate": 0.2691,
+     "lift": 1.22
+    },
+    "surprised": {
+     "rate": 0.1545,
+     "lift": 0.73
+    },
+    "laughs": {
+     "rate": 0.4293,
+     "lift": 7.39
+    },
+    "pause": {
+     "rate": 0.0523,
+     "lift": 1.21
+    },
+    "sad": {
+     "rate": 0.018,
+     "lift": 0.56
+    },
+    "fearful": {
+     "rate": 0.0118,
+     "lift": 0.53
+    },
+    "slow": {
+     "rate": 0.0214,
+     "lift": 1.22
+    },
+    "sighs": {
+     "rate": 0.0137,
+     "lift": 0.98
+    },
+    "gasps": {
+     "rate": 0.0732,
+     "lift": 5.67
+    },
+    "coughs": {
+     "rate": 0.0191,
+     "lift": 2.05
+    },
+    "cries": {
+     "rate": 0.0172,
+     "lift": 4.77
+    }
+   }
+  },
+  "Confirmation-en": {
+   "clips": 14683,
+   "melati": {
+    "breathes": {
+     "rate": 0.1993,
+     "lift": 0.57
+    },
+    "happy": {
+     "rate": 0.31,
+     "lift": 0.94
+    },
+    "angry": {
+     "rate": 0.1844,
+     "lift": 0.83
+    },
+    "surprised": {
+     "rate": 0.1698,
+     "lift": 0.81
+    },
+    "laughs": {
+     "rate": 0.021,
+     "lift": 0.36
+    },
+    "pause": {
+     "rate": 0.0385,
+     "lift": 0.89
+    },
+    "sad": {
+     "rate": 0.0369,
+     "lift": 1.14
+    },
+    "fearful": {
+     "rate": 0.0149,
+     "lift": 0.67
+    },
+    "slow": {
+     "rate": 0.0165,
+     "lift": 0.94
+    }
+   }
+  },
+  "Uhm": {
+   "clips": 14182,
+   "melati": {
+    "breathes": {
+     "rate": 0.25,
+     "lift": 0.72
+    },
+    "happy": {
+     "rate": 0.3215,
+     "lift": 0.97
+    },
+    "angry": {
+     "rate": 0.2302,
+     "lift": 1.04
+    },
+    "surprised": {
+     "rate": 0.2313,
+     "lift": 1.1
+    },
+    "laughs": {
+     "rate": 0.0389,
+     "lift": 0.67
+    },
+    "pause": {
+     "rate": 0.0652,
+     "lift": 1.51
+    },
+    "sad": {
+     "rate": 0.0597,
+     "lift": 1.85
+    },
+    "fearful": {
+     "rate": 0.0327,
+     "lift": 1.47
+    },
+    "slow": {
+     "rate": 0.0494,
+     "lift": 2.81
+    },
+    "sighs": {
+     "rate": 0.0161,
+     "lift": 1.15
+    },
+    "coughs": {
+     "rate": 0.0116,
+     "lift": 1.25
+    },
+    "disgusted": {
+     "rate": 0.0159,
+     "lift": 2.7
+    }
+   }
+  },
+  "Surprise-ah": {
+   "clips": 9832,
+   "melati": {
+    "breathes": {
+     "rate": 0.216,
+     "lift": 0.62
+    },
+    "happy": {
+     "rate": 0.3462,
+     "lift": 1.05
+    },
+    "angry": {
+     "rate": 0.2841,
+     "lift": 1.28
+    },
+    "surprised": {
+     "rate": 0.2803,
+     "lift": 1.33
+    },
+    "laughs": {
+     "rate": 0.0302,
+     "lift": 0.52
+    },
+    "pause": {
+     "rate": 0.0405,
+     "lift": 0.93
+    },
+    "sad": {
+     "rate": 0.0374,
+     "lift": 1.16
+    },
+    "fearful": {
+     "rate": 0.0509,
+     "lift": 2.28
+    },
+    "slow": {
+     "rate": 0.026,
+     "lift": 1.48
+    },
+    "sighs": {
+     "rate": 0.0339,
+     "lift": 2.42
+    },
+    "gasps": {
+     "rate": 0.0122,
+     "lift": 0.95
+    },
+    "disgusted": {
+     "rate": 0.0101,
+     "lift": 1.71
+    }
+   }
+  },
+  "Sigh": {
+   "clips": 7546,
+   "melati": {
+    "breathes": {
+     "rate": 0.2518,
+     "lift": 0.72
+    },
+    "happy": {
+     "rate": 0.2546,
+     "lift": 0.77
+    },
+    "angry": {
+     "rate": 0.2539,
+     "lift": 1.15
+    },
+    "surprised": {
+     "rate": 0.2727,
+     "lift": 1.3
+    },
+    "laughs": {
+     "rate": 0.0129,
+     "lift": 0.22
+    },
+    "pause": {
+     "rate": 0.055,
+     "lift": 1.27
+    },
+    "sad": {
+     "rate": 0.099,
+     "lift": 3.06
+    },
+    "fearful": {
+     "rate": 0.0264,
+     "lift": 1.18
+    },
+    "slow": {
+     "rate": 0.0155,
+     "lift": 0.88
+    },
+    "sighs": {
+     "rate": 0.1168,
+     "lift": 8.34
+    },
+    "disgusted": {
+     "rate": 0.0134,
+     "lift": 2.27
+    }
+   }
+  },
+  "Surprise-wa": {
+   "clips": 7298,
+   "melati": {
+    "breathes": {
+     "rate": 0.182,
+     "lift": 0.52
+    },
+    "happy": {
+     "rate": 0.3812,
+     "lift": 1.16
+    },
+    "angry": {
+     "rate": 0.3545,
+     "lift": 1.6
+    },
+    "surprised": {
+     "rate": 0.2549,
+     "lift": 1.21
+    },
+    "laughs": {
+     "rate": 0.0425,
+     "lift": 0.73
+    },
+    "pause": {
+     "rate": 0.0288,
+     "lift": 0.66
+    },
+    "sad": {
+     "rate": 0.0153,
+     "lift": 0.48
+    },
+    "fearful": {
+     "rate": 0.0121,
+     "lift": 0.54
+    },
+    "slow": {
+     "rate": 0.0425,
+     "lift": 2.41
+    }
+   }
+  },
+  "Question-ei": {
+   "clips": 6609,
+   "melati": {
+    "breathes": {
+     "rate": 0.1613,
+     "lift": 0.46
+    },
+    "happy": {
+     "rate": 0.2895,
+     "lift": 0.88
+    },
+    "angry": {
+     "rate": 0.3226,
+     "lift": 1.46
+    },
+    "surprised": {
+     "rate": 0.3615,
+     "lift": 1.72
+    },
+    "laughs": {
+     "rate": 0.023,
+     "lift": 0.4
+    },
+    "pause": {
+     "rate": 0.0291,
+     "lift": 0.67
+    },
+    "sad": {
+     "rate": 0.0192,
+     "lift": 0.59
+    },
+    "fearful": {
+     "rate": 0.0215,
+     "lift": 0.96
+    },
+    "slow": {
+     "rate": 0.0148,
+     "lift": 0.84
+    }
+   }
+  },
+  "Dissatisfaction-hnn": {
+   "clips": 5884,
+   "melati": {
+    "breathes": {
+     "rate": 0.2339,
+     "lift": 0.67
+    },
+    "happy": {
+     "rate": 0.3401,
+     "lift": 1.03
+    },
+    "angry": {
+     "rate": 0.4181,
+     "lift": 1.89
+    },
+    "surprised": {
+     "rate": 0.2502,
+     "lift": 1.19
+    },
+    "laughs": {
+     "rate": 0.0659,
+     "lift": 1.13
+    },
+    "pause": {
+     "rate": 0.0525,
+     "lift": 1.21
+    },
+    "sad": {
+     "rate": 0.0299,
+     "lift": 0.93
+    },
+    "fearful": {
+     "rate": 0.0216,
+     "lift": 0.97
+    },
+    "slow": {
+     "rate": 0.0105,
+     "lift": 0.6
+    },
+    "sighs": {
+     "rate": 0.0119,
+     "lift": 0.85
+    },
+    "gasps": {
+     "rate": 0.0134,
+     "lift": 1.04
+    }
+   }
+  },
+  "Cough": {
+   "clips": 3599,
+   "melati": {
+    "breathes": {
+     "rate": 0.1687,
+     "lift": 0.48
+    },
+    "happy": {
+     "rate": 0.2356,
+     "lift": 0.71
+    },
+    "angry": {
+     "rate": 0.2723,
+     "lift": 1.23
+    },
+    "surprised": {
+     "rate": 0.0756,
+     "lift": 0.36
+    },
+    "laughs": {
+     "rate": 0.0508,
+     "lift": 0.88
+    },
+    "pause": {
+     "rate": 0.0784,
+     "lift": 1.81
+    },
+    "sad": {
+     "rate": 0.0347,
+     "lift": 1.08
+    },
+    "fearful": {
+     "rate": 0.0117,
+     "lift": 0.52
+    },
+    "slow": {
+     "rate": 0.0347,
+     "lift": 1.97
+    },
+    "coughs": {
+     "rate": 0.1878,
+     "lift": 20.2
+    },
+    "clears throat": {
+     "rate": 0.1178,
+     "lift": 47.12
+    }
+   }
+  },
+  "Question-ah": {
+   "clips": 3231,
+   "melati": {
+    "breathes": {
+     "rate": 0.1517,
+     "lift": 0.43
+    },
+    "happy": {
+     "rate": 0.2374,
+     "lift": 0.72
+    },
+    "angry": {
+     "rate": 0.36,
+     "lift": 1.63
+    },
+    "surprised": {
+     "rate": 0.4014,
+     "lift": 1.91
+    },
+    "laughs": {
+     "rate": 0.0223,
+     "lift": 0.38
+    },
+    "pause": {
+     "rate": 0.0269,
+     "lift": 0.62
+    },
+    "sad": {
+     "rate": 0.0291,
+     "lift": 0.9
+    },
+    "fearful": {
+     "rate": 0.0362,
+     "lift": 1.62
+    }
+   }
+  },
+  "Question-en": {
+   "clips": 1593,
+   "melati": {
+    "breathes": {
+     "rate": 0.1105,
+     "lift": 0.32
+    },
+    "happy": {
+     "rate": 0.2034,
+     "lift": 0.62
+    },
+    "angry": {
+     "rate": 0.2944,
+     "lift": 1.33
+    },
+    "surprised": {
+     "rate": 0.295,
+     "lift": 1.4
+    },
+    "laughs": {
+     "rate": 0.0182,
+     "lift": 0.31
+    },
+    "pause": {
+     "rate": 0.0251,
+     "lift": 0.58
+    },
+    "sad": {
+     "rate": 0.0239,
+     "lift": 0.74
+    },
+    "fearful": {
+     "rate": 0.0182,
+     "lift": 0.82
+    },
+    "slow": {
+     "rate": 0.0107,
+     "lift": 0.61
+    }
+   }
+  },
+  "Surprise-yo": {
+   "clips": 1587,
+   "melati": {
+    "breathes": {
+     "rate": 0.1588,
+     "lift": 0.46
+    },
+    "happy": {
+     "rate": 0.3674,
+     "lift": 1.11
+    },
+    "angry": {
+     "rate": 0.3485,
+     "lift": 1.57
+    },
+    "surprised": {
+     "rate": 0.2697,
+     "lift": 1.28
+    },
+    "laughs": {
+     "rate": 0.029,
+     "lift": 0.5
+    },
+    "pause": {
+     "rate": 0.0227,
+     "lift": 0.52
+    },
+    "sad": {
+     "rate": 0.0195,
+     "lift": 0.6
+    },
+    "fearful": {
+     "rate": 0.0113,
+     "lift": 0.51
+    }
+   }
+  },
+  "Crying": {
+   "clips": 1288,
+   "melati": {
+    "breathes": {
+     "rate": 0.0148,
+     "lift": 0.04
+    },
+    "happy": {
+     "rate": 0.0171,
+     "lift": 0.05
+    },
+    "sad": {
+     "rate": 0.0194,
+     "lift": 0.6
+    },
+    "cries": {
+     "rate": 0.014,
+     "lift": 3.88
+    }
+   }
+  },
+  "Question-oh": {
+   "clips": 1243,
+   "melati": {
+    "breathes": {
+     "rate": 0.1167,
+     "lift": 0.33
+    },
+    "happy": {
+     "rate": 0.28,
+     "lift": 0.85
+    },
+    "angry": {
+     "rate": 0.2566,
+     "lift": 1.16
+    },
+    "surprised": {
+     "rate": 0.2864,
+     "lift": 1.36
+    },
+    "laughs": {
+     "rate": 0.0161,
+     "lift": 0.28
+    },
+    "pause": {
+     "rate": 0.0233,
+     "lift": 0.54
+    },
+    "sad": {
+     "rate": 0.0105,
+     "lift": 0.32
+    },
+    "fearful": {
+     "rate": 0.0105,
+     "lift": 0.47
+    }
+   }
+  },
+  "Question-yi": {
+   "clips": 1233,
+   "melati": {
+    "breathes": {
+     "rate": 0.1922,
+     "lift": 0.55
+    },
+    "happy": {
+     "rate": 0.4177,
+     "lift": 1.27
+    },
+    "angry": {
+     "rate": 0.2287,
+     "lift": 1.03
+    },
+    "surprised": {
+     "rate": 0.5101,
+     "lift": 2.42
+    },
+    "laughs": {
+     "rate": 0.0154,
+     "lift": 0.27
+    },
+    "pause": {
+     "rate": 0.0349,
+     "lift": 0.81
+    },
+    "sad": {
+     "rate": 0.0438,
+     "lift": 1.36
+    },
+    "fearful": {
+     "rate": 0.0227,
+     "lift": 1.02
+    }
+   }
+  },
+  "Shh": {
+   "clips": 395,
+   "melati": {
+    "breathes": {
+     "rate": 0.1873,
+     "lift": 0.54
+    },
+    "happy": {
+     "rate": 0.238,
+     "lift": 0.72
+    },
+    "angry": {
+     "rate": 0.2456,
+     "lift": 1.11
+    },
+    "surprised": {
+     "rate": 0.1873,
+     "lift": 0.89
+    },
+    "laughs": {
+     "rate": 0.0101,
+     "lift": 0.17
+    },
+    "pause": {
+     "rate": 0.0506,
+     "lift": 1.17
+    },
+    "sad": {
+     "rate": 0.0329,
+     "lift": 1.02
+    },
+    "fearful": {
+     "rate": 0.0203,
+     "lift": 0.91
+    },
+    "slow": {
+     "rate": 0.0152,
+     "lift": 0.86
+    },
+    "coughs": {
+     "rate": 0.0152,
+     "lift": 1.63
+    },
+    "disgusted": {
+     "rate": 0.0101,
+     "lift": 1.72
+    },
+    "sniffs": {
+     "rate": 0.0127,
+     "lift": 3.01
+    },
+    "sneezes": {
+     "rate": 0.0101,
+     "lift": 9.21
+    }
+   }
+  }
+ },
+ "config": {
+  "audioset_thresholds": {
+   "laugh": 0.3,
+   "cough": 0.3,
+   "sniff": 0.15,
+   "throat_clear": 0.15,
+   "sigh": 0.15,
+   "gasp": 0.15,
+   "sneeze": 0.15,
+   "cry": 0.15,
+   "hum": 0.15,
+   "scream": 0.15,
+   "groan": 0.15
+  },
+  "audioset_delivery": {
+   "whisper": 0.15,
+   "shout": 0.15
+  },
+  "nv_thresholds": {
+   "heads": {
+    "breath": 0.7,
+    "cough": 0.7
+   },
+   "omni": {
+    "laugh": 0.05,
+    "cough": 0.95
+   }
+  },
+  "emotion_thresholds": {
+   "happy": 0.45,
+   "sad": 0.5,
+   "angry": 0.45,
+   "surprised": 0.3,
+   "fearful": 0.4,
+   "disgusted": 0.4
+  },
+  "rate_spans": true,
+  "pause_tag_s": 0.75,
+  "minority_languages": {}
+ }
+}

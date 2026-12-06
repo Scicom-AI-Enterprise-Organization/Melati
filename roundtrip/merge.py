@@ -188,7 +188,8 @@ def main():
     ap.add_argument("--rt", type=Path, required=True)
     ap.add_argument("--labels", action="append", required=True, help="eval/<name>/fold_*.jsonl, under --rt")
     ap.add_argument("--test-labels", required=True, help="eval/<name>/<source>.jsonl of the test rows")
-    ap.add_argument("--scores", action="append", required=True, help="eval/<name>/score.json of each fold")
+    ap.add_argument("--scores", action="append", required=True, help="eval/<name>/score.json of each fold (its "
+                    "`fold:` sources, or `split:train` where the STT never trained on the source at all)")
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--min-recall", type=float, default=0.15)
     ap.add_argument("--add-precision", type=float, default=0.7)
@@ -207,7 +208,7 @@ def main():
     tot = Counter()
     for p in a.scores:
         for src, v in json.load(open(a.rt / "eval" / p)).items():
-            if src.startswith("fold:"):
+            if src.startswith(("fold:", "split:train")):
                 for k, d in v["per_kind"].items():
                     tot[(k, "ref")] += d["ref"]; tot[(k, "hyp")] += d["hyp"]; tot[(k, "both")] += d["both"]
     kinds = {k for k, _ in tot}

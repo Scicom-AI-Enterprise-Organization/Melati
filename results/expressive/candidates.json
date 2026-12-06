@@ -1,0 +1,234 @@
+{
+ "rows": 165514,
+ "missing": 0,
+ "changed": 25153,
+ "by_split": {
+  "train": {
+   "angry": {
+    "v1": 19012,
+    "candidates": 22748
+   },
+   "breathes": {
+    "v1": 11477,
+    "candidates": 11477
+   },
+   "clears throat": {
+    "v1": 2,
+    "candidates": 4
+   },
+   "coughs": {
+    "v1": 45,
+    "candidates": 923
+   },
+   "cries": {
+    "v1": 0,
+    "candidates": 701
+   },
+   "disgusted": {
+    "v1": 0,
+    "candidates": 603
+   },
+   "fast": {
+    "v1": 0,
+    "candidates": 92
+   },
+   "fearful": {
+    "v1": 1250,
+    "candidates": 1593
+   },
+   "gasps": {
+    "v1": 0,
+    "candidates": 307
+   },
+   "groans": {
+    "v1": 0,
+    "candidates": 54
+   },
+   "happy": {
+    "v1": 34045,
+    "candidates": 44259
+   },
+   "hums": {
+    "v1": 0,
+    "candidates": 67
+   },
+   "laughs": {
+    "v1": 6363,
+    "candidates": 6363
+   },
+   "pause": {
+    "v1": 0,
+    "candidates": 3241
+   },
+   "sad": {
+    "v1": 1561,
+    "candidates": 3772
+   },
+   "screams": {
+    "v1": 0,
+    "candidates": 98
+   },
+   "shout": {
+    "v1": 0,
+    "candidates": 239
+   },
+   "sighs": {
+    "v1": 0,
+    "candidates": 92
+   },
+   "slow": {
+    "v1": 0,
+    "candidates": 1407
+   },
+   "sneezes": {
+    "v1": 0,
+    "candidates": 27
+   },
+   "sniffs": {
+    "v1": 27,
+    "candidates": 27
+   },
+   "surprised": {
+    "v1": 4352,
+    "candidates": 4352
+   },
+   "whisper": {
+    "v1": 24,
+    "candidates": 47
+   }
+  },
+  "test": {
+   "angry": {
+    "v1": 1205,
+    "candidates": 1506
+   },
+   "breathes": {
+    "v1": 549,
+    "candidates": 549
+   },
+   "clears throat": {
+    "v1": 1,
+    "candidates": 2
+   },
+   "coughs": {
+    "v1": 15,
+    "candidates": 52
+   },
+   "cries": {
+    "v1": 0,
+    "candidates": 58
+   },
+   "disgusted": {
+    "v1": 0,
+    "candidates": 51
+   },
+   "fast": {
+    "v1": 0,
+    "candidates": 7
+   },
+   "fearful": {
+    "v1": 77,
+    "candidates": 112
+   },
+   "gasps": {
+    "v1": 0,
+    "candidates": 39
+   },
+   "groans": {
+    "v1": 0,
+    "candidates": 6
+   },
+   "happy": {
+    "v1": 2323,
+    "candidates": 2933
+   },
+   "hums": {
+    "v1": 0,
+    "candidates": 1
+   },
+   "laughs": {
+    "v1": 376,
+    "candidates": 376
+   },
+   "pause": {
+    "v1": 0,
+    "candidates": 182
+   },
+   "sad": {
+    "v1": 207,
+    "candidates": 385
+   },
+   "screams": {
+    "v1": 0,
+    "candidates": 2
+   },
+   "shout": {
+    "v1": 0,
+    "candidates": 1
+   },
+   "sighs": {
+    "v1": 0,
+    "candidates": 15
+   },
+   "slow": {
+    "v1": 0,
+    "candidates": 58
+   },
+   "sneezes": {
+    "v1": 0,
+    "candidates": 2
+   },
+   "sniffs": {
+    "v1": 6,
+    "candidates": 6
+   },
+   "surprised": {
+    "v1": 235,
+    "candidates": 235
+   },
+   "whisper": {
+    "v1": 7,
+    "candidates": 13
+   }
+  }
+ },
+ "config": {
+  "audioset_thresholds": {
+   "laugh": 0.3,
+   "cough": 0.3,
+   "sniff": 0.15,
+   "throat_clear": 0.15,
+   "sigh": 0.15,
+   "gasp": 0.15,
+   "sneeze": 0.15,
+   "cry": 0.15,
+   "hum": 0.15,
+   "scream": 0.15,
+   "groan": 0.15
+  },
+  "audioset_delivery": {
+   "whisper": 0.15,
+   "shout": 0.15
+  },
+  "nv_thresholds": {
+   "heads": {
+    "breath": 0.7,
+    "cough": 0.7
+   },
+   "omni": {
+    "laugh": 0.05,
+    "cough": 0.95
+   }
+  },
+  "emotion_thresholds": {
+   "happy": 0.45,
+   "sad": 0.5,
+   "angry": 0.45,
+   "surprised": 0.3,
+   "fearful": 0.4,
+   "disgusted": 0.4
+  },
+  "rate_spans": true,
+  "pause_tag_s": 0.75
+ }
+}

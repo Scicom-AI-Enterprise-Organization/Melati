@@ -26,7 +26,8 @@ from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
-SHARED = {"Laughter": "laughs", "Breathing": "breathes", "Cough": "coughs", "Sigh": "sighs", "Crying": "cries"}
+SHARED = {"Laughter": "laughs", "Breathing": "breathes", "Cough": "coughs", "Sigh": "sighs", "Crying": "cries",
+          "ClearsThroat": "clears throat", "Sniff": "sniffs", "Gasp": "gasps"}   # the last three: Scribe's, not NVSpeech's
 NV_TAG = re.compile(r"\[([A-Za-z]+(?:-[a-z]+)?)\]")
 ARGS = {}
 
@@ -116,6 +117,8 @@ def merge(a):
     n = tot["clips"]
     shared = {}
     for m, t in tot["shared"].items():
+        if not t["both"] + t["nv_only"]:
+            continue                                 # a kind this reference labeller never writes
         both, nv_only, me_only = t["both"], t["nv_only"], t["melati_only"]
         shared[m] = {**{k: t[k] for k in ("both", "nv_only", "melati_only", "neither")},
                      "nv_rate": round((both + nv_only) / n, 4), "melati_rate": round((both + me_only) / n, 4),

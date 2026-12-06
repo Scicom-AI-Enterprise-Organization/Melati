@@ -806,6 +806,144 @@ def emilia_nv():
         put("nvc/cand/sigh_lift", f"{cand['melati_under_nv_tag']['Sigh']['melati']['sighs']['lift']:.0f}")
 
 
+def scribe():
+    """Melati beside ElevenLabs Scribe v1's audio events on TTS-AGI/EN_Emilia_Yodas_ScribeEvents (the same compare
+    script, Scribe's events in place of NVSpeech's tags), at the dataset's settings."""
+    rel = J("scribe/compare_release.json")
+    if not rel:
+        return
+    put("sc/clips", f"{rel['clips']:,}")
+    put("sc/norows", f"{rel['no_rows']:,}")
+    for kind, v in rel["shared"].items():
+        k = kind.replace(" ", "_")
+        put(f"sc/{k}/nr", pct(v["nv_rate"], 1)); put(f"sc/{k}/mr", pct(v["melati_rate"], 1))
+        put(f"sc/{k}/p", pct(v["melati_precision"]) if v["melati_precision"] is not None else "--")
+        put(f"sc/{k}/r", pct(v["melati_recall"]))
+        put(f"sc/{k}/k", fx(v["kappa"], 2))
+    under = rel["melati_under_nv_tag"]
+    put("sc/cough_lift", f"{under['Cough']['melati']['coughs']['lift']:.0f}")
+    put("sc/sniff_lift", f"{under['Sniff']['melati']['sniffs']['lift']:.0f}")
+    put("sc/throat_lift", f"{under['ClearsThroat']['melati']['clears throat']['lift']:.0f}")
+    put("sc/gasp_surprised_lift", f"{under['Gasp']['melati']['surprised']['lift']:.1f}")
+    put("sc/laugh_happy", pct(under["Laughter"]["melati"]["happy"]["rate"]))
+
+
+def full_release():
+    """The published dataset: every recording of the source through the corrected pipeline (2026-12-03, six boxes),
+    its segment rows (scripts/expressive_summary.py's copy of the pack's stats.json, no example rows) and its
+    conversation rows (results/conversations/full.json)."""
+    s = J("release/full_stats.json")
+    if not s:
+        return
+    put("full/src_recs", f"{s['source_recordings']:,}"); put("full/recs", f"{s['recordings_with_rows']:,}")
+    put("full/src_h", f"{s['release_source_hours']:,.0f}")
+    put("full/segments", f"{s['segments']:,}"); put("full/hours", f"{s['hours']:,.0f}")
+    put("full/kept", pct(s["hours"] / s["release_source_hours"]))
+    put("full/speakers", f"{s['speakers']:,}"); put("full/shards", str(s["shards"]))
+    for lang in ("ms", "en"):
+        put(f"full/lang/{lang}/share", pct(s["hours_by_language"][lang] / s["hours"], 1))
+    for k, v in s["events_per_hour"].items():
+        put(f"full/ev/{k.split()[-1]}/ph", f"{v:.1f}")
+    put("full/fill/ph", f"{s['fillers_per_hour']:.0f}")
+    for k, v in s["emotion_spans"].items():
+        put(f"full/emo/{k}/ph", f"{v / s['hours']:.1f}")
+    put("full/squeezed", pct(s["squeezed"]["segments"] / s["segments"], 1))
+    put("full/dur50", f"{s['duration_s']['50']:.1f}")
+    d = J("conversations/full.json")
+    if d:
+        c = d["conversations"]
+        put("full/conv/rows", f"{c['rows']:,}"); put("full/conv/hours", f"{c['hours']:,.0f}")
+        put("full/conv/dur50", f"{c['duration_s']['50']:.0f}")
+        put("full/conv/multi/share", pct(c["two_or_more"]["rows"] / c["rows"]))
+        put("full/conv/multi/h", f"{c['two_or_more']['hours']:,.0f}")
+        put("full/conv/overlaps", f"{c['overlaps']:,}"); put("full/conv/added", f"{c['added_turns']:,}")
+
+
+RT_KINDS = ["laughs", "breathes", "happy", "angry", "sniffs", "gasps", "clears throat"]
+
+
+def roundtrip():
+    """The round trip (roundtrip/README.md): a TTS and a Whisper fine-tuned on the full release's tags, the kinds
+    kept by cross-fold kappa (round 4), the same rows in voices that carry each tag, delivery measured on the audio,
+    and the held-out Whisper on the films and cartoons."""
+    s4, kp, bv = J("roundtrip/score_round4.json"), J("roundtrip/kappa_crossfold.json"), J("roundtrip/by_voice_round4.json")
+    if not (s4 and kp and bv):
+        return
+    rp = lambda d: f"{d['both'] / d['ref']:.2f} / {d['both'] / d['hyp']:.2f}" if d["ref"] and d["hyp"] else "--"   # noqa: E731
+
+    def tot(v, kinds=RT_KINDS):
+        return {y: sum(v["per_kind"][k][y] for k in kinds if k in v["per_kind"]) for y in ("ref", "hyp", "both")}
+
+    j = J("roundtrip/round5_join.json")
+    if j:
+        put("rt/train/rows", f"{j['0']['train']['rows']:,}"); put("rt/train/h", f"{j['0']['train']['hours']:,.0f}")
+        put("rt/test/rows", f"{j['0']['test']['rows']:,}"); put("rt/test/h", f"{j['0']['test']['hours']:.0f}")
+    put("rt/speakers", f"{bv['speakers']:,}"); put("rt/rows", f"{s4['real']['rows']:,}")
+    for k in RT_KINDS:
+        q = k.replace(" ", "_")
+        put(f"rt/{q}/kappa", fx(kp["kinds"][k]["kappa"], 2)); put(f"rt/{q}/given", str(s4["real"]["per_kind"][k]["ref"]))
+        put(f"rt/{q}/real", rp(s4["real"]["per_kind"][k])); put(f"rt/{q}/clean", rp(s4["gen:ft_tagged"]["per_kind"][k]))
+        put(f"rt/{q}/carry", rp(s4["gen:vm_tagged"]["per_kind"][k]))
+        b = bv["kinds"][k]
+        put(f"rt/{q}/lift", f"{b['lift']:.1f}")
+    for name, src in (("real", "real"), ("clean", "gen:ft_tagged"), ("carry", "gen:vm_tagged")):
+        t = tot(s4[src])
+        put(f"rt/all/{name}", rp(t)); put(f"rt/all/{name}/recall", fx(t["both"] / t["ref"], 2))
+        put(f"rt/all/{name}/precision", fx(t["both"] / t["hyp"], 2))
+    put("rt/all/given", f"{tot(s4['real'])['ref']:,}")
+    put("rt/plain/clean", str(tot(s4["gen:ft_plain"])["hyp"])); put("rt/plain/carry", str(tot(s4["gen:vm_plain"])["hyp"]))
+    for k in ("pause", "cries", "sighs", "shout", "groans", "sad", "screams", "coughs"):
+        put(f"rt/kappa/{k}", fx(kp["kinds"][k]["kappa"], 2))
+    low = sorted(kp["kinds"][k]["kappa"] for k in ("pause", "cries", "sighs", "shout", "groans", "sad", "screams", "coughs"))
+    put("rt/kappa/low/min", fx(low[0], 2)); put("rt/kappa/low/max", fx(low[-1], 2))
+    put("rt/angry/own", pct(bv["kinds"]["angry"]["own_speaker_rate"])); put("rt/angry/rate", pct(bv["kinds"]["angry"]["row_rate"], 1))
+    put("rt/happy/own", pct(bv["kinds"]["happy"]["own_speaker_rate"])); put("rt/happy/rate", pct(bv["kinds"]["happy"]["row_rate"]))
+    a = bv["round_trip"]["vm_tagged"]["angry"]["voice_has"]
+    put("rt/angry/carry/share", pct(a["share"])); put("rt/angry/carry/unasked", pct(a["unasked"]))
+    # label cleaning: the seven kinds on round 2's rows, each round's own TTS and Whisper
+    s2, s3, s43 = J("roundtrip/score_round2.json"), J("roundtrip/score_round3.json"), J("roundtrip/score_round4_stt3.json")
+    if s2 and s3 and s43:
+        for name, v in (("r2", s2["gen:ft_tagged"]), ("r3", s3["gen:r2_tagged"]), ("r4", s43["gen:r2_tagged"])):
+            t = tot(v)
+            put(f"rt/{name}/recall", fx(t["both"] / t["ref"], 2)); put(f"rt/{name}/precision", fx(t["both"] / t["hyp"], 2))
+        for name, v in (("r2", s2), ("r3", s3)):
+            kinds = [k for k, d in v["gen:ft_tagged"]["per_kind"].items() if d["ref"]]
+            for c, src in (("clean", "gen:ft_tagged"), ("carry", "gen:vm_tagged")):
+                t = tot(v[src], kinds)
+                put(f"rt/{name}/{c}/all", fx(t["both"] / t["ref"], 2))
+            put(f"rt/{name}/kinds", str(len(kinds)))
+        for k in ("fearful", "surprised", "disgusted"):
+            d = s2["real"]["per_kind"][k]
+            put(f"rt/r2/{k}/real", fx(d["both"] / d["ref"], 2))
+            d = s2["gen:vm_tagged"]["per_kind"][k]
+            put(f"rt/r2/{k}/carry", fx(d["both"] / d["ref"], 2))
+    for name, f in (("clean", "roundtrip/delivery_round4.json"), ("carry", "roundtrip/delivery_round4_voiced.json")):
+        d = J(f)
+        if not d:
+            continue
+        for k, m, unit in (("fast", "rate", 2), ("slow", "rate", 2), ("loud", "loud", 1), ("soft", "loud", 1)):
+            v = d["paired"][k][m]
+            put(f"rt/del/{name}/{k}", f"{v['median']:+.{unit}f}".replace("-", "$-$").replace("+", "$+$"))
+            put(f"rt/del/{name}/{k}/share", pct(v["share_the_tags_way"]))
+        c = d["paired"]["no delivery tag"]
+        put(f"rt/del/{name}/none/rate", f"{c['rate']['median']:+.2f}".replace("-", "$-$").replace("+", "$+$"))
+        put(f"rt/del/{name}/none/loud", f"{c['loud']['median']:+.1f}".replace("-", "$-$").replace("+", "$+$"))
+    ke = J("expressive/kappa_h0.json")
+    cl, ct = J("expressive/classic.json"), J("expressive/cartoons.json")
+    if ke and cl and ct:
+        put("ex/rows", f"{cl['segments'] + ct['segments']:,}"); put("ex/hours", f"{cl['hours'] + ct['hours']:.0f}")
+        put("ex/src_h", f"{cl['release_source_hours'] + ct['release_source_hours']:.0f}")
+        put("ex/recs", f"{cl['source_recordings'] + ct['source_recordings']:,}")
+        for k in ("laughs", "breathes", "happy", "angry", "sad", "cries", "sighs", "shout", "screams", "coughs"):
+            put(f"ex/kappa/{k}", fx(ke["kinds"][k]["kappa"], 2))
+        full = J("release/full_stats.json")
+        if full:
+            put("ex/sad/films", f"{cl['emotion_spans']['sad'] / cl['hours']:.1f}")
+            put("ex/sad/podcast", f"{full['emotion_spans']['sad'] / full['hours']:.1f}")
+            put("ex/angry/films", f"{cl['emotion_spans']['angry'] / cl['hours']:.0f}")
+            put("ex/angry/podcast", f"{full['emotion_spans']['angry'] / full['hours']:.0f}")
+
+
 def write_numbers():
     lines = ["% generated by make_tables.py from results/; do not edit", r"\makeatletter",
              r"\newcommand{\val}[1]{\ifcsname v@#1\endcsname\csname v@#1\endcsname\else\textbf{??}"
@@ -979,5 +1117,8 @@ if __name__ == "__main__":
     dataset()
     conversations()
     emilia_nv()
+    scribe()
+    full_release()
+    roundtrip()
     write_numbers()
     abstract_txt()

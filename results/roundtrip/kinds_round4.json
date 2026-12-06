@@ -1,0 +1,58 @@
+{
+ "floor": 0.4,
+ "kept": [
+  "laughs",
+  "breathes",
+  "happy",
+  "angry",
+  "sniffs",
+  "gasps",
+  "clears throat"
+ ],
+ "dropped": {
+  "pause": 0.3236,
+  "slow": 0.0373,
+  "sad": 0.275,
+  "coughs": 0.2117,
+  "fast": 0.0148,
+  "cries": 0.3435,
+  "sighs": 0.302,
+  "shout": 0.3036,
+  "groans": 0.2809,
+  "screams": 0.2487
+ },
+ "unmeasured_dropped": [
+  "loud",
+  "soft"
+ ],
+ "tags_before": {
+  "happy": 174451,
+  "breathes": 81453,
+  "angry": 45159,
+  "laughs": 42987,
+  "fast": 32612,
+  "slow": 32599,
+  "soft": 14806,
+  "loud": 10444,
+  "pause": 3885,
+  "gasps": 1181,
+  "sniffs": 895,
+  "sad": 794,
+  "coughs": 476,
+  "cries": 444,
+  "clears throat": 141,
+  "sighs": 98,
+  "shout": 37,
+  "groans": 25,
+  "screams": 25
+ },
+ "tags_after": {
+  "happy": 174447,
+  "breathes": 81453,
+  "angry": 45158,
+  "laughs": 42987,
+  "gasps": 1181,
+  "sniffs": 895,
+  "clears throat": 141
+ }
+}

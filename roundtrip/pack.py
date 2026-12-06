@@ -7,6 +7,10 @@ A document is the released model's own TTS format, with the row's tagged text:
 
     <|im_start|>melati_<speaker>: <tagged_text><|speech_start|><|s_..|>...<|im_end|>
 
+--no-voice names no speaker in a share of the documents (`<|im_start|>melati: ...`). A speaker's name tells the
+model most of how that speaker sounds, so a tag the speaker wears often adds little beside it (roundtrip/by_voice.py);
+with no name, the text and its tags are all that decide the delivery. `tts_generate.py --voice melati` asks for it.
+
 Writes <rt>/pack/blocks-NNNN.parquet (input_ids, and lens: the documents' lengths in the block, which the trainer
 keeps apart) and <rt>/pack/stats.json.
 """
@@ -30,6 +34,7 @@ ap.add_argument("--seed", type=int, default=0)
 ap.add_argument("--out", type=Path, default=None, help="default <rt>/pack")
 ap.add_argument("--oversample", type=int, default=0, help="show rows of a kind with fewer tags about this often")
 ap.add_argument("--oversample-cap", type=int, default=8, help="but a row at most this many times")
+ap.add_argument("--no-voice", type=float, default=0.0, help="the share of documents that name no speaker")
 args = ap.parse_args()
 
 tok = AutoTokenizer.from_pretrained(args.model)
@@ -47,7 +52,10 @@ ids = sorted(i for i in codes if i in meta)
 missing = len(meta) - len(ids)
 
 ids = [i for i, k in zip(ids, repeats([meta[i]["tagged_text"] for i in ids], args.oversample, args.oversample_cap)) for _ in range(k)]
-prompts = [f"<|im_start|>melati_{meta[i]['speaker']}: {meta[i]['tagged_text']}<|speech_start|>" for i in ids]
+rng = random.Random(args.seed + 1)
+unnamed = [rng.random() < args.no_voice for _ in ids]
+prompts = [f"<|im_start|>{'melati' if u else 'melati_' + meta[i]['speaker']}: {meta[i]['tagged_text']}<|speech_start|>"
+           for i, u in zip(ids, unnamed)]
 docs, text_tokens = [], 0
 for k in range(0, len(ids), 4096):
     enc = tok(prompts[k:k + 4096], add_special_tokens=False).input_ids
@@ -73,8 +81,9 @@ for n, k in enumerate(range(0, len(blocks), args.per_file)):
                              "lens": pa.array([ln for _, ln in part], type=pa.list_(pa.uint32()))}),
                    out / f"blocks-{n:04d}.parquet")
 tokens = sum(len(b) for b, _ in blocks)
-stats = {"documents": len(docs), "rows_without_codes": missing, "too_long": too_long, "blocks": len(blocks),
-         "tokens": tokens, "text_tokens": text_tokens, "fill": round(tokens / (len(blocks) * args.block), 4)}
+stats = {"documents": len(docs), "unnamed": sum(unnamed), "rows_without_codes": missing, "too_long": too_long,
+         "blocks": len(blocks), "tokens": tokens, "text_tokens": text_tokens,
+         "fill": round(tokens / (len(blocks) * args.block), 4)}
 json.dump(stats, open(out / "stats.json", "w"), indent=1)
 print(json.dumps(stats))
 print("PACK_DONE")

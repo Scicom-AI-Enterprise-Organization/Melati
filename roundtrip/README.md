@@ -111,3 +111,108 @@ Whispering, shouting, screams, groans and hums have under 15 test rows each and 
   common kinds (all tags: 0.52 recall, 0.82 precision over 4,499 tags).
 - **A tag placed at random is followed half as often as one where it was heard** (laughs 0.28 against 0.57): the TTS
   learnt the tags with their contexts, so it performs them best where a speaker would.
+
+## Round 3: tags two labellers agree on (`roundtrip/merge.py`, `results/roundtrip/score_round3.json`)
+
+Two Whispers were trained on round 2's tags, each without half of the train recordings (`stt_train.py --hold-out
+0/2` and `1/2`), and each labelled the half it never saw. `merge.py` keeps a tag where the pseudo-label and the
+held-out Whisper put the same kind at the same place, adds one only the Whisper wrote for a kind it writes at 0.7
+precision or more, and drops a kind it recalls under 0.15 of the time. Fear, surprise, disgust, sneezes, hums and
+whispering went; pauses fell from 17 thousand to 3.9 thousand and coughs from 2.5 thousand to 476. The pipeline's
+rate spans were replaced by whole-row tags from measurements (`prosody.py`): `<fast>` and `<slow>` for the fastest
+and slowest 5% of a language's rows, `<loud>` and `<soft>` for a row 6 dB from its speaker's median level.
+
+- **Cleaner labels did not make the TTS perform more.** On round 2's rows, for the seven kinds both rounds trained
+  (laughs, breaths, happiness, anger, sniffs, gasps, throat clearing), the round trip returned 0.43 of the tags given
+  at 0.68 precision, against round 2's 0.41 at 0.68.
+- **Delivery tags are checked on the audio** (`delivery_check.py`), since Whisper's features are normalised to each
+  clip's own maximum and never carry how loud it is. The same text in the same voice with and without the tag,
+  median difference: `<fast>` +0.75 syllables a second (the tag's way in 74% of rows), `<slow>` -0.89 (83%),
+  `<loud>` +2.3 dB (84%), `<soft>` -2.7 dB (82%), rows with no delivery tag -0.14 and +0.2
+  (`results/roundtrip/delivery_round3.json`).
+
+## Round 4: only the kinds with high agreement (`roundtrip/kappa.py`, `roundtrip/keep_kinds.py`)
+
+`kappa.py` gives, per kind, Cohen's kappa between the pseudo-labels and the held-out Whisper over the 880,369 train
+rows (`results/roundtrip/kappa_crossfold.json`). Round 4 trains only the kinds at 0.4 or more, and the four delivery
+tags, which the audio check verifies instead. Recall / precision on the 1,900 round-trip rows; `plain` is how many
+tags of the kind the Whisper writes when none was asked; `inserted` the share of 60 untagged rows given one tag where
+it came back. The last two columns are the same rows spoken in voices that carry the kind (next section).
+
+| kind | kappa | given | real | tagged | plain | tagged, carrying voice | plain | inserted |
+| --- | ---: | ---: | --- | --- | ---: | --- | ---: | ---: |
+| laughs | 0.91 | 356 | 0.92 / 0.93 | 0.49 / 0.96 | 0 | 0.60 / 0.96 | 1 | 0.27 |
+| breathes | 0.78 | 426 | 0.88 / 0.91 | 0.54 / 0.59 | 111 | 0.59 / 0.65 | 94 | 0.47 |
+| happy | 0.69 | 590 | 0.93 / 0.92 | 0.49 / 0.75 | 121 | 0.62 / 0.75 | 172 | 0.15 |
+| angry | 0.62 | 206 | 0.80 / 0.96 | 0.08 / 0.71 | 5 | 0.26 / 0.76 | 33 | 0.05 |
+| sniffs | 0.61 | 192 | 0.80 / 0.96 | 0.52 / 0.91 | 1 | 0.74 / 0.93 | 3 | 0.43 |
+| gasps | 0.47 | 94 | 0.66 / 0.87 | 0.04 / 1.00 | 0 | 0.07 / 0.78 | 0 | 0.00 |
+| clears throat | 0.42 | 33 | 0.64 / 1.00 | 0.27 / 0.90 | 0 | 0.42 / 0.93 | 0 | 0.23 |
+| all seven | | 1,897 | 0.87 / 0.93 | 0.43 / 0.74 | 238 | 0.55 / 0.78 | 303 | 0.23 |
+
+Dropped under the floor: pauses 0.32, crying 0.34, sighs 0.30, shouting 0.30, groans 0.28, sadness 0.28, screams
+0.25, coughs 0.21.
+
+- **The Whisper hears the kept kinds in real speech**: 0.87 recall at 0.93 precision, and 9 of 200 untagged rows
+  given a tag.
+- **Restricting the kinds raised precision, not recall.** On round 2's rows and these seven kinds, each TTS judged by
+  each round's Whisper (`score_round3_stt4.json`, `score_round4_stt3.json`):
+
+  | TTS | judged by round 3's Whisper | by round 4's |
+  | --- | --- | --- |
+  | round 3 | 0.427 / 0.682 | 0.421 / 0.676 |
+  | round 4 | 0.427 / 0.726 | 0.422 / 0.725 |
+
+  The two judges agree to 0.006, so the judge is not what limits the score. The TTS returns the same share of the
+  tags and writes fewer unasked ones; its words are also clearer (CER 0.151 to 0.111).
+- **Delivery** (`delivery_round4.json`): `<fast>` +0.60 syllables a second (70% of rows), `<slow>` -0.84 (83%),
+  `<loud>` +2.5 dB (84%), `<soft>` -3.1 dB (87%), no delivery tag -0.02 and +0.1.
+
+## The voice decides whether a tag is performed (`roundtrip/by_voice.py`, `roundtrip/voices.py`)
+
+Two rounds of label cleaning moved the round trip's recall on the seven shared kinds from 0.41 to 0.43. The voice
+the row is spoken in moves it by 0.07 to 0.12.
+
+The TTS is given a speaker's name beside the text. `split.py` picks, for the round trip, the 16 train speakers with
+the most clean speech, and those speakers seldom carry the tags: none of the 16 laughs, or is tagged happy or angry,
+as often as the average train row (`by_voice_round4.json`). `by_voice.py` measures how far a tag belongs to its
+speaker: for a row holding a kind, the share of the same speaker's other rows that hold it, over the share of all
+rows that do.
+
+| kind | train rows | share of rows | of the same speaker's other rows | lift |
+| --- | ---: | ---: | ---: | ---: |
+| happy | 162,204 | 18.4% | 33.4% | 1.8 |
+| laughs | 35,047 | 4.0% | 9.6% | 2.4 |
+| breathes | 54,154 | 6.2% | 25.7% | 4.2 |
+| angry | 42,970 | 4.9% | 25.6% | 5.2 |
+| gasps | 1,035 | 0.12% | 0.79% | 6.7 |
+| sniffs | 637 | 0.07% | 0.79% | 10.9 |
+| clears throat | 100 | 0.01% | 0.32% | 27.8 |
+
+In round 2's wider tags the rare kinds are a few speakers' own: sadness 17 times, hums 40, shouting 69, screams 87.
+14% of the angry rows and 21% of the happy rows come from speakers tagged so on over half their other rows.
+
+`voices.py` writes the same round-trip rows with, for each tagged row, a voice drawn from the eight train speakers
+who hold the row's rarest kind most often (200 rows or more, median SOTA-MOS 3.0 or more, the kind on at most 60% of
+their rows). The same rows with no tag, in the same voices, are the control. Recall of the round trip over every kind
+a round trained, the 16 clean voices against the carrying voices, each round's own TTS and Whisper:
+
+| round | kinds | given | 16 clean voices | carrying voices | CER, clean | CER, carrying |
+| --- | ---: | ---: | --- | --- | ---: | ---: |
+| 2 | 22 | 4,499 | 0.267 / 0.637 | 0.335 / 0.656 | 0.140 | 0.092 |
+| 3 | 16 | 3,409 | 0.360 / 0.715 | 0.463 / 0.739 | 0.138 | 0.104 |
+| 4 | 7 | 1,897 | 0.434 / 0.745 | 0.552 / 0.781 | 0.132 | 0.101 |
+
+- **Anger was the clearest case**: 0.08 to 0.09 in the clean voices in every round, 0.26 to 0.31 in voices that
+  carry it. In those voices it comes back on 30% of the rows given it and on 9% of the same rows spoken with no tag,
+  so most of the gain is the tag and part is the voice's own.
+- **Rare sounds follow**: sniffs 0.52 to 0.74 (round 4), throat clearing 0.27 to 0.42; in round 3, coughs 0.13 to
+  0.22, crying 0.10 to 0.19, sadness 0.10 to 0.22.
+- **Delivery doubles**: `<loud>` +2.5 dB to +4.8 dB (90% of rows), `<soft>` -3.1 to -5.7 dB (91%), `<fast>` +0.60
+  to +0.91 syllables a second (`delivery_round4_voiced.json`).
+- **A carrying voice does not rescue a kind the Whisper cannot hear in real speech**: in round 2, fear (0.04 to
+  0.05), surprise (0.09 to 0.06), disgust and sadness stay where they were. So the two failures separate. A kind
+  unheard in real audio has labels that do not follow the audio. A kind heard in real audio and not returned by the
+  round trip is one the TTS learnt as part of some voices, and it needs voices that carry it, at test and in
+  training.
+- Gasps stay under 0.1 in any voice (heard at 0.66 in real speech): 1,035 training rows are not enough for the TTS.

@@ -1,0 +1,239 @@
+{
+ "rows": 76955,
+ "kinds": {
+  "happy": {
+   "both": 30602,
+   "pseudo_only": 4810,
+   "stt_only": 9545,
+   "pseudo_rows": 35412,
+   "stt_rows": 40147,
+   "kappa": 0.6282,
+   "band": "substantial"
+  },
+  "angry": {
+   "both": 6864,
+   "pseudo_only": 4524,
+   "stt_only": 2734,
+   "pseudo_rows": 11388,
+   "stt_rows": 9598,
+   "kappa": 0.6,
+   "band": "substantial"
+  },
+  "breathes": {
+   "both": 3372,
+   "pseudo_only": 1260,
+   "stt_only": 2328,
+   "pseudo_rows": 4632,
+   "stt_rows": 5700,
+   "kappa": 0.628,
+   "band": "substantial"
+  },
+  "laughs": {
+   "both": 3673,
+   "pseudo_only": 600,
+   "stt_only": 513,
+   "pseudo_rows": 4273,
+   "stt_rows": 4186,
+   "kappa": 0.8608,
+   "band": "almost perfect"
+  },
+  "surprised": {
+   "both": 1220,
+   "pseudo_only": 2189,
+   "stt_only": 1152,
+   "pseudo_rows": 3409,
+   "stt_rows": 2372,
+   "kappa": 0.4003,
+   "band": "moderate"
+  },
+  "pause": {
+   "both": 397,
+   "pseudo_only": 1150,
+   "stt_only": 690,
+   "pseudo_rows": 1547,
+   "stt_rows": 1087,
+   "kappa": 0.2897,
+   "band": "fair"
+  },
+  "slow": {
+   "both": 25,
+   "pseudo_only": 901,
+   "stt_only": 38,
+   "pseudo_rows": 926,
+   "stt_rows": 63,
+   "kappa": 0.0491,
+   "band": "slight"
+  },
+  "sad": {
+   "both": 334,
+   "pseudo_only": 378,
+   "stt_only": 457,
+   "pseudo_rows": 712,
+   "stt_rows": 791,
+   "kappa": 0.439,
+   "band": "moderate"
+  },
+  "fearful": {
+   "both": 249,
+   "pseudo_only": 437,
+   "stt_only": 504,
+   "pseudo_rows": 686,
+   "stt_rows": 753,
+   "kappa": 0.3399,
+   "band": "fair"
+  },
+  "coughs": {
+   "both": 103,
+   "pseudo_only": 493,
+   "stt_only": 263,
+   "pseudo_rows": 596,
+   "stt_rows": 366,
+   "kappa": 0.2095,
+   "band": "fair"
+  },
+  "disgusted": {
+   "both": 166,
+   "pseudo_only": 409,
+   "stt_only": 610,
+   "pseudo_rows": 575,
+   "stt_rows": 776,
+   "kappa": 0.2392,
+   "band": "fair"
+  },
+  "gasps": {
+   "both": 194,
+   "pseudo_only": 104,
+   "stt_only": 880,
+   "pseudo_rows": 298,
+   "stt_rows": 1074,
+   "kappa": 0.2784,
+   "band": "fair"
+  },
+  "cries": {
+   "both": 80,
+   "pseudo_only": 152,
+   "stt_only": 357,
+   "pseudo_rows": 232,
+   "stt_rows": 437,
+   "kappa": 0.2362,
+   "band": "fair"
+  },
+  "sighs": {
+   "both": 44,
+   "pseudo_only": 55,
+   "stt_only": 148,
+   "pseudo_rows": 99,
+   "stt_rows": 192,
+   "kappa": 0.3012,
+   "band": "fair"
+  },
+  "screams": {
+   "both": 7,
+   "pseudo_only": 72,
+   "stt_only": 164,
+   "pseudo_rows": 79,
+   "stt_rows": 171,
+   "kappa": 0.0547,
+   "band": "slight"
+  },
+  "fast": {
+   "both": 0,
+   "pseudo_only": 72,
+   "stt_only": 2,
+   "pseudo_rows": 72,
+   "stt_rows": 2,
+   "kappa": -0.0001,
+   "band": "none"
+  },
+  "shout": {
+   "both": 12,
+   "pseudo_only": 50,
+   "stt_only": 121,
+   "pseudo_rows": 62,
+   "stt_rows": 133,
+   "kappa": 0.1221,
+   "band": "slight"
+  },
+  "groans": {
+   "both": 27,
+   "pseudo_only": 30,
+   "stt_only": 67,
+   "pseudo_rows": 57,
+   "stt_rows": 94,
+   "kappa": 0.357,
+   "band": "fair"
+  },
+  "sniffs": {
+   "both": 18,
+   "pseudo_only": 4,
+   "stt_only": 51,
+   "pseudo_rows": 22,
+   "stt_rows": 69,
+   "kappa": 0.3953,
+   "band": "fair"
+  },
+  "sneezes": {
+   "both": 0,
+   "pseudo_only": 9,
+   "stt_only": 29,
+   "pseudo_rows": 9,
+   "stt_rows": 29,
+   "kappa": -0.0002,
+   "band": "none"
+  },
+  "hums": {
+   "both": 0,
+   "pseudo_only": 5,
+   "stt_only": 12,
+   "pseudo_rows": 5,
+   "stt_rows": 12,
+   "kappa": -0.0001,
+   "band": "none"
+  },
+  "whisper": {
+   "both": 0,
+   "pseudo_only": 2,
+   "stt_only": 1,
+   "pseudo_rows": 2,
+   "stt_rows": 1,
+   "kappa": -0.0,
+   "band": "none"
+  },
+  "clears throat": {
+   "both": 0,
+   "pseudo_only": 0,
+   "stt_only": 17,
+   "pseudo_rows": 0,
+   "stt_rows": 17,
+   "kappa": 0.0,
+   "band": "slight"
+  },
+  "ccts": {
+   "both": 0,
+   "pseudo_only": 0,
+   "stt_only": 1,
+   "pseudo_rows": 0,
+   "stt_rows": 1,
+   "kappa": 0.0,
+   "band": "slight"
+  },
+  "smack": {
+   "both": 0,
+   "pseudo_only": 0,
+   "stt_only": 1,
+   "pseudo_rows": 0,
+   "stt_rows": 1,
+   "kappa": 0.0,
+   "band": "slight"
+  },
+  "disgirds": {
+   "both": 0,
+   "pseudo_only": 0,
+   "stt_only": 1,
+   "pseudo_rows": 0,
+   "stt_rows": 1,
+   "kappa": 0.0,
+   "band": "slight"
+  }
+ }
+}

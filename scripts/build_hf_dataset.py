@@ -293,6 +293,7 @@ def main():
     ap.add_argument("--block", type=int, default=64, help="recordings per shard (fixed: changing it re-cuts every shard)")
     ap.add_argument("--workers", type=int, default=16)
     ap.add_argument("--final", action="store_true", help="the run is over: pack every block, leaving out what failed")
+    ap.add_argument("--source", default=SOURCE, help="the source's name in stats.json")
     args = ap.parse_args()
     srcs = [json.loads(l) for l in args.sources.open()]
     blocks = [srcs[i:i + args.block] for i in range(0, len(srcs), args.block)]
@@ -318,7 +319,7 @@ def main():
     recs = [r for b in packed for r in blocks[b]]
     sep = lambda r: args.work / r["id"] / "sep.json"  # noqa: E731
     dur_h = lambda rs: sum(json.loads(sep(r).read_text())["duration_s"] for r in rs if sep(r).exists()) / 3600  # noqa: E731
-    src = {"source": SOURCE, "source_recordings": len(srcs), "blocks": len(blocks), "blocks_packed": len(packed),
+    src = {"source": args.source, "source_recordings": len(srcs), "blocks": len(blocks), "blocks_packed": len(packed),
            "complete": len(packed) == len(blocks),
            "release_recordings": len(recs), "release_source_hours": round(dur_h(recs), 1),
            "empty_source_files": sum(empty(r) for r in srcs),

@@ -1,0 +1,871 @@
+{
+ "rows": 165514,
+ "without_labels": 0,
+ "far_from_reference": 21348,
+ "kinds": {
+  "happy": {
+   "heldout_recall": 0.786,
+   "heldout_precision": 0.738,
+   "kept": true,
+   "added_where_heard": true,
+   "before": 47192,
+   "after": 44132
+  },
+  "angry": {
+   "heldout_recall": 0.657,
+   "heldout_precision": 0.737,
+   "kept": true,
+   "added_where_heard": true,
+   "before": 24254,
+   "after": 19067
+  },
+  "breathes": {
+   "heldout_recall": 0.718,
+   "heldout_precision": 0.637,
+   "kept": true,
+   "added_where_heard": false,
+   "before": 12026,
+   "after": 7977
+  },
+  "laughs": {
+   "heldout_recall": 0.853,
+   "heldout_precision": 0.854,
+   "kept": true,
+   "added_where_heard": true,
+   "before": 6739,
+   "after": 5602
+  },
+  "surprised": {
+   "heldout_recall": 0.318,
+   "heldout_precision": 0.466,
+   "kept": true,
+   "added_where_heard": false,
+   "before": 4587,
+   "after": 1186
+  },
+  "sad": {
+   "heldout_recall": 0.525,
+   "heldout_precision": 0.481,
+   "kept": true,
+   "added_where_heard": false,
+   "before": 4157,
+   "after": 1350
+  },
+  "pause": {
+   "heldout_recall": 0.302,
+   "heldout_precision": 0.427,
+   "kept": true,
+   "added_where_heard": false,
+   "before": 3423,
+   "after": 856
+  },
+  "fearful": {
+   "heldout_recall": 0.287,
+   "heldout_precision": 0.264,
+   "kept": true,
+   "added_where_heard": false,
+   "before": 1705,
+   "after": 370
+  },
+  "slow": {
+   "heldout_recall": 0.02,
+   "heldout_precision": 0.35,
+   "kept": false,
+   "added_where_heard": false,
+   "before": 1465,
+   "after": 4682
+  },
+  "coughs": {
+   "heldout_recall": 0.133,
+   "heldout_precision": 0.198,
+   "kept": false,
+   "added_where_heard": false,
+   "before": 975,
+   "after": 0
+  },
+  "cries": {
+   "heldout_recall": 0.245,
+   "heldout_precision": 0.236,
+   "kept": true,
+   "added_where_heard": false,
+   "before": 759,
+   "after": 125
+  },
+  "disgusted": {
+   "heldout_recall": 0.25,
+   "heldout_precision": 0.186,
+   "kept": true,
+   "added_where_heard": false,
+   "before": 654,
+   "after": 133
+  },
+  "gasps": {
+   "heldout_recall": 0.645,
+   "heldout_precision": 0.175,
+   "kept": true,
+   "added_where_heard": false,
+   "before": 346,
+   "after": 204
+  },
+  "shout": {
+   "heldout_recall": 0.251,
+   "heldout_precision": 0.215,
+   "kept": true,
+   "added_where_heard": false,
+   "before": 240,
+   "after": 33
+  },
+  "sighs": {
+   "heldout_recall": 0.435,
+   "heldout_precision": 0.189,
+   "kept": true,
+   "added_where_heard": false,
+   "before": 107,
+   "after": 47
+  },
+  "screams": {
+   "heldout_recall": 0.082,
+   "heldout_precision": 0.044,
+   "kept": false,
+   "added_where_heard": false,
+   "before": 100,
+   "after": 0
+  },
+  "fast": {
+   "heldout_recall": 0.0,
+   "heldout_precision": 0.0,
+   "kept": false,
+   "added_where_heard": false,
+   "before": 99,
+   "after": 4682
+  },
+  "hums": {
+   "heldout_recall": 0.06,
+   "heldout_precision": 0.143,
+   "kept": false,
+   "added_where_heard": false,
+   "before": 68,
+   "after": 0
+  },
+  "whisper": {
+   "heldout_recall": 0.0,
+   "heldout_precision": 0.0,
+   "kept": false,
+   "added_where_heard": false,
+   "before": 60,
+   "after": 0
+  },
+  "groans": {
+   "heldout_recall": 0.444,
+   "heldout_precision": 0.233,
+   "kept": true,
+   "added_where_heard": false,
+   "before": 60,
+   "after": 23
+  },
+  "sniffs": {
+   "heldout_recall": 0.778,
+   "heldout_precision": 0.247,
+   "kept": true,
+   "added_where_heard": false,
+   "before": 33,
+   "after": 24
+  },
+  "sneezes": {
+   "heldout_recall": 0.037,
+   "heldout_precision": 0.025,
+   "kept": false,
+   "added_where_heard": false,
+   "before": 29,
+   "after": 0
+  },
+  "clears throat": {
+   "heldout_recall": 0.0,
+   "heldout_precision": 0.0,
+   "kept": false,
+   "added_where_heard": false,
+   "before": 6,
+   "after": 0
+  },
+  "loud": {
+   "heldout_recall": 0.0,
+   "heldout_precision": 0.0,
+   "kept": false,
+   "added_where_heard": false,
+   "before": 0,
+   "after": 721
+  },
+  "ccts": {
+   "heldout_recall": 0.0,
+   "heldout_precision": 0.0,
+   "kept": false,
+   "added_where_heard": false,
+   "before": 0,
+   "after": 0
+  },
+  "s": {
+   "heldout_recall": 0.0,
+   "heldout_precision": 0.0,
+   "kept": false,
+   "added_where_heard": false,
+   "before": 0,
+   "after": 0
+  },
+  "smack": {
+   "heldout_recall": 0.0,
+   "heldout_precision": 0.0,
+   "kept": false,
+   "added_where_heard": false,
+   "before": 0,
+   "after": 0
+  },
+  "soft": {
+   "heldout_recall": 0.0,
+   "heldout_precision": 0.0,
+   "kept": false,
+   "added_where_heard": false,
+   "before": 0,
+   "after": 2724
+  }
+ },
+ "agreement_by_confidence": {
+  "happy": [
+   {
+    "conf": [
+     0.45,
+     0.503
+    ],
+    "rows": 9313,
+    "heard": 0.584
+   },
+   {
+    "conf": [
+     0.503,
+     0.565
+    ],
+    "rows": 9312,
+    "heard": 0.7
+   },
+   {
+    "conf": [
+     0.565,
+     0.643
+    ],
+    "rows": 9312,
+    "heard": 0.824
+   },
+   {
+    "conf": [
+     0.643,
+     0.743
+    ],
+    "rows": 9312,
+    "heard": 0.913
+   },
+   {
+    "conf": [
+     0.744,
+     0.968
+    ],
+    "rows": 9312,
+    "heard": 0.978
+   }
+  ],
+  "surprised": [
+   {
+    "conf": [
+     0.3,
+     0.344
+    ],
+    "rows": 916,
+    "heard": 0.146
+   },
+   {
+    "conf": [
+     0.344,
+     0.393
+    ],
+    "rows": 916,
+    "heard": 0.176
+   },
+   {
+    "conf": [
+     0.393,
+     0.451
+    ],
+    "rows": 916,
+    "heard": 0.241
+   },
+   {
+    "conf": [
+     0.451,
+     0.542
+    ],
+    "rows": 916,
+    "heard": 0.414
+   },
+   {
+    "conf": [
+     0.542,
+     0.953
+    ],
+    "rows": 916,
+    "heard": 0.65
+   }
+  ],
+  "cries": [
+   {
+    "conf": [
+     0.15,
+     0.172
+    ],
+    "rows": 117,
+    "heard": 0.171
+   },
+   {
+    "conf": [
+     0.172,
+     0.206
+    ],
+    "rows": 117,
+    "heard": 0.222
+   },
+   {
+    "conf": [
+     0.206,
+     0.253
+    ],
+    "rows": 117,
+    "heard": 0.222
+   },
+   {
+    "conf": [
+     0.254,
+     0.348
+    ],
+    "rows": 117,
+    "heard": 0.359
+   },
+   {
+    "conf": [
+     0.353,
+     0.729
+    ],
+    "rows": 117,
+    "heard": 0.436
+   }
+  ],
+  "breathes": [
+   {
+    "conf": [
+     0.7,
+     0.757
+    ],
+    "rows": 1991,
+    "heard": 0.592
+   },
+   {
+    "conf": [
+     0.757,
+     0.812
+    ],
+    "rows": 1991,
+    "heard": 0.676
+   },
+   {
+    "conf": [
+     0.812,
+     0.863
+    ],
+    "rows": 1991,
+    "heard": 0.71
+   },
+   {
+    "conf": [
+     0.863,
+     0.914
+    ],
+    "rows": 1991,
+    "heard": 0.811
+   },
+   {
+    "conf": [
+     0.914,
+     0.992
+    ],
+    "rows": 1991,
+    "heard": 0.901
+   }
+  ],
+  "angry": [
+   {
+    "conf": [
+     0.45,
+     0.505
+    ],
+    "rows": 4803,
+    "heard": 0.396
+   },
+   {
+    "conf": [
+     0.505,
+     0.572
+    ],
+    "rows": 4803,
+    "heard": 0.514
+   },
+   {
+    "conf": [
+     0.572,
+     0.658
+    ],
+    "rows": 4803,
+    "heard": 0.65
+   },
+   {
+    "conf": [
+     0.658,
+     0.776
+    ],
+    "rows": 4803,
+    "heard": 0.787
+   },
+   {
+    "conf": [
+     0.776,
+     0.972
+    ],
+    "rows": 4802,
+    "heard": 0.95
+   }
+  ],
+  "laughs": [
+   {
+    "conf": [
+     0.3,
+     0.472
+    ],
+    "rows": 1238,
+    "heard": 0.643
+   },
+   {
+    "conf": [
+     0.472,
+     0.976
+    ],
+    "rows": 1237,
+    "heard": 0.893
+   },
+   {
+    "conf": [
+     0.976,
+     0.991
+    ],
+    "rows": 1237,
+    "heard": 0.892
+   },
+   {
+    "conf": [
+     0.991,
+     0.997
+    ],
+    "rows": 1237,
+    "heard": 0.932
+   },
+   {
+    "conf": [
+     0.997,
+     1.0
+    ],
+    "rows": 1237,
+    "heard": 0.99
+   }
+  ],
+  "coughs": [
+   {
+    "conf": [
+     0.316,
+     0.738
+    ],
+    "rows": 192,
+    "heard": 0.276
+   },
+   {
+    "conf": [
+     0.739,
+     0.785
+    ],
+    "rows": 192,
+    "heard": 0.094
+   },
+   {
+    "conf": [
+     0.785,
+     0.833
+    ],
+    "rows": 192,
+    "heard": 0.089
+   },
+   {
+    "conf": [
+     0.833,
+     0.893
+    ],
+    "rows": 192,
+    "heard": 0.151
+   },
+   {
+    "conf": [
+     0.894,
+     0.993
+    ],
+    "rows": 191,
+    "heard": 0.084
+   }
+  ],
+  "fearful": [
+   {
+    "conf": [
+     0.4,
+     0.426
+    ],
+    "rows": 340,
+    "heard": 0.153
+   },
+   {
+    "conf": [
+     0.426,
+     0.46
+    ],
+    "rows": 340,
+    "heard": 0.218
+   },
+   {
+    "conf": [
+     0.46,
+     0.508
+    ],
+    "rows": 340,
+    "heard": 0.274
+   },
+   {
+    "conf": [
+     0.508,
+     0.577
+    ],
+    "rows": 340,
+    "heard": 0.324
+   },
+   {
+    "conf": [
+     0.578,
+     0.938
+    ],
+    "rows": 339,
+    "heard": 0.44
+   }
+  ],
+  "gasps": [
+   {
+    "conf": [
+     0.15,
+     0.166
+    ],
+    "rows": 68,
+    "heard": 0.529
+   },
+   {
+    "conf": [
+     0.166,
+     0.177
+    ],
+    "rows": 67,
+    "heard": 0.552
+   },
+   {
+    "conf": [
+     0.177,
+     0.189
+    ],
+    "rows": 67,
+    "heard": 0.701
+   },
+   {
+    "conf": [
+     0.19,
+     0.208
+    ],
+    "rows": 67,
+    "heard": 0.731
+   },
+   {
+    "conf": [
+     0.209,
+     0.322
+    ],
+    "rows": 67,
+    "heard": 0.716
+   }
+  ],
+  "sad": [
+   {
+    "conf": [
+     0.5,
+     0.536
+    ],
+    "rows": 826,
+    "heard": 0.335
+   },
+   {
+    "conf": [
+     0.536,
+     0.58
+    ],
+    "rows": 826,
+    "heard": 0.433
+   },
+   {
+    "conf": [
+     0.58,
+     0.641
+    ],
+    "rows": 825,
+    "heard": 0.509
+   },
+   {
+    "conf": [
+     0.641,
+     0.73
+    ],
+    "rows": 825,
+    "heard": 0.593
+   },
+   {
+    "conf": [
+     0.73,
+     0.948
+    ],
+    "rows": 825,
+    "heard": 0.787
+   }
+  ],
+  "sighs": [
+   {
+    "conf": [
+     0.153,
+     0.172
+    ],
+    "rows": 22,
+    "heard": 0.227
+   },
+   {
+    "conf": [
+     0.173,
+     0.19
+    ],
+    "rows": 21,
+    "heard": 0.143
+   },
+   {
+    "conf": [
+     0.19,
+     0.246
+    ],
+    "rows": 21,
+    "heard": 0.429
+   },
+   {
+    "conf": [
+     0.252,
+     0.36
+    ],
+    "rows": 21,
+    "heard": 0.524
+   },
+   {
+    "conf": [
+     0.369,
+     0.457
+    ],
+    "rows": 21,
+    "heard": 1.0
+   }
+  ],
+  "pause": [
+   {
+    "conf": [
+     0.75,
+     0.797
+    ],
+    "rows": 638,
+    "heard": 0.182
+   },
+   {
+    "conf": [
+     0.797,
+     0.862
+    ],
+    "rows": 638,
+    "heard": 0.259
+   },
+   {
+    "conf": [
+     0.862,
+     0.948
+    ],
+    "rows": 638,
+    "heard": 0.304
+   },
+   {
+    "conf": [
+     0.948,
+     1.137
+    ],
+    "rows": 638,
+    "heard": 0.365
+   },
+   {
+    "conf": [
+     1.137,
+     5.433
+    ],
+    "rows": 637,
+    "heard": 0.438
+   }
+  ],
+  "slow": [
+   {
+    "conf": [
+     1.0,
+     1.0
+    ],
+    "rows": 217,
+    "heard": 0.0
+   },
+   {
+    "conf": [
+     1.0,
+     1.0
+    ],
+    "rows": 217,
+    "heard": 0.0
+   },
+   {
+    "conf": [
+     1.0,
+     1.0
+    ],
+    "rows": 217,
+    "heard": 0.0
+   },
+   {
+    "conf": [
+     1.0,
+     1.0
+    ],
+    "rows": 217,
+    "heard": 0.0
+   },
+   {
+    "conf": [
+     1.0,
+     1.0
+    ],
+    "rows": 216,
+    "heard": 0.13
+   }
+  ],
+  "disgusted": [
+   {
+    "conf": [
+     0.4,
+     0.423
+    ],
+    "rows": 131,
+    "heard": 0.137
+   },
+   {
+    "conf": [
+     0.423,
+     0.447
+    ],
+    "rows": 131,
+    "heard": 0.198
+   },
+   {
+    "conf": [
+     0.447,
+     0.476
+    ],
+    "rows": 130,
+    "heard": 0.262
+   },
+   {
+    "conf": [
+     0.476,
+     0.519
+    ],
+    "rows": 130,
+    "heard": 0.354
+   },
+   {
+    "conf": [
+     0.52,
+     0.829
+    ],
+    "rows": 130,
+    "heard": 0.362
+   }
+  ],
+  "shout": [
+   {
+    "conf": [
+     0.161,
+     0.214
+    ],
+    "rows": 46,
+    "heard": 0.217
+   },
+   {
+    "conf": [
+     0.214,
+     0.249
+    ],
+    "rows": 46,
+    "heard": 0.109
+   },
+   {
+    "conf": [
+     0.252,
+     0.315
+    ],
+    "rows": 46,
+    "heard": 0.304
+   },
+   {
+    "conf": [
+     0.317,
+     0.396
+    ],
+    "rows": 46,
+    "heard": 0.304
+   },
+   {
+    "conf": [
+     0.405,
+     0.671
+    ],
+    "rows": 46,
+    "heard": 0.435
+   }
+  ]
+ },
+ "settings": {
+  "min_recall": 0.15,
+  "add_precision": 0.7,
+  "slack": 2,
+  "min_ratio": 0.6,
+  "rate_pct": 5.0,
+  "loud_db": 6.0
+ }
+}

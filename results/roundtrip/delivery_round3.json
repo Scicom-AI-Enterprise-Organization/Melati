@@ -1,0 +1,373 @@
+{
+ "paired_rows": 2222,
+ "paired": {
+  "fast": {
+   "rate": {
+    "rows": 272,
+    "median": 0.753,
+    "mean": 0.725,
+    "share_the_tags_way": 0.739
+   },
+   "loud": {
+    "rows": 272,
+    "median": 0.021,
+    "mean": 0.067
+   }
+  },
+  "slow": {
+   "rate": {
+    "rows": 249,
+    "median": -0.889,
+    "mean": -1.046,
+    "share_the_tags_way": 0.827
+   },
+   "loud": {
+    "rows": 249,
+    "median": -0.113,
+    "mean": -0.044
+   }
+  },
+  "loud": {
+   "rate": {
+    "rows": 224,
+    "median": -0.433,
+    "mean": -0.572
+   },
+   "loud": {
+    "rows": 224,
+    "median": 2.308,
+    "mean": 2.558,
+    "share_the_tags_way": 0.844
+   }
+  },
+  "soft": {
+   "rate": {
+    "rows": 205,
+    "median": 0.0,
+    "mean": -0.026
+   },
+   "loud": {
+    "rows": 205,
+    "median": -2.666,
+    "mean": -3.292,
+    "share_the_tags_way": 0.82
+   }
+  },
+  "no delivery tag": {
+   "rate": {
+    "rows": 1320,
+    "median": -0.137,
+    "mean": -0.278
+   },
+   "loud": {
+    "rows": 1320,
+    "median": 0.155,
+    "mean": 0.465
+   }
+  }
+ },
+ "inserted": {
+  "ft_inserted_r3": {
+   "angry": {
+    "rate": {
+     "rows": 60,
+     "median": 5.939,
+     "mean": 6.207
+    },
+    "loud": {
+     "rows": 60,
+     "median": -18.874,
+     "mean": -19.233
+    }
+   },
+   "breathes": {
+    "rate": {
+     "rows": 60,
+     "median": 5.544,
+     "mean": 5.619
+    },
+    "loud": {
+     "rows": 60,
+     "median": -19.376,
+     "mean": -19.778
+    }
+   },
+   "clears throat": {
+    "rate": {
+     "rows": 60,
+     "median": 5.668,
+     "mean": 5.665
+    },
+    "loud": {
+     "rows": 60,
+     "median": -18.629,
+     "mean": -19.326
+    }
+   },
+   "coughs": {
+    "rate": {
+     "rows": 60,
+     "median": 5.471,
+     "mean": 5.796
+    },
+    "loud": {
+     "rows": 60,
+     "median": -19.23,
+     "mean": -19.879
+    }
+   },
+   "cries": {
+    "rate": {
+     "rows": 60,
+     "median": 5.505,
+     "mean": 5.553
+    },
+    "loud": {
+     "rows": 60,
+     "median": -18.449,
+     "mean": -19.315
+    }
+   },
+   "disgusted": {
+    "rate": {
+     "rows": 60,
+     "median": 5.975,
+     "mean": 5.962
+    },
+    "loud": {
+     "rows": 60,
+     "median": -19.816,
+     "mean": -20.075
+    }
+   },
+   "fast": {
+    "rate": {
+     "rows": 60,
+     "median": 7.143,
+     "mean": 7.18
+    },
+    "loud": {
+     "rows": 60,
+     "median": -19.859,
+     "mean": -20.371
+    }
+   },
+   "fearful": {
+    "rate": {
+     "rows": 60,
+     "median": 6.174,
+     "mean": 6.2
+    },
+    "loud": {
+     "rows": 60,
+     "median": -19.57,
+     "mean": -20.006
+    }
+   },
+   "gasps": {
+    "rate": {
+     "rows": 60,
+     "median": 5.207,
+     "mean": 5.259
+    },
+    "loud": {
+     "rows": 60,
+     "median": -19.03,
+     "mean": -19.878
+    }
+   },
+   "groans": {
+    "rate": {
+     "rows": 60,
+     "median": 5.249,
+     "mean": 5.4
+    },
+    "loud": {
+     "rows": 60,
+     "median": -18.803,
+     "mean": -19.469
+    }
+   },
+   "happy": {
+    "rate": {
+     "rows": 60,
+     "median": 6.168,
+     "mean": 6.116
+    },
+    "loud": {
+     "rows": 60,
+     "median": -19.663,
+     "mean": -20.216
+    }
+   },
+   "hums": {
+    "rate": {
+     "rows": 60,
+     "median": 5.19,
+     "mean": 5.388
+    },
+    "loud": {
+     "rows": 60,
+     "median": -19.944,
+     "mean": -20.181
+    }
+   },
+   "laughs": {
+    "rate": {
+     "rows": 60,
+     "median": 5.467,
+     "mean": 5.506
+    },
+    "loud": {
+     "rows": 60,
+     "median": -19.145,
+     "mean": -19.673
+    }
+   },
+   "loud": {
+    "rate": {
+     "rows": 60,
+     "median": 5.969,
+     "mean": 6.231
+    },
+    "loud": {
+     "rows": 60,
+     "median": -18.249,
+     "mean": -18.323
+    }
+   },
+   "pause": {
+    "rate": {
+     "rows": 60,
+     "median": 5.308,
+     "mean": 5.39
+    },
+    "loud": {
+     "rows": 60,
+     "median": -19.207,
+     "mean": -19.903
+    }
+   },
+   "sad": {
+    "rate": {
+     "rows": 60,
+     "median": 6.222,
+     "mean": 6.22
+    },
+    "loud": {
+     "rows": 60,
+     "median": -19.84,
+     "mean": -20.304
+    }
+   },
+   "screams": {
+    "rate": {
+     "rows": 60,
+     "median": 5.818,
+     "mean": 6.105
+    },
+    "loud": {
+     "rows": 60,
+     "median": -18.212,
+     "mean": -18.766
+    }
+   },
+   "shout": {
+    "rate": {
+     "rows": 60,
+     "median": 5.851,
+     "mean": 6.109
+    },
+    "loud": {
+     "rows": 60,
+     "median": -17.741,
+     "mean": -17.984
+    }
+   },
+   "sighs": {
+    "rate": {
+     "rows": 60,
+     "median": 5.888,
+     "mean": 5.997
+    },
+    "loud": {
+     "rows": 60,
+     "median": -19.04,
+     "mean": -19.872
+    }
+   },
+   "slow": {
+    "rate": {
+     "rows": 60,
+     "median": 4.89,
+     "mean": 4.902
+    },
+    "loud": {
+     "rows": 60,
+     "median": -19.368,
+     "mean": -19.926
+    }
+   },
+   "sneezes": {
+    "rate": {
+     "rows": 60,
+     "median": 5.584,
+     "mean": 5.458
+    },
+    "loud": {
+     "rows": 60,
+     "median": -19.442,
+     "mean": -19.531
+    }
+   },
+   "sniffs": {
+    "rate": {
+     "rows": 60,
+     "median": 5.543,
+     "mean": 5.684
+    },
+    "loud": {
+     "rows": 60,
+     "median": -19.025,
+     "mean": -19.852
+    }
+   },
+   "soft": {
+    "rate": {
+     "rows": 60,
+     "median": 6.32,
+     "mean": 6.363
+    },
+    "loud": {
+     "rows": 60,
+     "median": -24.298,
+     "mean": -23.999
+    }
+   },
+   "surprised": {
+    "rate": {
+     "rows": 60,
+     "median": 6.095,
+     "mean": 6.023
+    },
+    "loud": {
+     "rows": 60,
+     "median": -19.975,
+     "mean": -20.347
+    }
+   },
+   "whisper": {
+    "rate": {
+     "rows": 60,
+     "median": 5.939,
+     "mean": 5.935
+    },
+    "loud": {
+     "rows": 60,
+     "median": -19.479,
+     "mean": -19.972
+    }
+   }
+  }
+ }
+}

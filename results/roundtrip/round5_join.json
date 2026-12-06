@@ -1,0 +1,105 @@
+{
+ "0": {
+  "folder": "roundtrip3",
+  "train": {
+   "rows": 880369,
+   "hours": 1524.4,
+   "tags": {
+    "happy": 165022,
+    "breathes": 76000,
+    "angry": 43905,
+    "laughs": 40123,
+    "slow": 30905,
+    "fast": 30004,
+    "soft": 13275,
+    "loud": 9244,
+    "pause": 3666,
+    "gasps": 1046,
+    "sniffs": 640,
+    "sad": 590,
+    "cries": 407,
+    "coughs": 353,
+    "clears throat": 100,
+    "sighs": 89,
+    "shout": 37,
+    "groans": 25,
+    "screams": 25
+   }
+  },
+  "test": {
+   "rows": 56895,
+   "hours": 62.0,
+   "tags": {
+    "happy": 9429,
+    "breathes": 5453,
+    "laughs": 2864,
+    "fast": 2608,
+    "slow": 1694,
+    "soft": 1531,
+    "angry": 1254,
+    "loud": 1200,
+    "sniffs": 255,
+    "pause": 219,
+    "sad": 204,
+    "gasps": 135,
+    "coughs": 123,
+    "clears throat": 41,
+    "cries": 37,
+    "sighs": 9
+   }
+  }
+ },
+ "1": {
+  "folder": "rt3",
+  "train": {
+   "rows": 156234,
+   "hours": 156.1,
+   "tags": {
+    "happy": 41232,
+    "angry": 18037,
+    "breathes": 7614,
+    "laughs": 5353,
+    "slow": 4538,
+    "fast": 4397,
+    "soft": 2584,
+    "sad": 1186,
+    "surprised": 1113,
+    "pause": 806,
+    "loud": 704,
+    "fearful": 352,
+    "gasps": 184,
+    "disgusted": 115,
+    "cries": 115,
+    "sighs": 38,
+    "shout": 32,
+    "groans": 21,
+    "sniffs": 20
+   }
+  },
+  "test": {
+   "rows": 9280,
+   "hours": 8.2,
+   "tags": {
+    "happy": 2900,
+    "angry": 1030,
+    "breathes": 363,
+    "fast": 285,
+    "laughs": 249,
+    "sad": 164,
+    "slow": 144,
+    "soft": 140,
+    "surprised": 73,
+    "pause": 50,
+    "gasps": 20,
+    "disgusted": 18,
+    "fearful": 18,
+    "loud": 17,
+    "cries": 10,
+    "sighs": 9,
+    "sniffs": 4,
+    "groans": 2,
+    "shout": 1
+   }
+  }
+ }
+}

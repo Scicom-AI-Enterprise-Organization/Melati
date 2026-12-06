@@ -1,0 +1,655 @@
+{
+ "happy": {
+  "rows_given_its_voices": 115,
+  "train_row_rate": 0.1842,
+  "voices": [
+   {
+    "train_rows": 279,
+    "rate": 0.323,
+    "mos": 3.24
+   },
+   {
+    "train_rows": 238,
+    "rate": 0.37,
+    "mos": 3.1
+   },
+   {
+    "train_rows": 230,
+    "rate": 0.37,
+    "mos": 3.15
+   },
+   {
+    "train_rows": 214,
+    "rate": 0.379,
+    "mos": 3.15
+   },
+   {
+    "train_rows": 226,
+    "rate": 0.336,
+    "mos": 3.21
+   },
+   {
+    "train_rows": 239,
+    "rate": 0.285,
+    "mos": 3.02
+   },
+   {
+    "train_rows": 270,
+    "rate": 0.233,
+    "mos": 3.0
+   },
+   {
+    "train_rows": 237,
+    "rate": 0.262,
+    "mos": 3.07
+   }
+  ]
+ },
+ "breathes": {
+  "rows_given_its_voices": 152,
+  "train_row_rate": 0.0615,
+  "voices": [
+   {
+    "train_rows": 230,
+    "rate": 0.235,
+    "mos": 3.15
+   },
+   {
+    "train_rows": 279,
+    "rate": 0.186,
+    "mos": 3.24
+   },
+   {
+    "train_rows": 214,
+    "rate": 0.159,
+    "mos": 3.15
+   },
+   {
+    "train_rows": 340,
+    "rate": 0.082,
+    "mos": 3.09
+   },
+   {
+    "train_rows": 474,
+    "rate": 0.049,
+    "mos": 3.14
+   },
+   {
+    "train_rows": 250,
+    "rate": 0.088,
+    "mos": 3.12
+   },
+   {
+    "train_rows": 202,
+    "rate": 0.109,
+    "mos": 3.17
+   },
+   {
+    "train_rows": 224,
+    "rate": 0.067,
+    "mos": 3.05
+   }
+  ]
+ },
+ "angry": {
+  "rows_given_its_voices": 159,
+  "train_row_rate": 0.0488,
+  "voices": [
+   {
+    "train_rows": 224,
+    "rate": 0.201,
+    "mos": 3.05
+   },
+   {
+    "train_rows": 214,
+    "rate": 0.178,
+    "mos": 3.15
+   },
+   {
+    "train_rows": 209,
+    "rate": 0.148,
+    "mos": 3.07
+   },
+   {
+    "train_rows": 227,
+    "rate": 0.106,
+    "mos": 3.02
+   },
+   {
+    "train_rows": 229,
+    "rate": 0.079,
+    "mos": 3.15
+   },
+   {
+    "train_rows": 220,
+    "rate": 0.082,
+    "mos": 3.06
+   },
+   {
+    "train_rows": 239,
+    "rate": 0.067,
+    "mos": 3.02
+   },
+   {
+    "train_rows": 340,
+    "rate": 0.035,
+    "mos": 3.09
+   }
+  ]
+ },
+ "laughs": {
+  "rows_given_its_voices": 162,
+  "train_row_rate": 0.0398,
+  "voices": [
+   {
+    "train_rows": 270,
+    "rate": 0.122,
+    "mos": 3.0
+   },
+   {
+    "train_rows": 214,
+    "rate": 0.131,
+    "mos": 3.15
+   },
+   {
+    "train_rows": 208,
+    "rate": 0.12,
+    "mos": 3.05
+   },
+   {
+    "train_rows": 237,
+    "rate": 0.093,
+    "mos": 3.07
+   },
+   {
+    "train_rows": 226,
+    "rate": 0.088,
+    "mos": 3.21
+   },
+   {
+    "train_rows": 210,
+    "rate": 0.095,
+    "mos": 3.2
+   },
+   {
+    "train_rows": 216,
+    "rate": 0.093,
+    "mos": 3.22
+   },
+   {
+    "train_rows": 240,
+    "rate": 0.079,
+    "mos": 3.1
+   }
+  ]
+ },
+ "slow": {
+  "rows_given_its_voices": 184,
+  "train_row_rate": 0.0351,
+  "voices": [
+   {
+    "train_rows": 291,
+    "rate": 0.107,
+    "mos": 3.01
+   },
+   {
+    "train_rows": 216,
+    "rate": 0.139,
+    "mos": 3.22
+   },
+   {
+    "train_rows": 230,
+    "rate": 0.113,
+    "mos": 3.15
+   },
+   {
+    "train_rows": 240,
+    "rate": 0.083,
+    "mos": 3.1
+   },
+   {
+    "train_rows": 249,
+    "rate": 0.068,
+    "mos": 3.12
+   },
+   {
+    "train_rows": 218,
+    "rate": 0.078,
+    "mos": 3.14
+   },
+   {
+    "train_rows": 213,
+    "rate": 0.075,
+    "mos": 3.08
+   },
+   {
+    "train_rows": 216,
+    "rate": 0.069,
+    "mos": 3.39
+   }
+  ]
+ },
+ "fast": {
+  "rows_given_its_voices": 199,
+  "train_row_rate": 0.0341,
+  "voices": [
+   {
+    "train_rows": 229,
+    "rate": 0.188,
+    "mos": 3.15
+   },
+   {
+    "train_rows": 222,
+    "rate": 0.189,
+    "mos": 3.11
+   },
+   {
+    "train_rows": 211,
+    "rate": 0.194,
+    "mos": 3.11
+   },
+   {
+    "train_rows": 276,
+    "rate": 0.13,
+    "mos": 3.18
+   },
+   {
+    "train_rows": 220,
+    "rate": 0.145,
+    "mos": 3.06
+   },
+   {
+    "train_rows": 266,
+    "rate": 0.102,
+    "mos": 3.13
+   },
+   {
+    "train_rows": 224,
+    "rate": 0.107,
+    "mos": 3.05
+   },
+   {
+    "train_rows": 239,
+    "rate": 0.092,
+    "mos": 3.02
+   }
+  ]
+ },
+ "soft": {
+  "rows_given_its_voices": 194,
+  "train_row_rate": 0.0151,
+  "voices": [
+   {
+    "train_rows": 222,
+    "rate": 0.072,
+    "mos": 3.11
+   },
+   {
+    "train_rows": 239,
+    "rate": 0.063,
+    "mos": 3.02
+   },
+   {
+    "train_rows": 266,
+    "rate": 0.045,
+    "mos": 3.13
+   },
+   {
+    "train_rows": 222,
+    "rate": 0.05,
+    "mos": 3.43
+   },
+   {
+    "train_rows": 229,
+    "rate": 0.044,
+    "mos": 3.15
+   },
+   {
+    "train_rows": 214,
+    "rate": 0.047,
+    "mos": 3.15
+   },
+   {
+    "train_rows": 279,
+    "rate": 0.032,
+    "mos": 3.24
+   },
+   {
+    "train_rows": 230,
+    "rate": 0.035,
+    "mos": 3.15
+   }
+  ]
+ },
+ "loud": {
+  "rows_given_its_voices": 195,
+  "train_row_rate": 0.0105,
+  "voices": [
+   {
+    "train_rows": 251,
+    "rate": 0.124,
+    "mos": 3.04
+   },
+   {
+    "train_rows": 266,
+    "rate": 0.079,
+    "mos": 3.13
+   },
+   {
+    "train_rows": 237,
+    "rate": 0.076,
+    "mos": 3.07
+   },
+   {
+    "train_rows": 230,
+    "rate": 0.074,
+    "mos": 3.15
+   },
+   {
+    "train_rows": 209,
+    "rate": 0.081,
+    "mos": 3.07
+   },
+   {
+    "train_rows": 244,
+    "rate": 0.061,
+    "mos": 3.04
+   },
+   {
+    "train_rows": 214,
+    "rate": 0.065,
+    "mos": 3.15
+   },
+   {
+    "train_rows": 224,
+    "rate": 0.058,
+    "mos": 3.05
+   }
+  ]
+ },
+ "pause": {
+  "rows_given_its_voices": 156,
+  "train_row_rate": 0.0041,
+  "voices": [
+   {
+    "train_rows": 250,
+    "rate": 0.02,
+    "mos": 3.12
+   },
+   {
+    "train_rows": 291,
+    "rate": 0.01,
+    "mos": 3.01
+   },
+   {
+    "train_rows": 213,
+    "rate": 0.014,
+    "mos": 3.08
+   },
+   {
+    "train_rows": 218,
+    "rate": 0.014,
+    "mos": 3.14
+   },
+   {
+    "train_rows": 214,
+    "rate": 0.014,
+    "mos": 3.15
+   },
+   {
+    "train_rows": 226,
+    "rate": 0.009,
+    "mos": 3.21
+   },
+   {
+    "train_rows": 351,
+    "rate": 0.006,
+    "mos": 3.05
+   },
+   {
+    "train_rows": 230,
+    "rate": 0.004,
+    "mos": 3.15
+   }
+  ]
+ },
+ "gasps": {
+  "rows_given_its_voices": 88,
+  "train_row_rate": 0.0012,
+  "voices": [
+   {
+    "train_rows": 209,
+    "rate": 0.019,
+    "mos": 3.07
+   },
+   {
+    "train_rows": 249,
+    "rate": 0.004,
+    "mos": 3.12
+   },
+   {
+    "train_rows": 213,
+    "rate": 0.005,
+    "mos": 3.08
+   },
+   {
+    "train_rows": 234,
+    "rate": 0.004,
+    "mos": 3.46
+   },
+   {
+    "train_rows": 237,
+    "rate": 0.004,
+    "mos": 3.07
+   },
+   {
+    "train_rows": 276,
+    "rate": 0.004,
+    "mos": 3.18
+   },
+   {
+    "train_rows": 211,
+    "rate": 0.005,
+    "mos": 3.11
+   }
+  ]
+ },
+ "sniffs": {
+  "rows_given_its_voices": 189,
+  "train_row_rate": 0.0007,
+  "voices": [
+   {
+    "train_rows": 220,
+    "rate": 0.014,
+    "mos": 3.06
+   },
+   {
+    "train_rows": 209,
+    "rate": 0.01,
+    "mos": 3.07
+   },
+   {
+    "train_rows": 239,
+    "rate": 0.004,
+    "mos": 3.02
+   },
+   {
+    "train_rows": 257,
+    "rate": 0.004,
+    "mos": 3.19
+   },
+   {
+    "train_rows": 213,
+    "rate": 0.005,
+    "mos": 3.08
+   },
+   {
+    "train_rows": 280,
+    "rate": 0.004,
+    "mos": 3.25
+   },
+   {
+    "train_rows": 222,
+    "rate": 0.005,
+    "mos": 3.43
+   },
+   {
+    "train_rows": 211,
+    "rate": 0.005,
+    "mos": 3.11
+   }
+  ]
+ },
+ "sad": {
+  "rows_given_its_voices": 91,
+  "train_row_rate": 0.0007,
+  "voices": [
+   {
+    "train_rows": 257,
+    "rate": 0.008,
+    "mos": 3.19
+   },
+   {
+    "train_rows": 280,
+    "rate": 0.007,
+    "mos": 3.25
+   },
+   {
+    "train_rows": 213,
+    "rate": 0.005,
+    "mos": 3.08
+   },
+   {
+    "train_rows": 222,
+    "rate": 0.005,
+    "mos": 3.43
+   }
+  ]
+ },
+ "cries": {
+  "rows_given_its_voices": 19,
+  "train_row_rate": 0.0004,
+  "voices": [
+   {
+    "train_rows": 257,
+    "rate": 0.008,
+    "mos": 3.19
+   },
+   {
+    "train_rows": 239,
+    "rate": 0.004,
+    "mos": 3.02
+   },
+   {
+    "train_rows": 208,
+    "rate": 0.005,
+    "mos": 3.03
+   },
+   {
+    "train_rows": 266,
+    "rate": 0.004,
+    "mos": 3.13
+   },
+   {
+    "train_rows": 276,
+    "rate": 0.004,
+    "mos": 3.18
+   }
+  ]
+ },
+ "coughs": {
+  "rows_given_its_voices": 80,
+  "train_row_rate": 0.0004,
+  "voices": [
+   {
+    "train_rows": 244,
+    "rate": 0.008,
+    "mos": 3.04
+   },
+   {
+    "train_rows": 239,
+    "rate": 0.004,
+    "mos": 3.02
+   },
+   {
+    "train_rows": 203,
+    "rate": 0.005,
+    "mos": 3.02
+   },
+   {
+    "train_rows": 214,
+    "rate": 0.005,
+    "mos": 3.15
+   }
+  ]
+ },
+ "clears throat": {
+  "rows_given_its_voices": 33,
+  "train_row_rate": 0.0001,
+  "voices": [
+   {
+    "train_rows": 239,
+    "rate": 0.004,
+    "mos": 3.02
+   },
+   {
+    "train_rows": 244,
+    "rate": 0.004,
+    "mos": 3.04
+   }
+  ]
+ },
+ "sighs": {
+  "rows_given_its_voices": 6,
+  "train_row_rate": 0.0001,
+  "voices": [
+   {
+    "train_rows": 279,
+    "rate": 0.004,
+    "mos": 3.24
+   }
+  ]
+ },
+ "shout": {
+  "rows_given_its_voices": 0,
+  "train_row_rate": 0.0,
+  "voices": [
+   {
+    "train_rows": 203,
+    "rate": 0.005,
+    "mos": 3.02
+   },
+   {
+    "train_rows": 270,
+    "rate": 0.004,
+    "mos": 3.0
+   },
+   {
+    "train_rows": 208,
+    "rate": 0.005,
+    "mos": 3.03
+   },
+   {
+    "train_rows": 271,
+    "rate": 0.004,
+    "mos": 3.02
+   }
+  ]
+ },
+ "groans": {
+  "rows_given_its_voices": 0,
+  "train_row_rate": 0.0,
+  "voices": []
+ },
+ "screams": {
+  "rows_given_its_voices": 0,
+  "train_row_rate": 0.0,
+  "voices": [
+   {
+    "train_rows": 266,
+    "rate": 0.004,
+    "mos": 3.13
+   }
+  ]
+ }
+}

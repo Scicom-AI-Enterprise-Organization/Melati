@@ -1,0 +1,221 @@
+{
+ "rows": 88559,
+ "kinds": {
+  "angry": {
+   "both": 8971,
+   "pseudo_only": 3655,
+   "stt_only": 2726,
+   "pseudo_rows": 12626,
+   "stt_rows": 11697,
+   "kappa": 0.696,
+   "band": "substantial"
+  },
+  "happy": {
+   "both": 6648,
+   "pseudo_only": 4501,
+   "stt_only": 3498,
+   "pseudo_rows": 11149,
+   "stt_rows": 10146,
+   "kappa": 0.5732,
+   "band": "moderate"
+  },
+  "breathes": {
+   "both": 3973,
+   "pseudo_only": 1350,
+   "stt_only": 1263,
+   "pseudo_rows": 5323,
+   "stt_rows": 5236,
+   "kappa": 0.7368,
+   "band": "substantial"
+  },
+  "sad": {
+   "both": 1859,
+   "pseudo_only": 1556,
+   "stt_only": 1800,
+   "pseudo_rows": 3415,
+   "stt_rows": 3659,
+   "kappa": 0.5059,
+   "band": "moderate"
+  },
+  "laughs": {
+   "both": 1710,
+   "pseudo_only": 203,
+   "stt_only": 274,
+   "pseudo_rows": 1913,
+   "stt_rows": 1984,
+   "kappa": 0.8748,
+   "band": "almost perfect"
+  },
+  "pause": {
+   "both": 590,
+   "pseudo_only": 1052,
+   "stt_only": 553,
+   "pseudo_rows": 1642,
+   "stt_rows": 1143,
+   "kappa": 0.4148,
+   "band": "moderate"
+  },
+  "surprised": {
+   "both": 270,
+   "pseudo_only": 901,
+   "stt_only": 498,
+   "pseudo_rows": 1171,
+   "stt_rows": 768,
+   "kappa": 0.2709,
+   "band": "fair"
+  },
+  "fearful": {
+   "both": 229,
+   "pseudo_only": 784,
+   "stt_only": 841,
+   "pseudo_rows": 1013,
+   "stt_rows": 1070,
+   "kappa": 0.2106,
+   "band": "fair"
+  },
+  "coughs": {
+   "both": 30,
+   "pseudo_only": 333,
+   "stt_only": 165,
+   "pseudo_rows": 363,
+   "stt_rows": 195,
+   "kappa": 0.105,
+   "band": "slight"
+  },
+  "cries": {
+   "both": 85,
+   "pseudo_only": 268,
+   "stt_only": 136,
+   "pseudo_rows": 353,
+   "stt_rows": 221,
+   "kappa": 0.294,
+   "band": "fair"
+  },
+  "shout": {
+   "both": 49,
+   "pseudo_only": 117,
+   "stt_only": 101,
+   "pseudo_rows": 166,
+   "stt_rows": 150,
+   "kappa": 0.3089,
+   "band": "fair"
+  },
+  "slow": {
+   "both": 3,
+   "pseudo_only": 155,
+   "stt_only": 15,
+   "pseudo_rows": 158,
+   "stt_rows": 18,
+   "kappa": 0.0337,
+   "band": "slight"
+  },
+  "disgusted": {
+   "both": 5,
+   "pseudo_only": 72,
+   "stt_only": 88,
+   "pseudo_rows": 77,
+   "stt_rows": 93,
+   "kappa": 0.0579,
+   "band": "slight"
+  },
+  "whisper": {
+   "both": 0,
+   "pseudo_only": 52,
+   "stt_only": 18,
+   "pseudo_rows": 52,
+   "stt_rows": 18,
+   "kappa": -0.0003,
+   "band": "none"
+  },
+  "hums": {
+   "both": 4,
+   "pseudo_only": 40,
+   "stt_only": 11,
+   "pseudo_rows": 44,
+   "stt_rows": 15,
+   "kappa": 0.1354,
+   "band": "slight"
+  },
+  "gasps": {
+   "both": 23,
+   "pseudo_only": 15,
+   "stt_only": 125,
+   "pseudo_rows": 38,
+   "stt_rows": 148,
+   "kappa": 0.2468,
+   "band": "fair"
+  },
+  "fast": {
+   "both": 0,
+   "pseudo_only": 25,
+   "stt_only": 3,
+   "pseudo_rows": 25,
+   "stt_rows": 3,
+   "kappa": -0.0001,
+   "band": "none"
+  },
+  "sneezes": {
+   "both": 1,
+   "pseudo_only": 19,
+   "stt_only": 14,
+   "pseudo_rows": 20,
+   "stt_rows": 15,
+   "kappa": 0.057,
+   "band": "slight"
+  },
+  "screams": {
+   "both": 1,
+   "pseudo_only": 17,
+   "stt_only": 23,
+   "pseudo_rows": 18,
+   "stt_rows": 24,
+   "kappa": 0.0474,
+   "band": "slight"
+  },
+  "sniffs": {
+   "both": 7,
+   "pseudo_only": 4,
+   "stt_only": 20,
+   "pseudo_rows": 11,
+   "stt_rows": 27,
+   "kappa": 0.3683,
+   "band": "fair"
+  },
+  "sighs": {
+   "both": 5,
+   "pseudo_only": 2,
+   "stt_only": 33,
+   "pseudo_rows": 7,
+   "stt_rows": 38,
+   "kappa": 0.2221,
+   "band": "fair"
+  },
+  "clears throat": {
+   "both": 1,
+   "pseudo_only": 5,
+   "stt_only": 3,
+   "pseudo_rows": 6,
+   "stt_rows": 4,
+   "kappa": 0.2,
+   "band": "slight"
+  },
+  "groans": {
+   "both": 0,
+   "pseudo_only": 0,
+   "stt_only": 19,
+   "pseudo_rows": 0,
+   "stt_rows": 19,
+   "kappa": 0.0,
+   "band": "slight"
+  },
+  "s": {
+   "both": 0,
+   "pseudo_only": 0,
+   "stt_only": 1,
+   "pseudo_rows": 0,
+   "stt_rows": 1,
+   "kappa": 0.0,
+   "band": "slight"
+  }
+ }
+}
