@@ -502,10 +502,48 @@ from the Hub in an empty cache, and only then opens it. The TTS is not released.
   (`results/roundtrip/stt_release_check.json`).
 - **What the fine-tune cost in words** (`stt_bench.py`, `results/roundtrip/stt_fleurs.json`: FLEURS test, read
   speech, greedy, the language given, tags removed): Malay 8.9% word error rate against 8.0% for whisper-large-v3,
-  English 5.8% against 5.2%, Indonesian 7.2% against 6.2%. Mandarin 53.7% character error rate against 10.1%: the
-  model is for Malay and English and has lost languages it did not train on.
+  English 5.8% against 5.2%, Indonesian 7.2% against 6.2%. Mandarin 53.7% character error rate against 10.1%.
+- **The Mandarin number is a loop, not lost words** (`stt_loops.py`, `results/roundtrip/stt_fleurs_loops.json`).
+  In 62 of the 945 Mandarin clips greedy decoding repeats one filler syllable (嗯) until the token limit, which the
+  transcription stage's own test finds (the answer's bytes compress by more than 2.4). Without those clips the
+  error is 11.4% against 10.1%, and most answers are character for character stock Whisper's. Whisper's temperature
+  fallback (decode again at 0.2 to 1.0 while the tokens compress by more than 1.35) leaves 4 looped clips and gives
+  13.6% over all 945; capping the answer at 15 tokens a second only shortens the loops (34.0%). No Malay, English or
+  Indonesian clip loops under any of the three decodings, and stock Whisper loops on none. The card's Use section
+  gives the fallback for audio outside Malay and English.
 - **Tags on read speech.** In the 647 to 945 clips of a language it writes 2 to 4 emotion tags and 0 to 32 sounds
   other than a breath or a pause (English: 17 laughs, 15 sniffs). Breaths and pauses are written often (Malay: 689
   in 749 clips), which read speech does hold.
-- **A caution for the Emilia-NV rows.** Those clips are Mandarin, where this model's words are poor. The confirmation
-  there (`roundtrip/confirm.py`) uses only the kinds of tag it writes in a row, never its words.
+- **A caution for the Emilia-NV rows.** Those clips are Mandarin, where greedy decoding loops on some clips. A
+  looped answer carries no tag, so it can only lower how many rows are confirmed. The confirmation there
+  (`roundtrip/confirm.py`) uses only the kinds of tag it writes in a row, never its words. The agreement with
+  NVSpeech measured on Emilia-NV earlier (`results/emilia_nv/`) is the pipeline's, whose transcription model and
+  tag heads are other models.
+
+## A loss weighted on the event's frames (`roundtrip/event_times.py`, `pack.py --events`, `tts_train.py --event-weight`)
+
+The sounds that fail are a fraction of a second inside a clip of several, so their speech tokens are a small part
+of the loss. `event_times.py` reads where each point tag's sound is from the row's word times (the gap between the
+words around the tag, 0.1 s either side, 0.2 to 4 s), `pack.py --events` marks those speech tokens in the blocks
+(159,856 of 1,125,872 documents, 7.5 M of 382 M tokens), and `tts_train.py --event-weight 4` counts their loss four
+times. Same rows, blocks, epochs and start as round 6's TTS. Round 6's rows and Whisper, all tags but delivery,
+recall / precision (`score_round6_weighted.json`, `sounds_round6_weighted.json`):
+
+| | round 6's TTS | weighted loss |
+|---|---|---|
+| clean voices | 0.38 / 0.73 | 0.39 / 0.73 |
+| carrying voices | 0.50 / 0.74 | 0.49 / 0.73 |
+| no speaker | 0.53 / 0.76 | 0.54 / 0.76 |
+| clean voices, guidance 2 | 0.56 / 0.75 | 0.56 / 0.74 |
+| no speaker, guidance 2 | 0.69 / 0.77 | 0.69 / 0.76 |
+
+- **It changed nothing that can be measured.** Every condition is within 0.01 of round 6's TTS, and on round 5's
+  rows under round 5's Whisper it is 0.39 / 0.72 clean and 0.53 / 0.79 with no speaker against 0.38 / 0.72 and
+  0.53 / 0.79.
+- **The short events did not move.** Gasps 0.03 to 0.16 (round 6: 0.04 to 0.16), coughs 0.19 to 0.26 (0.12 to
+  0.26), pauses 0.15 to 0.35 (0.11 to 0.32), crying 0.03 to 0.19 (0.05 to 0.30) over the five conditions; differences
+  of that size on 39 to 205 rows are noise. The outside judge agrees: a generated cough's median probability is 0.007
+  with either model (recorded 0.42), a gasp 0.07 against 0.06 (0.17).
+- **So four times the weight on 2% of the tokens is not what these sounds lack.** Labels (three rounds), the weight
+  of their frames and guidance have each been tried; only guidance and the choice of voice move the round trip, and
+  they move the kinds that colour a phrase.

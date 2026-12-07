@@ -16,6 +16,10 @@ three changes: the task is stated ("transcribe": a fine-tune left to predict the
 that hold a tag, and the same rows with nothing passed at all. It fails if the tags do not come back, which is what
 a repository shipped with the stock suppression list would do. `push` uploads to a private repository, so the check
 can be run again from the Hub in an empty cache before `public` opens it.
+
+`fallback` runs the card's second snippet (Whisper's temperature fallback, for a language the model did not train
+on) through the pipeline and counts the answers that are a loop with and without it. `card` sends a new card, its
+charts and the result files to a repository that exists, without the weights (deploy/box_rt_card_stt.sh).
 """
 import argparse
 import json
@@ -25,7 +29,7 @@ from collections import Counter
 from pathlib import Path
 
 BASE = "openai/whisper-large-v3"
-RESULTS = ("score_round6.json", "score_round5_stt6.json", "stt_fleurs.json", "round6_join.json")
+RESULTS = ("score_round6.json", "score_round5_stt6.json", "stt_fleurs.json", "stt_fleurs_loops.json", "round6_join.json")
 
 
 def build(a):
@@ -119,6 +123,49 @@ def push(a):
     print("pushed", a.repo, info.oid)
 
 
+def fallback(a):
+    """The card's second snippet, through the pipeline: clips of a language the model did not train on, decoded
+    greedily and with the temperature fallback, and the answers that are a loop under each."""
+    import torch
+    from transformers import pipeline
+
+    from roundtrip.stt_bench import clips
+    from roundtrip.stt_loops import looped
+
+    data = clips(a.lang, a.clips)
+    asr = pipeline("automatic-speech-recognition", str(a.model), torch_dtype=torch.bfloat16, device="cuda")
+    out = {"model": str(a.model), "language": a.lang, "clips": len(data)}
+    for name, kw in (("greedy", {}), ("fallback", {"temperature": (0.0, 0.2, 0.4, 0.6, 0.8, 1.0),
+                                                   "compression_ratio_threshold": 1.35})):
+        torch.manual_seed(0)
+        res = asr([{"raw": x[:480000], "sampling_rate": 16000} for x, _ in data], batch_size=16,
+                  generate_kwargs={"language": a.lang, "task": "transcribe", **kw})
+        out[name] = {"looped_clips": sum(looped(r["text"]) for r in res)}
+        print(name, json.dumps(out[name]), flush=True)
+    if a.out:
+        a.out.parent.mkdir(parents=True, exist_ok=True)
+        a.out.write_text(json.dumps(out, indent=1) + "\n")
+    ok = out["fallback"]["looped_clips"] * 4 <= out["greedy"]["looped_clips"]
+    print("STT_FALLBACK_OK" if ok else "STT_FALLBACK_FAILED")
+    raise SystemExit(0 if ok else 1)
+
+
+def card(a):
+    """A new card, its charts and the result files into a repository that exists, in one commit. No weight is sent."""
+    if a.rate_mb:
+        os.environ["HF_HUB_DISABLE_XET"] = "1"
+        os.environ["HF_HUB_ENABLE_HF_TRANSFER"] = "0"
+        throttle(a.rate_mb * 1e6)
+    from huggingface_hub import CommitOperationAdd, HfApi
+    api = HfApi(token=os.environ["HF_TOKEN"])
+    files = [("README.md", a.card / "README.md")]
+    files += [(f"figures/{f.name}", f) for f in sorted((a.card / "figures").glob("*.png"))]
+    files += [(f"results/{name}", a.results / name) for name in RESULTS]
+    info = api.create_commit(a.repo, [CommitOperationAdd(path_in_repo=k, path_or_fileobj=str(f)) for k, f in files],
+                             commit_message=a.message, repo_type="model")
+    print("card pushed", a.repo, info.oid, [k for k, _ in files])
+
+
 def public(a):
     from huggingface_hub import HfApi
     api = HfApi(token=os.environ["HF_TOKEN"])
@@ -142,8 +189,15 @@ def main():
     p.add_argument("--rate-mb", type=float, default=None, help="upload at no more than this many MB a second")
     q = sub.add_parser("public")
     q.add_argument("--repo", required=True)
+    f = sub.add_parser("fallback")
+    f.add_argument("--model", required=True); f.add_argument("--lang", default="zh")
+    f.add_argument("--clips", type=int, default=160); f.add_argument("--out", type=Path, default=None)
+    k = sub.add_parser("card")
+    k.add_argument("--card", type=Path, required=True); k.add_argument("--results", type=Path, required=True)
+    k.add_argument("--repo", required=True); k.add_argument("--message", default="The card, its charts and results")
+    k.add_argument("--rate-mb", type=float, default=None)
     a = ap.parse_args()
-    {"build": build, "check": check, "push": push, "public": public}[a.cmd](a)
+    {"build": build, "check": check, "push": push, "public": public, "fallback": fallback, "card": card}[a.cmd](a)
 
 
 if __name__ == "__main__":

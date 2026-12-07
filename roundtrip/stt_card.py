@@ -5,7 +5,8 @@
 
 Reads results/roundtrip/score_round6.json (the model on recorded test rows), score_round5_stt6.json (the same model
 on the rows and tags of the round before), stt_fleurs.json (roundtrip/stt_bench.py: read speech, beside stock
-whisper-large-v3) and round6_join.json (what it trained on). Writes <out>/README.md and <out>/figures/. Every number
+whisper-large-v3), stt_fleurs_loops.json (roundtrip/stt_loops.py: the answers that are a loop, and the same clips
+under a decoding guard) and round6_join.json (what it trained on). Writes <out>/README.md and <out>/figures/. Every number
 in the card is read from those files.
 """
 import argparse
@@ -59,27 +60,30 @@ def figure_kinds(real, path):
     _save(fig, path)
 
 
-def figure_fleurs(fl, path):
+def figure_fleurs(fl, lp, path):
     import matplotlib.pyplot as plt
     from matplotlib.ticker import PercentFormatter
 
     import melati.plotstyle as st
     langs = list(fl["models"]["tags"])
-    fig, ax = plt.subplots(figsize=(5.2, 2.7))
+    fig, ax = plt.subplots(figsize=(6.2, 2.7))
     st.frame(ax, None, st.better("error rate on FLEURS test"), axis="y")
     x = list(range(len(langs)))
     top = 0
-    for off, m, c, lab in ((-0.2, "base", st.S4, "whisper-large-v3"), (0.2, "tags", st.S1, "this model")):
-        vs = [fl["models"][m][g]["error_rate"] for g in langs]
+    series = ((-0.28, [fl["models"]["base"][g]["error_rate"] for g in langs], st.S4, "whisper-large-v3"),
+              (0.0, [fl["models"]["tags"][g]["error_rate"] for g in langs], st.S1, "this model, greedy"),
+              (0.28, [lp["models"]["tags"][g]["fallback"]["error_rate"] for g in langs], st.S2,
+               "this model, temperature fallback"))
+    for off, vs, c, lab in series:
         top = max(top, *vs)
-        ax.bar([i + off for i in x], vs, 0.38, color=c, label=lab, zorder=3)
+        ax.bar([i + off for i in x], vs, 0.26, color=c, label=lab, zorder=3)
         for i, v in zip(x, vs):
-            ax.text(i + off, v + 0.004, f"{100 * v:.1f}%", ha="center", va="bottom", fontsize=6.8, color=st.TEXT)
+            ax.text(i + off, v + 0.004, f"{100 * v:.1f}%", ha="center", va="bottom", fontsize=6.2, color=st.TEXT)
     ax.set_xticks(x)
     ax.set_xticklabels([f"{LANG.get(g, g)}\n({fl['models']['tags'][g]['unit']}s)" for g in langs])
     ax.yaxis.set_major_formatter(PercentFormatter(1.0, decimals=0))
     ax.set_ylim(0, top * 1.25)
-    st.legend_below(ax, ncol=2, pad=0.3)
+    st.legend_below(ax, ncol=3, pad=0.3)
     _save(fig, path)
 
 
@@ -88,6 +92,7 @@ def card(res: Path, repo: str, out: Path) -> str:
     s6 = json.loads((res / "roundtrip/score_round6.json").read_text())["real"]
     s5 = json.loads((res / "roundtrip/score_round5_stt6.json").read_text())["real"]
     fl = json.loads((res / "roundtrip/stt_fleurs.json").read_text())
+    lp = json.loads((res / "roundtrip/stt_fleurs_loops.json").read_text())["models"]["tags"]
     jn = json.loads((res / "roundtrip/round6_join.json").read_text())
     pod, expr = jn["0"]["train"], jn["1"]["train"]
     rec, prec, n_tags = total(s6, SPEED)
@@ -104,11 +109,17 @@ def card(res: Path, repo: str, out: Path) -> str:
     quiet = ("breathes", "pause")
     other = [k for k in SOUNDS if k not in quiet]
     fl_rows = "\n".join(
-        f"| {LANG.get(g, g)} | {tg[g]['clips']:,} | {100 * tg[g]['error_rate']:.1f}% | {100 * bs[g]['error_rate']:.1f}% | "
+        f"| {LANG.get(g, g)} | {tg[g]['clips']:,} | {100 * tg[g]['error_rate']:.1f}% | "
+        f"{100 * lp[g]['fallback']['error_rate']:.1f}% | {100 * bs[g]['error_rate']:.1f}% | "
         f"{written(g, EMOTIONS)} | {written(g, other)} | {written(g, quiet)} | {written(g, DELIVERY)} |" for g in tg)
-    far = max((g for g in tg if g not in ("ms", "en")), key=lambda g: tg[g]["error_rate"] - bs[g]["error_rate"])
-    worst = (f"on FLEURS {LANG.get(far, far)} its {tg[far]['unit']} error rate is {100 * tg[far]['error_rate']:.0f}% "
-             f"against {100 * bs[far]['error_rate']:.0f}% for whisper-large-v3")
+    far = max(lp, key=lambda g: lp[g]["greedy"]["looped_clips"])
+    lg, lf = lp[far]["greedy"], lp[far]["fallback"]
+    clean = [LANG.get(g, g) for g in lp if not lp[g]["greedy"]["looped_clips"]]
+    loops = (f"In {lg['looped_clips']} of the {lg['clips']:,} {LANG.get(far, far)} clips greedy decoding repeats one filler "
+             f"syllable up to the token limit, and those clips hold most of that language's error: without them it is "
+             f"{100 * lg['error_rate_without_them']:.1f}%. Decoding a looped answer again at a higher temperature "
+             f"(Whisper's own fallback, in Use below) leaves {lf['looped_clips']} and gives {100 * lf['error_rate']:.1f}% over "
+             f"every clip. No {', '.join(clean[:-1])} or {clean[-1]} clip loops under either decoding.")
     weak = [k for k in order if s6["per_kind"][k]["recall"] < 0.6]
     img = lambda name, alt: st.card_img(out / f"figures/{name}.png", alt, st.hf_url(repo, f"figures/{name}.png"))   # noqa: E731
     return f"""---
@@ -172,15 +183,17 @@ Fillers are written as the words spoken ("um", "erm", "emm"). Neutral speech car
 ## Read speech
 
 [FLEURS](https://huggingface.co/datasets/google/fleurs) test: sentences read aloud, so no laughter and no emotion
-to find. Both models decode greedily with the language given. Error rate is per word (per character for Mandarin),
-tags removed.
+to find. Both models decode greedily with the language given; the third column is this model with the temperature
+fallback. Error rate is per word (per character for Mandarin), tags removed.
 
-| language | clips | this model | whisper-large-v3 | emotion tags written | other sounds written | breaths and pauses written | delivery spans written |
-|---|---|---|---|---|---|---|---|
+| language | clips | this model | this model, temperature fallback | whisper-large-v3 | emotion tags written | other sounds written | breaths and pauses written | delivery spans written |
+|---|---|---|---|---|---|---|---|---|
 {fl_rows}
 
 Readers breathe, pause and vary their speed and level, so the last two columns are not error counts. The emotion
 and other-sound columns are the ones that should be near zero.
+
+{loops}
 
 {img("fleurs", "Error rate on FLEURS beside whisper-large-v3")}
 
@@ -200,8 +213,9 @@ and other-sound columns are the ones that should be near zero.
   was trained toward. They are not accuracy against human labels.
 - Weakest kinds: {", ".join(weak)}. Loud and soft need the level of the audio, which Whisper's input features
   normalise away.
-- For Malay and English only. It trained on segments of 1 to 30 s of Malaysian podcasts, films and cartoons, and
-  lost other languages: {worst}.
+- It trained on Malay and English only, in segments of 1 to 30 s of Malaysian podcasts, films and cartoons. In a
+  language it did not train on, greedy decoding can fall into a loop ({LANG.get(far, far)} above), so decode such
+  audio with the temperature fallback. Its tags in other languages are not measured.
   Long-form decoding with timestamps was not trained or measured.
 - The tags hold no time stamps. The dataset's rows carry timed events; this model writes their rendering as text.
 
@@ -214,6 +228,15 @@ from transformers import pipeline
 asr = pipeline("automatic-speech-recognition", "{repo}", torch_dtype=torch.bfloat16, device="cuda")
 out = asr("clip.wav", generate_kwargs={{"language": "ms", "task": "transcribe"}})
 print(out["text"])
+```
+
+For audio outside Malay and English, add Whisper's temperature fallback, which decodes an answer again when its
+tokens repeat:
+
+```python
+out = asr("clip.wav", generate_kwargs={{"language": "zh", "task": "transcribe",
+                                       "temperature": (0.0, 0.2, 0.4, 0.6, 0.8, 1.0),
+                                       "compression_ratio_threshold": 1.35}})
 ```
 
 Stock Whisper suppresses `[` and `<` at decoding. This repository's generation config clears that list, so do not
@@ -233,7 +256,8 @@ def main():
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     figure_kinds(json.loads((a.results / "roundtrip/score_round6.json").read_text())["real"], a.out / "figures/kinds.png")
-    figure_fleurs(json.loads((a.results / "roundtrip/stt_fleurs.json").read_text()), a.out / "figures/fleurs.png")
+    figure_fleurs(json.loads((a.results / "roundtrip/stt_fleurs.json").read_text()),
+                  json.loads((a.results / "roundtrip/stt_fleurs_loops.json").read_text()), a.out / "figures/fleurs.png")
     text = card(a.results, a.repo, a.out)
     assert chr(0x2014) not in text
     (a.out / "README.md").write_text(text)

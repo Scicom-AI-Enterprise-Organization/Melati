@@ -886,6 +886,14 @@ def stt_release():
     put("sttr/emo/max", max(emo)); put("sttr/clips/min", min(v["clips"] for v in tg.values()))
     if c:
         put("sttr/hub/rows", c["rows"]); put("sttr/hub/recall", fx(c["nothing_passed"]["recall"], 2))
+    lp = J("roundtrip/stt_fleurs_loops.json")
+    if lp:
+        zh = lp["models"]["tags"]["zh"]
+        put("sttr/zh/loops", zh["greedy"]["looped_clips"]); put("sttr/zh/clips", f'{zh["greedy"]["clips"]:,}')
+        put("sttr/zh/noloop", pct(zh["greedy"]["error_rate_without_them"], 1))
+        put("sttr/zh/fb", pct(zh["fallback"]["error_rate"], 1)); put("sttr/zh/fb/loops", zh["fallback"]["looped_clips"])
+        others = [g for g, v in lp["models"]["tags"].items() if g != "zh"]
+        put("sttr/loops/other", sum(lp["models"]["tags"][g][m]["looped_clips"] for g in others for m in lp["models"]["tags"][g]))
 
 
 def strength():

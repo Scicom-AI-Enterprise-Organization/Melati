@@ -1,0 +1,11 @@
+{
+ "model": "Scicom-intl/Melati-Tags-Whisper-Large-V3",
+ "language": "zh",
+ "clips": 160,
+ "greedy": {
+  "looped_clips": 15
+ },
+ "fallback": {
+  "looped_clips": 2
+ }
+}

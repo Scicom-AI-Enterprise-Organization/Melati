@@ -1368,8 +1368,13 @@ of the FLEURS test sets, with the tags removed from its output, its word error r
 against \val{sttr/ms/base} for whisper-large-v3, \val{sttr/en/ft} against \val{sttr/en/base} for English and
 \val{sttr/id/ft} against \val{sttr/id/base} for Indonesian, and it writes at most \val{sttr/emo/max} emotion
 tags in the clips of a language. Its character error rate for Mandarin is \val{sttr/zh/ft} against
-\val{sttr/zh/base}, so the fine-tune is limited to the languages of its training data. The synthesiser is not
-released.
+\val{sttr/zh/base}. Most of that difference comes from \val{sttr/zh/loops} of the \val{sttr/zh/clips} clips, in
+which greedy decoding repeats a filler syllable until the token limit. Without those clips the rate is
+\val{sttr/zh/noloop}. With the temperature fallback of Whisper, which decodes an answer again when its tokens
+compress too well, \val{sttr/zh/fb/loops} clips still loop and the rate over all clips is \val{sttr/zh/fb}. The
+number of such answers on the Malay, English and Indonesian clips is \val{sttr/loops/other} under every decoding,
+and the fine-tune was trained on Malay and English speech only. The
+synthesiser is not released.
 
 \section{Fine-tuning variants and merges}
 \label{app:asr}
