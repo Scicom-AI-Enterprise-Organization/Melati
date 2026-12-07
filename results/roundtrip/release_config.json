@@ -1,0 +1,106 @@
+{
+ "rows": 937264,
+ "test_rows": 56895,
+ "rows_with_a_tag": 326476,
+ "far_from_reference": 31077,
+ "kinds": {
+  "happy": {
+   "tags": 174451,
+   "rows": 171508,
+   "candidates": 199847
+  },
+  "breathes": {
+   "tags": 81453,
+   "rows": 58039,
+   "candidates": 82373
+  },
+  "angry": {
+   "tags": 45159,
+   "rows": 44202,
+   "candidates": 60496
+  },
+  "laughs": {
+   "tags": 42987,
+   "rows": 37544,
+   "candidates": 47745
+  },
+  "pause": {
+   "tags": 3885,
+   "rows": 3794,
+   "candidates": 17028
+  },
+  "gasps": {
+   "tags": 1181,
+   "rows": 1169,
+   "candidates": 2194
+  },
+  "sniffs": {
+   "tags": 895,
+   "rows": 888,
+   "candidates": 1277
+  },
+  "sad": {
+   "tags": 794,
+   "rows": 793,
+   "candidates": 5060
+  },
+  "coughs": {
+   "tags": 476,
+   "rows": 472,
+   "candidates": 2530
+  },
+  "cries": {
+   "tags": 444,
+   "rows": 426,
+   "candidates": 1817
+  },
+  "clears throat": {
+   "tags": 141,
+   "rows": 141,
+   "candidates": 244
+  },
+  "sighs": {
+   "tags": 98,
+   "rows": 96,
+   "candidates": 288
+  },
+  "shout": {
+   "tags": 37,
+   "rows": 37,
+   "candidates": 222
+  },
+  "groans": {
+   "tags": 25,
+   "rows": 25,
+   "candidates": 115
+  },
+  "screams": {
+   "tags": 25,
+   "rows": 25,
+   "candidates": 86
+  }
+ },
+ "dropped": [
+  "disgusted",
+  "fearful",
+  "hums",
+  "sneezes",
+  "surprised",
+  "whisper"
+ ],
+ "delivery": {
+  "fast": 32612,
+  "slow": 32599,
+  "loud": 10444,
+  "soft": 14806
+ },
+ "settings": {
+  "min_recall": 0.15,
+  "add_precision": 0.7,
+  "slack": 2,
+  "min_ratio": 0.6,
+  "rate_pct": 5.0,
+  "loud_db": 6.0
+ },
+ "parquet_mib": 45.4
+}

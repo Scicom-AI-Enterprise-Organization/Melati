@@ -1,0 +1,8 @@
+{
+ "threshold": 0.615,
+ "eer": 0.29008221148552343,
+ "same_median": 0.6977789402008057,
+ "diff_median": 0.28875666856765747,
+ "single_checked": 150,
+ "single_two_voices": 1
+}

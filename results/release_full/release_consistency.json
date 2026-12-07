@@ -1,0 +1,134 @@
+{
+ "shards": 299,
+ "rows": 937264,
+ "disagreements": {
+  "words_overlapping_20ms": 68055
+ },
+ "neighbours": {
+  "prev_none": 18947,
+  "next_none": 18947
+ },
+ "stats_json": {
+  "keys_recomputed": 34,
+  "keys_that_differ": {}
+ },
+ "card_figures_missing_from_its_text": {},
+ "card_figures_checked": 17,
+ "sounds_column_on_tagged_rows": {
+  "laughs": {
+   "audioset": {
+    "rows": 17423,
+    "sounds_hears_it_pct": 65.4
+   },
+   "both": {
+    "rows": 2168,
+    "sounds_hears_it_pct": 91.7
+   },
+   "heads-frames": {
+    "rows": 21702,
+    "sounds_hears_it_pct": 73.8
+   },
+   "rows without the tag": {
+    "rows": 895971,
+    "sounds_hears_it_pct": 0.8
+   }
+  },
+  "coughs": {
+   "audioset": {
+    "rows": 243,
+    "sounds_hears_it_pct": 89.7
+   },
+   "heads-frames": {
+    "rows": 64,
+    "sounds_hears_it_pct": 37.5
+   },
+   "rows without the tag": {
+    "rows": 936957,
+    "sounds_hears_it_pct": 0.1
+   }
+  },
+  "sniffs": {
+   "audioset": {
+    "rows": 1246,
+    "sounds_hears_it_pct": 0.0
+   },
+   "rows without the tag": {
+    "rows": 936018,
+    "sounds_hears_it_pct": 0.0
+   }
+  },
+  "clears throat": {
+   "audioset": {
+    "rows": 152,
+    "sounds_hears_it_pct": 70.4
+   },
+   "rows without the tag": {
+    "rows": 937112,
+    "sounds_hears_it_pct": 0.1
+   }
+  },
+  "breathes": {
+   "heads-gap": {
+    "rows": 60663,
+    "sounds_hears_it_pct": 6.2
+   },
+   "rows without the tag": {
+    "rows": 876601,
+    "sounds_hears_it_pct": 2.3
+   }
+  }
+ },
+ "emotion": {
+  "happy": {
+   "spans": 147049,
+   "words_pct": 14.3,
+   "conf": {
+    "10": 0.539,
+    "50": 0.637,
+    "90": 0.822
+   },
+   "within_0.05_of_threshold_pct": 24.8
+  },
+  "angry": {
+   "spans": 45133,
+   "words_pct": 3.32,
+   "conf": {
+    "10": 0.515,
+    "50": 0.598,
+    "90": 0.791
+   },
+   "within_0.05_of_threshold_pct": 29.4
+  },
+  "surprised": {
+   "spans": 8226,
+   "words_pct": 0.28,
+   "conf": {
+    "10": 0.312,
+    "50": 0.376,
+    "90": 0.525
+   },
+   "within_0.05_of_threshold_pct": 34.9
+  },
+  "fearful": {
+   "spans": 7090,
+   "words_pct": 0.35,
+   "conf": {
+    "10": 0.439,
+    "50": 0.488,
+    "90": 0.629
+   },
+   "within_0.05_of_threshold_pct": 44.9
+  },
+  "sad": {
+   "spans": 1229,
+   "words_pct": 0.05,
+   "conf": {
+    "10": 0.648,
+    "50": 0.701,
+    "90": 0.821
+   },
+   "within_0.05_of_threshold_pct": 43.9
+  },
+  "rows_with_a_span_pct": 21.1
+ }
+}

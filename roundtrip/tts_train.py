@@ -9,6 +9,10 @@ fine-tuning strength: every token of a document is trained, documents in a block
 (flash attention over each document's own span), the loss is Liger's fused linear cross-entropy, fp32 weights under
 bf16 autocast. Two changes: AdamW alone at a fine-tuning rate instead of Muon with AdamW, and no document is trained
 to predict the next document's first token.
+
+--event-weight W counts the speech tokens inside a point tag's stretch of audio W times in the loss (the blocks'
+`wspans`, from `pack.py --events`). The sum is still divided by the number of tokens, so every other token's
+gradient is what it was.
 """
 import argparse
 from pathlib import Path
@@ -28,32 +32,52 @@ class Model(Qwen3ForCausalLM):
     def __init__(self, config):
         super().__init__(config)
         self.ce = LigerFusedLinearCrossEntropyLoss(reduction="sum")
+        self.ce_each = LigerFusedLinearCrossEntropyLoss(reduction="none")
 
-    def forward(self, input_ids, position_ids=None, labels=None, num_items_in_batch=None, **kwargs):
+    def forward(self, input_ids, position_ids=None, labels=None, num_items_in_batch=None, weights=None, **kwargs):
         out = self.model(input_ids=input_ids, position_ids=position_ids, **kwargs)
         if labels is None:
             return out
         h = out.last_hidden_state[:, :-1].reshape(-1, out.last_hidden_state.shape[-1])
         y = labels[..., 1:].reshape(-1)
-        loss = self.ce(self.lm_head.weight, h, y)
+        if weights is None:
+            loss = self.ce(self.lm_head.weight, h, y)
+        else:
+            loss = (self.ce_each(self.lm_head.weight, h, y) * weights[..., 1:].reshape(-1).to(h.dtype)).sum()
         n = num_items_in_batch if num_items_in_batch is not None else (y != -100).sum()
         return {"loss": loss / n.to(loss.device)}
 
 
 class Blocks(torch.utils.data.Dataset):
-    def __init__(self, folder: Path):
+    def __init__(self, folder: Path, event_weight: float = 1.0):
         t = pa.concat_tables(pq.read_table(p) for p in sorted(folder.glob("blocks-*.parquet")))
         self.ids, self.lens = t.column("input_ids"), t.column("lens")
+        self.weight = event_weight
+        self.spans = t.column("wspans") if event_weight != 1.0 else None
 
     def __len__(self):
         return len(self.ids)
 
     def __getitem__(self, i):
-        return {"input_ids": np.asarray(self.ids[i].values, dtype=np.int64),
-                "lens": np.asarray(self.lens[i].values, dtype=np.int64)}
+        d = {"input_ids": np.asarray(self.ids[i].values, dtype=np.int64),
+             "lens": np.asarray(self.lens[i].values, dtype=np.int64)}
+        if self.spans is not None:
+            w = np.ones(len(d["input_ids"]), dtype=np.float32)
+            sp = np.asarray(self.spans[i].values, dtype=np.int64)
+            for a, b in zip(sp[0::2], sp[1::2]):
+                w[a:b] = self.weight
+            d["weights"] = w
+        return d
 
 
 def collate(batch):
+    out = _collate(batch)
+    if "weights" in batch[0]:
+        out["weights"] = torch.from_numpy(np.concatenate([b["weights"] for b in batch]))[None]
+    return out
+
+
+def _collate(batch):
     ids = np.concatenate([b["input_ids"] for b in batch])
     lens = np.concatenate([b["lens"] for b in batch])
     pos = np.concatenate([np.arange(n) for n in lens])
@@ -79,6 +103,7 @@ if __name__ == "__main__":
     ap.add_argument("--warmup", type=int, default=50)
     ap.add_argument("--max-steps", type=int, default=-1, help="a smoke test")
     ap.add_argument("--save-steps", type=int, default=200)
+    ap.add_argument("--event-weight", type=float, default=1.0, help="what a speech token inside a point tag's sound counts")
     args = ap.parse_args()
 
     tok = AutoTokenizer.from_pretrained(args.model)
@@ -90,7 +115,7 @@ if __name__ == "__main__":
         lr_scheduler_type="cosine", bf16=True, gradient_checkpointing=True, logging_steps=10,
         save_steps=args.save_steps, save_total_limit=3, save_only_model=False, report_to=[],
         dataloader_num_workers=4, remove_unused_columns=False, ddp_find_unused_parameters=False, seed=0)
-    trainer = Trainer(model=model, args=ta, train_dataset=Blocks(args.pack), data_collator=collate,
+    trainer = Trainer(model=model, args=ta, train_dataset=Blocks(args.pack, args.event_weight), data_collator=collate,
                       processing_class=tok)
     last = sorted(args.out.glob("checkpoint-*"), key=lambda p: int(p.name.split("-")[1]))
     trainer.train(resume_from_checkpoint=str(last[-1]) if last else None)

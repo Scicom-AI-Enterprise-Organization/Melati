@@ -1,0 +1,232 @@
+{
+ "shards": 299,
+ "rows": 937264,
+ "hours": 1586.5,
+ "recordings": 18947,
+ "speakers": 41960,
+ "duplicate_ids": 0,
+ "nulls": {
+  "lufs": 82,
+  "prev": 18947,
+  "next": 18947
+ },
+ "end_minus_start_minus_duration": {
+  "1": -0.0,
+  "10": -0.0,
+  "50": 0.0,
+  "90": 0.0,
+  "99": 0.0
+ },
+ "overlapping_neighbours": {
+  "pairs": 159260,
+  "seconds": 8627.0
+ },
+ "prev_next_mismatch": 0,
+ "duration_s": {
+  "1": 1.095,
+  "10": 1.482,
+  "50": 3.52,
+  "90": 16.008,
+  "99": 28.018
+ },
+ "duration_bands": {
+  "<1": 0.34,
+  "1-3": 42.16,
+  "3-30": 57.5,
+  ">30": 0.0
+ },
+ "by_language": {
+  "ms": {
+   "rows": 847579,
+   "hours": 1503.0,
+   "duration_s": {
+    "10": 1.534,
+    "50": 3.714,
+    "90": 16.928
+   },
+   "scripts": {
+    "LATIN": 847346,
+    "NONE": 233
+   }
+  },
+  "en": {
+   "rows": 89684,
+   "hours": 83.46,
+   "duration_s": {
+    "10": 1.268,
+    "50": 2.222,
+    "90": 6.294
+   },
+   "scripts": {
+    "LATIN": 89630,
+    "NONE": 54
+   }
+  },
+  "zh": {
+   "rows": 1,
+   "hours": 0.0,
+   "duration_s": {
+    "10": 1.908,
+    "50": 1.908,
+    "90": 1.908
+   },
+   "scripts": {
+    "CJK": 1
+   }
+  }
+ },
+ "text": {
+  "empty": 0,
+  "empty_pct": 0.0,
+  "empty_hours": 0.0,
+  "chars_per_s": {
+   "1": 5.608,
+   "10": 10.027,
+   "50": 14.367,
+   "90": 18.735,
+   "99": 23.63
+  },
+  "slow_lt2cps_ge3s": 30,
+  "fast_gt25cps": 4885,
+  "gzip_loops": 20,
+  "asr_looped": 20,
+  "asr_fallback": 44,
+  "script_not_of_language": 0,
+  "script_not_of_language_by": {},
+  "asr_avg_logprob": {
+   "1": -0.745,
+   "10": -0.358,
+   "50": -0.153,
+   "90": -0.072,
+   "99": -0.035
+  },
+  "asr_avg_logprob_lt_-1": 2695
+ },
+ "long_text_in_several_recordings": {
+  "texts": 2415,
+  "rows": 5080
+ },
+ "youtube_id_in_several_recordings": {},
+ "recordings_without_youtube_id": 0,
+ "align": {
+  "align_score": {
+   "1": 0.668,
+   "10": 0.842,
+   "50": 0.933,
+   "90": 0.974,
+   "99": 0.99
+  },
+  "edge_clip_start_pct": 17.1,
+  "edge_clip_end_pct": 13.37,
+  "forced_cut_pct": 6.16,
+  "overlap_removed_pct": 21.92,
+  "first_word_start_s": {
+   "1": 0.0,
+   "10": 0.007,
+   "50": 0.15,
+   "90": 0.15,
+   "99": 0.282
+  },
+  "after_last_word_s": {
+   "1": 0.0,
+   "10": 0.007,
+   "50": 0.15,
+   "90": 0.15,
+   "99": 0.592
+  },
+  "dropped_words_pct": 17.39
+ },
+ "tags": {
+  "emotion_spans": {
+   "happy": 147049,
+   "angry": 45133,
+   "surprised": 8226,
+   "sad": 1229,
+   "fearful": 7090,
+   "whisper": 41
+  },
+  "rows_with_emotion": {
+   "happy": 142061,
+   "angry": 43523,
+   "surprised": 8142,
+   "sad": 1223,
+   "fearful": 7038,
+   "whisper": 40
+  },
+  "rows_with_any_emotion_pct": 21.11,
+  "point_tags": {
+   "breathes": 82373,
+   "laughs": 47745,
+   "sniffs": 1277,
+   "coughs": 311
+  },
+  "unbalanced_rows": 0,
+  "emotion_segment": {
+   "neutral": 415863,
+   "happy": 342843,
+   "angry": 94333,
+   "sad": 40276,
+   "fearful": 22529,
+   "disgusted": 11474,
+   "surprised": 9946
+  },
+  "laughs_per_h": 30.1,
+  "breaths_per_h": 51.9,
+  "fillers_per_h": 198.7
+ },
+ "quality": {
+  "mos": {
+   "1": 2.129,
+   "10": 2.553,
+   "50": 2.941,
+   "90": 3.31,
+   "99": 3.615
+  },
+  "dnsmos": {
+   "1": 1.164,
+   "10": 2.254,
+   "50": 2.894,
+   "90": 3.303,
+   "99": 3.469
+  },
+  "mos_lt2_pct": 0.39,
+  "lufs": {
+   "1": -36.52,
+   "10": -29.5,
+   "50": -23.76,
+   "90": -21.6,
+   "99": -18.85
+  },
+  "peak_db": {
+   "1": -19.55,
+   "10": -12.63,
+   "50": -7.93,
+   "90": -4.68,
+   "99": -2.26
+  },
+  "peak_ge_-0.1_pct": 0.0,
+  "lufs_lt_-40_pct": 0.26,
+  "audio_version": {
+   "mix": 786130,
+   "vocal": 151134
+  }
+ },
+ "speakers_detail": {
+  "segments_per_speaker": {
+   "1": 1.0,
+   "10": 2.0,
+   "50": 13.0,
+   "90": 54.0,
+   "99": 119.0
+  },
+  "speakers_with_one_segment_pct": 6.94,
+  "speaker_ids_per_recording": {
+   "1": 1.0,
+   "10": 1.0,
+   "50": 1.0,
+   "90": 3.0,
+   "99": 29.0
+  },
+  "recordings_with_one_speaker_pct": 81.87
+ }
+}

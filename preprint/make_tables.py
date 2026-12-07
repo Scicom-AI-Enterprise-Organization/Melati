@@ -719,27 +719,36 @@ def emotion_retrain():
     put("emo4/thr/maxdiff", fx(max(abs(t1[k] - t0[k]) for k in t0 if t0[k] is not None and t1.get(k) is not None), 2))
 
 
+def text_check(path, pre):
+    """One transcript check's numbers under a prefix: the first release's (rc) and the full release's (rcf)."""
+    t = (J(path) or {}).get("release")
+    if t:
+        put(f"{pre}/suspect", f"{t['suspect_rows']:,}"); put(f"{pre}/suspect/bad", f"{t['suspect_rows_whose_text_is_not_their_clip']:,}")
+        put(f"{pre}/suspect/share", pct(t["suspect_rows_whose_text_is_not_their_clip"] / t["suspect_rows"]))
+        put(f"{pre}/control", f"{t['control_rows']:,}"); put(f"{pre}/control/bad", t["control_rows_whose_text_is_not_their_clip"])
+        put(f"{pre}/control/share", pct(t["control_rows_whose_text_is_not_their_clip"] / t["control_rows"], 1))
+        put(f"{pre}/rows", f"{d['rows']:,}" if (d := J(path)) else None)
+        put(f"{pre}/bad", f"{t['suspect_rows_whose_text_is_not_their_clip'] + t['control_rows_whose_text_is_not_their_clip']:,}")
+        put(f"{pre}/neighbour", f"{t['by_kind']['a neighbour\'s text'] + t['control_by_kind'].get('a neighbour\'s text', 0):,}")
+        put(f"{pre}/est/rows", f"{t['estimated_in_the_release']:,}"); put(f"{pre}/est/share", f"{t['estimated_share_of_rows_pct']:.1f}\\%")
+        for k, v in t["suspect_by_reason"].items():
+            put(f"{pre}/why/{k}", f"{v:,}"); put(f"{pre}/why/{k}/bad", f"{t['by_reason'][k]:,}")
+        ba = t["by_align_score"]
+        lo, hi = ba["0-0.3"], ba["0.8-1.01"]
+        put(f"{pre}/align/lo", pct(lo["not_their_clip"] / lo["suspect_rows"])); put(f"{pre}/align/hi", pct(hi["not_their_clip"] / hi["suspect_rows"]))
+        sw = t["stock_whisper_sides_with"]
+        put(f"{pre}/stock/clip", pct(sw["the clip"] / (sw["the clip"] + sw["the text"])))
+        put(f"{pre}/rows/share", pct(t["suspect_rows"] / (t["suspect_rows"] + t["rest_rows"]), 1))
+        put(f"{pre}/neighbour/control", t["control_by_kind"].get("a neighbour's text", 0))
+        put(f"{pre}/stock/text", pct(sw["the text"] / (sw["the clip"] + sw["the text"])))
+
+
 def release_check():
     """The check of the first release (results/release/, written by scripts/release_summary.py from the box's
     release_check folder): the rows whose text is not what their audio says, what the ASR server does under load at each
     --max-num-seqs, the same probe of the diarization server, the other faults, and how the sample was chosen."""
-    t = (J("release/text_check.json") or {}).get("release")
-    if t:
-        put("rc/suspect", f"{t['suspect_rows']:,}"); put("rc/suspect/bad", f"{t['suspect_rows_whose_text_is_not_their_clip']:,}")
-        put("rc/suspect/share", pct(t["suspect_rows_whose_text_is_not_their_clip"] / t["suspect_rows"]))
-        put("rc/control", f"{t['control_rows']:,}"); put("rc/control/bad", t["control_rows_whose_text_is_not_their_clip"])
-        put("rc/control/share", pct(t["control_rows_whose_text_is_not_their_clip"] / t["control_rows"], 1))
-        put("rc/rows", f"{d['rows']:,}" if (d := J("release/text_check.json")) else None)
-        put("rc/bad", f"{t['suspect_rows_whose_text_is_not_their_clip'] + t['control_rows_whose_text_is_not_their_clip']:,}")
-        put("rc/neighbour", f"{t['by_kind']['a neighbour\'s text'] + t['control_by_kind'].get('a neighbour\'s text', 0):,}")
-        put("rc/est/rows", f"{t['estimated_in_the_release']:,}"); put("rc/est/share", f"{t['estimated_share_of_rows_pct']:.1f}\\%")
-        for k, v in t["suspect_by_reason"].items():
-            put(f"rc/why/{k}", f"{v:,}"); put(f"rc/why/{k}/bad", f"{t['by_reason'][k]:,}")
-        ba = t["by_align_score"]
-        lo, hi = ba["0-0.3"], ba["0.8-1.01"]
-        put("rc/align/lo", pct(lo["not_their_clip"] / lo["suspect_rows"])); put("rc/align/hi", pct(hi["not_their_clip"] / hi["suspect_rows"]))
-        sw = t["stock_whisper_sides_with"]
-        put("rc/stock/clip", pct(sw["the clip"] / (sw["the clip"] + sw["the text"])))
+    text_check("release/text_check.json", "rc")
+    text_check("release_full/release_text_check.json", "rcf")
     f = J("release/followup.json")
     if f:
         put("rc/neigh_ids", f"{f['neighbour_ids_not_in_release']['rows_with_either']:,}")
@@ -860,6 +869,71 @@ def full_release():
 
 
 RT_KINDS = ["laughs", "breathes", "happy", "angry", "sniffs", "gasps", "clears throat"]
+
+
+def stt_release():
+    """The released recogniser beside whisper-large-v3 on FLEURS (roundtrip/stt_bench.py), and the check of the
+    repository as loaded from the Hub."""
+    f, c = J("roundtrip/stt_fleurs.json"), J("roundtrip/stt_release_check.json")
+    if not f:
+        return
+    for name, key in (("tags", "ft"), ("base", "base")):
+        for lang, v in f["models"][name].items():
+            put(f"sttr/{lang}/{key}", pct(v["error_rate"], 1))
+    tg = f["models"]["tags"]
+    emo = [sum(n for k, n in v["tags_written"].items() if k in ("happy", "sad", "angry", "surprised", "fearful", "disgusted"))
+           for v in tg.values()]
+    put("sttr/emo/max", max(emo)); put("sttr/clips/min", min(v["clips"] for v in tg.values()))
+    if c:
+        put("sttr/hub/rows", c["rows"]); put("sttr/hub/recall", fx(c["nothing_passed"]["recall"], 2))
+
+
+def strength():
+    """How strongly the synthesiser performs a tag (roundtrip/README.md): AudioSet's frame taggers as a judge that saw
+    neither model's training rows, and guidance at generation (the untagged text as the other branch)."""
+    sd, g, sg = J("roundtrip/sounds_round6.json"), J("roundtrip/score_round6_guided.json"), J("roundtrip/sounds_round6_guided.json")
+    if not (sd and g and sg):
+        return
+    kinds = sd["pairs"]["ft_tagged:ft_plain"]["kinds"]
+    judged = [k for k in ("laughs", "breathes", "sniffs", "sighs", "gasps", "clears throat", "cries", "coughs") if k in kinds]
+    put("rt7/judge/kinds", len(judged))
+    ab = sorted(kinds[k]["asked"]["tagged_above_plain"] for k in judged)
+    put("rt7/judge/above/min", pct(ab[0])); put("rt7/judge/above/max", pct(ab[-1]))
+    au = sorted(kinds[k]["auc"]["tagged"] for k in judged)
+    put("rt7/judge/auc/min", fx(au[0], 2)); put("rt7/judge/auc/max", fx(au[-1], 2))
+    for k in ("laughs", "coughs", "cries", "gasps"):
+        a = kinds[k]["asked"]
+        put(f"rt7/judge/{k}/gen", fx(a["tagged_median"], 2)); put(f"rt7/judge/{k}/real", fx(a["real_median"], 2))
+        put(f"rt7/judge/{k}/pass/real", pct(a["real_at_threshold"]))
+        for sc, pair in (("1", "ft_g1:ft_plain"), ("2", "ft_g2:ft_plain"), ("3", "ft_g3:ft_plain")):
+            b = sg["pairs"][pair]["kinds"][k]["asked"]
+            put(f"rt7/judge/{k}/g{sc}", fx(b["tagged_median"], 2)); put(f"rt7/judge/{k}/pass/g{sc}", pct(b["tagged_at_threshold"]))
+    delivery = ("fast", "slow", "loud", "soft")
+
+    def tot(v, ks=None):
+        pk = v["per_kind"]
+        ks = ks or [k for k in pk if k not in delivery]
+        return {y: sum(pk[k][y] for k in ks if k in pk) for y in ("ref", "hyp", "both")}
+
+    put("rt7/rows", f"{g['gen:ft_g1']['rows']:,}")
+    for name, pre, scales in (("clean", "ft", ("1", "15", "2", "3")), ("carry", "vm", ("1", "2")), ("free", "nv", ("1", "2"))):
+        for sc in scales:
+            v = g[f"gen:{pre}_g{sc}"]; t = tot(v)
+            put(f"rt7/g/{name}/{sc}", fx(t["both"] / t["ref"], 2)); put(f"rt7/g/{name}/{sc}/p", fx(t["both"] / t["hyp"], 2))
+            put(f"rt7/g/{name}/{sc}/wer", fx(v["wer_words"], 2))
+            for k in ("angry", "sad", "laughs", "soft", "happy"):
+                d = v["per_kind"][k]
+                put(f"rt7/g/{k}/{name}/{sc}", fx(d["both"] / d["ref"], 2))
+    low = sorted(g[c]["per_kind"][k]["both"] / g[c]["per_kind"][k]["ref"] for c in g
+                 for k in ("gasps", "coughs", "cries", "pause", "clears throat"))
+    put("rt7/g/low/min", fx(low[0], 2)); put("rt7/g/low/max", fx(low[-1], 2))
+    for sc in ("1", "2", "3"):
+        d = J(f"roundtrip/delivery_round6_ft_g{sc}.json")
+        if not d:
+            continue
+        for k, m, nd in (("fast", "rate", 2), ("slow", "rate", 2), ("loud", "loud", 1), ("soft", "loud", 1)):
+            x = d["paired"][k][m]["median"]
+            put(f"rt7/g/del/{k}/{sc}", f"{x:+.{nd}f}".replace("-", "$-$").replace("+", "$+$"))
 
 
 def roundtrip():
@@ -1167,5 +1241,7 @@ if __name__ == "__main__":
     scribe()
     full_release()
     roundtrip()
+    strength()
+    stt_release()
     write_numbers()
     abstract_txt()

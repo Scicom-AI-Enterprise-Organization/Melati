@@ -1,0 +1,12 @@
+{
+ "rows": 600,
+ "not_24k_mono": 0,
+ "length_off_20ms": 0,
+ "loud_start": 55,
+ "loud_end": 59,
+ "pairing_cer_median": 0.0,
+ "pairing_cer_gt_0.3": 13,
+ "stock_pooled_wer": 0.128,
+ "stock_cer_median": 0.035500000000000004,
+ "stock_cer_gt_0.5": 31
+}

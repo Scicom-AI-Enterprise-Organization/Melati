@@ -18,14 +18,17 @@
 # not stop the others. About an hour, most of it release_text_check.
 #
 #   bash deploy/box_release_check.sh <GPU> [revision, default main]
+#
+# HF_DIR=<folder> checks a copy that is already on the box (its data/, README.md, stats.json, export_config.json):
+# nothing is fetched and nothing is removed. NAME=<folder name> keeps a second check's output apart from the first's.
 set -euo pipefail
 . "$(dirname "${BASH_SOURCE[0]}")/env.sh"
 cd "$MELATI_REPO"
 GPU=${1:?a GPU for the ASR server and stock Whisper}
 REV=${2:-main}
 V=$MELATI_ROOT/.venv-melati/bin
-D=$MELATI_DATA/release_check
-HF=$D/hf
+D=$MELATI_DATA/${NAME:-release_check}
+HF=${HF_DIR:-$D/hf}
 OUT=$D/out
 URLS=(http://127.0.0.1:18100 http://127.0.0.1:18101 http://127.0.0.1:18102 http://127.0.0.1:18103)
 # plain parallel streams: with hf_transfer on, `hf download` fetches one file at a time and can hang at the end of each
@@ -36,16 +39,18 @@ import aiohttp, datasets, onnxruntime, pyarrow, scipy, sklearn, soundfile, torch
 print("[check] the environment has what the checks import", flush=True)
 PY
 echo "[check] the dataset viewer: $(curl -s --max-time 30 'https://datasets-server.huggingface.co/is-valid?dataset=Scicom-intl/Melati' || echo unreachable)"
-"$V/hf" download Scicom-intl/Melati README.md stats.json export_config.json --repo-type dataset --revision "$REV" \
-    --local-dir "$HF" 2>&1 | tail -1
 fetch() {
     "$V/hf" download Scicom-intl/Melati --repo-type dataset --revision "$REV" --local-dir "$HF" --max-workers 16 \
         --include "data/*.parquet" 2>&1 | tail -1
 }
-fetch
-# a shard that an interrupted download left with the wrong bytes is fetched again, once
-"$V/python" scripts/hf_local_check.py --repo Scicom-intl/Melati --type dataset --revision "$REV" --dir "$HF" --delete \
-    || { fetch; "$V/python" scripts/hf_local_check.py --repo Scicom-intl/Melati --type dataset --revision "$REV" --dir "$HF"; }
+if [ -z "${HF_DIR:-}" ]; then
+    "$V/hf" download Scicom-intl/Melati README.md stats.json export_config.json --repo-type dataset --revision "$REV" \
+        --local-dir "$HF" 2>&1 | tail -1
+    fetch
+    # a shard that an interrupted download left with the wrong bytes is fetched again, once
+    "$V/python" scripts/hf_local_check.py --repo Scicom-intl/Melati --type dataset --revision "$REV" --dir "$HF" --delete \
+        || { fetch; "$V/python" scripts/hf_local_check.py --repo Scicom-intl/Melati --type dataset --revision "$REV" --dir "$HF"; }
+fi
 echo "[check] $(ls "$HF/data" | wc -l) shards, $(du -sh "$HF/data" | cut -f1), revision $REV"
 
 run() {                                         # run <name> <command...>: its output to a log, its verdict to this one
@@ -85,5 +90,5 @@ run release_pairing "$V/python" scripts/release_pairing.py --hf "$HF" --random 4
 CUDA_VISIBLE_DEVICES=$GPU run release_text_check "$V/python" scripts/release_text_check.py --hf "$HF" --probe 800 \
     --stock --urls "${URLS[@]}" --out "$OUT/release_text_check.json"
 wait
-[ "${KEEP:-0}" = 1 ] || rm -rf "$HF"
+[ "${KEEP:-0}" = 1 ] || [ -n "${HF_DIR:-}" ] || rm -rf "$HF"
 echo RELEASE_CHECK_DONE

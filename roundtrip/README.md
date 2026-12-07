@@ -390,3 +390,122 @@ Round 5's rows spoken with no speaker named, so that only the training labels di
   moved it. The sounds that fail are short events between words; the kinds that work colour whole phrases. What is
   left to try is on the TTS side: more showings of the short events, or a loss that weighs the frames where they
   happen.
+
+## An outside judge of the generated sounds (`roundtrip/sound_check.py`, `results/roundtrip/sounds_round6.json`)
+
+The Whisper that scores a round was trained on the same tags as the TTS it scores, so the two could agree on a
+sound that is no laugh. The sounds stage's frame taggers (BEATs, ATST-F and M2D trained on AudioSet's timed events,
+their mean) never saw either model's training rows. `sound_check.py` gives every clip the highest probability of
+each kind's AudioSet classes over its frames, for the recorded row, the generated tagged clip and the generated
+plain clip, and asks three things of each kind: how often the tagged clip is above the plain one, how well the
+probability separates rows that ask for the kind from rows that do not (AUC), and how many clips pass the
+threshold the dataset's own export uses.
+
+Round 6's TTS on round 6's rows, clean voices (carrying voices and no speaker are in the file):
+
+| kind | rows asking | tagged above plain | AUC, generated | AUC, recorded | median, generated | median, recorded |
+|---|---|---|---|---|---|---|
+| laughs | 367 | 97% | 0.95 | 0.99 | 0.36 | 0.53 |
+| breathes | 440 | 81% | 0.86 | 0.85 | 0.75 | 0.63 |
+| sniffs | 197 | 96% | 0.93 | 1.00 | 0.14 | 0.25 |
+| sighs | 26 | 92% | 0.93 | 1.00 | 0.08 | 0.17 |
+| gasps | 155 | 92% | 0.88 | 0.94 | 0.06 | 0.17 |
+| clears throat | 34 | 91% | 0.82 | 1.00 | 0.03 | 0.25 |
+| cries | 34 | 100% | 0.88 | 0.97 | 0.01 | 0.25 |
+| coughs | 115 | 79% | 0.78 | 0.99 | 0.01 | 0.42 |
+
+- **Every tag changes the audio in its own direction.** The tagged clip is above the plain one in 79% to 100% of
+  rows for every kind, and the taggers tell asked rows from unasked ones at an AUC of 0.78 to 0.95 in generated audio.
+  So the TTS reads every one of these tags, the ones Whisper returns in a tenth of the rows included.
+- **What it makes is a faint version of the sound.** The median probability of a generated cough is 0.01 against
+  0.42 for a recorded one, crying 0.01 against 0.25, throat clearing 0.03 against 0.25, a gasp 0.06 against 0.17.
+  Laughs (0.36 against 0.53), sniffs and breaths are close to the recordings. At the export's thresholds laughs
+  pass in 54% of generated clips (recorded 80%), sniffs 48% (93%), coughs 8% (36%), throat clearing 6% (82%).
+- **So the short events fail by strength, which is what guidance and a weighted loss act on.**
+
+## Guidance at generation (`roundtrip/tts_guided.py`, `results/roundtrip/score_round6_guided.json`)
+
+The TTS is asked for every step twice, once with the tagged text and once with the same words and voice without
+the tags, and samples from `log p(plain) + scale * (log p(tagged) - log p(plain))`. Scale 1 is the model as it is;
+above 1 whatever the tags change is pushed further. Nothing is trained. It costs two sequences a clip. Round 6's TTS,
+round 6's 2,617 rows, round 6's Whisper, recall / precision:
+
+| kind | rows | clean, 1 | clean, 1.5 | clean, 2 | clean, 3 | carrying, 1 | carrying, 2 | no speaker, 1 | no speaker, 2 |
+|---|---|---|---|---|---|---|---|---|---|
+| happy | 825 | 0.51 / 0.74 | 0.68 / 0.79 | 0.75 / 0.79 | 0.81 / 0.78 | 0.64 / 0.69 | 0.83 / 0.74 | 0.68 / 0.77 | 0.84 / 0.78 |
+| breathes | 590 | 0.52 / 0.57 | 0.66 / 0.59 | 0.75 / 0.61 | 0.83 / 0.63 | 0.59 / 0.64 | 0.83 / 0.66 | 0.67 / 0.65 | 0.86 / 0.64 |
+| laughs | 432 | 0.54 / 0.89 | 0.77 / 0.89 | 0.80 / 0.86 | 0.83 / 0.79 | 0.64 / 0.91 | 0.84 / 0.83 | 0.56 / 0.92 | 0.77 / 0.87 |
+| fast | 271 | 0.25 / 0.59 | 0.39 / 0.66 | 0.49 / 0.65 | 0.56 / 0.67 | 0.39 / 0.69 | 0.58 / 0.72 | 0.44 / 0.78 | 0.59 / 0.82 |
+| slow | 253 | 0.63 / 0.67 | 0.77 / 0.67 | 0.84 / 0.72 | 0.92 / 0.76 | 0.71 / 0.64 | 0.87 / 0.72 | 0.70 / 0.69 | 0.88 / 0.76 |
+| angry | 230 | 0.13 / 0.83 | 0.18 / 0.72 | 0.33 / 0.83 | 0.46 / 0.86 | 0.36 / 0.68 | 0.53 / 0.75 | 0.49 / 0.76 | 0.81 / 0.87 |
+| loud | 219 | 0.05 / 0.55 | 0.18 / 0.66 | 0.26 / 0.69 | 0.47 / 0.67 | 0.09 / 0.59 | 0.38 / 0.71 | 0.15 / 0.73 | 0.49 / 0.78 |
+| soft | 207 | 0.10 / 0.47 | 0.28 / 0.84 | 0.42 / 0.84 | 0.64 / 0.82 | 0.21 / 0.76 | 0.61 / 0.88 | 0.40 / 0.72 | 0.82 / 0.82 |
+| pause | 205 | 0.16 / 0.59 | 0.19 / 0.61 | 0.25 / 0.65 | 0.32 / 0.73 | 0.12 / 0.57 | 0.27 / 0.62 | 0.17 / 0.51 | 0.32 / 0.64 |
+| sad | 202 | 0.11 / 0.85 | 0.17 / 0.97 | 0.28 / 0.92 | 0.47 / 0.93 | 0.12 / 0.86 | 0.33 / 0.93 | 0.38 / 0.93 | 0.76 / 0.94 |
+| sniffs | 200 | 0.52 / 0.86 | 0.57 / 0.88 | 0.53 / 0.84 | 0.56 / 0.87 | 0.68 / 0.88 | 0.70 / 0.92 | 0.61 / 0.94 | 0.62 / 0.91 |
+| gasps | 156 | 0.04 / 0.86 | 0.07 / 0.73 | 0.08 / 0.65 | 0.16 / 0.74 | 0.08 / 0.86 | 0.15 / 0.77 | 0.06 / 0.71 | 0.16 / 0.78 |
+| coughs | 118 | 0.14 / 0.77 | 0.27 / 0.80 | 0.19 / 0.68 | 0.19 / 0.73 | 0.19 / 0.71 | 0.26 / 0.76 | 0.19 / 0.81 | 0.20 / 0.69 |
+| surprised | 66 | 0.20 / 0.81 | 0.29 / 1.00 | 0.35 / 0.88 | 0.50 / 0.92 | 0.45 / 0.91 | 0.68 / 1.00 | 0.42 / 0.82 | 0.59 / 0.90 |
+| cries | 39 | 0.08 / 1.00 | 0.15 / 0.60 | 0.18 / 0.58 | 0.13 / 0.42 | 0.15 / 0.60 | 0.08 / 0.20 | 0.22 / 0.57 | 0.30 / 0.33 |
+| fearful | 39 | 0.05 / 1.00 | 0.15 / 0.86 | 0.15 / 0.86 | 0.26 / 0.71 | 0.08 / 0.43 | 0.46 / 0.95 | 0.23 / 0.50 | 0.36 / 0.74 |
+| clears throat | 34 | 0.21 / 0.64 | 0.32 / 0.79 | 0.15 / 0.56 | 0.35 / 0.67 | 0.29 / 0.67 | 0.21 / 0.70 | 0.21 / 0.78 | 0.32 / 0.69 |
+| sighs | 27 | 0.41 / 0.69 | 0.41 / 0.79 | 0.41 / 0.69 | 0.42 / 0.79 | 0.59 / 0.84 | 0.48 / 0.76 | 0.44 / 0.75 | 0.41 / 0.85 |
+| all but delivery | 3,195 | 0.38 / 0.72 | 0.50 / 0.75 | 0.56 / 0.75 | 0.63 / 0.75 | 0.48 / 0.73 | 0.65 / 0.75 | 0.52 / 0.76 | 0.69 / 0.77 |
+| WER of the words | | 0.276 | 0.319 | 0.323 | 0.382 | 0.272 | 0.289 | 0.311 | 0.343 |
+
+- **Guidance does what no change of labels did.** In the clean voices recall goes from 0.38 to 0.56 at scale 2 and
+  0.63 at scale 3 at the same precision; with no speaker from 0.52 to 0.69. A named clean voice under guidance (0.56
+  at scale 2) now returns more tags than no speaker without it (0.52), so a tag can be asked of a chosen voice.
+- **It is the phrase-long kinds that gain most.** Anger with no speaker 0.49 to 0.81, sadness 0.38 to 0.76, soft
+  0.40 to 0.82, laughs in clean voices 0.54 to 0.80. Gasps, coughs, crying, pauses and throat clearing stay under
+  0.35 at any scale.
+- **The outside judge agrees** (`sounds_round6_guided.json`). The median AudioSet probability of a generated laugh
+  goes from 0.29 at scale 1 to 0.64 at scale 2 (recorded laughs: 0.53), and 78% pass the export's threshold against
+  49% (recorded 80%). A generated cough stays at 0.01 to 0.03 against 0.42 recorded, crying 0.01 to 0.09 against
+  0.25. Guidance amplifies what the model performs; a sound it barely makes stays faint.
+- **Delivery, measured on the audio** (`delivery_round6_*_g*.json`, tagged minus plain, median, clean voices at
+  scale 1, 2 and 3): `<fast>` +0.63, +1.64, +2.37 syllables a second; `<slow>` -0.97, -1.59, -1.89; `<loud>` +2.5,
+  +4.5, +6.1 dB; `<soft>` -3.3, -7.9, -12.9 dB. The share of rows that move the tag's way reaches 86% to 96% at scale
+  2. No speaker at scale 2: +1.99, -1.78, +6.7 dB, -17.1 dB.
+- **The price is the words.** The word error rate of the generated speech under the same Whisper rises from 0.28 to
+  0.32 at scale 2 and 0.38 at scale 3 in the clean voices. Scale 1.5 to 2 is the useful range.
+
+## The round trip's tags in the release (`scripts/roundtrip_release.py`, `results/roundtrip/release_config.json`)
+
+`Scicom-intl/Melati` carries a third configuration, `roundtrip`, one row for every segment row of the default
+configuration (937,264; join on `id`):
+
+- `confirmed_text`: the row's text with the tags of round 3, which are the candidate tags a held-out Whisper wrote
+  too, with `<fast>`, `<slow>`, `<loud>` and `<soft>` spans from the audio's own syllable rate and level. 326,476
+  rows keep a tag; 31,077 rows whose re-transcript is far from their text keep none.
+- `syllable_rate` and `level_db`: the measurements behind the delivery spans, so another threshold can be drawn.
+- `split`: train or test as every round used it (56,895 test rows, 78 recordings).
+
+Kept against candidates: happy 174,451 of 199,847 spans, breathes 81,453 of 82,373, angry 45,159 of 60,496, laughs
+42,987 of 47,745, pauses 3,885 of 17,028, gasps 1,181 of 2,194, sniffs 895 of 1,277, sad 794 of 5,060, coughs 476
+of 2,530, cries 444 of 1,817. Disgust, fear, surprise, hums, sneezes and whispering are dropped. The default
+configuration's `tagged_text` is unchanged. The film, cartoon and Emilia-NV rows of the later rounds are not in the
+release, so their votes are not either.
+
+## The released recogniser (`roundtrip/stt_release.py`, `roundtrip/stt_card.py`, `roundtrip/stt_bench.py`)
+
+Round 6's Whisper is public as
+[Scicom-intl/Melati-Tags-Whisper-Large-V3](https://huggingface.co/Scicom-intl/Melati-Tags-Whisper-Large-V3)
+(CC BY-NC 4.0, as the dataset). `deploy/box_rt_release_stt.sh` draws the card from the result files, stages the
+weights, runs the card's own snippet on recorded test rows, uploads to a private repository, runs the snippet again
+from the Hub in an empty cache, and only then opens it. The TTS is not released.
+
+- **The generation config is what makes it usable.** Stock large-v3 suppresses `[` and `<` at decoding, so a
+  repository shipped with the stock list writes no tag at all. The released config is the base model's with the
+  task stated, `suppress_tokens` cleared and `forced_decoder_ids` cleared. From the Hub, 96 tagged test rows return
+  0.80 of their tags at 0.88 precision with the language given and the same with nothing passed
+  (`results/roundtrip/stt_release_check.json`).
+- **What the fine-tune cost in words** (`stt_bench.py`, `results/roundtrip/stt_fleurs.json`: FLEURS test, read
+  speech, greedy, the language given, tags removed): Malay 8.9% word error rate against 8.0% for whisper-large-v3,
+  English 5.8% against 5.2%, Indonesian 7.2% against 6.2%. Mandarin 53.7% character error rate against 10.1%: the
+  model is for Malay and English and has lost languages it did not train on.
+- **Tags on read speech.** In the 647 to 945 clips of a language it writes 2 to 4 emotion tags and 0 to 32 sounds
+  other than a breath or a pause (English: 17 laughs, 15 sniffs). Breaths and pauses are written often (Malay: 689
+  in 749 clips), which read speech does hold.
+- **A caution for the Emilia-NV rows.** Those clips are Mandarin, where this model's words are poor. The confirmation
+  there (`roundtrip/confirm.py`) uses only the kinds of tag it writes in a row, never its words.

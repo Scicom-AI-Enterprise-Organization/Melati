@@ -53,6 +53,8 @@ ap.add_argument("--public", action="store_true", help="make the repo public (not
 ap.add_argument("--one-commit", action="store_true", help="every file in a single commit (a re-pack)")
 ap.add_argument("--message", default=None, help="the commit message, with --one-commit")
 ap.add_argument("--prune", action="store_true", help="with --one-commit: remove the repo's shards and figures not in the folder")
+ap.add_argument("--only", nargs="+", default=None, help="send these patterns alone (README.md roundtrip/*): a part "
+                "of the folder, the rest of the repo untouched")
 ap.add_argument("--rate-mb", type=float, default=None, help="upload at no more than this many MB (10^6 bytes) a second")
 args = ap.parse_args()
 if args.rate_mb:
@@ -66,8 +68,9 @@ if args.public:
     api.update_repo_settings(args.repo, repo_type="dataset", private=False)
 else:
     api.create_repo(args.repo, repo_type="dataset", private=True, exist_ok=True)
-    patterns = ["README.md", "export_config.json", "stats.json", "figures/*.png", "data/*.parquet",
-                "conversations/*.parquet"]              # the second configuration, where the folder has it
+    patterns = args.only or ["README.md", "export_config.json", "stats.json", "figures/*.png", "data/*.parquet",
+                             "conversations/*.parquet",   # the second configuration, where the folder has it
+                             "roundtrip/*.parquet", "roundtrip/stats.json"]   # and the third
     if args.one_commit:
         api.upload_folder(repo_id=args.repo, folder_path=str(args.folder), repo_type="dataset",
                           allow_patterns=patterns, commit_message=args.message or "Re-pack every shard",

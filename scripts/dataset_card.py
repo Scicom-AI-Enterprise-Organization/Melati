@@ -365,6 +365,50 @@ two = talks.filter(lambda r: r["n_speakers"] >= 2 and r["n_overlaps"] == 0)
             + table(("column", "what"), [(", ".join(f"`{x.strip()}`" for x in a.split(",")), b)
                                          for a, b in CONV_COLUMNS]) + "\n\n</details>"] if x)
 
+    # the tags a second model wrote too, where the release has that configuration (scripts/roundtrip_release.py)
+    rt = st.get("roundtrip") or {}
+    rt_section = ""
+    if rt.get("rows"):
+        kp = (json.loads((RESULTS / "roundtrip/kappa_crossfold.json").read_text())["kinds"]
+              if (RESULTS / "roundtrip/kappa_crossfold.json").exists() else {})
+        dl = (json.loads((RESULTS / "roundtrip/delivery_round3.json").read_text())["paired"]
+              if (RESULTS / "roundtrip/delivery_round3.json").exists() else {})
+        from roundtrip.tags import EMOTIONS as scoped
+        shape = lambda k: f"`<{k}>`" if k in scoped or k == "whisper" else f"`[{k}]`"   # noqa: E731
+        measured = ("" if not dl else
+                    " A synthesiser trained on them speaks a row {:+.2f} syllables a second for `<fast>` and {:+.2f} "
+                    "for `<slow>`, and {:+.1f} dB for `<loud>` and {:+.1f} dB for `<soft>`, against the same row "
+                    "without the tag.".format(dl["fast"]["rate"]["median"], dl["slow"]["rate"]["median"],
+                                              dl["loud"]["loud"]["median"], dl["soft"]["loud"]["median"]))
+        dv = rt["delivery"]
+        rt_section = "\n\n".join([
+            "## Round trip", bullets([
+                f"A third configuration, `roundtrip`: one row a segment ({rt['rows']:,}), joined to the segments by "
+                f"`id`, {rt['parquet_mib']:,.0f} MiB with no audio. Its `confirmed_text` is the segment's words with "
+                "only the tags a second model wrote too.",
+                "The second model is whisper-large-v3 fine-tuned to write the tags on half of the recordings and "
+                "then run on the other half, so it never trained on the recording it labels. A tag stays where both "
+                "put the same kind at the same place. Nobody labelled anything by hand.",
+                f"{rt['rows_with_a_tag']:,} rows keep a tag. {rt['far_from_reference']:,} rows whose second "
+                "transcript is too far from the first keep their words and no confirmed tag.",
+                "The tags are drawn from a wider set than `tagged_text` writes (pauses, sadness, crying), so a kind "
+                "can be here and not there. Kappa is the agreement of the two labellers over rows: prefer the kinds "
+                "at 0.4 or more.",
+                f"`<fast>` ({dv['fast']:,} rows) and `<slow>` ({dv['slow']:,}) wrap the {rt['settings']['rate_pct']:g}% "
+                f"of each language's rows with the most and the fewest syllables a second, `<loud>` ({dv['loud']:,}) "
+                f"and `<soft>` ({dv['soft']:,}) the rows {rt['settings']['loud_db']:g} dB from their speaker's median "
+                "level. `syllable_rate` and `level_db` hold the measurements for every row." + measured,
+                f"`split` is the round trip's own: {rt['test_rows']:,} `test` rows of recordings neither model "
+                f"trained on. How it was run and what it returned: [roundtrip]({CODE}/tree/main/roundtrip)."]),
+            table(("tag", "written as", "kept", "of the candidates", "kappa"),
+                  [(k, shape(k), f"{v['tags']:,}", f"{v['candidates']:,}",
+                    f"{kp[k]['kappa']:.2f}" if k in kp and kp[k].get("kappa") is not None else "")
+                   for k, v in rt["kinds"].items()], right=("kept", "of the candidates", "kappa")),
+            f"""```python
+rt = load_dataset("{repo}", "roundtrip", split="train")
+confirmed = dict(zip(rt["id"], rt["confirmed_text"]))
+```"""])
+
     # subsets
     ef, sf_ = st["emilia_filter"], st.get("strict_filter")
     eg_sound = next((k for k in ("Dog", "Clapping", "Applause", "Vehicle") if k in heard),
@@ -449,7 +493,9 @@ two = talks.filter(lambda r: r["n_speakers"] >= 2 and r["n_overlaps"] == 0)
         "- filler", "- audioset", "- podcast", "- malaysian", "configs:", "- config_name: default", "  data_files:",
         "  - split: train", "    path: data/train-*",
         *(["- config_name: conversations", "  data_files:", "  - split: train", "    path: conversations/train-*"]
-          if cv.get("rows") else []), "---"])
+          if cv.get("rows") else []),
+        *(["- config_name: roundtrip", "  data_files:", "  - split: train", "    path: roundtrip/train-*"]
+          if rt.get("rows") else []), "---"])
     blocks = [
         front,
         "# Melati",
@@ -488,6 +534,7 @@ no_music = ds.filter(lambda r: not hears(r, "Music"))
 ```""",
         bullets(use_notes), img["quality"],
         conv_section,
+        rt_section,
         "## Columns",
         table(("column", "what"), [(", ".join(f"`{x.strip()}`" for x in a.split(",")),
                                     b.replace("{langs}", ", ".join(f"`{k}`" for k in langs))) for a, b in COLUMNS]),
@@ -512,6 +559,8 @@ def main():
     ap.add_argument("--repo", default="Scicom-intl/Melati")
     args = ap.parse_args()
     st = json.loads((args.hf / "stats.json").read_text())
+    if (args.hf / "roundtrip" / "stats.json").exists():
+        st["roundtrip"] = json.loads((args.hf / "roundtrip" / "stats.json").read_text())
     cfg = json.loads((args.hf / "export_config.json").read_text())
     img = figures(args.hf, st, args.repo)
     (args.hf / "README.md").write_text(card(st, cfg, args.repo, pf_numbers(cfg), img, audioset_numbers(cfg)))

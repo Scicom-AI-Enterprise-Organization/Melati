@@ -1,0 +1,101 @@
+{
+ "rows": 937264,
+ "shards": 299,
+ "server": {
+  "clips": 800,
+  "one_at_a_time_s": 147.1,
+  "one_at_a_time_twice_differ": 0,
+  "one_at_a_time_twice_identical": 800,
+  "levels": {
+   "2": {
+    "another_sentence": 1,
+    "of_them_another_clips_answer": 0,
+    "identical": 752,
+    "seconds": 245.6
+   },
+   "8": {
+    "another_sentence": 1,
+    "of_them_another_clips_answer": 0,
+    "identical": 752,
+    "seconds": 115.1
+   },
+   "32": {
+    "another_sentence": 1,
+    "of_them_another_clips_answer": 0,
+    "identical": 747,
+    "seconds": 73.6
+   },
+   "128": {
+    "another_sentence": 0,
+    "of_them_another_clips_answer": 0,
+    "identical": 752,
+    "seconds": 72.3
+   }
+  }
+ },
+ "release": {
+  "suspect_rows": 25807,
+  "suspect_hours": 28.41,
+  "suspect_by_reason": {
+   "align": 13781,
+   "squeezed": 7876,
+   "fast": 4150
+  },
+  "suspect_rows_whose_text_is_not_their_clip": 1955,
+  "their_hours": 1.44,
+  "by_reason": {
+   "align": 1511,
+   "squeezed": 337,
+   "fast": 107
+  },
+  "by_kind": {
+   "nowhere near": 1772,
+   "a neighbour's text": 48,
+   "part of its own text": 135
+  },
+  "control_rows": 3000,
+  "control_rows_whose_text_is_not_their_clip": 18,
+  "control_by_kind": {
+   "nowhere near": 17,
+   "part of its own text": 1
+  },
+  "estimated_in_the_rest": 5469,
+  "rest_rows": 911457,
+  "estimated_in_the_release": 7424,
+  "estimated_share_of_rows_pct": 0.792,
+  "by_align_score": {
+   "0-0.3": {
+    "suspect_rows": 117,
+    "not_their_clip": 25
+   },
+   "0.3-0.4": {
+    "suspect_rows": 338,
+    "not_their_clip": 58
+   },
+   "0.4-0.5": {
+    "suspect_rows": 1035,
+    "not_their_clip": 171
+   },
+   "0.5-0.6": {
+    "suspect_rows": 2869,
+    "not_their_clip": 371
+   },
+   "0.6-0.7": {
+    "suspect_rows": 9422,
+    "not_their_clip": 886
+   },
+   "0.7-0.8": {
+    "suspect_rows": 1611,
+    "not_their_clip": 219
+   },
+   "0.8-1.01": {
+    "suspect_rows": 10410,
+    "not_their_clip": 225
+   }
+  },
+  "stock_whisper_sides_with": {
+   "the clip": 757,
+   "the text": 1216
+  }
+ }
+}

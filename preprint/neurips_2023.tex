@@ -493,7 +493,7 @@ model.}
 
 Each fine-tune was best on a different measure. Replay with added Indic speech and the language KL term kept the
 languages, a full fine-tune at $5\times10^{-6}$ produced the fewest loops and the best LibriSpeech WER, and
-supervising the language token kept identification highest. Appendix~\ref{app:asr} compares LoRA with full
+supervising the language token kept identification highest. Section~\ref{app:asr} compares LoRA with full
 fine-tuning, describes the loops and gives every merge we scored. The released model averages the weight changes
 of the first two with equal weights \citep{wortsman2022soups,ilharco2023task}. It has a lower error than either on
 Malaysian speech and on FLEURS, identifies languages better than the base model and loops on
@@ -567,7 +567,7 @@ agreement, on CAMEO \citep{christop2025cameo}, on Expresso and on the Expresso h
 MELD \citep{poria2019meld}, which is television dialogue and the closest openly licensed material to conversation.
 
 emotion2vec+ was itself fine-tuned on EmoBox, whose corpora include \val{emo/seen} of the thirteen in CAMEO, so
-its accuracy on those corpora does not measure generalisation (Appendix~\ref{app:emo}). Models are compared and
+its accuracy on those corpora does not measure generalisation (Section~\ref{app:emo}). Models are compared and
 thresholds are chosen on the two corpora that no model here was trained on, nEMO \citep{christop2024nemo} (Polish,
 acted) and the VoxCeleb half of NonverbalTTS (English interviews), \val{emo2/held_clips} clips in total. On these
 the mean of the seven reaches \val{emo2/ens/uar} UAR, against \val{emo2/cur/uar} for the mean of the two released
@@ -668,7 +668,7 @@ where there is no label. An AudioSet classifier assigns a gasp, a sigh or a snor
 \includegraphics[width=0.9\linewidth]{img/fig_nv_pf.png}
 \caption{PodcastFillers test episodes through the pipeline, inside the regions Melati exports. The released model
 takes breaths from its gap head and laughs from its frame head, at thresholds chosen on the validation episodes.
-The other bars are the alternatives of Appendix~\ref{app:nv}. Precision as scored counts a tag with no label as
+The other bars are the alternatives of Section~\ref{app:nv}. Precision as scored counts a tag with no label as
 wrong, and precision where labelled counts only the tags that overlap a label.}
 \label{fig:nvpf}
 \end{figure}
@@ -684,7 +684,7 @@ generator than a missing one.
 \centering
 \includegraphics[width=0.62\linewidth]{img/fig_laugh_sweep.png}
 \caption{Laughs in the PodcastFillers test episodes through the pipeline, at every threshold of the frame head,
-with two alternatives of Appendix~\ref{app:nv} at their own thresholds. Precision counts only the tags where
+with two alternatives of Section~\ref{app:nv} at their own thresholds. Precision counts only the tags where
 PodcastFillers has a label.}
 \label{fig:laughsweep}
 \end{figure}
@@ -711,7 +711,7 @@ precision is written in the bar. A tag is right within one word of a reference t
 
 The two heads are released as one checkpoint for non-commercial research, a restriction that follows from the
 licence of the PodcastFillers annotations, at
-\url{https://huggingface.co/Scicom-intl/Melati-NonVerbal-Whisper-Large-V3}. Appendix~\ref{app:nv} reports the
+\url{https://huggingface.co/Scicom-intl/Melati-NonVerbal-Whisper-Large-V3}. Section~\ref{app:nv} reports the
 alternatives that we measured before these heads, which are an event detector placed at word boundaries, an audio
 language model, and heads trained on hand-cut events, and it gives the licences that determined the training data.
 
@@ -783,7 +783,7 @@ The student was trained in four stages.
 The final student is \val{astag/gap} of a point under the average of its six teachers. It is released under the
 MIT licence at \url{https://huggingface.co/Scicom-intl/Melati-AudioSet-EAT-Large}, and the six-teacher average,
 which scores \val{astag/ens} when loaded from its repository, at
-\url{https://huggingface.co/Scicom-intl/Melati-AudioSet-Ensemble}. Appendix~\ref{app:as} reports the choice of
+\url{https://huggingface.co/Scicom-intl/Melati-AudioSet-Ensemble}. Section~\ref{app:as} reports the choice of
 teachers, a frame head trained beside the student, a larger student and the inference engine of the ensemble.
 
 \paragraph{The sounds stage.} The stage-3 student labels every segment in windows of 10.24 s taken every 5.12 s,
@@ -995,7 +995,7 @@ language, so both keep the code-switching. The segments of Melati are again shor
 
 The source is the Malaysian podcast collection that Malaysian-Emilia was built from, \val{ds/src_recs}
 recordings. The pipeline processed \val{ds/run/recs} of them (\val{ds/run/audio_h} hours) in \val{ds/run/wall_h}
-hours on six shared GPUs, \val{ds/run/xrt} times real time (Appendix~\ref{app:run}). The first release packed
+hours on six shared GPUs, \val{ds/run/xrt} times real time (Section~\ref{app:run}). The first release packed
 \val{run/recs} of the finished recordings into \val{v1/shards} shards. From \val{run/src_h} hours of source audio
 they hold \val{run/hours} hours in \val{run/rows} rows, \val{run/kept} of the input. The export left out
 \val{run/left/n} segments (\val{run/left/share}) by rule. These are Chinese and Tamil segments whose language
@@ -1172,8 +1172,18 @@ because the frame head that placed them in time was lost before this run; the so
 
 The second export holds \val{full/conv/rows} conversation rows (\val{full/conv/hours} hours) with a median length
 of \val{full/conv/dur50} s. Two or more speakers occur in \val{full/conv/multi/share} of them
-(\val{full/conv/multi/h} hours), and the rows mark \val{full/conv/overlaps} overlaps. The transcript check of
-Section~\ref{sec:check} has not been repeated on this release.
+(\val{full/conv/multi/h} hours), and the rows mark \val{full/conv/overlaps} overlaps.
+
+We repeated the transcript check of Section~\ref{sec:check} on this release. Its columns make
+\val{rcf/suspect} rows suspect (\val{rcf/rows/share} of the release), and the text of \val{rcf/suspect/bad} of them
+(\val{rcf/suspect/share}) and of \val{rcf/control/bad} of \val{rcf/control} random rows (\val{rcf/control/share})
+differed from the new transcript, which extrapolates to \val{rcf/est/share} of the rows. The text of
+\val{rcf/neighbour} suspect rows and of none of the random rows is the transcript of a neighbouring segment,
+against \val{rc/neighbour} rows in the first release, which had a little over a third as many rows. Stock
+whisper-large-v3 agreed with the text of the row over the new transcript for \val{rcf/stock/text} of the rows
+counted as wrong, where in the first release it agreed with the new transcript for \val{rc/stock/clip}. Most of
+the remaining disagreement is therefore between two transcripts of a clip that is hard to transcribe, and the
+exchanged transcripts are nearly gone.
 
 \section{A round trip through synthesis and recognition}
 \label{sec:roundtrip}
@@ -1315,59 +1325,51 @@ gasps, pauses, crying and coughs remain between \val{rt6/low/min} and \val{rt6/l
 changed the recogniser and left the synthesiser where it was, as the confirmed labels and the kappa floor had
 before them.
 
-\section{Limitations}
+\subsection{Strength of the performed tags}
+\label{sec:strength}
 
-The transcript check was run on the first release and has not been repeated on the full release, whose rows
-were transcribed with the corrected server setting. In the sample, the re-pack removed the rows that the check
-found, but the check transcribed again only the suspect rows and a random sample of the others, and
-\val{rc/control/share} of that random sample carried wrong text. The cause of the exchanged transcripts inside
-the server is not known.
+The recogniser that scores the round trip was trained on the same tags as the synthesiser, so the two could agree
+on a sound that is not the one named. As a judge that saw the training rows of neither, we used the frame-level
+AudioSet taggers of the sounds stage, and took for each clip the highest probability of a kind's classes over its
+frames. For each of \val{rt7/judge/kinds} sounds the tagged clip scores above the untagged clip of the same text
+and voice in \val{rt7/judge/above/min} to \val{rt7/judge/above/max} of the rows that ask for it, and the
+probability separates the rows that ask for the sound from the others at an area under the curve of
+\val{rt7/judge/auc/min} to \val{rt7/judge/auc/max}. The synthesiser therefore responds to every one of these tags.
+The response is weak for the sounds that the recogniser seldom returns. The median probability of a generated
+cough is \val{rt7/judge/coughs/gen} against \val{rt7/judge/coughs/real} for the recorded rows, and that of
+generated crying is \val{rt7/judge/cries/gen} against \val{rt7/judge/cries/real}, whereas a generated laugh
+reaches \val{rt7/judge/laughs/gen} against \val{rt7/judge/laughs/real}.
 
-The round trip measures whether the tags are consistent enough for two models to learn, and both models are
-trained on the same labels, so a systematic error shared by the labels would pass it. Its recogniser was scored
-against the dataset's own tags on recorded audio, and its result depends on the voices that the test speaks in.
-The highest recall was obtained with no speaker named, so control of a tag in a voice chosen by the user is not
-shown.
+A weak response can be amplified at generation without training. Each step is computed twice, for the tagged
+text and for the same words and voice without tags, and the next token is sampled from the untagged
+log-probabilities plus a multiple of the difference between the two \citep{ho2022classifierfree}. At a scale of 1
+this is the model unchanged. In the clean voices, on the \val{rt7/rows} test rows of the voted labels, the recall
+of the tags rises from \val{rt7/g/clean/1} to \val{rt7/g/clean/2} at a scale of 2 and \val{rt7/g/clean/3} at a
+scale of 3, at a precision of \val{rt7/g/clean/1/p}, \val{rt7/g/clean/2/p} and \val{rt7/g/clean/3/p}. With no
+speaker named it rises from \val{rt7/g/free/1} to \val{rt7/g/free/2} at a scale of 2, where anger is returned at
+\val{rt7/g/angry/free/2} (from \val{rt7/g/angry/free/1}) and sadness at \val{rt7/g/sad/free/2} (from
+\val{rt7/g/sad/free/1}). A named clean voice under guidance thus returns more tags than the unnamed voice does
+without it. The delivery tags follow: at scales of 1, 2 and 3 the tagged rows differ from the untagged ones by
+\val{rt7/g/del/fast/1}, \val{rt7/g/del/fast/2} and \val{rt7/g/del/fast/3} syllables a second for fast, and by
+\val{rt7/g/del/soft/1}, \val{rt7/g/del/soft/2} and \val{rt7/g/del/soft/3} dB for soft. The outside judge agrees
+for laughs, whose median probability rises from \val{rt7/judge/laughs/g1} to \val{rt7/judge/laughs/g2} at a scale
+of 2, and \val{rt7/judge/laughs/pass/g2} of the generated laughs then pass the threshold of the export, against
+\val{rt7/judge/laughs/pass/real} of the recorded ones. The cost is in the words: the word error rate of the
+generated speech under the same recogniser rises from \val{rt7/g/clean/1/wer} to \val{rt7/g/clean/2/wer} and
+\val{rt7/g/clean/3/wer}. Gasps, coughs, crying, pauses and throat clearing remain at or under
+\val{rt7/g/low/max} at every scale, and a generated cough stays at a median probability of
+\val{rt7/judge/coughs/g2}. Guidance amplifies a tag that the model already performs and does little for a sound
+that it barely produces.
 
-There are no held-out emotion or non-verbal labels in Malay that we know of. Every threshold was chosen on
-English and Polish speech, and the podcast rates behind the emotion thresholds are assumptions. A labelling set of
-\val{emo/my_sample} podcast segments, \val{emo/my_random} of them drawn at random, has been prepared and is not
-yet labelled. Emotion tags are concentrated in some speakers. In the first release, \val{rc/happy/speakers} of the
-\val{rc/happy/of} speakers with 300 words or more have over half of their words inside a happy span, and they
-hold \val{rc/happy/share} of all happy-tagged words, which suggests that the tagger responds partly to a
-speaker's habitual voice. The agreement with NVSpeech in Section~\ref{sec:nvspeech} was measured on Mandarin
-clips and against another automatic labeller, so it is no substitute for Malay labels. The precision of the inline sound tags was measured on AudioSet and not on podcasts,
-where the tagged sounds are rarer. Cough tags have no licence-clean podcast test set.
-
-In a conversation row, a word spoken while two turns ran stays with the speaker of the words before it, so some
-overlap spans contain the other speaker's words. The speech added between segments and the sounds found there
-have no measured precision, and speaker labels in a recording diarized in windows restrict a row to one window.
-
-Laughter shared by two speakers is overlap and is removed from the segment rows. The released transcriber returns nothing for
-\val{asr/merge/my_empty} of Malaysian clips and for more of noisy speech, and it still writes text over
-\val{asr/merge/wild_words} of real voice-free audio. The merge was selected on the same test arms that it is
-reported on. Purity is measured on VoxConverse, which is not Malaysian. Speaker labels hold within a recording
-only. Throughput was measured on shared GPUs. The training audio of the transcriber includes Malaysian podcast
-speech licensed for non-commercial use, and the checkpoint carries the same restriction.
-
-\section{Conclusion}
-
-Melati-Pipe produces transcripts with timed non-verbal sounds, fillers and emotion spans from in-the-wild
-recordings, and keeps each tag class only at a measured precision. On speech that none of its taggers was tuned
-for, its laughter and breathing tags agree moderately with an independent labeller (kappa \val{nvc/rel/laughs/k}
-and \val{nvc/rel/breathes/k}), and its coughs only slightly. A synthesiser and a recogniser fine-tuned on the
-dataset return \val{rt/all/free/recall} of seven tag kinds through a round trip when the synthesiser is left to
-choose the voice, and \val{rt/all/clean/recall} in voices that seldom carry the tags. Two findings apply beyond this pipeline. A
-transcriber that is trained to return nothing must be evaluated with a decoding that permits an empty answer,
-because the default decoding hides both the benefit and the cost. A dataset produced through a batching server
-should be checked against its own audio after the run, because the serving stack exchanged transcripts between
-requests at a rate that no accuracy benchmark would reveal.
-
-\section*{Acknowledgement}
-
-We thank Scicom (MSC) Berhad for the compute and the time to build this.
-
-\appendix
+The recogniser trained on the voted labels is released for non-commercial use at
+\url{https://huggingface.co/Scicom-intl/Melati-Tags-Whisper-Large-V3}. Its generation configuration clears the
+list of suppressed tokens of whisper-large-v3, which contains the two brackets that open a tag. On the read speech
+of the FLEURS test sets, with the tags removed from its output, its word error rate is \val{sttr/ms/ft} for Malay
+against \val{sttr/ms/base} for whisper-large-v3, \val{sttr/en/ft} against \val{sttr/en/base} for English and
+\val{sttr/id/ft} against \val{sttr/id/base} for Indonesian, and it writes at most \val{sttr/emo/max} emotion
+tags in the clips of a language. Its character error rate for Mandarin is \val{sttr/zh/ft} against
+\val{sttr/zh/base}, so the fine-tune is limited to the languages of its training data. The synthesiser is not
+released.
 
 \section{Fine-tuning variants and merges}
 \label{app:asr}
@@ -1662,6 +1664,58 @@ made during the run.}
   the half-hour timeout of the client five times in a row. A recording over 45 minutes is now read in ten-minute
   windows, as is a shorter one that receives no answer in two attempts.
 \end{enumerate}
+
+\section{Limitations}
+
+The transcript check transcribes again only the suspect rows and a random sample of the others. On the full
+release, \val{rcf/control/share} of that random sample differed from its second transcript, and the suspect rows
+that differed (\val{rcf/suspect/bad}) remain in the release with their alignment scores. The cause of the exchanged
+transcripts inside the server is not known, and \val{rcf/neighbour} rows of the full release still carry a
+neighbouring segment's text under the corrected server setting.
+
+The round trip measures whether the tags are consistent enough for two models to learn, and both models are
+trained on the same labels, so a systematic error shared by the labels would pass it. Its recogniser was scored
+against the dataset's own tags on recorded audio, and its result depends on the voices that the test speaks in.
+Control of a tag in a voice chosen by the user is shown only with guidance, which raises the word error rate of
+the generated speech, and the short sounds between words are not controlled in any condition.
+
+There are no held-out emotion or non-verbal labels in Malay that we know of. Every threshold was chosen on
+English and Polish speech, and the podcast rates behind the emotion thresholds are assumptions. A labelling set of
+\val{emo/my_sample} podcast segments, \val{emo/my_random} of them drawn at random, has been prepared and is not
+yet labelled. Emotion tags are concentrated in some speakers. In the first release, \val{rc/happy/speakers} of the
+\val{rc/happy/of} speakers with 300 words or more have over half of their words inside a happy span, and they
+hold \val{rc/happy/share} of all happy-tagged words, which suggests that the tagger responds partly to a
+speaker's habitual voice. The agreement with NVSpeech in Section~\ref{sec:nvspeech} was measured on Mandarin
+clips and against another automatic labeller, so it is no substitute for Malay labels. The precision of the inline sound tags was measured on AudioSet and not on podcasts,
+where the tagged sounds are rarer. Cough tags have no licence-clean podcast test set.
+
+In a conversation row, a word spoken while two turns ran stays with the speaker of the words before it, so some
+overlap spans contain the other speaker's words. The speech added between segments and the sounds found there
+have no measured precision, and speaker labels in a recording diarized in windows restrict a row to one window.
+
+Laughter shared by two speakers is overlap and is removed from the segment rows. The released transcriber returns nothing for
+\val{asr/merge/my_empty} of Malaysian clips and for more of noisy speech, and it still writes text over
+\val{asr/merge/wild_words} of real voice-free audio. The merge was selected on the same test arms that it is
+reported on. Purity is measured on VoxConverse, which is not Malaysian. Speaker labels hold within a recording
+only. Throughput was measured on shared GPUs. The training audio of the transcriber includes Malaysian podcast
+speech licensed for non-commercial use, and the checkpoint carries the same restriction.
+
+\section{Conclusion}
+
+Melati-Pipe produces transcripts with timed non-verbal sounds, fillers and emotion spans from in-the-wild
+recordings, and keeps each tag class only at a measured precision. On speech that none of its taggers was tuned
+for, its laughter and breathing tags agree moderately with an independent labeller (kappa \val{nvc/rel/laughs/k}
+and \val{nvc/rel/breathes/k}), and its coughs only slightly. A synthesiser and a recogniser fine-tuned on the
+dataset return \val{rt/all/free/recall} of seven tag kinds through a round trip when the synthesiser is left to
+choose the voice, and \val{rt/all/clean/recall} in voices that seldom carry the tags. Two findings apply beyond this pipeline. A
+transcriber that is trained to return nothing must be evaluated with a decoding that permits an empty answer,
+because the default decoding hides both the benefit and the cost. A dataset produced through a batching server
+should be checked against its own audio after the run, because the serving stack exchanged transcripts between
+requests at a rate that no accuracy benchmark would reveal.
+
+\section*{Acknowledgement}
+
+We thank Scicom (MSC) Berhad for the compute and the time to build this.
 
 \bibliographystyle{plainnat}
 \bibliography{neurips_2023}

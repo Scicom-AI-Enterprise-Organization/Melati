@@ -1,0 +1,122 @@
+{
+ "dataset": "google/fleurs, test",
+ "decoding": "greedy, language given, transcribe, no suppressed tokens",
+ "models": {
+  "tags": {
+   "ms": {
+    "clips": 749,
+    "unit": "word",
+    "error_rate": 0.0886,
+    "reference_units": 14556,
+    "clips_given_a_tag": 519,
+    "clips_returned_empty": 0,
+    "tags_written": {
+     "breathes": 476,
+     "pause": 213,
+     "soft": 113,
+     "sniffs": 6,
+     "coughs": 3,
+     "loud": 3,
+     "sad": 2,
+     "laughs": 2,
+     "slow": 2
+    }
+   },
+   "en": {
+    "clips": 647,
+    "unit": "word",
+    "error_rate": 0.0584,
+    "reference_units": 14485,
+    "clips_given_a_tag": 177,
+    "clips_returned_empty": 0,
+    "tags_written": {
+     "soft": 98,
+     "breathes": 58,
+     "laughs": 17,
+     "pause": 17,
+     "sniffs": 15,
+     "slow": 5,
+     "loud": 3,
+     "sad": 2,
+     "happy": 2,
+     "blows": 2,
+     "fast": 1
+    }
+   },
+   "id": {
+    "clips": 687,
+    "unit": "word",
+    "error_rate": 0.0717,
+    "reference_units": 13392,
+    "clips_given_a_tag": 217,
+    "clips_returned_empty": 0,
+    "tags_written": {
+     "pause": 125,
+     "breathes": 61,
+     "soft": 28,
+     "slow": 13,
+     "loud": 6,
+     "fast": 2,
+     "angry": 1,
+     "happy": 1
+    }
+   },
+   "zh": {
+    "clips": 945,
+    "unit": "character",
+    "error_rate": 0.5366,
+    "reference_units": 35696,
+    "clips_given_a_tag": 99,
+    "clips_returned_empty": 0,
+    "tags_written": {
+     "breathes": 61,
+     "pause": 44,
+     "soft": 11,
+     "slow": 3,
+     "coughs": 3,
+     "cough": 3,
+     "happy": 2,
+     "fast": 1
+    }
+   }
+  },
+  "base": {
+   "ms": {
+    "clips": 749,
+    "unit": "word",
+    "error_rate": 0.08,
+    "reference_units": 14556,
+    "clips_given_a_tag": 0,
+    "clips_returned_empty": 0,
+    "tags_written": {}
+   },
+   "en": {
+    "clips": 647,
+    "unit": "word",
+    "error_rate": 0.0521,
+    "reference_units": 14485,
+    "clips_given_a_tag": 0,
+    "clips_returned_empty": 0,
+    "tags_written": {}
+   },
+   "id": {
+    "clips": 687,
+    "unit": "word",
+    "error_rate": 0.0616,
+    "reference_units": 13392,
+    "clips_given_a_tag": 0,
+    "clips_returned_empty": 0,
+    "tags_written": {}
+   },
+   "zh": {
+    "clips": 945,
+    "unit": "character",
+    "error_rate": 0.101,
+    "reference_units": 35696,
+    "clips_given_a_tag": 0,
+    "clips_returned_empty": 0,
+    "tags_written": {}
+   }
+  }
+ }
+}
