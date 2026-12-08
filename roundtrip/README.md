@@ -547,3 +547,43 @@ recall / precision (`score_round6_weighted.json`, `sounds_round6_weighted.json`)
 - **So four times the weight on 2% of the tokens is not what these sounds lack.** Labels (three rounds), the weight
   of their frames and guidance have each been tried; only guidance and the choice of voice move the round trip, and
   they move the kinds that colour a phrase.
+
+## Emilia-NV rows where two labellers agree (`scripts/emilia_nv_rt.py`, `roundtrip/confirm.py`)
+
+The rare kinds have few training rows in Malay. Emilia-NV (NVSpeech's 174,179 Mandarin clips, CC BY-NC-SA 4.0)
+went through the pipeline, which gave its rows the 23-kind candidate tags, and each clip carries the kinds of
+NVSpeech's own paralinguistic recogniser. Round 6's Whisper labelled 77,875 of those rows (`split:label`). The
+words cannot be matched in Mandarin, so `confirm.py` agrees by row: a candidate tag stays at its place if round 6's
+Whisper wrote the same kind anywhere in the row or NVSpeech wrote it for the clip, and a kept row must hold one of
+the rare kinds or a pause (`results/emilia_nv/confirm_part_{a,b}.json`; coughs and sighs were kept mostly on
+NVSpeech's word, emotions and pauses on the Whisper's alone). 9,251 rows (10.6 h) remained: surprised
+2,823, pauses 2,333, sad 1,297, sighs 927, coughs 732, gasps 710, fearful 391, sniffs 312, clears throat 158,
+crying 90, against round 6's train rows' 2,108, 5,225, 2,827, 246, 577, 1,714, 933, 702, 111 and 783
+(`results/roundtrip/round7_join.json`). Their transcripts are the pipeline's, so the words are Mandarin. They were
+joined with round 6's rows and packed with the event weights of the previous section (1,147,605 documents,
+`round7_pack.json`), and the TTS trained as the weighted one. Anything trained on these rows is CC BY-NC-SA.
+
+Round 6's rows and Whisper, all tags but delivery (`score_round7_nv.json`, `sounds_round7_nv.json`):
+
+| | weighted loss | with Emilia-NV rows |
+|---|---|---|
+| clean voices | 0.39 / 0.73 | 0.38 / 0.71 |
+| carrying voices | 0.49 / 0.73 | 0.48 / 0.72 |
+| no speaker | 0.54 / 0.76 | 0.53 / 0.76 |
+| clean voices, guidance 2 | 0.56 / 0.74 | 0.58 / 0.75 |
+| no speaker, guidance 2 | 0.69 / 0.76 | 0.72 / 0.77 |
+
+- **No condition moved by more than 0.02.** Round 5's rows under round 5's Whisper: 0.38 / 0.72 clean and 0.53 /
+  0.78 with no speaker (`score_round7_nv_stt5.json`), against 0.39 / 0.72 and 0.53 / 0.79. The word error rate of
+  the generated speech fell a little, 0.278 to 0.260 in the clean voices.
+- **The kinds the rows were chosen for did not rise.** Over the five conditions gasps 0.02 to 0.11 (weighted loss
+  0.03 to 0.16), pauses 0.07 to 0.32 (0.15 to 0.35), crying 0.03 to 0.22 (0.03 to 0.19), coughs 0.19 to 0.32 (0.19
+  to 0.26), fear 0.00 to 0.49 (0.08 to 0.49). Throat clearing (34 test rows) and sighs (27) rose under guidance
+  (0.24 to 0.44, 0.41 to 0.85), on too few rows to trust. The outside judge puts a generated cough at a median
+  probability of 0.006 (weighted loss 0.007, recorded 0.42) and a gasp at 0.06 (0.07, recorded 0.17).
+- **Delivery holds** (`delivery_round7_nv*.json`): fast +0.78 syllables a second in the clean voices, slow -1.01,
+  loud +2.2 dB, soft -2.8 dB (weighted loss +0.84, -0.88, +2.2, -3.3).
+- **So more rows of a rare sound, from another language and another labeller, do not make the TTS produce it.**
+  With labels (three rounds), the weight of their frames and now twice the rows of most rare kinds tried, the short
+  events stay where they were. What has moved them is guidance at generation, and only for kinds the model already
+  performs.

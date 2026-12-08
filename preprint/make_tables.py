@@ -944,6 +944,45 @@ def strength():
             put(f"rt7/g/del/{k}/{sc}", f"{x:+.{nd}f}".replace("-", "$-$").replace("+", "$+$"))
 
 
+def training_changes():
+    """Two changes to the synthesiser's training (roundtrip/README.md): the loss on an event's frames weighted 4x,
+    then Emilia-NV rows where two labellers agree added to it. Each beside the model before it, round 6's rows and
+    recogniser, every tag but delivery."""
+    r6, w, n = J("roundtrip/score_round6.json"), J("roundtrip/score_round6_weighted.json"), J("roundtrip/score_round7_nv.json")
+    sw, sn = J("roundtrip/sounds_round6_weighted.json"), J("roundtrip/sounds_round7_nv.json")
+    ca, cb, pk = J("emilia_nv/confirm_part_a.json"), J("emilia_nv/confirm_part_b.json"), J("roundtrip/round7_pack.json") or {}
+    if not (r6 and w and n and sw and sn and ca and cb):
+        return
+    delivery = ("fast", "slow", "loud", "soft")
+
+    def rec(v, kinds=None):
+        pk_ = v["per_kind"]
+        ks = kinds or [k for k in pk_ if k not in delivery]
+        b, r = sum(pk_[k]["both"] for k in ks if k in pk_), sum(pk_[k]["ref"] for k in ks if k in pk_)
+        return b / r if r else 0.0
+    conds = (("clean", "ft_tagged", "w_tagged", "n_tagged"), ("carry", "vm_tagged", "wvm_tagged", "nvm_tagged"),
+             ("free", "nv_tagged", "wnv_tagged", "nnv_tagged"))
+    for name, a, b, c in conds:
+        put(f"rt8/{name}/r6", fx(rec(r6[f"gen:{a}"]), 2)); put(f"rt8/{name}/w", fx(rec(w[f"gen:{b}"]), 2))
+        put(f"rt8/{name}/n", fx(rec(n[f"gen:{c}"]), 2))
+    diff = [abs(rec(w[k]) - rec(n[k.replace("gen:w", "gen:n")])) for k in w if k.startswith("gen:w") and k.endswith(("_tagged", "_g2"))
+            and k.replace("gen:w", "gen:n") in n]
+    put("rt8/maxdiff", fx(max(diff), 2))
+    short = ("gasps", "coughs", "cries", "pause")
+    for tag, src in (("w", w), ("n", n)):
+        vals = [src[k]["per_kind"][x]["recall"] for k in src if k.endswith(("_tagged", "_g2")) for x in short
+                if src[k]["per_kind"].get(x, {}).get("recall") is not None]
+        put(f"rt8/short/{tag}/min", fx(min(vals), 2)); put(f"rt8/short/{tag}/max", fx(max(vals), 2))
+    for tag, src, pair in (("w", sw, "w_tagged:w_plain"), ("n", sn, "n_tagged:n_plain")):
+        put(f"rt8/cough/{tag}", fx(src["pairs"][pair]["kinds"]["coughs"]["asked"]["tagged_median"], 3))
+    if pk:
+        put("rt8/event/tokens", pct(pk["event_tokens"] / pk["tokens"], 0))
+    put("rt8/nv/labelled", f'{ca["rows_a_recogniser_labelled"] + cb["rows_a_recogniser_labelled"]:,}')
+    put("rt8/nv/kept", f'{ca["kept_rows"] + cb["kept_rows"]:,}'); put("rt8/nv/hours", fx(ca["kept_hours"] + cb["kept_hours"], 1))
+    for k, key in (("surprised", "surprised"), ("pause", "pause"), ("sighs", "sighs"), ("coughs", "coughs"), ("gasps", "gasps")):
+        put(f"rt8/nv/{key}", f'{ca["kinds"][k]["kept"] + cb["kinds"][k]["kept"]:,}')
+
+
 def roundtrip():
     """The round trip (roundtrip/README.md): a TTS and a Whisper fine-tuned on the full release's tags, the kinds
     kept by cross-fold kappa (round 4), the same rows in voices that carry each tag, delivery measured on the audio,
@@ -1250,6 +1289,7 @@ if __name__ == "__main__":
     full_release()
     roundtrip()
     strength()
+    training_changes()
     stt_release()
     write_numbers()
     abstract_txt()

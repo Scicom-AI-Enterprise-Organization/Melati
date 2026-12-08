@@ -1,0 +1,174 @@
+{
+ "rows": 241634,
+ "rows_a_recogniser_labelled": 37560,
+ "recordings_with_outside_kinds": 84179,
+ "kept_rows": 4434,
+ "kept_hours": 5.1,
+ "need": [
+  "clears throat",
+  "coughs",
+  "cries",
+  "disgusted",
+  "fearful",
+  "gasps",
+  "groans",
+  "pause",
+  "sad",
+  "screams",
+  "shout",
+  "sighs",
+  "sniffs",
+  "surprised"
+ ],
+ "kinds": {
+  "happy": {
+   "candidates": 41705,
+   "kept": 386,
+   "by": {
+    "recogniser": 386
+   }
+  },
+  "breathes": {
+   "candidates": 36749,
+   "kept": 961,
+   "by": {
+    "both": 534,
+    "outside": 79,
+    "recogniser": 348
+   }
+  },
+  "angry": {
+   "candidates": 33878,
+   "kept": 100,
+   "by": {
+    "recogniser": 100
+   }
+  },
+  "surprised": {
+   "candidates": 26201,
+   "kept": 1337,
+   "by": {
+    "recogniser": 1337
+   }
+  },
+  "laughs": {
+   "candidates": 4991,
+   "kept": 246,
+   "by": {
+    "both": 194,
+    "outside": 25,
+    "recogniser": 27
+   }
+  },
+  "pause": {
+   "candidates": 3768,
+   "kept": 1113,
+   "by": {
+    "recogniser": 1113
+   }
+  },
+  "sad": {
+   "candidates": 3589,
+   "kept": 624,
+   "by": {
+    "recogniser": 624
+   }
+  },
+  "fearful": {
+   "candidates": 2015,
+   "kept": 185,
+   "by": {
+    "recogniser": 185
+   }
+  },
+  "gasps": {
+   "candidates": 991,
+   "kept": 351,
+   "by": {
+    "recogniser": 351
+   }
+  },
+  "sighs": {
+   "candidates": 956,
+   "kept": 440,
+   "by": {
+    "both": 44,
+    "outside": 340,
+    "recogniser": 56
+   }
+  },
+  "coughs": {
+   "candidates": 754,
+   "kept": 346,
+   "by": {
+    "both": 142,
+    "outside": 182,
+    "recogniser": 22
+   }
+  },
+  "disgusted": {
+   "candidates": 475,
+   "kept": 10,
+   "by": {
+    "recogniser": 10
+   }
+  },
+  "sniffs": {
+   "candidates": 327,
+   "kept": 146,
+   "by": {
+    "recogniser": 146
+   }
+  },
+  "cries": {
+   "candidates": 288,
+   "kept": 52,
+   "by": {
+    "both": 7,
+    "outside": 8,
+    "recogniser": 37
+   }
+  },
+  "clears throat": {
+   "candidates": 173,
+   "kept": 80,
+   "by": {
+    "recogniser": 80
+   }
+  },
+  "whisper": {
+   "candidates": 86,
+   "kept": 0,
+   "by": {}
+  },
+  "sneezes": {
+   "candidates": 81,
+   "kept": 0,
+   "by": {}
+  },
+  "groans": {
+   "candidates": 62,
+   "kept": 1,
+   "by": {
+    "recogniser": 1
+   }
+  },
+  "shout": {
+   "candidates": 36,
+   "kept": 1,
+   "by": {
+    "recogniser": 1
+   }
+  },
+  "hums": {
+   "candidates": 6,
+   "kept": 0,
+   "by": {}
+  },
+  "screams": {
+   "candidates": 3,
+   "kept": 0,
+   "by": {}
+  }
+ }
+}

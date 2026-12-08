@@ -1361,6 +1361,24 @@ generated speech under the same recogniser rises from \val{rt7/g/clean/1/wer} to
 \val{rt7/judge/coughs/g2}. Guidance amplifies a tag that the model already performs and does little for a sound
 that it barely produces.
 
+Two changes to the training of the synthesiser were aimed at the short sounds, and neither changed the round
+trip. In the first, the loss on the speech tokens of each point tag's sound, about \val{rt8/event/tokens} of all
+tokens, was weighted four times. In the second, rows of Emilia-NV were added to that training where two labellers
+agree on a rare kind. The rows went through the pipeline, and a candidate tag was kept when the recogniser of
+round 6 or the paralinguistic recogniser of NVSpeech wrote the same kind for the row, which kept
+\val{rt8/nv/kept} of \val{rt8/nv/labelled} labelled rows (\val{rt8/nv/hours} hours), among them
+\val{rt8/nv/surprised} surprised spans, \val{rt8/nv/pause} pauses, \val{rt8/nv/sighs} sighs, \val{rt8/nv/coughs}
+coughs and \val{rt8/nv/gasps} gasps. The recall of every tag but delivery is \val{rt8/clean/r6},
+\val{rt8/clean/w} and \val{rt8/clean/n} for round 6's synthesiser, the weighted loss and the weighted loss with the Emilia-NV rows in the
+clean voices, \val{rt8/carry/r6},
+\val{rt8/carry/w} and \val{rt8/carry/n} in the carrying voices and \val{rt8/free/r6}, \val{rt8/free/w} and
+\val{rt8/free/n} with no speaker named, and the two changed models differ from each other by at most \val{rt8/maxdiff} in any
+condition, with or without guidance. Gasps, coughs, crying and pauses stay between \val{rt8/short/n/min} and
+\val{rt8/short/n/max}, and the median probability of a generated cough under the outside judge is
+\val{rt8/cough/w} and \val{rt8/cough/n} for the two, against \val{rt7/judge/coughs/real} for a recorded
+cough. More weight on the frames of a short sound and more rows that contain it
+leave the sound as faint as before.
+
 The recogniser trained on the voted labels is released for non-commercial use at
 \url{https://huggingface.co/Scicom-intl/Melati-Tags-Whisper-Large-V3}. Its generation configuration clears the
 list of suppressed tokens of whisper-large-v3, which contains the two brackets that open a tag. On the read speech
