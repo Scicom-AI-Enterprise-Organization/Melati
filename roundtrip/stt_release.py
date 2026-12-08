@@ -28,8 +28,9 @@ import shutil
 from collections import Counter
 from pathlib import Path
 
+from roundtrip.stt_card import RESULTS   # the files the card reads, shipped beside it
+
 BASE = "openai/whisper-large-v3"
-RESULTS = ("score_round6.json", "score_round5_stt6.json", "stt_fleurs.json", "stt_fleurs_loops.json", "round6_join.json")
 
 
 def build(a):

@@ -519,6 +519,18 @@ from the Hub in an empty cache, and only then opens it. The TTS is not released.
   (`roundtrip/confirm.py`) uses only the kinds of tag it writes in a row, never its words. The agreement with
   NVSpeech measured on Emilia-NV earlier (`results/emilia_nv/`) is the pipeline's, whose transcription model and
   tag heads are other models.
+- **The second version (2026-12-08) does not loop** (`results/roundtrip/stt_fleurs_zh.json`,
+  `stt_fleurs_loops_zh.json`, `score_round6_sttzh.json`, `stt_zh_replay.json`). Round 6's Whisper trained one more
+  pass (603 steps, learning rate 5e-6) over 120,000 of its tagged rows and 34,351 Common Voice 22 clips in 77
+  languages, 6,000 of them Mandarin, with Common Voice's zh-TW transcripts put into simplified characters (OpenCC
+  t2s; FLEURS's Mandarin and Melati's Mandarin rows are written that way). Greedy, the language given, tags removed:
+  no looped clip in Malay, English, Indonesian, Mandarin or Cantonese; Mandarin 15.2% character error against 10.1%
+  for stock large-v3 (first version 53.7% greedy, 13.6% with the fallback), Cantonese 16.6% against 21.6%, Malay
+  9.2%, English 6.0%, Indonesian 7.6% (each 0.2 to 0.4 points over the first version). It writes a tag in 60 of the
+  749 Malay clips against 519. On round 6's recorded test rows the tags hold kind by kind (emotion and sound tags
+  0.82 recall, 0.91 precision, against 0.82 and 0.92) and the word error rate falls from 13.5% to 12.7%. A first
+  try with the zh-TW transcripts left traditional scored within 0.3 points of it everywhere. The card
+  (`stt_card.py`'s `FILES`) reads these files; the first version's are kept for its note on what changed.
 
 ## A loss weighted on the event's frames (`roundtrip/event_times.py`, `pack.py --events`, `tts_train.py --event-weight`)
 

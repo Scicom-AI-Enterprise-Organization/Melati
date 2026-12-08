@@ -192,7 +192,9 @@ def main():
     ap.add_argument("--seed", type=int, default=1000)
     ap.add_argument("--splits", nargs="+", default=["train", "test"], choices=["train", "test"],
                     help="build only these (a larger test sample is built on its own, into its own --out)")
+    ap.add_argument("--quota", default="", help="train clips for some languages instead of --per-lang: zh=4000,ta=2000")
     args = ap.parse_args()
+    quota = {k: int(v) for k, v in (x.split("=") for x in args.quota.split(",") if x)}
 
     import pyarrow.parquet as pq
     from huggingface_hub import HfApi, hf_hub_download
@@ -225,7 +227,8 @@ def main():
         sel = []
         for lang in sorted(by_lang):
             # over-draw by half: a clip outside the duration window is only known after decoding
-            sel += pick(by_lang[lang], int(per * 1.5) + 2, rng)
+            n = quota.get(lang, per) if sp == "train" else per
+            sel += pick(by_lang[lang], int(n * 1.5) + 2, rng)
         picked[sp] = sel
         print(f"[{sp}] {len(sel)} candidates over {len({r['lang'] for r in sel})} languages", flush=True)
 
@@ -254,12 +257,13 @@ def main():
         for r in have.values():
             need[r["lang"]] += 1
         per = args.per_lang if sp == "train" else args.test_per_lang
+        cap = (lambda lang: quota.get(lang, per)) if sp == "train" else (lambda lang: per)   # noqa: E731
         todo = [r for r in picked[sp] if r["path"] in where and r["path"] not in have]
         rows, lock = list(have.values()), threading.Lock()
 
         def work(r):
             with lock:
-                if need[r["lang"]] >= per:
+                if need[r["lang"]] >= cap(r["lang"]):
                     return None
             z, hoff, csize, method = where[r["path"]]
             try:
@@ -270,7 +274,7 @@ def main():
             if not (args.min_dur <= dur <= args.max_dur):
                 return ("dur", r["path"], dur)
             with lock:
-                if need[r["lang"]] >= per:
+                if need[r["lang"]] >= cap(r["lang"]):
                     return None
                 need[r["lang"]] += 1
             stem = Path(r["path"]).stem

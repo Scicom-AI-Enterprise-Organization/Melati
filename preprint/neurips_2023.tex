@@ -119,14 +119,38 @@ as the words spoken. The recording of Figure~\ref{fig:pipeline} gives the row be
 The tagged text is rendered from a timed record. Every word, filler and event has a start and an end, and every
 emotion span names the words it covers, so another tag format needs a new rendering and no new annotation.
 
+Two later datasets from the authors of Emilia add some of these tags. Emilia-NV \citep{liao2025nvspeech} gives
+Mandarin clips the non-verbal tags of a paralinguistic recogniser, and Emilia2 \citep{ni2026emilia2} adds long-form
+and dialogue windows and tags non-verbal sounds in Chinese and English. Table~\ref{tab:datasets} compares them
+with Melati as each paper or dataset card describes them, and Section~\ref{sec:cmp} runs the pipelines of Emilia
+and Emilia2 on the recordings that Melati-Pipe processed.
+
+\begin{table}[H]
+\centering\small
+\caption{Melati beside the Emilia datasets, as their papers and dataset cards describe them. Emilia2 has released
+its test set and its pipeline, not the dataset. Melati's emotion spans and non-verbal tags are timed in the row's
+annotation, and its quality scores are columns, so a user filters at query time.}
+\label{tab:datasets}
+\begin{tabular}{lrllll}
+\toprule
+dataset & hours & languages & non-verbal tags & emotion & multi-speaker rows \\
+\midrule
+Emilia & 101,654 & 6 & none & none & none \\
+Emilia2 & 229,000 & 41 & Chinese, English & instruction text & dialogue windows \\
+Emilia-NV & 573 & Mandarin & 18 kinds & none & none \\
+Melati & \val{full/hours} & Malay, English & 5 kinds, timed & 5 kinds, spans & \val{full/conv/rows} rows \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 Our contributions are the following.
 
 \begin{itemize}
 \item An audit of what Emilia-Pipe does to the audio and to the text, measured on its released Malaysian output
   and on the same recordings run through it (Section~\ref{sec:audit}).
 \item A pipeline in which every model is a server, with segmentation that cuts only in pauses and removes
-  overlapping speech from both speakers (Section~\ref{sec:pipe}), compared with Emilia-Pipe on the same
-  recordings (Section~\ref{sec:cmp}).
+  overlapping speech from both speakers (Section~\ref{sec:pipe}), compared with Emilia-Pipe and
+  Emilia2-Pipe on the same recordings (Section~\ref{sec:cmp}).
 \item A released whisper-large-v3 merge that writes nothing over non-speech, three defects in the training recipe
   it follows, and the finding that the default decoding hid both the effect of the fine-tuning and its cost
   (Section~\ref{sec:asr}).
@@ -883,8 +907,21 @@ cough, Melati writes a cough \val{sc/cough_lift} times as often as over all clip
 \val{sc/sniff_lift} for sniffs and \val{sc/throat_lift} for throat clearing. Breathing is the exception. Scribe
 marks it in \val{sc/breathes/nr} of the clips and Melati in \val{sc/breathes/mr}, so the two labellers apply
 different definitions of the sound, and the kappa of \val{sc/breathes/k} reflects that difference.
+Figure~\ref{fig:labellers} sets the two comparisons side by side. Laughter is the only sound whose agreement with
+both labellers is at least fair on the scale of \citet{landis1977measurement}. The agreement on breathing is
+moderate with NVSpeech and slight with Scribe, and the agreement on coughs is fair with Scribe and slight with
+NVSpeech.
 
-\section{Comparison with Emilia-Pipe}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{img/fig_labellers.png}
+\caption{Cohen's kappa between Melati's tags at the dataset's settings and those of another labeller on the same
+clips: NVSpeech on \val{nvc/clips} Mandarin clips of Emilia-NV and ElevenLabs Scribe v1 on \val{sc/clips} English
+Emilia clips. NVSpeech writes no throat clearing or sniffs, so those bars are missing.}
+\label{fig:labellers}
+\end{figure}
+
+\section{Comparison with Emilia-Pipe and Emilia2-Pipe}
 \label{sec:cmp}
 
 We ran upstream Emilia-Pipe, with its code unchanged, on two sets. The first is twelve VoxConverse recordings
@@ -893,11 +930,20 @@ purity to be measured. The second is 200 Malaysian podcast recordings. Melati fi
 before export, so Melati is reported twice, as everything it exports and as the subset that the filter of
 Emilia-Pipe would keep.
 
+The data stage of Emilia2-Pipe \citep{ni2026emilia2} was run later on the same recordings and measured by the same
+code. Two of its defaults had to be changed for it to process them. Its standardisation skips any source sampled
+under 24 kHz, which removes every VoxConverse recording, so for that set the limit was lowered to 16 kHz in a copy
+of its code. Its recogniser stage drops every segment identified as Malay or Indonesian, so on the podcasts it is
+reported both as configured and with those languages kept, a setting its configuration exposes. Emilia2-Pipe
+writes one AAC file per recording and gives each segment as a window into it, and the segments were cut from the
+decoded file as its own reader does.
+
 \subsection{VoxConverse}
 
 Emilia-Pipe keeps \val{vox/emilia/kept} of the input. Melati exports \val{vox/melati_all/kept}, and its filtered
-subset is \val{vox/melati_emilia_filter/kept} (Figure~\ref{fig:voxyield}). Of the speech in which exactly one
-reference speaker talks, Melati keeps \val{vox/melati_all/single} and Emilia-Pipe \val{vox/emilia/single}. The
+subset is \val{vox/melati_emilia_filter/kept} (Figure~\ref{fig:voxyield}). Emilia2-Pipe keeps
+\val{vox/emilia2/kept}. Of the speech in which exactly one reference speaker talks, Melati keeps
+\val{vox/melati_all/single}, Emilia-Pipe \val{vox/emilia/single} and Emilia2-Pipe \val{vox/emilia2/single}. The
 share of Melati depends on its transcriber, because the export drops a segment with an empty transcript. The
 released model leaves \val{drops/vox_rel/share} of the \val{drops/vox_rel/segments} segments empty, and one of the
 two fine-tunes it merges leaves \val{drops/vox_ft/share}.
@@ -911,7 +957,9 @@ two fine-tunes it merges leaves \val{drops/vox_ft/share}.
 
 Purity is measured against the reference turns by three measures (Figure~\ref{fig:voxpurity}), namely the share
 of the reference speech of a segment in which only its main speaker talks, the presence of a second speaker for
-half a second or more, and overlap of 0.2 s or more.
+half a second or more, and overlap of 0.2 s or more. A second speaker is present for half a second or more in
+\val{vox/emilia/second} of the segments of Emilia-Pipe, \val{vox/emilia2/second} of those of Emilia2-Pipe and
+\val{vox/melati_all/second} of those of Melati.
 
 \begin{figure}[H]
 \centering
@@ -923,7 +971,10 @@ half a second or more, and overlap of 0.2 s or more.
 A segment that starts or ends inside a word pairs audio with text that it does not contain. We aligned the
 transcript of each pipeline to its own audio and measured where the first and last words fall
 (Figure~\ref{fig:voxcut}). Emilia-Pipe starts inside a word in \val{vox/emilia/firstcut} of its segments and
-Melati in \val{vox/melati_all/firstcut}.
+Melati in \val{vox/melati_all/firstcut}. Emilia2-Pipe places the first aligned word within 20 ms of the start in
+\val{vox/emilia2/firstcut} of its segments. That share counts a segment which begins exactly at the onset of a
+whole word together with one which begins inside a word, and in both cases the segment holds no silence before
+its first word.
 
 \begin{figure}[H]
 \centering
@@ -933,7 +984,8 @@ Melati in \val{vox/melati_all/firstcut}.
 \end{figure}
 
 The segments of Melati are shorter, because it cuts in pauses and removes overlap where Emilia-Pipe keeps whole
-turns (Figure~\ref{fig:voxdur}). Of them, \val{vox/melati_all/lt3} are under three seconds, a length that the
+turns, and those of Emilia2-Pipe are the longest, with a median of \val{vox/emilia2/dur50} s
+(Figure~\ref{fig:voxdur}). Of them, \val{vox/melati_all/lt3} are under three seconds, a length that the
 filter of Emilia-Pipe removes.
 
 \begin{figure}[H]
@@ -947,7 +999,11 @@ filter of Emilia-Pipe removes.
 
 On the 200 podcasts (\val{pil/hours} hours), Emilia-Pipe keeps \val{pil/emilia/kept} of the audio and Melati
 exports \val{pil/melati_all/kept}. The part of the export of Melati that the filter of Emilia-Pipe would pass is
-\val{pil/melati_emilia_filter/kept} (Figure~\ref{fig:pilyield}).
+\val{pil/melati_emilia_filter/kept} (Figure~\ref{fig:pilyield}). Emilia2-Pipe as configured keeps
+\val{pil/emilia2/kept} (\val{pil/emilia2/hours} hours from \val{pil/emilia2/recs} recordings), because its recogniser
+stage drops the segments identified as Malay or Indonesian. Of the \val{pil/emilia2/segs} segments it keeps,
+\val{pil/emilia2/lang/en} are identified as English. With Malay and Indonesian kept it keeps \val{pil/emilia2_ms/kept}
+of the audio from \val{pil/emilia2_ms/recs} recordings, and the rest of this subsection reports that configuration.
 
 \begin{figure}[H]
 \centering
@@ -957,13 +1013,18 @@ exports \val{pil/melati_all/kept}. The part of the export of Melati that the fil
 \end{figure}
 
 Emilia-Pipe writes MP3 at \val{pil/emilia/kbps} kbit/s, which ends the spectrum at \val{pil/emilia/cutoff} kHz.
-Melati writes FLAC, whose spectrum ends where that of the sources does, at \val{pil/melati_all/cutoff} kHz. The
-level normalisation of Emilia-Pipe leaves \val{pil/emilia/fullscale} of its segments at full scale and
-\val{pil/emilia/overfull} over it, and Melati leaves none.
+Melati writes FLAC at 24 kHz, and its spectrum ends at \val{pil/melati_all/cutoff} kHz, under the 12 kHz that
+rate can hold. Emilia2-Pipe keeps the sources at 44.1 kHz in AAC at \val{pil/emilia2_ms/kbps} kbit/s, and its
+spectrum ends at \val{pil/emilia2_ms/cutoff} kHz, so it keeps a band above 12 kHz that both other pipelines
+discard. The level normalisation of Emilia-Pipe leaves \val{pil/emilia/fullscale} of its segments at full scale
+and \val{pil/emilia/overfull} over it. Emilia2-Pipe leaves \val{pil/emilia2_ms/fullscale} at full scale, and Melati
+leaves none.
 
 Emilia-Pipe starts inside a word in \val{pil/emilia/firstcut} of its segments and Melati in
 \val{pil/melati_all/firstcut} (Figure~\ref{fig:pilcut}). At the end of a segment the order is reversed, with
-\val{pil/emilia/lastcut} for Emilia-Pipe and \val{pil/melati_all/lastcut} for Melati. Podcast guests talk over
+\val{pil/emilia/lastcut} for Emilia-Pipe and \val{pil/melati_all/lastcut} for Melati. Emilia2-Pipe places the
+first aligned word within 20 ms of the start in \val{pil/emilia2_ms/firstcut} of its segments and the last within
+20 ms of the end in \val{pil/emilia2_ms/lastcut}. Podcast guests talk over
 each other more than the speakers of VoxConverse. Where an overlap is removed, the interrupted speaker is often
 inside a word even after the edge is moved, whereas Emilia-Pipe keeps the overlap and the second voice with it.
 
@@ -975,10 +1036,13 @@ inside a word even after the edge is moved, whereas Emilia-Pipe keeps the overla
 \end{figure}
 
 Of the laughs that the event detector finds in the source recordings, \val{pil/melati_all/laugh_kept} are still
-audible in the export of Melati and \val{pil/emilia/laugh_kept} in that of Emilia-Pipe, and Melati tags
-\val{pil/melati_all/laugh_tagged} of them. English words make up \val{pil/melati_all/en_in_ms} of the words in
-the Malay segments of Melati and \val{pil/emilia/en_in_ms} in those of Emilia-Pipe. Neither pipeline forces a
-language, so both keep the code-switching. The segments of Melati are again shorter (Figure~\ref{fig:pildur}).
+audible in the export of Melati, \val{pil/emilia/laugh_kept} in that of Emilia-Pipe and
+\val{pil/emilia2_ms/laugh_kept} in that of Emilia2-Pipe, and Melati tags \val{pil/melati_all/laugh_tagged} of them.
+English words make up \val{pil/melati_all/en_in_ms} of the words in the Malay segments of Melati,
+\val{pil/emilia/en_in_ms} in those of Emilia-Pipe and \val{pil/emilia2_ms/en_in_ms} in those of Emilia2-Pipe. No
+pipeline forces a language, so all three keep the code-switching. The segments of Melati are again the shortest,
+with a median of \val{pil/melati_all/dur50} s against \val{pil/emilia/dur50} s and \val{pil/emilia2_ms/dur50} s
+(Figure~\ref{fig:pildur}).
 
 \begin{figure}[H]
 \centering
@@ -1391,8 +1455,19 @@ which greedy decoding repeats a filler syllable until the token limit. Without t
 \val{sttr/zh/noloop}. With the temperature fallback of Whisper, which decodes an answer again when its tokens
 compress too well, \val{sttr/zh/fb/loops} clips still loop and the rate over all clips is \val{sttr/zh/fb}. The
 number of such answers on the Malay, English and Indonesian clips is \val{sttr/loops/other} under every decoding,
-and the fine-tune was trained on Malay and English speech only. The
-synthesiser is not released.
+and the fine-tune was trained on Malay and English speech only.
+
+The second version of the repository continues that model for one pass over \val{sttr2/replay/rows} of its tagged
+rows and \val{sttr2/replay/clips} clips of read speech in \val{sttr2/replay/langs} languages from Common Voice 22,
+\val{sttr2/replay/zh} of them Mandarin with every transcript in simplified characters. Under greedy decoding it
+loops on \val{sttr2/loops} of the FLEURS clips of Malay, English, Indonesian, Mandarin and Cantonese. Its
+character error rate is \val{sttr2/zh/ft} for Mandarin, against \val{sttr2/zh/base} for whisper-large-v3, and
+\val{sttr2/yue/ft} for Cantonese, against \val{sttr2/yue/base}. Its word error rate is \val{sttr2/ms/ft} for Malay,
+\val{sttr2/en/ft} for English and \val{sttr2/id/ft} for Indonesian. It writes a tag in \val{sttr2/ms/tagged} of the
+\val{sttr2/ms/clips} Malay clips, where the first version wrote one in \val{sttr/ms/tagged}. On the recorded test rows
+of round 6 its emotion and sound tags have recall \val{sttr2/real/recall} and precision \val{sttr2/real/precision}
+(first version \val{sttr/real/recall} and \val{sttr/real/precision}), and its word error rate is
+\val{sttr2/real/wer} (\val{sttr/real/wer}). The synthesiser is not released.
 
 \section{Fine-tuning variants and merges}
 \label{app:asr}

@@ -23,8 +23,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "asr" / "bench"))
 
 CODES = {"ms": "ms_my", "en": "en_us", "id": "id_id", "zh": "cmn_hans_cn", "ta": "ta_in", "ja": "ja_jp", "ar": "ar_eg",
-         "th": "th_th", "vi": "vi_vn", "hi": "hi_in", "ko": "ko_kr", "fr": "fr_fr", "de": "de_de", "es": "es_419"}
-NO_SPACES = {"zh", "ja", "th"}
+         "th": "th_th", "vi": "vi_vn", "hi": "hi_in", "ko": "ko_kr", "fr": "fr_fr", "de": "de_de", "es": "es_419",
+         "yue": "yue_hant_hk"}
+NO_SPACES = {"zh", "ja", "th", "yue"}
 
 
 def clips(lang, limit):

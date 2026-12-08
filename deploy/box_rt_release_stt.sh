@@ -7,8 +7,8 @@
 #   GPU=0 PUBLIC=1 bash deploy/box_rt_release_stt.sh         the same, then open the repository
 #
 # RT: the round folder (test rows and pcm/), CKPT: the checkpoint, RESULTS: a copy of this repo's results/ (the
-# code sync leaves results/ out), RATE_MB: the upload's ceiling in MB a second.
-set -eu
+# code sync leaves results/ out), RATE_MB: the upload's ceiling in MB a second, MESSAGE: the Hub commit's.
+set -euo pipefail   # a failed check stops the upload, though grep filters its output
 . "$(dirname "${BASH_SOURCE[0]}")/env.sh"
 cd "$MELATI_REPO"
 D=$MELATI_DATA
@@ -25,7 +25,7 @@ rm -rf "$S" "${S}_card" "${S}_cache"
 "$MELATI_ROOT/.venv-melati/bin/python" -m roundtrip.stt_card --results "$RES" --out "${S}_card" --repo "$REPO"
 "$P" -m roundtrip.stt_release build --ckpt "$CKPT" --card "${S}_card" --results "$RES/roundtrip" --out "$S"
 "$P" -m roundtrip.stt_release check --model "$S" --rt "$RT" --out "${S}_check_local.json" 2>&1 | grep -v -i -E "warn|deprecat"
-"$P" -m roundtrip.stt_release push --out "$S" --repo "$REPO" ${RATE_MB:+--rate-mb $RATE_MB}
+"$P" -m roundtrip.stt_release push --out "$S" --repo "$REPO" ${RATE_MB:+--rate-mb $RATE_MB} ${MESSAGE:+--message "$MESSAGE"}
 HF_HOME=${S}_cache "$P" -m roundtrip.stt_release check --model "$REPO" --rt "$RT" --out "${S}_check_hub.json" 2>&1 \
     | grep -v -i -E "warn|deprecat"
 rm -rf "${S}_cache"

@@ -61,7 +61,7 @@ def bars(ax, groups, series, values, colours, width=0.8, fmt=None, horizontal=Fa
     for i, (s, c) in enumerate(zip(series, colours)):
         xs = np.arange(len(groups)) + (i - (n - 1) / 2) * w
         vs = [v if v is not None else 0 for v in values[i]]
-        bb = (ax.barh if horizontal else ax.bar)(xs, vs, w * 0.92, color=c, label=s, zorder=3)
+        (ax.barh if horizontal else ax.bar)(xs, vs, w * 0.92, color=c, label=s, zorder=3)
         if fmt:
             for x, v, raw in zip(xs, vs, values[i]):
                 if raw is None:
@@ -971,51 +971,75 @@ def fig_nv_curves():
 
 # ----------------------------------------------------------------------------------------------- comparison
 
-PIPES = [("emilia", "Emilia-Pipe", S4), ("melati_all", "Melati, everything", S1),
-         ("melati_emilia_filter", "Melati, Emilia's filter applied", S2)]
+PIPES = [("emilia", "Emilia-Pipe", S4), ("emilia2", "Emilia2-Pipe", S3), ("emilia2_ms", "Emilia2-Pipe, Malay kept", S5),
+         ("melati_all", "Melati, everything", S1), ("melati_emilia_filter", "Melati, Emilia's filter applied", S2)]
+from compare_files import compare_file  # noqa: E402
 
 
-def compare_file(src):
-    """The newest comparison of a set: the release model's run if it has finished, else the one before."""
-    order = {"vox": ("compare/voxconverse_rel.json", "compare/voxconverse_ft.json", "compare/voxconverse.json"),
-             "pil": ("compare/pilot_nvrel4.json", "compare/pilot_nvrel2.json", "compare/pilot_nvwhisper3.json",
-                     "compare/pilot_nvwhisper.json",
-                     "compare/pilot_rel.json", "compare/pilot_ft.json")}[src]
-    return next((J(r) for r in order if J(r)), None)
+def pipes_in(d):
+    """The pipelines a comparison file holds, in PIPES order (Emilia2-Pipe once it has been measured)."""
+    return [p for p in PIPES if p[0] in d["pipelines"]]
+
+
+def fig_labellers():
+    """Cohen's kappa between Melati's tags and another labeller's on the same clips, at the dataset's settings:
+    NVSpeech on Emilia-NV (Mandarin) and ElevenLabs Scribe on English Emilia clips. A sound one labeller does not
+    write is left as a gap."""
+    nv = J("emilia_nv/compare_release.json") or J("emilia_nv/compare_28k_release.json")
+    sc = J("scribe/compare_release.json")
+    if not (nv and sc):
+        return
+    kinds = [("laughs", "laughter"), ("breathes", "breathing"), ("coughs", "coughs"),
+             ("clears throat", "throat clearing"), ("sniffs", "sniffs")]
+    get = lambda d, k: (d["shared"].get(k) or {}).get("kappa")
+    vals = [[get(nv, k) for k, _ in kinds], [get(sc, k) for k, _ in kinds]]
+    fig, ax = plt.subplots(figsize=(6.2, 2.6))
+    frame(ax, None, better("Cohen's kappa", lower=False), axis="y")
+    bars(ax, [lab for _, lab in kinds], ["NVSpeech, Emilia-NV (Mandarin)", "ElevenLabs Scribe, Emilia (English)"],
+         vals, [S2, S3], fmt=f2)
+    ax.set_ylim(0, 1)
+    legend_below(ax, ncol=2, pad=0.16)
+    save(fig, "fig_labellers.png")
 
 
 def fig_vox(items, name, ylab, fmt=pct, ylim=None, src="vox", lower=True):
     d = compare_file(src)
+    pipes = pipes_in(d)
     fig, ax = plt.subplots(figsize=(6.6, 2.7))
     frame(ax, None, better(ylab, lower), axis="y")
     vals = []
-    for k, _, _ in PIPES:
+    for k, _, _ in pipes:
         row = []
         for get, _ in items:
-            row.append(get(d, k))
+            try:
+                row.append(get(d, k))
+            except (KeyError, TypeError):
+                row.append(None)
         vals.append(row)
-    bars(ax, [lab for _, lab in items], [p[1] for p in PIPES], vals, [p[2] for p in PIPES], fmt=fmt, label_size=6.4)
+    bars(ax, [lab for _, lab in items], [p[1] for p in pipes], vals, [p[2] for p in pipes], fmt=fmt, label_size=6.4)
     if fmt in (pct, pct1):
         ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0))
     if ylim:
-        ax.set_ylim(*ylim)
-    legend_below(ax, ncol=3, pad=0.16)
+        top = max([v for row in vals for v in row if v is not None] + [0])
+        ax.set_ylim(ylim[0], max(ylim[1], top * 1.12))
+    legend_below(ax, ncol=2 if len(pipes) == 4 else 3, pad=0.16)
     save(fig, name)
 
 
 def fig_vox_dur(src="vox", name="fig_vox_dur.png"):
     d = compare_file(src)
-    fig, ax = plt.subplots(figsize=(6.4, 2.3))
+    pipes = [p for p in pipes_in(d) if d["pipelines"][p[0]]["yield"]["duration_s"]["50"] is not None]
+    fig, ax = plt.subplots(figsize=(6.4, 0.42 * len(pipes) + 1.0))
     frame(ax, "segment length (s)", None, axis="x")
-    for i, (k, lab, c) in enumerate(PIPES):
+    for i, (k, lab, c) in enumerate(pipes):
         q = d["pipelines"][k]["yield"]["duration_s"]
-        y = len(PIPES) - 1 - i
+        y = len(pipes) - 1 - i
         ax.plot([q["10"], q["90"]], [y, y], color=c, lw=5, solid_capstyle="butt", zorder=3)
         ax.plot([q["90"], q["99"]], [y, y], color=c, lw=1.4, zorder=3)
         ax.scatter([q["50"]], [y], s=40, color="white", edgecolors=c, linewidths=1.6, zorder=4)
-    ax.set_yticks(range(len(PIPES))); ax.set_yticklabels([p[1] for p in PIPES][::-1], fontsize=7.4)
-    ax.text(0.99, -0.42, "bar: 10th to 90th percentile; circle: median; line: to the 99th", ha="right",
-            transform=ax.get_yaxis_transform(), fontsize=6.3, color=MUTED)
+    ax.set_yticks(range(len(pipes))); ax.set_yticklabels([p[1] for p in pipes][::-1], fontsize=7.4)
+    ax.text(1.0, 1.02, "bar: 10th to 90th percentile; circle: median; line: to the 99th", ha="right", va="bottom",
+            transform=ax.transAxes, fontsize=6.3, color=MUTED)
     ax.set_xlim(0, 31)
     save(fig, name)
 
@@ -1042,6 +1066,7 @@ def main():
     fig_nv_miss()
     fig_nv_rules()
     fig_nv_curves()
+    fig_labellers()
     p = lambda sec, key: (lambda d, k: d["pipelines"][k][sec][key])
     fig_vox([(p("yield", "share_of_input"), "share of the input kept"),
              (p("purity", "single_speaker_speech_kept"), "single-speaker speech kept")], "fig_vox_yield.png",

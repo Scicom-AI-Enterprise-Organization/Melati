@@ -1,0 +1,61 @@
+{
+ "model": "Scicom-intl/Melati-Tags-Whisper-Large-V3",
+ "rows": 96,
+ "suppress_tokens": null,
+ "language_given": {
+  "tags_in_the_rows": 151,
+  "tags_written": 137,
+  "in_both": 123,
+  "recall": 0.815,
+  "precision": 0.898,
+  "written_by_kind": {
+   "happy": 28,
+   "laughs": 20,
+   "breathes": 19,
+   "slow": 14,
+   "fast": 8,
+   "sniffs": 7,
+   "soft": 7,
+   "sad": 7,
+   "angry": 6,
+   "loud": 4,
+   "pause": 4,
+   "surprised": 4,
+   "coughs": 2,
+   "cries": 2,
+   "fearful": 2,
+   "clears throat": 1,
+   "sighs": 1,
+   "disgusted": 1,
+   "gasps": 0
+  }
+ },
+ "nothing_passed": {
+  "tags_in_the_rows": 151,
+  "tags_written": 137,
+  "in_both": 123,
+  "recall": 0.815,
+  "precision": 0.898,
+  "written_by_kind": {
+   "happy": 28,
+   "laughs": 20,
+   "breathes": 19,
+   "slow": 14,
+   "fast": 8,
+   "sniffs": 7,
+   "soft": 7,
+   "sad": 7,
+   "angry": 6,
+   "loud": 4,
+   "pause": 4,
+   "surprised": 4,
+   "coughs": 2,
+   "cries": 2,
+   "fearful": 2,
+   "clears throat": 1,
+   "sighs": 1,
+   "disgusted": 1,
+   "gasps": 0
+  }
+ }
+}

@@ -1,0 +1,235 @@
+{
+ "recordings": 200,
+ "input_hours": 21.104,
+ "not_processed_by_emilia": [],
+ "not_finished_by_emilia2": {
+  "emilia2": [],
+  "emilia2_ms": []
+ },
+ "pipelines": {
+  "emilia2": {
+   "yield": {
+    "recordings_with_output": 28,
+    "segments": 270,
+    "hours": 0.508,
+    "share_of_input": 0.0241,
+    "duration_s": {
+     "10": 0.698,
+     "50": 3.02,
+     "90": 25.027,
+     "99": 29.794
+    },
+    "share_ge_29_5s": 0.0185,
+    "share_lt_3s": 0.4963,
+    "languages": {
+     "en": 164,
+     "ar": 25,
+     "th": 14,
+     "yue": 14,
+     "pt": 10,
+     "hi": 9,
+     "vi": 6,
+     "es": 5
+    }
+   },
+   "audio": {
+    "files": 270,
+    "codecs": {
+     "aac": 270
+    },
+    "sample_rates": {
+     "44100": 270
+    },
+    "bitrate_kbps": {
+     "10": 127.218,
+     "50": 137.472,
+     "90": 137.472
+    },
+    "cutoff_khz": {
+     "10": 15.782,
+     "50": 18.723,
+     "90": 22.05
+    },
+    "lufs": {
+     "5": -33.775,
+     "50": -22.138,
+     "95": -16.792
+    },
+    "lufs_iqr": 5.2,
+    "peak_db": {
+     "5": -18.085,
+     "50": -5.052,
+     "95": -1.173
+    },
+    "share_peak_at_full_scale": 0.0,
+    "share_over_full_scale": 0.0,
+    "decoded_minus_stated_ms": {
+     "5": -0.0,
+     "50": 0.0,
+     "95": 0.0
+    },
+    "share_start_inside_sound": 0.5074,
+    "share_end_inside_sound": 0.3926
+   },
+   "code_switch": {
+    "malay_segments": 1,
+    "english_word_share": 0.0,
+    "share_code_switched": 0.0
+   }
+  },
+  "emilia2_ms": {
+   "yield": {
+    "recordings_with_output": 194,
+    "segments": 4195,
+    "hours": 14.71,
+    "share_of_input": 0.697,
+    "duration_s": {
+     "10": 1.8,
+     "50": 10.22,
+     "90": 27.096,
+     "99": 29.701
+    },
+    "share_ge_29_5s": 0.0172,
+    "share_lt_3s": 0.1781,
+    "languages": {
+     "ms": 3690,
+     "en": 326,
+     "id": 62,
+     "ar": 27,
+     "th": 21,
+     "yue": 15,
+     "hi": 12,
+     "pt": 8
+    }
+   },
+   "audio": {
+    "files": 1500,
+    "codecs": {
+     "aac": 1500
+    },
+    "sample_rates": {
+     "44100": 1500
+    },
+    "bitrate_kbps": {
+     "10": 126.552,
+     "50": 133.775,
+     "90": 137.472
+    },
+    "cutoff_khz": {
+     "10": 15.59,
+     "50": 17.625,
+     "90": 22.05
+    },
+    "lufs": {
+     "5": -31.446,
+     "50": -21.666,
+     "95": -16.267
+    },
+    "lufs_iqr": 4.66,
+    "peak_db": {
+     "5": -14.203,
+     "50": -3.471,
+     "95": -0.971
+    },
+    "share_peak_at_full_scale": 0.0007,
+    "share_over_full_scale": 0.0,
+    "decoded_minus_stated_ms": {
+     "5": -0.0,
+     "50": 0.0,
+     "95": 0.0
+    },
+    "share_start_inside_sound": 0.3807,
+    "share_end_inside_sound": 0.3187
+   },
+   "code_switch": {
+    "malay_segments": 3569,
+    "english_word_share": 0.0813,
+    "share_code_switched": 0.3752
+   }
+  }
+ },
+ "edges_by_alignment": {
+  "emilia2": {
+   "aligned": 268,
+   "of": 270,
+   "share_first_word_at_cut": 0.4291,
+   "share_last_word_at_cut": 0.1119,
+   "share_either": 0.4963
+  },
+  "emilia2_ms": {
+   "aligned": 1500,
+   "of": 1500,
+   "share_first_word_at_cut": 0.3853,
+   "share_last_word_at_cut": 0.0853,
+   "share_either": 0.4327
+  }
+ },
+ "nonverbal": {
+  "recordings": 200,
+  "floor": 0.3,
+  "source_events": {
+   "laugh": 113,
+   "breath": 2,
+   "throat_clear": 2,
+   "sigh": 1,
+   "hum": 5,
+   "gasp": 7
+  },
+  "emilia2": {
+   "laugh": {
+    "inside_kept": 0.0,
+    "still_audible": 0.0
+   },
+   "breath": {
+    "inside_kept": 0.0,
+    "still_audible": 0.0
+   },
+   "throat_clear": {
+    "inside_kept": 0.0,
+    "still_audible": 0.0
+   },
+   "sigh": {
+    "inside_kept": 0.0,
+    "still_audible": 0.0
+   },
+   "hum": {
+    "inside_kept": 0.0,
+    "still_audible": 0.0
+   },
+   "gasp": {
+    "inside_kept": 0.0,
+    "still_audible": 0.0
+   }
+  },
+  "emilia2_ms": {
+   "laugh": {
+    "inside_kept": 0.0796,
+    "still_audible": 0.0796
+   },
+   "breath": {
+    "inside_kept": 0.5,
+    "still_audible": 0.5
+   },
+   "throat_clear": {
+    "inside_kept": 0.0,
+    "still_audible": 0.0
+   },
+   "sigh": {
+    "inside_kept": 1.0,
+    "still_audible": 1.0
+   },
+   "hum": {
+    "inside_kept": 0.0,
+    "still_audible": 0.0
+   },
+   "gasp": {
+    "inside_kept": 0.4286,
+    "still_audible": 0.2857
+   }
+  }
+ },
+ "throughput": {
+  "melati": null,
+  "emilia": null
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "recordings": 12,
+ "input_hours": 2.31,
+ "not_processed_by_emilia": [],
+ "not_finished_by_emilia2": {
+  "emilia2": []
+ },
+ "pipelines": {
+  "emilia2": {
+   "yield": {
+    "recordings_with_output": 7,
+    "segments": 116,
+    "hours": 0.519,
+    "share_of_input": 0.2248,
+    "duration_s": {
+     "10": 3.245,
+     "50": 15.97,
+     "90": 28.885,
+     "99": 29.929
+    },
+    "share_ge_29_5s": 0.0776,
+    "share_lt_3s": 0.0862,
+    "languages": {
+     "en": 114,
+     "de": 2
+    }
+   },
+   "audio": {
+    "files": 116,
+    "codecs": {
+     "aac": 116
+    },
+    "sample_rates": {
+     "44100": 116
+    },
+    "bitrate_kbps": {
+     "10": 131.273,
+     "50": 137.676,
+     "90": 139.043
+    },
+    "cutoff_khz": {
+     "10": 22.05,
+     "50": 22.05,
+     "90": 22.05
+    },
+    "lufs": {
+     "5": -29.493,
+     "50": -19.909,
+     "95": -16.035
+    },
+    "lufs_iqr": 3.54,
+    "peak_db": {
+     "5": -9.03,
+     "50": -3.024,
+     "95": -1.548
+    },
+    "share_peak_at_full_scale": 0.0,
+    "share_over_full_scale": 0.0,
+    "decoded_minus_stated_ms": {
+     "5": -0.0,
+     "50": 0.0,
+     "95": 0.0
+    },
+    "share_start_inside_sound": 0.5259,
+    "share_end_inside_sound": 0.1724
+   },
+   "purity": {
+    "segments": 116,
+    "purity_weighted": 0.986,
+    "share_purity_lt_0_9": 0.0776,
+    "share_second_speaker_ge_0_5s": 0.1724,
+    "share_overlap_ge_0_2s": 0.2069,
+    "share_mostly_no_reference_speech": 0.0,
+    "single_speaker_speech_kept": 0.2492
+   },
+   "code_switch": {
+    "malay_segments": 0,
+    "english_word_share": null,
+    "share_code_switched": null
+   }
+  }
+ },
+ "edges_by_alignment": {
+  "emilia2": {
+   "aligned": 116,
+   "of": 116,
+   "share_first_word_at_cut": 0.5862,
+   "share_last_word_at_cut": 0.0948,
+   "share_either": 0.6034
+  }
+ },
+ "throughput": {
+  "melati": null,
+  "emilia": null
+ }
+}

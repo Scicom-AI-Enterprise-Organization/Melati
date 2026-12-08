@@ -65,6 +65,36 @@ def emilia_segments(root: Path, rec_id: str):
              "audio": root / rec_id / f"{rec_id}_{i}.mp3"} for i, r in enumerate(json.loads(j.read_text()))]
 
 
+def emilia2_segments(root: Path, rec_id: str, cuts: Path):
+    """Emilia2-Pipe (AmphionTeam/Emilia2-Pipe, data stage) writes <root>/<id>/<id>.json after its ASR pass: rows with
+    start, end, text, language, dnsmos and a window (carrier_start_samples, carrier_end_samples) into one AAC file
+    per recording (carrier_path). Its own reader decodes the carrier with ffmpeg and slices samples, so each kept
+    segment is cut the same way here and written to <cuts> as 24-bit FLAC for the audio and edge measures. Codec,
+    sample rate and bitrate are the carrier's (`probe`), since the FLAC is only a vehicle for the decoded samples."""
+    import soundfile as sf
+    j = root / rec_id / f"{rec_id}.json"
+    if not j.exists():
+        return None
+    rows = json.loads(j.read_text())
+    out, carriers = [], {}
+    for i, r in enumerate(rows):
+        c = root / rec_id / r["carrier_path"]
+        if c not in carriers:
+            data = c.read_bytes()
+            x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", str(c), "-f", "f32le", "-ac", "1",
+                                              "-ar", str(r["sample_rate"]), "pipe:1"],
+                                             capture_output=True, check=True).stdout, np.float32)
+            carriers = {c: (x, ffprobe(data))}            # one recording's carrier held at a time
+        x, probe = carriers[c]
+        f = cuts / f"{rec_id}_{i}.flac"
+        if not f.exists():
+            cuts.mkdir(parents=True, exist_ok=True)
+            sf.write(f, x[r["carrier_start_samples"]:r["carrier_end_samples"]], r["sample_rate"], subtype="PCM_24")
+        out.append({"start": float(r["start"]), "end": float(r["end"]), "text": r.get("text") or "",
+                    "language": r.get("language"), "dnsmos": r.get("dnsmos"), "audio": f, "probe": probe})
+    return out
+
+
 def melati_segments(export: Path):
     import pyarrow.parquet as pq
     by = defaultdict(list)
@@ -150,7 +180,7 @@ def audio_of(segs, sample, rng):
         if not p.exists():
             continue
         data = p.read_bytes()
-        codec, _, br = ffprobe(data)
+        codec, _, br = s["probe"] if "probe" in s else ffprobe(data)
         x, sr = decode(data)
         if len(x) < 2048:
             continue
@@ -363,8 +393,15 @@ def timing_of(path, gpus, hours):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--sources", type=Path, required=True)
-    ap.add_argument("--melati", type=Path, required=True, help="Melati export dir (manifest/ + audio/)")
-    ap.add_argument("--emilia", type=Path, required=True, help="upstream's <input>_processed dir")
+    ap.add_argument("--melati", type=Path, default=None, help="Melati export dir (manifest/ + audio/)")
+    ap.add_argument("--emilia", type=Path, default=None, help="upstream's <input>_processed dir")
+    ap.add_argument("--emilia2", action="append", default=[], metavar="NAME=DIR",
+                    help="an Emilia2-Pipe <input>_processed dir after its ASR pass, measured as pipeline NAME")
+    ap.add_argument("--emilia2-timing", action="append", default=[], metavar="NAME=FILE",
+                    help='{"wall_s": ...} or {"asr_s": ...} of that run, on --emilia2-gpus')
+    ap.add_argument("--emilia2-gpus", type=int, default=1)
+    ap.add_argument("--cuts", type=Path, default=Path("/dev/shm/melati_e2cuts"),
+                    help="where Emilia2-Pipe's segments are cut out of its carriers")
     ap.add_argument("--refs", type=Path, default=None, help="dir of <id>.ref.json reference turns")
     ap.add_argument("--work", type=Path, default=None, help="Melati work dir (sed.npz per recording)")
     ap.add_argument("--endpoints", nargs="+", type=Path, default=None,
@@ -379,18 +416,29 @@ def main():
     args = ap.parse_args()
 
     recs = [json.loads(l) for l in args.sources.open() if l.strip()]
-    em = {r["id"]: emilia_segments(args.emilia, r["id"]) for r in recs}
-    done = [r for r in recs if em[r["id"]] is not None]
-    print(f"{len(recs)} recordings, upstream finished {len(done)}", flush=True)
+    pipes, done = {}, recs
+    if args.emilia:
+        em = {r["id"]: emilia_segments(args.emilia, r["id"]) for r in recs}
+        done = [r for r in recs if em[r["id"]] is not None]
+        print(f"{len(recs)} recordings, upstream finished {len(done)}", flush=True)
+        pipes["emilia"] = {k: v for k, v in em.items() if v is not None}
+    e2_unfinished = {}
+    for spec in args.emilia2:
+        name, root = spec.split("=", 1)
+        e2 = {r["id"]: emilia2_segments(Path(root), r["id"], args.cuts / name) for r in recs}
+        e2_unfinished[name] = [k for k, v in e2.items() if v is None]
+        pipes[name] = {k: v for k, v in e2.items() if v is not None}
+        print(f"[{name}] finished {len(pipes[name])} of {len(recs)}", flush=True)
     input_s = {r["id"]: duration_s(r) for r in done}
     input_s = {k: v for k, v in input_s.items() if v}
-    mel = melati_segments(args.melati)
-    pipes = {"emilia": {k: v for k, v in em.items() if v is not None},
-             "melati_all": dict(mel),
-             "melati_emilia_filter": {k: emilia_filter(v) for k, v in mel.items()}}
+    if args.melati:
+        mel = melati_segments(args.melati)
+        pipes["melati_all"] = dict(mel)
+        pipes["melati_emilia_filter"] = {k: emilia_filter(v) for k, v in mel.items()}
     hours = sum(input_s.values()) / 3600
     out = {"recordings": len(input_s), "input_hours": round(hours, 3),
-           "not_processed_by_emilia": [r["id"] for r in recs if em[r["id"]] is None], "pipelines": {}}
+           "not_processed_by_emilia": [r["id"] for r in recs if r not in done],
+           **({"not_finished_by_emilia2": e2_unfinished} if e2_unfinished else {}), "pipelines": {}}
     rng = random.Random(0)
     lang = wordlang()
     refs = {}
@@ -419,6 +467,9 @@ def main():
                                                     list(input_s), args.work, args.endpoints, args.nv_floor))
     out["throughput"] = {"melati": timing_of(args.melati_timing, args.melati_gpus, hours),
                          "emilia": timing_of(args.emilia_timing, args.emilia_gpus, hours)}
+    for spec in args.emilia2_timing:
+        name, f = spec.split("=", 1)
+        out["throughput"][name] = timing_of(Path(f), args.emilia2_gpus, hours)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(out, indent=1, ensure_ascii=False))
     print(json.dumps({k: v for k, v in out.items() if k != "pipelines"}, indent=1)[:3000])

@@ -76,9 +76,8 @@ def newest(*rels):
 
 
 def vox():
-    compare("vox", newest("compare/voxconverse_rel.json", "compare/voxconverse_ft.json", "compare/voxconverse.json"))
-    compare("pil", newest("compare/pilot_nvrel4.json", "compare/pilot_nvrel2.json", "compare/pilot_nvwhisper3.json", "compare/pilot_nvwhisper.json",
-                          "compare/pilot_rel.json", "compare/pilot_ft.json"))
+    compare("vox", compare_file("vox"))     # with Emilia2-Pipe merged in once measured (compare_files.py)
+    compare("pil", compare_file("pil"))
     compare("pilb", J("compare/pilot_ft_seg_before_backoff.json"))      # the pilot before the overlap back-off
     compare("pila", J("compare/pilot_ft.json"))      # and after it, same transcriber: the back-off alone
     for k, v in (J("compare/empty_drops.json") or {}).items():      # segments export drops for an empty transcript
@@ -97,12 +96,16 @@ def compare(tag, d):
         y, pu = p["yield"], p.get("purity", {})
         put(f"{tag}/{k}/segs", f"{y['segments']:,}")
         put(f"{tag}/{k}/hours", f"{y['hours']:.2f}")
+        put(f"{tag}/{k}/recs", y.get("recordings_with_output"))
+        for lang, n in (y.get("languages") or {}).items():
+            put(f"{tag}/{k}/lang/{lang}", f"{n:,}")
         put(f"{tag}/{k}/kept", pct(y["share_of_input"]))
         put(f"{tag}/{k}/single", pct(pu.get("single_speaker_speech_kept")))
         put(f"{tag}/{k}/impure", pct(pu.get("share_purity_lt_0_9"), 1))
         put(f"{tag}/{k}/second", pct(pu.get("share_second_speaker_ge_0_5s"), 1))
         put(f"{tag}/{k}/overlap", pct(pu.get("share_overlap_ge_0_2s"), 1))
         put(f"{tag}/{k}/lt3", pct(y.get("share_lt_3s")))
+        put(f"{tag}/{k}/dur50", (y.get("duration_s") or {}).get("50") and f"{y['duration_s']['50']:.0f}")
         put(f"{tag}/{k}/fullscale", pct(p["audio"]["share_peak_at_full_scale"], 1))
         put(f"{tag}/{k}/overfull", pct(p["audio"]["share_over_full_scale"], 1))
         put(f"{tag}/{k}/kbps", (p["audio"]["bitrate_kbps"] or {}).get("50") and f"{p['audio']['bitrate_kbps']['50']:.0f}")
@@ -127,6 +130,7 @@ def compare(tag, d):
 
 
 from asr_runs import ASR_RUNS, RELEASE, asr as asr_row  # noqa: E402
+from compare_files import compare_file  # noqa: E402
 
 LANG = {"am": "Amharic", "ar": "Arabic", "az": "Azerbaijani", "bg": "Bulgarian", "bn": "Bengali", "cs": "Czech",
         "da": "Danish", "de": "German", "el": "Greek", "en": "English", "es": "Spanish", "et": "Estonian",
@@ -894,6 +898,25 @@ def stt_release():
         put("sttr/zh/fb", pct(zh["fallback"]["error_rate"], 1)); put("sttr/zh/fb/loops", zh["fallback"]["looped_clips"])
         others = [g for g, v in lp["models"]["tags"].items() if g != "zh"]
         put("sttr/loops/other", sum(lp["models"]["tags"][g][m]["looped_clips"] for g in others for m in lp["models"]["tags"][g]))
+    # the second release: one more pass with read speech in 77 languages (results/roundtrip/*_zh.json, *_sttzh.json)
+    f2, l2, s2, r2 = (J(f"roundtrip/{n}") for n in ("stt_fleurs_zh.json", "stt_fleurs_loops_zh.json",
+                                                      "score_round6_sttzh.json", "stt_zh_replay.json"))
+    if f2 and l2 and s2 and r2:
+        for name, key in (("tags", "ft"), ("base", "base")):
+            for lang, v in f2["models"][name].items():
+                put(f"sttr2/{lang}/{key}", pct(v["error_rate"], 1))
+        nl = l2["models"]["new"]
+        put("sttr2/loops", sum(nl[g]["greedy"]["looped_clips"] for g in f2["models"]["tags"]))
+        put("sttr2/zh/fb", pct(nl["zh"]["fallback"]["error_rate"], 1))
+        put("sttr2/ms/tagged", f2["models"]["tags"]["ms"]["clips_given_a_tag"]); put("sttr/ms/tagged", tg["ms"]["clips_given_a_tag"])
+        put("sttr2/ms/clips", tg["ms"]["clips"])
+        for nm, sc in (("sttr2", s2["real"]), ("sttr", J("roundtrip/score_round6.json")["real"])):
+            pk = [x for k, x in sc["per_kind"].items() if k not in ("fast", "slow", "loud", "soft")]
+            ref, hyp, both = (sum(x[c] for x in pk) for c in ("ref", "hyp", "both"))
+            put(f"{nm}/real/recall", fx(both / ref, 2)); put(f"{nm}/real/precision", fx(both / hyp, 2))
+            put(f"{nm}/real/wer", pct(sc["wer_words"], 1))
+        put("sttr2/replay/clips", f'{r2["replay_clips"]:,}'); put("sttr2/replay/langs", r2["replay_languages"])
+        put("sttr2/replay/zh", f'{r2["replay_by_language"]["zh"]:,}'); put("sttr2/replay/rows", f'{r2["tagged_rows"]:,}')
 
 
 def strength():
