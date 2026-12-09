@@ -409,6 +409,35 @@ rt = load_dataset("{repo}", "roundtrip", split="train")
 confirmed = dict(zip(rt["id"], rt["confirmed_text"]))
 ```"""])
 
+    # the tags drawn again at thresholds set by agreement with outside labellers (scripts/agreed_release.py)
+    ag = st.get("agreed") or {}
+    ag_section = ""
+    if ag.get("rows"):
+        from roundtrip.tags import EMOTIONS as scoped_ag
+        shape_ag = lambda k: f"`<{k}>`" if k in scoped_ag else f"`[{k}]`"   # noqa: E731
+        kap = lambda v: "" if v is None else f"{v:.2f}"   # noqa: E731
+        ag_section = "\n\n".join([
+            "## Agreed tags", bullets([
+                f"A fourth configuration, `agreed`: one row a segment ({ag['rows']:,}), joined to the segments by "
+                f"`id`, {ag['parquet_mib']:,.0f} MiB with no audio. `agreed_text` is the segment's words with tags "
+                "drawn again from the same model outputs at new thresholds.",
+                "Each threshold gives the highest kappa against two outside labellers: NVSpeech's tags on Emilia-NV "
+                "and ElevenLabs Scribe's on English Emilia-YODAS. Nobody labelled anything by hand.",
+                f"A kind ships when an independent labeller agrees with it at kappa {ag['settings']['floor']:g} or "
+                f"more, and no outside labeller agrees under {ag['settings']['outside_floor']:g}. The held-out "
+                "labellers are two Whispers, each trained on half of the recordings and run on the other half.",
+                "Sighs, gasps and crying fail the outside check. They, pauses and sadness are only in `tagged_text`. "
+                f"{ag['rows_with_a_tag']:,} rows carry a tag. The 3 rows of one recording whose files were damaged "
+                "are left out."]),
+            table(("tag", "written as", "agreed", "in `tagged_text`", "held-out kappa", "outside kappa"),
+                  [(k, shape_ag(k), f"{v['tags']:,}", f"{v['released_tags']:,}",
+                    " / ".join(f"{x:.2f}" for x in v["heldout_kappa"]), kap(v["outside_kappa"]))
+                   for k, v in ag["kinds"].items()], right=("agreed", "in `tagged_text`")),
+            f"""```python
+ag = load_dataset("{repo}", "agreed", split="train")
+agreed = dict(zip(ag["id"], ag["agreed_text"]))
+```"""])
+
     # subsets
     ef, sf_ = st["emilia_filter"], st.get("strict_filter")
     eg_sound = next((k for k in ("Dog", "Clapping", "Applause", "Vehicle") if k in heard),
@@ -495,7 +524,9 @@ confirmed = dict(zip(rt["id"], rt["confirmed_text"]))
         *(["- config_name: conversations", "  data_files:", "  - split: train", "    path: conversations/train-*"]
           if cv.get("rows") else []),
         *(["- config_name: roundtrip", "  data_files:", "  - split: train", "    path: roundtrip/train-*"]
-          if rt.get("rows") else []), "---"])
+          if rt.get("rows") else []),
+        *(["- config_name: agreed", "  data_files:", "  - split: train", "    path: agreed/train-*"]
+          if ag.get("rows") else []), "---"])
     blocks = [
         front,
         "# Melati",
@@ -535,6 +566,7 @@ no_music = ds.filter(lambda r: not hears(r, "Music"))
         bullets(use_notes), img["quality"],
         conv_section,
         rt_section,
+        ag_section,
         "## Columns",
         table(("column", "what"), [(", ".join(f"`{x.strip()}`" for x in a.split(",")),
                                     b.replace("{langs}", ", ".join(f"`{k}`" for k in langs))) for a, b in COLUMNS]),
@@ -561,6 +593,8 @@ def main():
     st = json.loads((args.hf / "stats.json").read_text())
     if (args.hf / "roundtrip" / "stats.json").exists():
         st["roundtrip"] = json.loads((args.hf / "roundtrip" / "stats.json").read_text())
+    if (args.hf / "agreed" / "stats.json").exists():
+        st["agreed"] = json.loads((args.hf / "agreed" / "stats.json").read_text())
     cfg = json.loads((args.hf / "export_config.json").read_text())
     img = figures(args.hf, st, args.repo)
     (args.hf / "README.md").write_text(card(st, cfg, args.repo, pf_numbers(cfg), img, audioset_numbers(cfg)))

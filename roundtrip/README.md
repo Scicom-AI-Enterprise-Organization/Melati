@@ -599,3 +599,41 @@ Round 6's rows and Whisper, all tags but delivery (`score_round7_nv.json`, `soun
   With labels (three rounds), the weight of their frames and now twice the rows of most rare kinds tried, the short
   events stay where they were. What has moved them is guidance at generation, and only for kinds the model already
   performs.
+
+## Tags re-drawn by agreement with outside labellers (`roundtrip/agree.py`, `roundtrip/outside.py`, `scripts/agreed_release.py`)
+
+The release's thresholds favour precision, so short sounds are rare in it. Here they are set by two outside
+labellers instead: NVSpeech's tags on 170,239 Emilia-NV clips and ElevenLabs Scribe's on 15,824 English clips.
+
+1. **Peaks.** `candidates.py --peaks` stores, for every row, each kind's highest confidence from each of Melati's
+   labellers (AudioSet, the gap head, the frame head).
+2. **Thresholds.** `agree.py` searches each labeller's threshold for the highest mean kappa with the outside labellers
+   (`roundtrip/candidates_agree.json`, `results/retag/agree.json`). Laughs go from kappa 0.39 to 0.53, coughs 0.21
+   to 0.29, throat clearing 0.25 to 0.52, sniffs 0.38 to 0.40, breaths 0.22 to 0.24. These labels on every row are
+   P1.
+3. **A vote.** Two Whispers (g0, g1) trained on P1, each on half of the recordings, labelled the other half. V1 keeps a
+   tag where two of P1, g and round 3's held-out Whisper put it. A kind is voted on only if the vote agrees with the
+   outside labellers at kappa 0.2 or more (`results/retag/outside_v1.json`, `vote_v1.json`).
+4. **A second loop.** Two more Whispers (t0, t1) trained on V1, and V2 voted P1, g and t
+   (`outside_v2.json`, `vote_v2.json`).
+
+Mean kappa with the outside labellers, on 55,583 rows of their clips:
+
+| kind | P1 | g0 | t0 | vote P1+h0+g0 (V1) | vote P1+g0+t0 (V2) |
+|---|---|---|---|---|---|
+| laughs | 0.54 | 0.51 | 0.46 | 0.51 | 0.52 |
+| clears throat | 0.49 | 0.45 | 0.43 | 0.42 | 0.48 |
+| sniffs | 0.40 | 0.40 | 0.37 | 0.38 | 0.39 |
+| coughs | 0.27 | 0.24 | 0.23 | 0.29 | 0.26 |
+| breathes | 0.24 | 0.24 | 0.24 | 0.24 | 0.25 |
+| sighs | 0.15 | 0.12 | 0.00 | 0.07 | 0.07 |
+| gasps | 0.05 | 0.11 | 0.00 | 0.13 | 0.06 |
+
+- **Nothing beats P1.** The votes are more precise but find less, so their kappa is P1's within 0.03. A Whisper
+  trained on voted labels (t) is worse than one trained on P1 (g). A second loop does not help.
+- **Sighs and gasps do not hold up.** No labeller reaches kappa 0.2 with the outside labellers on them. Crying is too
+  rare in the outside clips to measure, so it is left out too.
+- **So P1 ships**, as the dataset's configuration `agreed` (Hub commit 4cacd765, `results/retag/agreed_stats.json`). A kind is kept when an independent
+  labeller agrees with it at kappa 0.4 or more and no outside labeller under 0.2: happy, angry, breathes, laughs,
+  coughs, clears throat and sniffs. Against `tagged_text`, laughs go from 47,745 to 103,212, coughs 311 to 3,156,
+  throat clearing 152 to 1,670, breaths 82,373 to 118,051. Sniffs fall from 1,277 to 674.

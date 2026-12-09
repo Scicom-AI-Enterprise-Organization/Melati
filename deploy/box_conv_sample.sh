@@ -102,7 +102,8 @@ LAST=$(echo "$STAGES" | awk '{print $NF}')
 for pass in $(seq 1 "$PASSES"); do
     # shellcheck disable=SC2086
     $M -m melati.run --sources "$D/sources.jsonl" --work "$D/work" --stages $STAGES --endpoints "${ENDPOINTS[@]}" \
-        --recordings "$REC" --cpu-workers "$CPUW" --io-workers 16 --timing "$D/timing.jsonl" > "$L/run_pass$pass.log" 2>&1
+        --recordings "$REC" --cpu-workers "$CPUW" --io-workers 16 --timing "$D/timing.jsonl" \
+        ${ALLOWED:+--allowed $ALLOWED} > "$L/run_pass$pass.log" 2>&1
     grep -h '^\[run\] {' "$L/run_pass$pass.log" || tail -3 "$L/run_pass$pass.log"
     left=$($M - "$D" "$LAST" <<'PY'
 import json, sys

@@ -281,7 +281,9 @@ async def asr(ctx: Ctx, rec):
 
 # ----------------------------------------------------------------------------- E. align
 WHISPER_NAMES = {"english": "en", "malay": "ms", "chinese": "zh", "indonesian": "id", "tamil": "ta",
-                 "cantonese": "yue", "japanese": "ja", "korean": "ko", "arabic": "ar", "hindi": "hi"}
+                 "cantonese": "yue", "japanese": "ja", "korean": "ko", "arabic": "ar", "hindi": "hi",
+                 "german": "de", "french": "fr", "spanish": "es", "portuguese": "pt", "italian": "it",
+                 "russian": "ru", "thai": "th", "vietnamese": "vi", "dutch": "nl", "turkish": "tr"}
 
 
 def lang_code(x):

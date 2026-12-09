@@ -1,0 +1,218 @@
+{
+ "rows": 937261,
+ "rows_with_a_tag": 330742,
+ "kinds": {
+  "happy": {
+   "heldout_kappa": [
+    0.687,
+    0.688
+   ],
+   "outside_kappa": null,
+   "ships": true,
+   "tags": 199847,
+   "rows": 192587,
+   "released_tags": 147049
+  },
+  "breathes": {
+   "heldout_kappa": [
+    0.685,
+    0.724
+   ],
+   "outside_kappa": 0.243,
+   "ships": true,
+   "tags": 118051,
+   "rows": 86566,
+   "released_tags": 82373
+  },
+  "laughs": {
+   "heldout_kappa": [
+    0.611,
+    0.769
+   ],
+   "outside_kappa": 0.536,
+   "ships": true,
+   "tags": 103212,
+   "rows": 87192,
+   "released_tags": 47745
+  },
+  "angry": {
+   "heldout_kappa": [
+    0.616,
+    0.619
+   ],
+   "outside_kappa": null,
+   "ships": true,
+   "tags": 60496,
+   "rows": 58165,
+   "released_tags": 45133
+  },
+  "coughs": {
+   "heldout_kappa": [
+    0.293,
+    0.411
+   ],
+   "outside_kappa": 0.267,
+   "ships": true,
+   "tags": 3156,
+   "rows": 3018,
+   "released_tags": 311
+  },
+  "clears throat": {
+   "heldout_kappa": [
+    0.255,
+    0.405
+   ],
+   "outside_kappa": 0.485,
+   "ships": true,
+   "tags": 1670,
+   "rows": 1649,
+   "released_tags": 152
+  },
+  "sniffs": {
+   "heldout_kappa": [
+    0.48,
+    0.537
+   ],
+   "outside_kappa": 0.398,
+   "ships": true,
+   "tags": 674,
+   "rows": 668,
+   "released_tags": 1277
+  }
+ },
+ "not_shipped": {
+  "pause": {
+   "heldout_kappa": [
+    0.298,
+    0.288
+   ],
+   "outside_kappa": null,
+   "ships": false
+  },
+  "slow": {
+   "heldout_kappa": [
+    0.037,
+    0.026
+   ],
+   "outside_kappa": null,
+   "ships": false
+  },
+  "fearful": {
+   "heldout_kappa": [
+    0.156,
+    0.165
+   ],
+   "outside_kappa": null,
+   "ships": false
+  },
+  "surprised": {
+   "heldout_kappa": [
+    0.203,
+    0.209
+   ],
+   "outside_kappa": null,
+   "ships": false
+  },
+  "gasps": {
+   "heldout_kappa": [
+    0.477,
+    0.585
+   ],
+   "outside_kappa": 0.046,
+   "ships": false
+  },
+  "sad": {
+   "heldout_kappa": [
+    0.279,
+    0.275
+   ],
+   "outside_kappa": null,
+   "ships": false
+  },
+  "sighs": {
+   "heldout_kappa": [
+    0.142,
+    0.379
+   ],
+   "outside_kappa": 0.147,
+   "ships": false
+  },
+  "disgusted": {
+   "heldout_kappa": [
+    0.103,
+    0.09
+   ],
+   "outside_kappa": null,
+   "ships": false
+  },
+  "fast": {
+   "heldout_kappa": [
+    0.014,
+    0.012
+   ],
+   "outside_kappa": null,
+   "ships": false
+  },
+  "cries": {
+   "heldout_kappa": [
+    0.184,
+    0.202
+   ],
+   "outside_kappa": null,
+   "ships": false
+  },
+  "sneezes": {
+   "heldout_kappa": [
+    0.145,
+    0.175
+   ],
+   "outside_kappa": null,
+   "ships": false
+  },
+  "hums": {
+   "heldout_kappa": [
+    0.168,
+    0.115
+   ],
+   "outside_kappa": null,
+   "ships": false
+  },
+  "shout": {
+   "heldout_kappa": [
+    0.299,
+    0.282
+   ],
+   "outside_kappa": null,
+   "ships": false
+  },
+  "groans": {
+   "heldout_kappa": [
+    0.266,
+    0.255
+   ],
+   "outside_kappa": null,
+   "ships": false
+  },
+  "screams": {
+   "heldout_kappa": [
+    0.241,
+    0.224
+   ],
+   "outside_kappa": null,
+   "ships": false
+  },
+  "whisper": {
+   "heldout_kappa": [
+    0.044,
+    0.023
+   ],
+   "outside_kappa": null,
+   "ships": false
+  }
+ },
+ "settings": {
+  "floor": 0.4,
+  "outside_floor": 0.2
+ },
+ "parquet_mib": 42.5
+}

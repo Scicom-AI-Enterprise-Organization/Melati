@@ -135,7 +135,11 @@ DEFAULTS = {
 }
 
 SCRIPTS = ("LATIN", "CJK", "TAMIL", "ARABIC", "THAI", "DEVANAGARI", "CYRILLIC", "HANGUL", "HIRAGANA", "KATAKANA")
-WRITTEN_IN = {"ms": ("LATIN",), "en": ("LATIN",), "ta": ("TAMIL",), "zh": ("CJK",)}
+LATIN = ("LATIN",)
+WRITTEN_IN = {"ms": LATIN, "en": LATIN, "id": LATIN, "de": LATIN, "fr": LATIN, "es": LATIN, "pt": LATIN,
+              "it": LATIN, "nl": LATIN, "tr": LATIN, "vi": LATIN, "ta": ("TAMIL",), "zh": ("CJK",),
+              "yue": ("CJK",), "ja": ("CJK", "HIRAGANA", "KATAKANA"), "ko": ("HANGUL",), "ar": ("ARABIC",),
+              "hi": ("DEVANAGARI",), "th": ("THAI",), "ru": ("CYRILLIC",)}
 SQUEEZED_S = 0.025      # a word the aligner gave less than this (one frame) has no audio of its own: text past the audio
 
 

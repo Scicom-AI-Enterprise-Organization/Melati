@@ -1,0 +1,138 @@
+{
+ "de": {
+  "clips": 1818,
+  "clip_hours": 5.0,
+  "clips_with_rows": 1804,
+  "rows": 2962,
+  "row_hours": 4.62,
+  "kept_share": 0.923,
+  "language_written": {
+   "de": 2923,
+   "en": 24,
+   "ko": 6,
+   "fr": 5,
+   "ja": 4
+  },
+  "cer_vs_emilia": 0.0689,
+  "align_median": 0.948,
+  "tags_per_hour": {
+   "breathes": 124.8,
+   "happy": 29.7,
+   "sad": 8.7,
+   "angry": 6.9,
+   "surprised": 6.7,
+   "fearful": 5.6,
+   "laughs": 4.5,
+   "sniffs": 0.9
+  }
+ },
+ "fr": {
+  "clips": 1700,
+  "clip_hours": 5.0,
+  "clips_with_rows": 1694,
+  "rows": 2534,
+  "row_hours": 4.74,
+  "kept_share": 0.9479,
+  "language_written": {
+   "fr": 2481,
+   "en": 49,
+   "de": 2,
+   "ko": 1,
+   "ja": 1
+  },
+  "cer_vs_emilia": 0.0636,
+  "align_median": 0.9533,
+  "tags_per_hour": {
+   "breathes": 99.6,
+   "angry": 41.3,
+   "happy": 29.3,
+   "surprised": 13.5,
+   "sad": 2.3,
+   "laughs": 1.7,
+   "sniffs": 0.6,
+   "fearful": 0.2
+  }
+ },
+ "ja": {
+  "clips": 1992,
+  "clip_hours": 5.0,
+  "clips_with_rows": 1954,
+  "rows": 3524,
+  "row_hours": 4.36,
+  "kept_share": 0.8713,
+  "language_written": {
+   "ja": 3507,
+   "en": 10,
+   "ko": 7
+  },
+  "cer_vs_emilia": 0.1323,
+  "align_median": 0.8551,
+  "tags_per_hour": {
+   "happy": 80.5,
+   "breathes": 33.5,
+   "angry": 31.2,
+   "surprised": 20.0,
+   "sad": 5.7,
+   "laughs": 4.6,
+   "fearful": 0.9,
+   "sniffs": 0.7
+  }
+ },
+ "ko": {
+  "clips": 1929,
+  "clip_hours": 5.0,
+  "clips_with_rows": 1921,
+  "rows": 3524,
+  "row_hours": 4.55,
+  "kept_share": 0.9103,
+  "language_written": {
+   "ko": 3499,
+   "ja": 10,
+   "fr": 6,
+   "de": 4,
+   "en": 4,
+   "zh": 1
+  },
+  "cer_vs_emilia": 0.0799,
+  "align_median": 0.9586,
+  "tags_per_hour": {
+   "breathes": 45.7,
+   "happy": 38.0,
+   "angry": 35.1,
+   "surprised": 24.4,
+   "sad": 2.6,
+   "laughs": 2.2,
+   "sniffs": 0.2,
+   "fearful": 0.2
+  }
+ },
+ "zh": {
+  "clips": 1980,
+  "clip_hours": 5.0,
+  "clips_with_rows": 1955,
+  "rows": 3192,
+  "row_hours": 4.57,
+  "kept_share": 0.9139,
+  "language_written": {
+   "zh": 3169,
+   "ko": 9,
+   "en": 6,
+   "ja": 4,
+   "de": 3,
+   "fr": 1
+  },
+  "cer_vs_emilia": 0.1319,
+  "align_median": 0.9322,
+  "tags_per_hour": {
+   "breathes": 58.2,
+   "angry": 33.3,
+   "happy": 24.5,
+   "sad": 6.3,
+   "surprised": 2.6,
+   "laughs": 1.5,
+   "sniffs": 0.9,
+   "fearful": 0.4,
+   "clears throat": 0.2
+  }
+ }
+}
