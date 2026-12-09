@@ -1,0 +1,1118 @@
+{
+ "clips": {
+  "nvspeech": 10000,
+  "scribe": 15824
+ },
+ "labellers": {
+  "pseudo": {
+   "breathes": {
+    "nvspeech": {
+     "outside": 4155,
+     "melati": 4844,
+     "both": 3188,
+     "precision": 0.6581,
+     "recall": 0.7673,
+     "kappa": 0.4726
+    },
+    "scribe": {
+     "outside": 130,
+     "melati": 3994,
+     "both": 62,
+     "precision": 0.0155,
+     "recall": 0.4769,
+     "kappa": 0.0144
+    },
+    "mean_kappa": 0.2435
+   },
+   "coughs": {
+    "nvspeech": {
+     "outside": 218,
+     "melati": 44,
+     "both": 29,
+     "precision": 0.6591,
+     "recall": 0.133,
+     "kappa": 0.2156
+    },
+    "scribe": {
+     "outside": 139,
+     "melati": 284,
+     "both": 69,
+     "precision": 0.243,
+     "recall": 0.4964,
+     "kappa": 0.3182
+    },
+    "mean_kappa": 0.2669
+   },
+   "laughs": {
+    "nvspeech": {
+     "outside": 1093,
+     "melati": 1031,
+     "both": 614,
+     "precision": 0.5955,
+     "recall": 0.5618,
+     "kappa": 0.5281
+    },
+    "scribe": {
+     "outside": 5062,
+     "melati": 3069,
+     "both": 2662,
+     "precision": 0.8674,
+     "recall": 0.5259,
+     "kappa": 0.5449
+    },
+    "mean_kappa": 0.5365
+   },
+   "sighs": {
+    "nvspeech": {
+     "outside": 422,
+     "melati": 517,
+     "both": 92,
+     "precision": 0.1779,
+     "recall": 0.218,
+     "kappa": 0.1568
+    },
+    "scribe": {
+     "outside": 244,
+     "melati": 87,
+     "both": 24,
+     "precision": 0.2759,
+     "recall": 0.0984,
+     "kappa": 0.138
+    },
+    "mean_kappa": 0.1474
+   },
+   "clears throat": {
+    "scribe": {
+     "outside": 451,
+     "melati": 259,
+     "both": 176,
+     "precision": 0.6795,
+     "recall": 0.3902,
+     "kappa": 0.4851
+    },
+    "mean_kappa": 0.4851
+   },
+   "gasps": {
+    "scribe": {
+     "outside": 61,
+     "melati": 212,
+     "both": 7,
+     "precision": 0.033,
+     "recall": 0.1148,
+     "kappa": 0.0456
+    },
+    "mean_kappa": 0.0456
+   },
+   "sniffs": {
+    "scribe": {
+     "outside": 83,
+     "melati": 47,
+     "both": 26,
+     "precision": 0.5532,
+     "recall": 0.3133,
+     "kappa": 0.3977
+    },
+    "mean_kappa": 0.3977
+   }
+  },
+  "h0": {
+   "breathes": {
+    "nvspeech": {
+     "outside": 4155,
+     "melati": 3135,
+     "both": 2259,
+     "precision": 0.7206,
+     "recall": 0.5437,
+     "kappa": 0.4083
+    },
+    "scribe": {
+     "outside": 130,
+     "melati": 1518,
+     "both": 38,
+     "precision": 0.025,
+     "recall": 0.2923,
+     "kappa": 0.0315
+    },
+    "mean_kappa": 0.2199
+   },
+   "coughs": {
+    "nvspeech": {
+     "outside": 218,
+     "melati": 56,
+     "both": 37,
+     "precision": 0.6607,
+     "recall": 0.1697,
+     "kappa": 0.2635
+    },
+    "scribe": {
+     "outside": 139,
+     "melati": 206,
+     "both": 47,
+     "precision": 0.2282,
+     "recall": 0.3381,
+     "kappa": 0.2648
+    },
+    "mean_kappa": 0.2641
+   },
+   "laughs": {
+    "nvspeech": {
+     "outside": 1093,
+     "melati": 493,
+     "both": 425,
+     "precision": 0.8621,
+     "recall": 0.3888,
+     "kappa": 0.5021
+    },
+    "scribe": {
+     "outside": 5062,
+     "melati": 1206,
+     "both": 1186,
+     "precision": 0.9834,
+     "recall": 0.2343,
+     "kappa": 0.2912
+    },
+    "mean_kappa": 0.3967
+   },
+   "sighs": {
+    "nvspeech": {
+     "outside": 422,
+     "melati": 26,
+     "both": 6,
+     "precision": 0.2308,
+     "recall": 0.0142,
+     "kappa": 0.022
+    },
+    "scribe": {
+     "outside": 244,
+     "melati": 10,
+     "both": 7,
+     "precision": 0.7,
+     "recall": 0.0287,
+     "kappa": 0.054
+    },
+    "mean_kappa": 0.038
+   },
+   "clears throat": {
+    "scribe": {
+     "outside": 451,
+     "melati": 58,
+     "both": 51,
+     "precision": 0.8793,
+     "recall": 0.1131,
+     "kappa": 0.1952
+    },
+    "mean_kappa": 0.1952
+   },
+   "gasps": {
+    "scribe": {
+     "outside": 61,
+     "melati": 62,
+     "both": 11,
+     "precision": 0.1774,
+     "recall": 0.1803,
+     "kappa": 0.1757
+    },
+    "mean_kappa": 0.1757
+   },
+   "sniffs": {
+    "scribe": {
+     "outside": 83,
+     "melati": 59,
+     "both": 25,
+     "precision": 0.4237,
+     "recall": 0.3012,
+     "kappa": 0.3493
+    },
+    "mean_kappa": 0.3493
+   }
+  },
+  "h1": {
+   "breathes": {
+    "nvspeech": {
+     "outside": 4155,
+     "melati": 3200,
+     "both": 2300,
+     "precision": 0.7188,
+     "recall": 0.5535,
+     "kappa": 0.4133
+    },
+    "scribe": {
+     "outside": 130,
+     "melati": 1529,
+     "both": 33,
+     "precision": 0.0216,
+     "recall": 0.2538,
+     "kappa": 0.025
+    },
+    "mean_kappa": 0.2192
+   },
+   "coughs": {
+    "nvspeech": {
+     "outside": 218,
+     "melati": 59,
+     "both": 35,
+     "precision": 0.5932,
+     "recall": 0.1606,
+     "kappa": 0.2457
+    },
+    "scribe": {
+     "outside": 139,
+     "melati": 241,
+     "both": 47,
+     "precision": 0.195,
+     "recall": 0.3381,
+     "kappa": 0.2389
+    },
+    "mean_kappa": 0.2423
+   },
+   "laughs": {
+    "nvspeech": {
+     "outside": 1093,
+     "melati": 491,
+     "both": 414,
+     "precision": 0.8432,
+     "recall": 0.3788,
+     "kappa": 0.488
+    },
+    "scribe": {
+     "outside": 5062,
+     "melati": 1188,
+     "both": 1164,
+     "precision": 0.9798,
+     "recall": 0.2299,
+     "kappa": 0.2856
+    },
+    "mean_kappa": 0.3868
+   },
+   "sighs": {
+    "nvspeech": {
+     "outside": 422,
+     "melati": 30,
+     "both": 6,
+     "precision": 0.2,
+     "recall": 0.0142,
+     "kappa": 0.0211
+    },
+    "scribe": {
+     "outside": 244,
+     "melati": 15,
+     "both": 8,
+     "precision": 0.5333,
+     "recall": 0.0328,
+     "kappa": 0.0601
+    },
+    "mean_kappa": 0.0406
+   },
+   "clears throat": {
+    "scribe": {
+     "outside": 451,
+     "melati": 47,
+     "both": 46,
+     "precision": 0.9787,
+     "recall": 0.102,
+     "kappa": 0.1803
+    },
+    "mean_kappa": 0.1803
+   },
+   "gasps": {
+    "scribe": {
+     "outside": 61,
+     "melati": 40,
+     "both": 6,
+     "precision": 0.15,
+     "recall": 0.0984,
+     "kappa": 0.1161
+    },
+    "mean_kappa": 0.1161
+   },
+   "sniffs": {
+    "scribe": {
+     "outside": 83,
+     "melati": 59,
+     "both": 25,
+     "precision": 0.4237,
+     "recall": 0.3012,
+     "kappa": 0.3493
+    },
+    "mean_kappa": 0.3493
+   }
+  },
+  "g0": {
+   "breathes": {
+    "nvspeech": {
+     "outside": 4155,
+     "melati": 4265,
+     "both": 2882,
+     "precision": 0.6757,
+     "recall": 0.6936,
+     "kappa": 0.4553
+    },
+    "scribe": {
+     "outside": 130,
+     "melati": 2549,
+     "both": 44,
+     "precision": 0.0173,
+     "recall": 0.3385,
+     "kappa": 0.0175
+    },
+    "mean_kappa": 0.2364
+   },
+   "coughs": {
+    "nvspeech": {
+     "outside": 218,
+     "melati": 73,
+     "both": 36,
+     "precision": 0.4932,
+     "recall": 0.1651,
+     "kappa": 0.2391
+    },
+    "scribe": {
+     "outside": 139,
+     "melati": 410,
+     "both": 66,
+     "precision": 0.161,
+     "recall": 0.4748,
+     "kappa": 0.2303
+    },
+    "mean_kappa": 0.2347
+   },
+   "laughs": {
+    "nvspeech": {
+     "outside": 1093,
+     "melati": 839,
+     "both": 553,
+     "precision": 0.6591,
+     "recall": 0.5059,
+     "kappa": 0.5276
+    },
+    "scribe": {
+     "outside": 5062,
+     "melati": 2451,
+     "both": 2272,
+     "precision": 0.927,
+     "recall": 0.4488,
+     "kappa": 0.5006
+    },
+    "mean_kappa": 0.5141
+   },
+   "sighs": {
+    "nvspeech": {
+     "outside": 422,
+     "melati": 120,
+     "both": 22,
+     "precision": 0.1833,
+     "recall": 0.0521,
+     "kappa": 0.0637
+    },
+    "scribe": {
+     "outside": 244,
+     "melati": 94,
+     "both": 30,
+     "precision": 0.3191,
+     "recall": 0.123,
+     "kappa": 0.1704
+    },
+    "mean_kappa": 0.1171
+   },
+   "clears throat": {
+    "scribe": {
+     "outside": 451,
+     "melati": 243,
+     "both": 160,
+     "precision": 0.6584,
+     "recall": 0.3548,
+     "kappa": 0.4501
+    },
+    "mean_kappa": 0.4501
+   },
+   "gasps": {
+    "scribe": {
+     "outside": 61,
+     "melati": 172,
+     "both": 13,
+     "precision": 0.0756,
+     "recall": 0.2131,
+     "kappa": 0.1065
+    },
+    "mean_kappa": 0.1065
+   },
+   "sniffs": {
+    "scribe": {
+     "outside": 83,
+     "melati": 48,
+     "both": 26,
+     "precision": 0.5417,
+     "recall": 0.3133,
+     "kappa": 0.3946
+    },
+    "mean_kappa": 0.3946
+   }
+  },
+  "g1": {
+   "breathes": {
+    "nvspeech": {
+     "outside": 4155,
+     "melati": 3873,
+     "both": 2728,
+     "precision": 0.7044,
+     "recall": 0.6566,
+     "kappa": 0.4652
+    },
+    "scribe": {
+     "outside": 130,
+     "melati": 2687,
+     "both": 48,
+     "precision": 0.0179,
+     "recall": 0.3692,
+     "kappa": 0.0187
+    },
+    "mean_kappa": 0.2419
+   },
+   "coughs": {
+    "nvspeech": {
+     "outside": 218,
+     "melati": 36,
+     "both": 24,
+     "precision": 0.6667,
+     "recall": 0.1101,
+     "kappa": 0.1839
+    },
+    "scribe": {
+     "outside": 139,
+     "melati": 293,
+     "both": 59,
+     "precision": 0.2014,
+     "recall": 0.4245,
+     "kappa": 0.2644
+    },
+    "mean_kappa": 0.2242
+   },
+   "laughs": {
+    "nvspeech": {
+     "outside": 1093,
+     "melati": 813,
+     "both": 529,
+     "precision": 0.6507,
+     "recall": 0.484,
+     "kappa": 0.5093
+    },
+    "scribe": {
+     "outside": 5062,
+     "melati": 2640,
+     "both": 2365,
+     "precision": 0.8958,
+     "recall": 0.4672,
+     "kappa": 0.5057
+    },
+    "mean_kappa": 0.5075
+   },
+   "sighs": {
+    "nvspeech": {
+     "outside": 422,
+     "melati": 105,
+     "both": 16,
+     "precision": 0.1524,
+     "recall": 0.0379,
+     "kappa": 0.0447
+    },
+    "scribe": {
+     "outside": 244,
+     "melati": 109,
+     "both": 33,
+     "precision": 0.3028,
+     "recall": 0.1352,
+     "kappa": 0.1792
+    },
+    "mean_kappa": 0.1119
+   },
+   "clears throat": {
+    "scribe": {
+     "outside": 451,
+     "melati": 234,
+     "both": 157,
+     "precision": 0.6709,
+     "recall": 0.3481,
+     "kappa": 0.4476
+    },
+    "mean_kappa": 0.4476
+   },
+   "gasps": {
+    "scribe": {
+     "outside": 61,
+     "melati": 113,
+     "both": 10,
+     "precision": 0.0885,
+     "recall": 0.1639,
+     "kappa": 0.1105
+    },
+    "mean_kappa": 0.1105
+   },
+   "sniffs": {
+    "scribe": {
+     "outside": 83,
+     "melati": 54,
+     "both": 22,
+     "precision": 0.4074,
+     "recall": 0.2651,
+     "kappa": 0.3183
+    },
+    "mean_kappa": 0.3183
+   }
+  },
+  "pseudo+h0+g0": {
+   "breathes": {
+    "nvspeech": {
+     "outside": 4155,
+     "melati": 4004,
+     "both": 2791,
+     "precision": 0.6971,
+     "recall": 0.6717,
+     "kappa": 0.4666
+    },
+    "scribe": {
+     "outside": 130,
+     "melati": 2418,
+     "both": 46,
+     "precision": 0.019,
+     "recall": 0.3538,
+     "kappa": 0.0208
+    },
+    "mean_kappa": 0.2437
+   },
+   "coughs": {
+    "nvspeech": {
+     "outside": 218,
+     "melati": 42,
+     "both": 33,
+     "precision": 0.7857,
+     "recall": 0.1514,
+     "kappa": 0.2486
+    },
+    "scribe": {
+     "outside": 139,
+     "melati": 221,
+     "both": 61,
+     "precision": 0.276,
+     "recall": 0.4388,
+     "kappa": 0.3317
+    },
+    "mean_kappa": 0.2902
+   },
+   "laughs": {
+    "nvspeech": {
+     "outside": 1093,
+     "melati": 706,
+     "both": 528,
+     "precision": 0.7479,
+     "recall": 0.4831,
+     "kappa": 0.5482
+    },
+    "scribe": {
+     "outside": 5062,
+     "melati": 2158,
+     "both": 2041,
+     "precision": 0.9458,
+     "recall": 0.4032,
+     "kappa": 0.4626
+    },
+    "mean_kappa": 0.5054
+   },
+   "sighs": {
+    "nvspeech": {
+     "outside": 422,
+     "melati": 92,
+     "both": 18,
+     "precision": 0.1957,
+     "recall": 0.0427,
+     "kappa": 0.0558
+    },
+    "scribe": {
+     "outside": 244,
+     "melati": 35,
+     "both": 13,
+     "precision": 0.3714,
+     "recall": 0.0533,
+     "kappa": 0.0897
+    },
+    "mean_kappa": 0.0728
+   },
+   "clears throat": {
+    "scribe": {
+     "outside": 451,
+     "melati": 162,
+     "both": 132,
+     "precision": 0.8148,
+     "recall": 0.2927,
+     "kappa": 0.422
+    },
+    "mean_kappa": 0.422
+   },
+   "gasps": {
+    "scribe": {
+     "outside": 61,
+     "melati": 120,
+     "both": 12,
+     "precision": 0.1,
+     "recall": 0.1967,
+     "kappa": 0.1281
+    },
+    "mean_kappa": 0.1281
+   },
+   "sniffs": {
+    "scribe": {
+     "outside": 83,
+     "melati": 48,
+     "both": 25,
+     "precision": 0.5208,
+     "recall": 0.3012,
+     "kappa": 0.3793
+    },
+    "mean_kappa": 0.3793
+   }
+  },
+  "pseudo+h1+g1": {
+   "breathes": {
+    "nvspeech": {
+     "outside": 4155,
+     "melati": 3810,
+     "both": 2711,
+     "precision": 0.7115,
+     "recall": 0.6525,
+     "kappa": 0.4701
+    },
+    "scribe": {
+     "outside": 130,
+     "melati": 2512,
+     "both": 46,
+     "precision": 0.0183,
+     "recall": 0.3538,
+     "kappa": 0.0195
+    },
+    "mean_kappa": 0.2448
+   },
+   "coughs": {
+    "nvspeech": {
+     "outside": 218,
+     "melati": 31,
+     "both": 25,
+     "precision": 0.8065,
+     "recall": 0.1147,
+     "kappa": 0.1964
+    },
+    "scribe": {
+     "outside": 139,
+     "melati": 205,
+     "both": 56,
+     "precision": 0.2732,
+     "recall": 0.4029,
+     "kappa": 0.3184
+    },
+    "mean_kappa": 0.2574
+   },
+   "laughs": {
+    "nvspeech": {
+     "outside": 1093,
+     "melati": 691,
+     "both": 513,
+     "precision": 0.7424,
+     "recall": 0.4694,
+     "kappa": 0.5358
+    },
+    "scribe": {
+     "outside": 5062,
+     "melati": 2272,
+     "both": 2119,
+     "precision": 0.9327,
+     "recall": 0.4186,
+     "kappa": 0.4735
+    },
+    "mean_kappa": 0.5047
+   },
+   "sighs": {
+    "nvspeech": {
+     "outside": 422,
+     "melati": 86,
+     "both": 15,
+     "precision": 0.1744,
+     "recall": 0.0355,
+     "kappa": 0.0454
+    },
+    "scribe": {
+     "outside": 244,
+     "melati": 37,
+     "both": 12,
+     "precision": 0.3243,
+     "recall": 0.0492,
+     "kappa": 0.0817
+    },
+    "mean_kappa": 0.0635
+   },
+   "clears throat": {
+    "scribe": {
+     "outside": 451,
+     "melati": 173,
+     "both": 135,
+     "precision": 0.7803,
+     "recall": 0.2993,
+     "kappa": 0.4236
+    },
+    "mean_kappa": 0.4236
+   },
+   "gasps": {
+    "scribe": {
+     "outside": 61,
+     "melati": 89,
+     "both": 8,
+     "precision": 0.0899,
+     "recall": 0.1311,
+     "kappa": 0.1026
+    },
+    "mean_kappa": 0.1026
+   },
+   "sniffs": {
+    "scribe": {
+     "outside": 83,
+     "melati": 50,
+     "both": 24,
+     "precision": 0.48,
+     "recall": 0.2892,
+     "kappa": 0.3584
+    },
+    "mean_kappa": 0.3584
+   }
+  },
+  "pseudo+g0+g1": {
+   "breathes": {
+    "nvspeech": {
+     "outside": 4155,
+     "melati": 4217,
+     "both": 2916,
+     "precision": 0.6915,
+     "recall": 0.7018,
+     "kappa": 0.4782
+    },
+    "scribe": {
+     "outside": 130,
+     "melati": 2777,
+     "both": 47,
+     "precision": 0.0169,
+     "recall": 0.3615,
+     "kappa": 0.0169
+    },
+    "mean_kappa": 0.2475
+   },
+   "coughs": {
+    "nvspeech": {
+     "outside": 218,
+     "melati": 38,
+     "both": 26,
+     "precision": 0.6842,
+     "recall": 0.1193,
+     "kappa": 0.1979
+    },
+    "scribe": {
+     "outside": 139,
+     "melati": 285,
+     "both": 65,
+     "precision": 0.2281,
+     "recall": 0.4676,
+     "kappa": 0.2983
+    },
+    "mean_kappa": 0.2481
+   },
+   "laughs": {
+    "nvspeech": {
+     "outside": 1093,
+     "melati": 824,
+     "both": 557,
+     "precision": 0.676,
+     "recall": 0.5096,
+     "kappa": 0.5377
+    },
+    "scribe": {
+     "outside": 5062,
+     "melati": 2594,
+     "both": 2375,
+     "precision": 0.9156,
+     "recall": 0.4692,
+     "kappa": 0.5154
+    },
+    "mean_kappa": 0.5265
+   },
+   "sighs": {
+    "nvspeech": {
+     "outside": 422,
+     "melati": 118,
+     "both": 22,
+     "precision": 0.1864,
+     "recall": 0.0521,
+     "kappa": 0.0642
+    },
+    "scribe": {
+     "outside": 244,
+     "melati": 82,
+     "both": 27,
+     "precision": 0.3293,
+     "recall": 0.1107,
+     "kappa": 0.1591
+    },
+    "mean_kappa": 0.1116
+   },
+   "clears throat": {
+    "scribe": {
+     "outside": 451,
+     "melati": 230,
+     "both": 164,
+     "precision": 0.713,
+     "recall": 0.3636,
+     "kappa": 0.4715
+    },
+    "mean_kappa": 0.4715
+   },
+   "gasps": {
+    "scribe": {
+     "outside": 61,
+     "melati": 139,
+     "both": 10,
+     "precision": 0.0719,
+     "recall": 0.1639,
+     "kappa": 0.0952
+    },
+    "mean_kappa": 0.0952
+   },
+   "sniffs": {
+    "scribe": {
+     "outside": 83,
+     "melati": 50,
+     "both": 26,
+     "precision": 0.52,
+     "recall": 0.3133,
+     "kappa": 0.3886
+    },
+    "mean_kappa": 0.3886
+   }
+  },
+  "pseudo+h0+h1": {
+   "breathes": {
+    "nvspeech": {
+     "outside": 4155,
+     "melati": 3372,
+     "both": 2421,
+     "precision": 0.718,
+     "recall": 0.5827,
+     "kappa": 0.4317
+    },
+    "scribe": {
+     "outside": 130,
+     "melati": 1706,
+     "both": 38,
+     "precision": 0.0223,
+     "recall": 0.2923,
+     "kappa": 0.0265
+    },
+    "mean_kappa": 0.2291
+   },
+   "coughs": {
+    "nvspeech": {
+     "outside": 218,
+     "melati": 44,
+     "both": 34,
+     "precision": 0.7727,
+     "recall": 0.156,
+     "kappa": 0.2541
+    },
+    "scribe": {
+     "outside": 139,
+     "melati": 189,
+     "both": 48,
+     "precision": 0.254,
+     "recall": 0.3453,
+     "kappa": 0.2854
+    },
+    "mean_kappa": 0.2697
+   },
+   "laughs": {
+    "nvspeech": {
+     "outside": 1093,
+     "melati": 526,
+     "both": 445,
+     "precision": 0.846,
+     "recall": 0.4071,
+     "kappa": 0.5153
+    },
+    "scribe": {
+     "outside": 5062,
+     "melati": 1307,
+     "both": 1283,
+     "precision": 0.9816,
+     "recall": 0.2535,
+     "kappa": 0.3126
+    },
+    "mean_kappa": 0.4139
+   },
+   "sighs": {
+    "nvspeech": {
+     "outside": 422,
+     "melati": 34,
+     "both": 9,
+     "precision": 0.2647,
+     "recall": 0.0213,
+     "kappa": 0.0334
+    },
+    "scribe": {
+     "outside": 244,
+     "melati": 11,
+     "both": 7,
+     "precision": 0.6364,
+     "recall": 0.0287,
+     "kappa": 0.0536
+    },
+    "mean_kappa": 0.0435
+   },
+   "clears throat": {
+    "scribe": {
+     "outside": 451,
+     "melati": 67,
+     "both": 61,
+     "precision": 0.9104,
+     "recall": 0.1353,
+     "kappa": 0.2298
+    },
+    "mean_kappa": 0.2298
+   },
+   "gasps": {
+    "scribe": {
+     "outside": 61,
+     "melati": 56,
+     "both": 8,
+     "precision": 0.1429,
+     "recall": 0.1311,
+     "kappa": 0.1336
+    },
+    "mean_kappa": 0.1336
+   },
+   "sniffs": {
+    "scribe": {
+     "outside": 83,
+     "melati": 52,
+     "both": 26,
+     "precision": 0.5,
+     "recall": 0.3133,
+     "kappa": 0.3827
+    },
+    "mean_kappa": 0.3827
+   }
+  },
+  "h0+g0+g1": {
+   "breathes": {
+    "nvspeech": {
+     "outside": 4155,
+     "melati": 3797,
+     "both": 2674,
+     "precision": 0.7042,
+     "recall": 0.6436,
+     "kappa": 0.4571
+    },
+    "scribe": {
+     "outside": 130,
+     "melati": 2365,
+     "both": 45,
+     "precision": 0.019,
+     "recall": 0.3462,
+     "kappa": 0.0208
+    },
+    "mean_kappa": 0.2389
+   },
+   "coughs": {
+    "nvspeech": {
+     "outside": 218,
+     "melati": 47,
+     "both": 33,
+     "precision": 0.7021,
+     "recall": 0.1514,
+     "kappa": 0.2432
+    },
+    "scribe": {
+     "outside": 139,
+     "melati": 263,
+     "both": 58,
+     "precision": 0.2205,
+     "recall": 0.4173,
+     "kappa": 0.2803
+    },
+    "mean_kappa": 0.2617
+   },
+   "laughs": {
+    "nvspeech": {
+     "outside": 1093,
+     "melati": 743,
+     "both": 518,
+     "precision": 0.6972,
+     "recall": 0.4739,
+     "kappa": 0.522
+    },
+    "scribe": {
+     "outside": 5062,
+     "melati": 2309,
+     "both": 2157,
+     "precision": 0.9342,
+     "recall": 0.4261,
+     "kappa": 0.4813
+    },
+    "mean_kappa": 0.5017
+   },
+   "sighs": {
+    "nvspeech": {
+     "outside": 422,
+     "melati": 72,
+     "both": 16,
+     "precision": 0.2222,
+     "recall": 0.0379,
+     "kappa": 0.0531
+    },
+    "scribe": {
+     "outside": 244,
+     "melati": 62,
+     "both": 24,
+     "precision": 0.3871,
+     "recall": 0.0984,
+     "kappa": 0.1516
+    },
+    "mean_kappa": 0.1024
+   },
+   "clears throat": {
+    "scribe": {
+     "outside": 451,
+     "melati": 179,
+     "both": 130,
+     "precision": 0.7263,
+     "recall": 0.2882,
+     "kappa": 0.403
+    },
+    "mean_kappa": 0.403
+   },
+   "gasps": {
+    "scribe": {
+     "outside": 61,
+     "melati": 107,
+     "both": 13,
+     "precision": 0.1215,
+     "recall": 0.2131,
+     "kappa": 0.1506
+    },
+    "mean_kappa": 0.1506
+   },
+   "sniffs": {
+    "scribe": {
+     "outside": 83,
+     "melati": 53,
+     "both": 24,
+     "precision": 0.4528,
+     "recall": 0.2892,
+     "kappa": 0.3503
+    },
+    "mean_kappa": 0.3503
+   }
+  }
+ }
+}

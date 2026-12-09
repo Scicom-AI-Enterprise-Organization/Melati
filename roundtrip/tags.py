@@ -54,6 +54,13 @@ def repeats(texts, floor: int = 0, cap: int = 8) -> list[int]:
     return [max([factor[k] for k in c] or [1]) for c in per]
 
 
-def fold(recording: str, n: int) -> int:
-    """A recording's fold of n, stable across runs and machines."""
-    return int(hashlib.md5(recording.encode()).hexdigest(), 16) % n
+def fold(recording: str, n: int, salt: str = "") -> int:
+    """A recording's fold of n, stable across runs and machines. Another salt gives a split independent of the first,
+    so a row can have two held-out models that never saw its recording."""
+    return int(hashlib.md5((salt + recording).encode()).hexdigest(), 16) % n
+
+
+def parse_fold(spec: str) -> tuple[int, int, str]:
+    """"i/n" or "i/n/salt" -> (i, n, salt)."""
+    parts = spec.split("/")
+    return int(parts[0]), int(parts[1]), parts[2] if len(parts) > 2 else ""

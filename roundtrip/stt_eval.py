@@ -33,10 +33,10 @@ def load_items(rt: Path, source: str, n_random: int):
             want = {r["id"] for r in meta if r["split"] == source.split(":", 1)[1]}
         else:
             # the train rows of one fold (roundtrip.tags.fold), for a model trained with --hold-out on that fold
-            from roundtrip.tags import fold
-            i, n = map(int, source.split(":", 1)[1].split("/"))
+            from roundtrip.tags import fold, parse_fold
+            i, n, salt = parse_fold(source.split(":", 1)[1])
             meta = pq.read_table(rt / "meta.parquet", columns=["id", "recording", "split"]).to_pylist()
-            want = {r["id"] for r in meta if r["split"] == "train" and fold(r["recording"], n) == i}
+            want = {r["id"] for r in meta if r["split"] == "train" and fold(r["recording"], n, salt) == i}
         meta = {r["id"]: r for r in pq.read_table(rt / "meta.parquet", columns=["id", "language", "tagged_text"])
                 .to_pylist() if r["id"] in want}
         items = []

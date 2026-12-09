@@ -63,7 +63,7 @@ def hbars(rows, series, xlabel, path, width=6.4, pct=True):
 def same_recordings(out):
     """Emilia-Pipe, Emilia2-Pipe and Melati on the same 200 podcasts and 12 VoxConverse recordings. Emilia2-Pipe drops
     Malay by default, so its podcast bars are its run with Malay kept (the run as configured is in the README text)."""
-    sys.path.insert(0, str(ROOT / "preprint"))
+    sys.path.insert(0, str(ROOT / "scripts"))
     from compare_files import compare_file
     d, v = compare_file("pil"), compare_file("vox")
     if not d:

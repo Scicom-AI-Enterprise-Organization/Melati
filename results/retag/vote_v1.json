@@ -1,0 +1,482 @@
+{
+ "rows": 937261,
+ "without_labels": 0,
+ "rows_all_three_labelled": 937261,
+ "rows_by_voters": {
+  "1": 22998,
+  "2": 16208,
+  "3": 898055
+ },
+ "kinds": {
+  "happy": {
+   "kappa": {
+    "pseudo~stt_a": 0.6873,
+    "pseudo~stt_b": 0.688,
+    "stt_a~stt_b": 0.8905
+   },
+   "outside_kappa": null,
+   "voted_on": true,
+   "before": 199847,
+   "after": 169621,
+   "kept_by": {
+    "pseudo+stt_a": 9575,
+    "pseudo+stt_a+stt_b": 120845,
+    "pseudo+stt_b": 8180,
+    "stt_a+stt_b": 31021
+   }
+  },
+  "breathes": {
+   "kappa": {
+    "pseudo~stt_a": 0.685,
+    "pseudo~stt_b": 0.7241,
+    "stt_a~stt_b": 0.8179
+   },
+   "outside_kappa": 0.2437,
+   "voted_on": true,
+   "before": 118051,
+   "after": 94779,
+   "kept_by": {
+    "pseudo+stt_a": 1914,
+    "pseudo+stt_a+stt_b": 65442,
+    "pseudo+stt_b": 15411,
+    "stt_a+stt_b": 12012
+   }
+  },
+  "laughs": {
+   "kappa": {
+    "pseudo~stt_a": 0.611,
+    "pseudo~stt_b": 0.7692,
+    "stt_a~stt_b": 0.6964
+   },
+   "outside_kappa": 0.5054,
+   "voted_on": true,
+   "before": 103212,
+   "after": 65121,
+   "kept_by": {
+    "pseudo+stt_a": 2805,
+    "pseudo+stt_a+stt_b": 33658,
+    "pseudo+stt_b": 25472,
+    "stt_a+stt_b": 3186
+   }
+  },
+  "angry": {
+   "kappa": {
+    "pseudo~stt_a": 0.6155,
+    "pseudo~stt_b": 0.6192,
+    "stt_a~stt_b": 0.8571
+   },
+   "outside_kappa": null,
+   "voted_on": true,
+   "before": 60496,
+   "after": 43815,
+   "kept_by": {
+    "pseudo+stt_a": 2644,
+    "pseudo+stt_a+stt_b": 27754,
+    "pseudo+stt_b": 3216,
+    "stt_a+stt_b": 10201
+   }
+  },
+  "pause": {
+   "kappa": {
+    "pseudo~stt_a": 0.2978,
+    "pseudo~stt_b": 0.2876,
+    "stt_a~stt_b": 0.6027
+   },
+   "outside_kappa": null,
+   "voted_on": true,
+   "before": 15404,
+   "after": 6251,
+   "kept_by": {
+    "pseudo+stt_a": 969,
+    "pseudo+stt_a+stt_b": 2354,
+    "pseudo+stt_b": 637,
+    "stt_a+stt_b": 2291
+   }
+  },
+  "slow": {
+   "kappa": {
+    "pseudo~stt_a": 0.0369,
+    "pseudo~stt_b": 0.0257,
+    "stt_a~stt_b": 0.3625
+   },
+   "outside_kappa": null,
+   "voted_on": false,
+   "before": 14188,
+   "after": 0,
+   "kept_by": {}
+  },
+  "fearful": {
+   "kappa": {
+    "pseudo~stt_a": 0.1564,
+    "pseudo~stt_b": 0.1653,
+    "stt_a~stt_b": 0.5807
+   },
+   "outside_kappa": null,
+   "voted_on": true,
+   "before": 9872,
+   "after": 2289,
+   "kept_by": {
+    "pseudo+stt_a": 289,
+    "pseudo+stt_a+stt_b": 573,
+    "pseudo+stt_b": 331,
+    "stt_a+stt_b": 1096
+   }
+  },
+  "surprised": {
+   "kappa": {
+    "pseudo~stt_a": 0.2028,
+    "pseudo~stt_b": 0.2094,
+    "stt_a~stt_b": 0.6323
+   },
+   "outside_kappa": null,
+   "voted_on": true,
+   "before": 8226,
+   "after": 2199,
+   "kept_by": {
+    "pseudo+stt_a": 203,
+    "pseudo+stt_a+stt_b": 753,
+    "pseudo+stt_b": 294,
+    "stt_a+stt_b": 949
+   }
+  },
+  "gasps": {
+   "kappa": {
+    "pseudo~stt_a": 0.4772,
+    "pseudo~stt_b": 0.5852,
+    "stt_a~stt_b": 0.5481
+   },
+   "outside_kappa": 0.1281,
+   "voted_on": false,
+   "before": 6851,
+   "after": 0,
+   "kept_by": {}
+  },
+  "sad": {
+   "kappa": {
+    "pseudo~stt_a": 0.2793,
+    "pseudo~stt_b": 0.2751,
+    "stt_a~stt_b": 0.6901
+   },
+   "outside_kappa": null,
+   "voted_on": true,
+   "before": 5060,
+   "after": 1942,
+   "kept_by": {
+    "pseudo+stt_a": 224,
+    "pseudo+stt_a+stt_b": 570,
+    "pseudo+stt_b": 194,
+    "stt_a+stt_b": 954
+   }
+  },
+  "sighs": {
+   "kappa": {
+    "pseudo~stt_a": 0.142,
+    "pseudo~stt_b": 0.3792,
+    "stt_a~stt_b": 0.2357
+   },
+   "outside_kappa": 0.0728,
+   "voted_on": false,
+   "before": 3374,
+   "after": 0,
+   "kept_by": {}
+  },
+  "coughs": {
+   "kappa": {
+    "pseudo~stt_a": 0.2931,
+    "pseudo~stt_b": 0.4106,
+    "stt_a~stt_b": 0.3486
+   },
+   "outside_kappa": 0.2902,
+   "voted_on": true,
+   "before": 3156,
+   "after": 1708,
+   "kept_by": {
+    "pseudo+stt_a": 93,
+    "pseudo+stt_a+stt_b": 555,
+    "pseudo+stt_b": 747,
+    "stt_a+stt_b": 313
+   }
+  },
+  "disgusted": {
+   "kappa": {
+    "pseudo~stt_a": 0.1034,
+    "pseudo~stt_b": 0.09,
+    "stt_a~stt_b": 0.4954
+   },
+   "outside_kappa": null,
+   "voted_on": true,
+   "before": 2996,
+   "after": 729,
+   "kept_by": {
+    "pseudo+stt_a": 77,
+    "pseudo+stt_a+stt_b": 105,
+    "pseudo+stt_b": 55,
+    "stt_a+stt_b": 492
+   }
+  },
+  "clears throat": {
+   "kappa": {
+    "pseudo~stt_a": 0.2551,
+    "pseudo~stt_b": 0.4051,
+    "stt_a~stt_b": 0.2666
+   },
+   "outside_kappa": 0.422,
+   "voted_on": true,
+   "before": 1670,
+   "after": 912,
+   "kept_by": {
+    "pseudo+stt_a": 3,
+    "pseudo+stt_a+stt_b": 250,
+    "pseudo+stt_b": 554,
+    "stt_a+stt_b": 105
+   }
+  },
+  "fast": {
+   "kappa": {
+    "pseudo~stt_a": 0.0142,
+    "pseudo~stt_b": 0.012,
+    "stt_a~stt_b": 0.2222
+   },
+   "outside_kappa": null,
+   "voted_on": false,
+   "before": 1430,
+   "after": 0,
+   "kept_by": {}
+  },
+  "sniffs": {
+   "kappa": {
+    "pseudo~stt_a": 0.4803,
+    "pseudo~stt_b": 0.5366,
+    "stt_a~stt_b": 0.6895
+   },
+   "outside_kappa": 0.3793,
+   "voted_on": true,
+   "before": 674,
+   "after": 1030,
+   "kept_by": {
+    "pseudo+stt_a": 106,
+    "pseudo+stt_a+stt_b": 436,
+    "pseudo+stt_b": 19,
+    "stt_a+stt_b": 469
+   }
+  },
+  "cries": {
+   "kappa": {
+    "pseudo~stt_a": 0.1839,
+    "pseudo~stt_b": 0.2022,
+    "stt_a~stt_b": 0.2218
+   },
+   "outside_kappa": null,
+   "voted_on": false,
+   "before": 394,
+   "after": 0,
+   "kept_by": {}
+  },
+  "sneezes": {
+   "kappa": {
+    "pseudo~stt_a": 0.1452,
+    "pseudo~stt_b": 0.1751,
+    "stt_a~stt_b": 0.2898
+   },
+   "outside_kappa": null,
+   "voted_on": false,
+   "before": 385,
+   "after": 0,
+   "kept_by": {}
+  },
+  "hums": {
+   "kappa": {
+    "pseudo~stt_a": 0.1676,
+    "pseudo~stt_b": 0.1146,
+    "stt_a~stt_b": 0.3712
+   },
+   "outside_kappa": null,
+   "voted_on": false,
+   "before": 383,
+   "after": 0,
+   "kept_by": {}
+  },
+  "shout": {
+   "kappa": {
+    "pseudo~stt_a": 0.2993,
+    "pseudo~stt_b": 0.2818,
+    "stt_a~stt_b": 0.6233
+   },
+   "outside_kappa": null,
+   "voted_on": true,
+   "before": 222,
+   "after": 80,
+   "kept_by": {
+    "pseudo+stt_a": 8,
+    "pseudo+stt_a+stt_b": 29,
+    "pseudo+stt_b": 8,
+    "stt_a+stt_b": 35
+   }
+  },
+  "groans": {
+   "kappa": {
+    "pseudo~stt_a": 0.2655,
+    "pseudo~stt_b": 0.2547,
+    "stt_a~stt_b": 0.4841
+   },
+   "outside_kappa": null,
+   "voted_on": true,
+   "before": 115,
+   "after": 56,
+   "kept_by": {
+    "pseudo+stt_a": 9,
+    "pseudo+stt_a+stt_b": 16,
+    "pseudo+stt_b": 5,
+    "stt_a+stt_b": 26
+   }
+  },
+  "screams": {
+   "kappa": {
+    "pseudo~stt_a": 0.2407,
+    "pseudo~stt_b": 0.2243,
+    "stt_a~stt_b": 0.498
+   },
+   "outside_kappa": null,
+   "voted_on": true,
+   "before": 86,
+   "after": 60,
+   "kept_by": {
+    "pseudo+stt_a": 5,
+    "pseudo+stt_a+stt_b": 20,
+    "pseudo+stt_b": 1,
+    "stt_a+stt_b": 34
+   }
+  },
+  "whisper": {
+   "kappa": {
+    "pseudo~stt_a": 0.0439,
+    "pseudo~stt_b": 0.0227,
+    "stt_a~stt_b": 0.3158
+   },
+   "outside_kappa": null,
+   "voted_on": false,
+   "before": 81,
+   "after": 0,
+   "kept_by": {}
+  },
+  "hersen": {
+   "kappa": {
+    "pseudo~stt_b": 0.0,
+    "stt_a~stt_b": 0.0
+   },
+   "outside_kappa": null,
+   "voted_on": false,
+   "before": 0,
+   "after": 0,
+   "kept_by": {}
+  },
+  "gaspshes": {
+   "kappa": {
+    "pseudo~stt_b": 0.0,
+    "stt_a~stt_b": 0.0
+   },
+   "outside_kappa": null,
+   "voted_on": false,
+   "before": 0,
+   "after": 0,
+   "kept_by": {}
+  },
+  "cotes": {
+   "kappa": {
+    "pseudo~stt_a": 0.0,
+    "stt_a~stt_b": 0.0
+   },
+   "outside_kappa": null,
+   "voted_on": false,
+   "before": 0,
+   "after": 0,
+   "kept_by": {}
+  },
+  "kiss": {
+   "kappa": {
+    "pseudo~stt_a": 0.0,
+    "stt_a~stt_b": 0.0
+   },
+   "outside_kappa": null,
+   "voted_on": false,
+   "before": 0,
+   "after": 0,
+   "kept_by": {}
+  },
+  "fearry": {
+   "kappa": {
+    "pseudo~stt_b": 0.0,
+    "stt_a~stt_b": 0.0
+   },
+   "outside_kappa": null,
+   "voted_on": false,
+   "before": 0,
+   "after": 0,
+   "kept_by": {}
+  },
+  "sshh": {
+   "kappa": {
+    "pseudo~stt_a": 0.0,
+    "stt_a~stt_b": 0.0
+   },
+   "outside_kappa": null,
+   "voted_on": false,
+   "before": 0,
+   "after": 0,
+   "kept_by": {}
+  },
+  "breates": {
+   "kappa": {
+    "pseudo~stt_b": 0.0,
+    "stt_a~stt_b": 0.0
+   },
+   "outside_kappa": null,
+   "voted_on": false,
+   "before": 0,
+   "after": 0,
+   "kept_by": {}
+  },
+  "breathe": {
+   "kappa": {
+    "pseudo~stt_a": 0.0,
+    "stt_a~stt_b": 0.0
+   },
+   "outside_kappa": null,
+   "voted_on": false,
+   "before": 0,
+   "after": 0,
+   "kept_by": {}
+  },
+  "claps": {
+   "kappa": {
+    "pseudo~stt_b": 0.0,
+    "stt_a~stt_b": 0.0
+   },
+   "outside_kappa": null,
+   "voted_on": false,
+   "before": 0,
+   "after": 0,
+   "kept_by": {}
+  },
+  "disney": {
+   "kappa": {
+    "pseudo~stt_b": 0.0,
+    "stt_a~stt_b": 0.0
+   },
+   "outside_kappa": null,
+   "voted_on": false,
+   "before": 0,
+   "after": 0,
+   "kept_by": {}
+  }
+ },
+ "settings": {
+  "min_kappa": 0.4,
+  "slack": 2,
+  "min_ratio": 0.6,
+  "outside_vote": "pseudo+h0+g0",
+  "outside_floor": 0.2,
+  "rate_pct": 5.0,
+  "loud_db": 6.0
+ }
+}

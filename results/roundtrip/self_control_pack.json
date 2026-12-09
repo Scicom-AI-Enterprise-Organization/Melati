@@ -1,0 +1,10 @@
+{
+ "documents": 60000,
+ "unnamed": 532,
+ "rows_without_codes": 0,
+ "too_long": 0,
+ "blocks": 2094,
+ "tokens": 20741141,
+ "text_tokens": 3220344,
+ "fill": 0.9673
+}

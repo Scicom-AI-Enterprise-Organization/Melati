@@ -1,0 +1,685 @@
+{
+ "clips": {
+  "nvspeech": 170239,
+  "scribe": 15824
+ },
+ "kinds": {
+  "breathes": {
+   "thresholds": {
+    "audioset": 0.8,
+    "heads-gap": 0.6
+   },
+   "kappa": 0.2356,
+   "kept": true,
+   "agreement": {
+    "nvspeech": {
+     "clips": 170239,
+     "outside": 69421,
+     "melati": 81612,
+     "both": 52599,
+     "precision": 0.6445,
+     "recall": 0.7577,
+     "kappa": 0.4574
+    },
+    "scribe": {
+     "clips": 15824,
+     "outside": 130,
+     "melati": 4064,
+     "both": 62,
+     "precision": 0.0153,
+     "recall": 0.4769,
+     "kappa": 0.0139
+    }
+   },
+   "base": {
+    "thresholds": {
+     "audioset": null,
+     "heads-gap": 0.7
+    },
+    "kappa": 0.2211,
+    "agreement": {
+     "nvspeech": {
+      "clips": 170239,
+      "outside": 69421,
+      "melati": 60627,
+      "both": 41644,
+      "precision": 0.6869,
+      "recall": 0.5999,
+      "kappa": 0.4199
+     },
+     "scribe": {
+      "clips": 15824,
+      "outside": 130,
+      "melati": 2315,
+      "both": 46,
+      "precision": 0.0199,
+      "recall": 0.3538,
+      "kappa": 0.0224
+     }
+    }
+   },
+   "release": {
+    "thresholds": {
+     "audioset": null,
+     "heads-gap": 0.7
+    },
+    "kappa": 0.2211,
+    "agreement": {
+     "nvspeech": {
+      "clips": 170239,
+      "outside": 69421,
+      "melati": 60627,
+      "both": 41644,
+      "precision": 0.6869,
+      "recall": 0.5999,
+      "kappa": 0.4199
+     },
+     "scribe": {
+      "clips": 15824,
+      "outside": 130,
+      "melati": 2315,
+      "both": 46,
+      "precision": 0.0199,
+      "recall": 0.3538,
+      "kappa": 0.0224
+     }
+    }
+   }
+  },
+  "clears throat": {
+   "thresholds": {
+    "audioset": 0.05,
+    "heads-gap": null
+   },
+   "kappa": 0.5225,
+   "kept": true,
+   "agreement": {
+    "nvspeech": {
+     "clips": 170239,
+     "outside": 0,
+     "melati": 1417,
+     "both": 0,
+     "precision": 0.0,
+     "recall": null,
+     "kappa": 0.0
+    },
+    "scribe": {
+     "clips": 15824,
+     "outside": 451,
+     "melati": 299,
+     "both": 200,
+     "precision": 0.6689,
+     "recall": 0.4435,
+     "kappa": 0.5225
+    }
+   },
+   "base": {
+    "thresholds": {
+     "audioset": 0.15,
+     "heads-gap": null
+    },
+    "kappa": 0.3431,
+    "agreement": {
+     "nvspeech": {
+      "clips": 170239,
+      "outside": 0,
+      "melati": 439,
+      "both": 0,
+      "precision": 0.0,
+      "recall": null,
+      "kappa": 0.0
+     },
+     "scribe": {
+      "clips": 15824,
+      "outside": 451,
+      "melati": 119,
+      "both": 100,
+      "precision": 0.8403,
+      "recall": 0.2217,
+      "kappa": 0.3431
+     }
+    }
+   },
+   "release": {
+    "thresholds": {
+     "audioset": 0.2,
+     "heads-gap": null
+    },
+    "kappa": 0.2525,
+    "agreement": {
+     "nvspeech": {
+      "clips": 170239,
+      "outside": 0,
+      "melati": 237,
+      "both": 0,
+      "precision": 0.0,
+      "recall": null,
+      "kappa": 0.0
+     },
+     "scribe": {
+      "clips": 15824,
+      "outside": 451,
+      "melati": 75,
+      "both": 68,
+      "precision": 0.9067,
+      "recall": 0.1508,
+      "kappa": 0.2525
+     }
+    }
+   }
+  },
+  "coughs": {
+   "thresholds": {
+    "audioset": 0.15,
+    "heads-gap": null
+   },
+   "kappa": 0.286,
+   "kept": true,
+   "agreement": {
+    "nvspeech": {
+     "clips": 170239,
+     "outside": 3359,
+     "melati": 912,
+     "both": 552,
+     "precision": 0.6053,
+     "recall": 0.1643,
+     "kappa": 0.2522
+    },
+    "scribe": {
+     "clips": 15824,
+     "outside": 139,
+     "melati": 300,
+     "both": 72,
+     "precision": 0.24,
+     "recall": 0.518,
+     "kappa": 0.3199
+    }
+   },
+   "base": {
+    "thresholds": {
+     "audioset": 0.3,
+     "heads-gap": 0.7
+    },
+    "kappa": 0.2347,
+    "agreement": {
+     "nvspeech": {
+      "clips": 170239,
+      "outside": 3359,
+      "melati": 1600,
+      "both": 666,
+      "precision": 0.4162,
+      "recall": 0.1983,
+      "kappa": 0.2592
+     },
+     "scribe": {
+      "clips": 15824,
+      "outside": 139,
+      "melati": 316,
+      "both": 50,
+      "precision": 0.1582,
+      "recall": 0.3597,
+      "kappa": 0.2101
+     }
+    }
+   },
+   "release": {
+    "thresholds": {
+     "audioset": 0.5,
+     "heads-gap": null
+    },
+    "kappa": 0.2092,
+    "agreement": {
+     "nvspeech": {
+      "clips": 170239,
+      "outside": 3359,
+      "melati": 191,
+      "both": 166,
+      "precision": 0.8691,
+      "recall": 0.0494,
+      "kappa": 0.0916
+     },
+     "scribe": {
+      "clips": 15824,
+      "outside": 139,
+      "melati": 43,
+      "both": 30,
+      "precision": 0.6977,
+      "recall": 0.2158,
+      "kappa": 0.3269
+     }
+    }
+   }
+  },
+  "cries": {
+   "thresholds": {
+    "audioset": 0.3
+   },
+   "kappa": 0.1016,
+   "kept": true,
+   "agreement": {
+    "nvspeech": {
+     "clips": 170239,
+     "outside": 60,
+     "melati": 136,
+     "both": 10,
+     "precision": 0.0735,
+     "recall": 0.1667,
+     "kappa": 0.1016
+    },
+    "scribe": {
+     "clips": 15824,
+     "outside": 4,
+     "melati": 2,
+     "both": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "kappa": -0.0002
+    }
+   },
+   "base": {
+    "thresholds": {
+     "audioset": 0.15
+    },
+    "kappa": 0.0529,
+    "agreement": {
+     "nvspeech": {
+      "clips": 170239,
+      "outside": 60,
+      "melati": 613,
+      "both": 18,
+      "precision": 0.0294,
+      "recall": 0.3,
+      "kappa": 0.0529
+     },
+     "scribe": {
+      "clips": 15824,
+      "outside": 4,
+      "melati": 7,
+      "both": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "kappa": -0.0003
+     }
+    }
+   },
+   "release": {
+    "thresholds": {
+     "audioset": null
+    },
+    "kappa": 0.0,
+    "agreement": {
+     "nvspeech": {
+      "clips": 170239,
+      "outside": 60,
+      "melati": 0,
+      "both": 0,
+      "precision": null,
+      "recall": 0.0,
+      "kappa": 0.0
+     },
+     "scribe": {
+      "clips": 15824,
+      "outside": 4,
+      "melati": 0,
+      "both": 0,
+      "precision": null,
+      "recall": 0.0,
+      "kappa": 0.0
+     }
+    }
+   }
+  },
+  "gasps": {
+   "thresholds": {
+    "audioset": 0.1
+   },
+   "kappa": 0.0492,
+   "kept": true,
+   "agreement": {
+    "nvspeech": {
+     "clips": 170239,
+     "outside": 0,
+     "melati": 7167,
+     "both": 0,
+     "precision": 0.0,
+     "recall": null,
+     "kappa": 0.0
+    },
+    "scribe": {
+     "clips": 15824,
+     "outside": 61,
+     "melati": 230,
+     "both": 8,
+     "precision": 0.0348,
+     "recall": 0.1311,
+     "kappa": 0.0492
+    }
+   },
+   "base": {
+    "thresholds": {
+     "audioset": 0.15
+    },
+    "kappa": 0.0327,
+    "agreement": {
+     "nvspeech": {
+      "clips": 170239,
+      "outside": 0,
+      "melati": 2216,
+      "both": 0,
+      "precision": 0.0,
+      "recall": null,
+      "kappa": 0.0
+     },
+     "scribe": {
+      "clips": 15824,
+      "outside": 61,
+      "melati": 50,
+      "both": 2,
+      "precision": 0.04,
+      "recall": 0.0328,
+      "kappa": 0.0327
+     }
+    }
+   },
+   "release": {
+    "thresholds": {
+     "audioset": null
+    },
+    "kappa": 0.0,
+    "agreement": {
+     "nvspeech": {
+      "clips": 170239,
+      "outside": 0,
+      "melati": 0,
+      "both": 0,
+      "precision": null,
+      "recall": null,
+      "kappa": null
+     },
+     "scribe": {
+      "clips": 15824,
+      "outside": 61,
+      "melati": 0,
+      "both": 0,
+      "precision": null,
+      "recall": 0.0,
+      "kappa": 0.0
+     }
+    }
+   }
+  },
+  "laughs": {
+   "thresholds": {
+    "audioset": 0.02,
+    "heads-gap": null
+   },
+   "kappa": 0.5317,
+   "kept": true,
+   "agreement": {
+    "nvspeech": {
+     "clips": 170239,
+     "outside": 19506,
+     "melati": 19538,
+     "both": 11261,
+     "precision": 0.5764,
+     "recall": 0.5773,
+     "kappa": 0.522
+    },
+    "scribe": {
+     "clips": 15824,
+     "outside": 5062,
+     "melati": 3135,
+     "both": 2679,
+     "precision": 0.8545,
+     "recall": 0.5292,
+     "kappa": 0.5415
+    }
+   },
+   "base": {
+    "thresholds": {
+     "audioset": 0.3,
+     "heads-gap": null
+    },
+    "kappa": 0.3879,
+    "agreement": {
+     "nvspeech": {
+      "clips": 170239,
+      "outside": 19506,
+      "melati": 7781,
+      "both": 6872,
+      "precision": 0.8832,
+      "recall": 0.3523,
+      "kappa": 0.469
+     },
+     "scribe": {
+      "clips": 15824,
+      "outside": 5062,
+      "melati": 1276,
+      "both": 1255,
+      "precision": 0.9835,
+      "recall": 0.2479,
+      "kappa": 0.3067
+     }
+    }
+   },
+   "release": {
+    "thresholds": {
+     "audioset": 0.3,
+     "heads-gap": null
+    },
+    "kappa": 0.3879,
+    "agreement": {
+     "nvspeech": {
+      "clips": 170239,
+      "outside": 19506,
+      "melati": 7781,
+      "both": 6872,
+      "precision": 0.8832,
+      "recall": 0.3523,
+      "kappa": 0.469
+     },
+     "scribe": {
+      "clips": 15824,
+      "outside": 5062,
+      "melati": 1276,
+      "both": 1255,
+      "precision": 0.9835,
+      "recall": 0.2479,
+      "kappa": 0.3067
+     }
+    }
+   }
+  },
+  "sighs": {
+   "thresholds": {
+    "audioset": 0.05,
+    "heads-gap": null
+   },
+   "kappa": 0.1629,
+   "kept": true,
+   "agreement": {
+    "nvspeech": {
+     "clips": 170239,
+     "outside": 7487,
+     "melati": 10547,
+     "both": 1825,
+     "precision": 0.173,
+     "recall": 0.2438,
+     "kappa": 0.1591
+    },
+    "scribe": {
+     "clips": 15824,
+     "outside": 244,
+     "melati": 111,
+     "both": 31,
+     "precision": 0.2793,
+     "recall": 0.127,
+     "kappa": 0.1666
+    }
+   },
+   "base": {
+    "thresholds": {
+     "audioset": 0.15,
+     "heads-gap": null
+    },
+    "kappa": 0.1136,
+    "agreement": {
+     "nvspeech": {
+      "clips": 170239,
+      "outside": 7487,
+      "melati": 2396,
+      "both": 874,
+      "precision": 0.3648,
+      "recall": 0.1167,
+      "kappa": 0.1589
+     },
+     "scribe": {
+      "clips": 15824,
+      "outside": 244,
+      "melati": 14,
+      "both": 9,
+      "precision": 0.6429,
+      "recall": 0.0369,
+      "kappa": 0.0682
+     }
+    }
+   },
+   "release": {
+    "thresholds": {
+     "audioset": null,
+     "heads-gap": null
+    },
+    "kappa": 0.0,
+    "agreement": {
+     "nvspeech": {
+      "clips": 170239,
+      "outside": 7487,
+      "melati": 0,
+      "both": 0,
+      "precision": null,
+      "recall": 0.0,
+      "kappa": 0.0
+     },
+     "scribe": {
+      "clips": 15824,
+      "outside": 244,
+      "melati": 0,
+      "both": 0,
+      "precision": null,
+      "recall": 0.0,
+      "kappa": 0.0
+     }
+    }
+   }
+  },
+  "sniffs": {
+   "thresholds": {
+    "audioset": 0.2,
+    "heads-gap": null
+   },
+   "kappa": 0.3977,
+   "kept": true,
+   "agreement": {
+    "nvspeech": {
+     "clips": 170239,
+     "outside": 0,
+     "melati": 423,
+     "both": 0,
+     "precision": 0.0,
+     "recall": null,
+     "kappa": 0.0
+    },
+    "scribe": {
+     "clips": 15824,
+     "outside": 83,
+     "melati": 47,
+     "both": 26,
+     "precision": 0.5532,
+     "recall": 0.3133,
+     "kappa": 0.3977
+    }
+   },
+   "base": {
+    "thresholds": {
+     "audioset": 0.15,
+     "heads-gap": null
+    },
+    "kappa": 0.3808,
+    "agreement": {
+     "nvspeech": {
+      "clips": 170239,
+      "outside": 0,
+      "melati": 712,
+      "both": 0,
+      "precision": 0.0,
+      "recall": null,
+      "kappa": 0.0
+     },
+     "scribe": {
+      "clips": 15824,
+      "outside": 83,
+      "melati": 63,
+      "both": 28,
+      "precision": 0.4444,
+      "recall": 0.3373,
+      "kappa": 0.3808
+     }
+    }
+   },
+   "release": {
+    "thresholds": {
+     "audioset": 0.15,
+     "heads-gap": null
+    },
+    "kappa": 0.3808,
+    "agreement": {
+     "nvspeech": {
+      "clips": 170239,
+      "outside": 0,
+      "melati": 712,
+      "both": 0,
+      "precision": 0.0,
+      "recall": null,
+      "kappa": 0.0
+     },
+     "scribe": {
+      "clips": 15824,
+      "outside": 83,
+      "melati": 63,
+      "both": 28,
+      "precision": 0.4444,
+      "recall": 0.3373,
+      "kappa": 0.3808
+     }
+    }
+   }
+  }
+ },
+ "settings": {
+  "min_pos": 30,
+  "min_kappa": 0.0,
+  "grid": [
+   0.01,
+   0.02,
+   0.03,
+   0.05,
+   0.07,
+   0.1,
+   0.15,
+   0.2,
+   0.25,
+   0.3,
+   0.35,
+   0.4,
+   0.5,
+   0.6,
+   0.7,
+   0.8,
+   0.85,
+   0.9,
+   0.95,
+   0.98,
+   0.99
+  ]
+ }
+}

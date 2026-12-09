@@ -11,7 +11,10 @@ missed it is kept, and a pseudo-label neither writes is dropped. Each STT's tags
 (merge.slot_map); an STT whose transcript is further than --min-ratio from the reference casts no vote in that row.
 
 Only kinds two labellers agree on over rows are voted on: Cohen's kappa of --min-kappa or more for at least one of
-the three pairs (roundtrip/kappa.py's measure). Writes <out>/meta.parquet (tagged_text, the old one as
+the three pairs (roundtrip/kappa.py's measure). With --outside (roundtrip/outside.py score's file) and --outside-vote
+(the vote's name there), a kind an outside labeller writes is voted on only if the same vote, run on that labeller's
+clips, agrees with it at a mean kappa of --outside-floor or more; a kind of --outside-kinds the outside set holds
+too few of to measure is not voted on either. Writes <out>/meta.parquet (tagged_text, the old one as
 tagged_text_v2) and <out>/vote.json: per kind the three kappas, the tags before and after, and who voted for the
 kept ones.
 """
@@ -93,6 +96,11 @@ def main():
     ap.add_argument("--slack", type=int, default=2)
     ap.add_argument("--min-ratio", type=float, default=0.6, help="an STT further from the reference casts no vote")
     ap.add_argument("--prosody", type=Path, default=None, help="roundtrip/prosody.py's file: <fast>/<slow>, <loud>/<soft>")
+    ap.add_argument("--outside", type=Path, default=None, help="roundtrip/outside.py score's file")
+    ap.add_argument("--outside-vote", default=None, help="the vote's name in it, e.g. pseudo+h0+g0")
+    ap.add_argument("--outside-floor", type=float, default=0.2)
+    ap.add_argument("--outside-kinds", default="laughs,breathes,coughs,sighs,cries,clears throat,sniffs,gasps",
+                    help="the kinds an outside labeller writes")
     ap.add_argument("--rate-pct", type=float, default=5.0)
     ap.add_argument("--loud-db", type=float, default=6.0)
     a = ap.parse_args()
@@ -128,6 +136,11 @@ def main():
             v = kappa(b, ox, oy, rows - b - ox - oy)
             kap.setdefault(k, {})[f"{NAMES[x]}~{NAMES[y]}"] = None if v is None else round(v, 4)
     kinds = {k for k, d in kap.items() if max((v for v in d.values() if v is not None), default=0) >= a.min_kappa}
+    outside = {}
+    if a.outside:
+        outside = {k: v.get("mean_kappa") for k, v in json.loads(a.outside.read_text())["labellers"][a.outside_vote].items()}
+        measured = set(a.outside_kinds.split(","))
+        kinds = {k for k in kinds if (k not in outside and k not in measured) or (outside.get(k) or 0) >= a.outside_floor}
 
     whole = prosody_tags(a, meta) if a.prosody else {}
     new, before, after, by, voters_n = [], Counter(), Counter(), Counter(), Counter()
@@ -152,11 +165,13 @@ def main():
     pq.write_table(meta, a.out / "meta.parquet")
     stats = {"rows": meta.num_rows, "without_labels": len(ids) - meta.num_rows, "rows_all_three_labelled": rows,
              "rows_by_voters": {str(k): v for k, v in sorted(voters_n.items())},
-             "kinds": {k: {"kappa": kap.get(k, {}), "voted_on": k in kinds, "before": before[k], "after": after[k],
+             "kinds": {k: {"kappa": kap.get(k, {}), "outside_kappa": outside.get(k), "voted_on": k in kinds,
+                           "before": before[k], "after": after[k],
                            "kept_by": {w: n for (k2, w), n in sorted(by.items()) if k2 == k}}
                        for k in sorted(set(kap) | set(before), key=lambda k: -before[k])},
              "settings": {k: v for k, v in vars(a).items()
-                          if k in ("min_kappa", "slack", "min_ratio", "rate_pct", "loud_db")}}
+                          if k in ("min_kappa", "slack", "min_ratio", "rate_pct", "loud_db", "outside_vote",
+                                   "outside_floor")}}
     (a.out / "vote.json").write_text(json.dumps(stats, indent=1))
     for k, v in stats["kinds"].items():
         if v["before"] or v["after"]:

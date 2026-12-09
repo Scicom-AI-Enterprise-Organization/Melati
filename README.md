@@ -12,7 +12,6 @@ tag syntax:
 ```
 
 [Dataset](https://huggingface.co/datasets/Scicom-intl/Melati) ·
-[Paper](preprint/neurips_2023.pdf) ·
 [Models](https://huggingface.co/collections/Scicom-intl/melati-6adb680852d20fe5ea6a77ae) ·
 [Examples](examples/)
 
@@ -133,7 +132,6 @@ does to the audio and the text.
 | `roundtrip/` | a TTS and a recogniser trained on the tags, checking each other |
 | `scripts/`, `deploy/` | experiments and the scripts that ran them |
 | `results/` | every number the paper and this page quote, as aggregate JSON |
-| `preprint/` | the paper |
 
 ## Licence and citation
 

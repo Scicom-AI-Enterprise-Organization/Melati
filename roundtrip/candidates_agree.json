@@ -1,0 +1,40 @@
+{
+ "_doc": "roundtrip/candidates.json with every sound an outside labeller writes thresholded for the highest kappa with it (roundtrip/agree.py, results/retag/agree.json)",
+ "audioset_thresholds": {
+  "laugh": 0.02,
+  "cough": 0.15,
+  "sniff": 0.2,
+  "throat_clear": 0.05,
+  "sigh": 0.05,
+  "gasp": 0.1,
+  "sneeze": 0.15,
+  "cry": 0.3,
+  "hum": 0.15,
+  "scream": 0.15,
+  "groan": 0.15,
+  "breath": 0.8
+ },
+ "audioset_delivery": {
+  "whisper": 0.15,
+  "shout": 0.15
+ },
+ "nv_thresholds": {
+  "heads": {
+   "breath": 0.6
+  },
+  "omni": {
+   "laugh": 0.05,
+   "cough": 0.95
+  }
+ },
+ "emotion_thresholds": {
+  "happy": 0.45,
+  "sad": 0.5,
+  "angry": 0.45,
+  "surprised": 0.3,
+  "fearful": 0.4,
+  "disgusted": 0.4
+ },
+ "rate_spans": true,
+ "pause_tag_s": 0.75
+}

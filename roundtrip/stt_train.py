@@ -22,7 +22,7 @@ import torch
 from transformers import (Seq2SeqTrainer, Seq2SeqTrainingArguments, WhisperFeatureExtractor,
                           WhisperForConditionalGeneration, WhisperTokenizer)
 
-from roundtrip.tags import fold, repeats
+from roundtrip.tags import fold, parse_fold, repeats
 
 MAX_LABEL = 440
 
@@ -32,8 +32,8 @@ class Rows(torch.utils.data.Dataset):
                  replay_times: int = 1, subsample: int = 0):
         cols = ["id", "recording", "language", "tagged_text", "split"]
         meta = pq.read_table(rt / "meta.parquet", columns=cols).to_pylist()
-        i, n = map(int, hold_out.split("/")) if hold_out else (-1, 1)
-        meta = {r["id"]: r for r in meta if r["split"] == split and fold(r["recording"], n) != i}
+        i, n, salt = parse_fold(hold_out) if hold_out else (-1, 1, "")
+        meta = {r["id"]: r for r in meta if r["split"] == split and fold(r["recording"], n, salt) != i}
         self.rows, self.files = [], {}
         for j in sorted((rt / "pcm").glob("*.json")):
             idx = json.load(open(j))
@@ -97,7 +97,7 @@ if __name__ == "__main__":
     ap.add_argument("--accum", type=int, default=1)
     ap.add_argument("--warmup", type=int, default=500)
     ap.add_argument("--oversample", type=int, default=0, help="show rows of a kind with fewer tags about this often")
-    ap.add_argument("--hold-out", default="", help="i/n: leave out the train recordings of fold i (roundtrip.tags.fold)")
+    ap.add_argument("--hold-out", default="", help="i/n or i/n/salt: leave out the train recordings of fold i (roundtrip.tags.fold)")
     ap.add_argument("--replay", type=Path, default=None, help="build_cv22.py's train folder")
     ap.add_argument("--replay-times", type=int, default=1)
     ap.add_argument("--subsample", type=int, default=0)
