@@ -438,6 +438,34 @@ ag = load_dataset("{repo}", "agreed", split="train")
 agreed = dict(zip(ag["id"], ag["agreed_text"]))
 ```"""])
 
+    # Emilia-YODAS clips in other languages through the same pipeline (scripts/multilingual_release.py)
+    ml = st.get("multilingual") or {}
+    ml_section = ""
+    if ml.get("rows"):
+        names = {"de": "German", "fr": "French", "ja": "Japanese", "ko": "Korean", "zh": "Mandarin", "en": "English"}
+        pct = lambda v: "" if v is None else f"{100 * v:.1f}%"   # noqa: E731
+        ml_section = "\n\n".join([
+            "## Other languages", bullets([
+                f"A fifth configuration, `multilingual`: {ml['rows']:,} segments, {ml['hours']:,.1f} h, the same "
+                f"columns as `default`. It is {ml['clips']:,} clips ({ml['clip_hours']:,.0f} h) of "
+                f"[Emilia-YODAS]({HUB}/datasets/{ml['source']}) in {len(ml['languages'])} languages, each run "
+                "through the whole pipeline as a recording of its own.",
+                "Emilia-Pipe had already cut these clips and removed most sound that is not speech, so they carry "
+                "fewer laughs than the podcasts.",
+                "CER compares Melati's transcript with Emilia's for the same clip, after removing tags and "
+                "punctuation. Both are machine transcripts, so it measures agreement.",
+                f"Licence: {ml['source_licence']}, as the source. Credit Emilia (He et al., 2024) when using it."]),
+            table(("language", "clips", "hours kept", "own language", "CER vs Emilia", "alignment", "breaths/h",
+                   "laughs/h"),
+                  [(names.get(k, k), f"{v['clips']:,}", f"{v['row_hours']:,.1f}", pct(v["own_language_share"]),
+                    pct(v["cer_vs_emilia"]), f"{v['align_median']:.2f}", f"{v['tags_per_hour'].get('breathes', 0):.1f}",
+                    f"{v['tags_per_hour'].get('laughs', 0):.1f}") for k, v in ml["languages"].items()],
+                  right=("clips", "hours kept", "own language", "CER vs Emilia", "alignment", "breaths/h", "laughs/h")),
+            f"""```python
+ml = load_dataset("{repo}", "multilingual", split="train")
+ja = ml.filter(lambda r: r["language"] == "ja")
+```"""])
+
     # subsets
     ef, sf_ = st["emilia_filter"], st.get("strict_filter")
     eg_sound = next((k for k in ("Dog", "Clapping", "Applause", "Vehicle") if k in heard),
@@ -516,7 +544,8 @@ agreed = dict(zip(ag["id"], ag["agreed_text"]))
         "is shared for non-commercial research."]
 
     front = "\n".join([
-        "---", "license: cc-by-nc-4.0", "language:", *[f"- {k}" for k in langs], "pretty_name: Melati",
+        "---", "license: cc-by-nc-4.0", "language:",
+        *[f"- {k}" for k in langs + [x for x in (ml.get("languages") or {}) if x not in langs]], "pretty_name: Melati",
         "size_categories:", f"- {size}", "task_categories:", "- text-to-speech", "- automatic-speech-recognition",
         "- audio-classification", "tags:", "- speech", "- emotion", "- non-verbal", "- laughter", "- breath",
         "- filler", "- audioset", "- podcast", "- malaysian", "configs:", "- config_name: default", "  data_files:",
@@ -526,7 +555,9 @@ agreed = dict(zip(ag["id"], ag["agreed_text"]))
         *(["- config_name: roundtrip", "  data_files:", "  - split: train", "    path: roundtrip/train-*"]
           if rt.get("rows") else []),
         *(["- config_name: agreed", "  data_files:", "  - split: train", "    path: agreed/train-*"]
-          if ag.get("rows") else []), "---"])
+          if ag.get("rows") else []),
+        *(["- config_name: multilingual", "  data_files:", "  - split: train", "    path: multilingual/train-*"]
+          if ml.get("rows") else []), "---"])
     blocks = [
         front,
         "# Melati",
@@ -567,6 +598,7 @@ no_music = ds.filter(lambda r: not hears(r, "Music"))
         conv_section,
         rt_section,
         ag_section,
+        ml_section,
         "## Columns",
         table(("column", "what"), [(", ".join(f"`{x.strip()}`" for x in a.split(",")),
                                     b.replace("{langs}", ", ".join(f"`{k}`" for k in langs))) for a, b in COLUMNS]),
@@ -595,6 +627,8 @@ def main():
         st["roundtrip"] = json.loads((args.hf / "roundtrip" / "stats.json").read_text())
     if (args.hf / "agreed" / "stats.json").exists():
         st["agreed"] = json.loads((args.hf / "agreed" / "stats.json").read_text())
+    if (args.hf / "multilingual" / "stats.json").exists():
+        st["multilingual"] = json.loads((args.hf / "multilingual" / "stats.json").read_text())
     cfg = json.loads((args.hf / "export_config.json").read_text())
     img = figures(args.hf, st, args.repo)
     (args.hf / "README.md").write_text(card(st, cfg, args.repo, pf_numbers(cfg), img, audioset_numbers(cfg)))

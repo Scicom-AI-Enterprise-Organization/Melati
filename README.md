@@ -64,6 +64,20 @@ clearings, and emotion spans (happy, angry, surprised, fearful, sad). Every row 
 rendered from, MOS and DNSMOS scores, loudness, alignment confidence and AudioSet sounds, so a filter is a query: the
 Emilia-Pipe filter (3 to 30 s, DNSMOS 3 or more) keeps 483 h. Nothing was filtered out before release.
 
+**Other languages.** 76,870 clips of [Emilia-YODAS](https://huggingface.co/datasets/Amphion/Emilia-Dataset)
+(204 h, CC BY 4.0) went through the whole pipeline, each clip as a recording of its own: 127,612 rows, 182 h
+(`scripts/emilia_sources.py`, `scripts/multilingual_report.py`, `results/multilingual/`). The difference from
+Emilia's transcript compares two machine transcripts, so it measures agreement, not accuracy. Emilia-Pipe had
+already removed most sounds that are not speech from these clips, so they carry few laughs.
+
+| language | clips | hours kept | share kept | own language | difference from Emilia's text | alignment | breaths/h | laughs/h |
+|---|---|---|---|---|---|---|---|---|
+| German | 12,038 | 32.0 | 93% | 98.9% | 8.0% | 0.95 | 145 | 3.1 |
+| French | 11,684 | 32.2 | 93% | 99.4% | 7.2% | 0.95 | 136 | 2.6 |
+| Japanese | 20,421 | 42.0 | 82% | 99.0% | 15.7% | 0.85 | 66 | 6.4 |
+| Korean | 18,875 | 44.4 | 91% | 99.0% | 9.7% | 0.96 | 58 | 2.6 |
+| Mandarin | 13,852 | 31.7 | 91% | 99.3% | 14.4% | 0.93 | 55 | 2.0 |
+
 ## Melati beside Emilia, Emilia2 and Emilia-NV
 
 | | Melati | [Emilia](https://arxiv.org/abs/2501.15907) | [Emilia2](https://arxiv.org/abs/2611.13614) | [Emilia-NV](https://huggingface.co/datasets/Amphion/Emilia-NV) |

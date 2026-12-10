@@ -600,6 +600,54 @@ Round 6's rows and Whisper, all tags but delivery (`score_round7_nv.json`, `soun
   events stay where they were. What has moved them is guidance at generation, and only for kinds the model already
   performs.
 
+## Self-training: the TTS learns from its own best takes (`roundtrip/self_train.py`)
+
+No labeller is added here, only compute. Each round, the previous round's TTS speaks the train rows that ask for a
+rare kind: 32 takes a row and voice for rows with a short sound, 8 for the rest. Round 6's Whisper and the frame
+taggers judge every take. A take passes if the Whisper writes back every kind it asks for and no other, its words
+are close to the text, and each sound the frame taggers can hear peaks at least as high as the recorded median. The
+best passing take of each row joins 60,000 recorded rows, and the TTS trains one more epoch on them. The control
+(`c1`) is the same training on the recorded rows alone.
+
+| round | takes | passed | kept | coughs kept | gasps kept | crying kept |
+|---|---|---|---|---|---|---|
+| 1 | 442,120 | 7.2% | 13,815 | 147 | 67 | 24 |
+| 2 | 546,588 | 8.7% | 16,967 | 529 | 279 | 83 |
+| 3 | 546,377 | 12.1% | 20,024 | 743 | 569 | 146 |
+
+The pass rate rises each round: the model makes more takes the judges accept (`self{1,2,3}_select.json`).
+
+Round 6's rows and Whisper. Short sounds (gasps, coughs, crying, pauses, sighs, throat clearing, sniffs) found, then
+all tags but delivery as recall / precision (`score_self*.json`):
+
+| | control | round 1 | round 2 | round 3 |
+|---|---|---|---|---|
+| clean voices, short sounds | 0.22 | 0.28 | 0.31 | 0.37 |
+| carrying voices, short sounds | 0.29 | 0.36 | 0.39 | 0.43 |
+| no speaker, short sounds | 0.24 | 0.34 | 0.40 | 0.43 |
+| no speaker, guidance 2, short sounds | 0.39 | 0.44 | 0.47 | 0.56 |
+| clean voices, all tags | 0.37 / 0.70 | 0.39 / 0.71 | 0.38 / 0.71 | 0.40 / 0.71 |
+| no speaker, all tags | 0.50 / 0.75 | 0.53 / 0.77 | 0.54 / 0.77 | 0.56 / 0.77 |
+| no speaker, guidance 2, all tags | 0.70 / 0.77 | 0.73 / 0.78 | 0.73 / 0.79 | 0.75 / 0.79 |
+| no speaker, word error rate | 0.29 | 0.24 | 0.21 | 0.22 |
+
+- **The short sounds rise every round, at the same precision.** With no speaker named they go from 0.24 to 0.43 in
+  three rounds. Coughs 0.16 to 0.41, throat clearing 0.29 to 0.50, pauses 0.15 to 0.35. Labels, frame weights and
+  more rows had left these flat.
+- **The outside judge hears it too** (`sounds_self*.json`). A generated cough's median probability is 0.008 for the
+  control, then 0.036, 0.089 and 0.231 (recorded 0.42). Throat clearing 0.03 to 0.16 (recorded 0.25), sniffs 0.14 to
+  0.35 (0.25).
+- **Gasps and crying do not move.** Gasps 0.03 to 0.09 found, crying 0.08 to 0.05, and their generated medians stay
+  near 0.08 and 0.03 (recorded 0.17 and 0.25). Few takes pass for them, so few are kept.
+- **The words get better, not worse.** Word error rate 0.29 to 0.22 with no speaker: a passing take must also say
+  the text.
+- **Delivery holds** (`delivery_self*_novoice.json`): fast +1.19 syllables a second, slow -1.27, loud +3.7 dB, soft
+  -7.6 dB with no speaker (control +1.08, -1.28, +3.3, -9.7).
+- On round 5's rows under round 5's Whisper (`score_self*_stt5.json`), no speaker: 0.49 / 0.76 (control) to 0.55 /
+  0.78 (round 3).
+- **Self-training is the first change since guidance that moves the short sounds.** With no speaker named the gains
+  are 0.10, 0.06 and 0.03 a round: smaller each time, but not yet zero.
+
 ## Tags re-drawn by agreement with outside labellers (`roundtrip/agree.py`, `roundtrip/outside.py`, `scripts/agreed_release.py`)
 
 The release's thresholds favour precision, so short sounds are rare in it. Here they are set by two outside

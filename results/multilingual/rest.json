@@ -1,0 +1,151 @@
+{
+ "de": {
+  "clips": 10220,
+  "clip_hours": 29.36,
+  "clips_with_rows": 10183,
+  "rows": 15942,
+  "row_hours": 27.39,
+  "kept_share": 0.933,
+  "language_written": {
+   "de": 15779,
+   "en": 93,
+   "ja": 40,
+   "fr": 21,
+   "ko": 8,
+   "zh": 1
+  },
+  "cer_vs_emilia": 0.0816,
+  "align_median": 0.9522,
+  "tags_per_hour": {
+   "breathes": 148.7,
+   "happy": 31.6,
+   "surprised": 15.0,
+   "angry": 14.2,
+   "sad": 5.0,
+   "fearful": 5.0,
+   "laughs": 2.9,
+   "sniffs": 0.5,
+   "clears throat": 0.1,
+   "whisper": 0.0,
+   "coughs": 0.0
+  }
+ },
+ "fr": {
+  "clips": 9984,
+  "clip_hours": 29.49,
+  "clips_with_rows": 9772,
+  "rows": 14333,
+  "row_hours": 27.46,
+  "kept_share": 0.9312,
+  "language_written": {
+   "fr": 14277,
+   "en": 33,
+   "ja": 12,
+   "de": 8,
+   "ko": 2,
+   "zh": 1
+  },
+  "cer_vs_emilia": 0.0734,
+  "align_median": 0.95,
+  "tags_per_hour": {
+   "breathes": 142.3,
+   "angry": 50.8,
+   "surprised": 30.3,
+   "happy": 26.2,
+   "sad": 5.3,
+   "laughs": 2.7,
+   "fearful": 1.9,
+   "sniffs": 1.1,
+   "coughs": 0.3,
+   "clears throat": 0.0
+  }
+ },
+ "ja": {
+  "clips": 18429,
+  "clip_hours": 46.05,
+  "clips_with_rows": 17820,
+  "rows": 31374,
+  "row_hours": 37.68,
+  "kept_share": 0.8183,
+  "language_written": {
+   "ja": 31040,
+   "en": 165,
+   "ko": 89,
+   "de": 32,
+   "fr": 31,
+   "zh": 17
+  },
+  "cer_vs_emilia": 0.16,
+  "align_median": 0.8488,
+  "tags_per_hour": {
+   "happy": 84.4,
+   "breathes": 69.6,
+   "angry": 65.8,
+   "surprised": 29.6,
+   "sad": 7.3,
+   "laughs": 6.6,
+   "fearful": 2.1,
+   "sniffs": 1.1,
+   "whisper": 0.1,
+   "clears throat": 0.0,
+   "coughs": 0.0
+  }
+ },
+ "ko": {
+  "clips": 16946,
+  "clip_hours": 43.87,
+  "clips_with_rows": 16810,
+  "rows": 30110,
+  "row_hours": 39.89,
+  "kept_share": 0.9091,
+  "language_written": {
+   "ko": 29808,
+   "en": 166,
+   "ja": 81,
+   "fr": 29,
+   "de": 14,
+   "zh": 12
+  },
+  "cer_vs_emilia": 0.0985,
+  "align_median": 0.9612,
+  "tags_per_hour": {
+   "breathes": 59.2,
+   "angry": 49.9,
+   "surprised": 32.0,
+   "happy": 29.2,
+   "sad": 3.9,
+   "laughs": 2.6,
+   "fearful": 0.9,
+   "sniffs": 0.8,
+   "clears throat": 0.1
+  }
+ },
+ "zh": {
+  "clips": 11872,
+  "clip_hours": 29.81,
+  "clips_with_rows": 11749,
+  "rows": 20117,
+  "row_hours": 27.15,
+  "kept_share": 0.9108,
+  "language_written": {
+   "zh": 19978,
+   "en": 48,
+   "ja": 33,
+   "ko": 32,
+   "fr": 16,
+   "de": 10
+  },
+  "cer_vs_emilia": 0.1459,
+  "align_median": 0.9308,
+  "tags_per_hour": {
+   "angry": 74.8,
+   "breathes": 54.3,
+   "happy": 49.1,
+   "surprised": 4.0,
+   "laughs": 2.1,
+   "sad": 0.6,
+   "sniffs": 0.5,
+   "clears throat": 0.0
+  }
+ }
+}
