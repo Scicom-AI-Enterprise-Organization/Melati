@@ -41,6 +41,14 @@ from melati import nv_gaps as NG
 from melati.nonverbal import TO_TAG
 from melati.tags import OVERLAP, PAUSE, Annotation, Event, Span, Word, is_filler, overlap_fraction, render
 
+PIECE_ID = re.compile(r"_p\d{4}(_\d+)?$")    # a piece's id (pieces(); _<n> once split by speaker); a YouTube id may hold "_p"
+
+
+def is_piece(item_id: str) -> bool:
+    """Is a turn's id a piece no segment holds (rather than a segment row)?"""
+    return bool(PIECE_ID.search(item_id))
+
+
 PIECE_MIN_S = 0.15      # Silero's shortest island; anything under it is an edge of one
 PIECE_MAX_S = 10.0      # a longer stretch nobody holds is not a turn someone slipped in: it is left unwritten
 PIECE_PAD_S = 0.15      # context around a piece when it is transcribed, never into other speech

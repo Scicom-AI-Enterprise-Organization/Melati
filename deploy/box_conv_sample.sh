@@ -13,6 +13,7 @@
 # services keep the memory settings of serve/cluster.json, and a replica is placed only where the GPU's estimated
 # load stays under BUDGET_GIB (default 124), so fewer GPUs means fewer replicas, not fuller GPUs. SCALE=2 allows
 # twice the configs' replica count of each service, for a box of eight free GPUs; the budget still decides.
+# SOURCE names the source in every row (build_hf_dataset.py --source; default the podcasts).
 set -uo pipefail
 . "$(dirname "${BASH_SOURCE[0]}")/env.sh"
 cd "$MELATI_REPO"
@@ -122,7 +123,7 @@ if [ "${PACK:-1}" = 1 ]; then
     WORK=$D/work ASPASS_LOGS=$L bash deploy/box_audioset_pass.sh "${G[@]}" > "$L/aspass.log" 2>&1 || { tail -3 "$L/aspass.log"; echo CONV_SAMPLE_FAILED; exit 1; }
     tail -2 "$L/aspass.log"
     $M scripts/build_hf_dataset.py --sources "$D/sources.jsonl" --work "$D/work" --out "$D/hf" \
-        --workers "${WORKERS:-16}" --final > "$L/hf_build.log" 2>&1 || { tail -5 "$L/hf_build.log"; echo CONV_SAMPLE_FAILED; exit 1; }
+        --workers "${WORKERS:-16}" --final ${SOURCE:+--source "$SOURCE"} > "$L/hf_build.log" 2>&1 || { tail -5 "$L/hf_build.log"; echo CONV_SAMPLE_FAILED; exit 1; }
     grep '^\[hf\]' "$L/hf_build.log" | tail -3
 fi
 echo CONV_SAMPLE_DONE

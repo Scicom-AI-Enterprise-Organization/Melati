@@ -1,0 +1,232 @@
+{
+ "de": {
+  "videos": 40,
+  "video_hours": 10.4,
+  "melati": {
+   "rows": 4196,
+   "hours": 7.74,
+   "share_of_video": 0.7447,
+   "tags_per_hour": {
+    "laughs": 5.6,
+    "breathes": 132.9,
+    "coughs": 0.5,
+    "sniffs": 0.8,
+    "clears throat": 0.1,
+    "sighs": 0.0,
+    "gasps": 0.0,
+    "happy": 25.6,
+    "angry": 8.1,
+    "sad": 9.2,
+    "surprised": 6.8,
+    "fearful": 4.3
+   },
+   "conversation_rows": 409,
+   "conversation_hours": 7.42,
+   "conversation_multi_speaker": 0.3839,
+   "overlaps": 86
+  },
+  "emilia_released": {
+   "clips": 1636,
+   "rows": 2402,
+   "hours": 4.26,
+   "tags_per_hour": {
+    "laughs": 1.6,
+    "breathes": 128.4,
+    "coughs": 0.0,
+    "sniffs": 1.2,
+    "clears throat": 0.2,
+    "sighs": 0.0,
+    "gasps": 0.0,
+    "happy": 30.0,
+    "angry": 4.9,
+    "sad": 7.3,
+    "surprised": 9.9,
+    "fearful": 4.0
+   }
+  }
+ },
+ "fr": {
+  "videos": 51,
+  "video_hours": 9.06,
+  "melati": {
+   "rows": 3634,
+   "hours": 6.85,
+   "share_of_video": 0.7562,
+   "tags_per_hour": {
+    "laughs": 3.6,
+    "breathes": 140.1,
+    "coughs": 0.7,
+    "sniffs": 2.3,
+    "clears throat": 0.4,
+    "sighs": 0.0,
+    "gasps": 0.0,
+    "happy": 20.3,
+    "angry": 34.4,
+    "sad": 3.4,
+    "surprised": 19.1,
+    "fearful": 7.3
+   },
+   "conversation_rows": 382,
+   "conversation_hours": 7.16,
+   "conversation_multi_speaker": 0.2513,
+   "overlaps": 307
+  },
+  "emilia_released": {
+   "clips": 1605,
+   "rows": 2386,
+   "hours": 4.09,
+   "tags_per_hour": {
+    "laughs": 3.4,
+    "breathes": 126.1,
+    "coughs": 0.7,
+    "sniffs": 2.4,
+    "clears throat": 0.0,
+    "sighs": 0.0,
+    "gasps": 0.0,
+    "happy": 27.6,
+    "angry": 40.1,
+    "sad": 4.6,
+    "surprised": 31.3,
+    "fearful": 2.7
+   }
+  }
+ },
+ "ja": {
+  "videos": 30,
+  "video_hours": 10.37,
+  "melati": {
+   "rows": 4161,
+   "hours": 4.76,
+   "share_of_video": 0.4594,
+   "tags_per_hour": {
+    "laughs": 16.2,
+    "breathes": 44.7,
+    "coughs": 0.2,
+    "sniffs": 2.5,
+    "clears throat": 0.0,
+    "sighs": 0.0,
+    "gasps": 0.0,
+    "happy": 73.7,
+    "angry": 38.8,
+    "sad": 6.5,
+    "surprised": 22.9,
+    "fearful": 4.4
+   },
+   "conversation_rows": 261,
+   "conversation_hours": 3.48,
+   "conversation_multi_speaker": 0.1609,
+   "overlaps": 24
+  },
+  "emilia_released": {
+   "clips": 1003,
+   "rows": 1621,
+   "hours": 1.95,
+   "tags_per_hour": {
+    "laughs": 5.7,
+    "breathes": 70.9,
+    "coughs": 0.0,
+    "sniffs": 1.0,
+    "clears throat": 0.0,
+    "sighs": 0.0,
+    "gasps": 0.0,
+    "happy": 74.0,
+    "angry": 37.5,
+    "sad": 6.2,
+    "surprised": 35.5,
+    "fearful": 3.1
+   }
+  }
+ },
+ "ko": {
+  "videos": 58,
+  "video_hours": 8.03,
+  "melati": {
+   "rows": 4298,
+   "hours": 5.66,
+   "share_of_video": 0.7048,
+   "tags_per_hour": {
+    "laughs": 5.5,
+    "breathes": 86.4,
+    "coughs": 0.0,
+    "sniffs": 1.4,
+    "clears throat": 0.2,
+    "sighs": 0.0,
+    "gasps": 0.0,
+    "happy": 26.7,
+    "angry": 57.8,
+    "sad": 1.9,
+    "surprised": 33.1,
+    "fearful": 1.8
+   },
+   "conversation_rows": 307,
+   "conversation_hours": 5.64,
+   "conversation_multi_speaker": 0.101,
+   "overlaps": 35
+  },
+  "emilia_released": {
+   "clips": 1411,
+   "rows": 2385,
+   "hours": 3.46,
+   "tags_per_hour": {
+    "laughs": 0.9,
+    "breathes": 56.3,
+    "coughs": 0.0,
+    "sniffs": 2.0,
+    "clears throat": 0.0,
+    "sighs": 0.0,
+    "gasps": 0.0,
+    "happy": 20.8,
+    "angry": 51.4,
+    "sad": 0.0,
+    "surprised": 31.2,
+    "fearful": 0.3
+   }
+  }
+ },
+ "zh": {
+  "videos": 42,
+  "video_hours": 9.38,
+  "melati": {
+   "rows": 4159,
+   "hours": 6.68,
+   "share_of_video": 0.7117,
+   "tags_per_hour": {
+    "laughs": 6.6,
+    "breathes": 53.3,
+    "coughs": 0.0,
+    "sniffs": 0.0,
+    "clears throat": 0.0,
+    "sighs": 0.0,
+    "gasps": 0.0,
+    "happy": 45.1,
+    "angry": 89.5,
+    "sad": 1.3,
+    "surprised": 4.6,
+    "fearful": 0.1
+   },
+   "conversation_rows": 353,
+   "conversation_hours": 6.72,
+   "conversation_multi_speaker": 0.0283,
+   "overlaps": 1
+  },
+  "emilia_released": {
+   "clips": 2136,
+   "rows": 3738,
+   "hours": 5.43,
+   "tags_per_hour": {
+    "laughs": 2.8,
+    "breathes": 42.5,
+    "coughs": 0.0,
+    "sniffs": 0.0,
+    "clears throat": 0.0,
+    "sighs": 0.0,
+    "gasps": 0.0,
+    "happy": 40.3,
+    "angry": 121.7,
+    "sad": 0.4,
+    "surprised": 5.7,
+    "fearful": 0.0
+   }
+  }
+ }
+}

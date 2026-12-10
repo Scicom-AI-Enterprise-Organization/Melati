@@ -748,6 +748,42 @@ def conversation_rows(work: Path, rec, cfg, seg_rows=None, audio: bool = True, s
     return out
 
 
+def joined_rows(work: Path, rec, cfg, seg_rows=None, audio: bool = True):
+    """A recording's joined rows as (manifest row, its 24 kHz audio): one speaker's neighbouring segment rows across
+    the silent pauses between them (melati.join), cut from the recording over the whole span."""
+    from melati import join as J
+    from melati.stage_export import DEFAULTS
+    from melati.stage_seg import islands_of
+    cfg = dict(DEFAULTS, **(cfg or {}))
+    d = work / rec["id"]
+    if seg_rows is None:
+        seg_rows = [row for row, _ in export_rows(work, rec, cfg, audio=False)]
+    if not seg_rows:
+        return []
+    try:
+        islands = islands_of(work, rec["id"])
+    except (UnicodeDecodeError, ValueError) as e:        # a damaged vad.json: no pause is known silent, so none joins
+        print(f"[joined] {rec['id']}: vad.json unreadable ({type(e).__name__}), its rows stay unjoined", flush=True)
+        islands = None
+    built = J.rows(rec["id"], seg_rows, read_jsonl(d / "segments.jsonl"), islands, cfg)
+    meta = json.loads((d / "sep.json").read_text())
+    mix = vocal = None
+    out = []
+    for row, (ta, tb), version in built:
+        row.update(audio=f"joined/{rec['id']}/{row['id']}.flac", source_stem=rec.get("stem"))
+        if not audio:
+            out.append((row, None))
+            continue
+        if version == "mix" and mix is None:
+            mix = A.apply_gain(A.decode(Path(rec["path"]), sr=SR24)[0], meta["gain_db"])
+        if version == "vocal" and vocal is None:
+            vocal = sf.read(str(d / "vocal24k.flac"), dtype="float32")[0]
+        x = (mix if version == "mix" else vocal)[int(ta * SR24):int(tb * SR24)]
+        row.update(lufs=round(A.loudness(x, SR24), 2) if len(x) > 0.4 * SR24 else None, peak_db=round(A.peak_db(x), 2))
+        out.append((row, x))
+    return out
+
+
 def _export(work: Path, out: Path, rec, cfg):
     rows = []
     for row, x in export_rows(work, rec, cfg):

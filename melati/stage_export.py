@@ -132,6 +132,10 @@ DEFAULTS = {
     # (0 writes none). None of these is a measured precision: they are the row's definition.
     "conv_min_s": 20.0, "conv_max_s": 120.0, "conv_prefer_s": 60.0, "conv_max_pause_s": 3.0,
     "conv_max_unwritten_s": 0.3, "conv_piece_align": 0.7, "conv_overlap": True, "conv_pause_tag_s": 1.0,
+    # joined rows (melati.join): one speaker's neighbouring segment rows across a pause of at most join_max_gap_s
+    # with no other speech in it, at most join_max_s in all; a silence of join_pause_tag_s between two words across
+    # a join is [pause]. The gap is the segmenter's own MAX_GAP: the diarizer's turn edges, not a pause, split them.
+    "join_max_gap_s": 1.0, "join_max_s": 20.0, "join_pause_tag_s": 1.0,
 }
 
 SCRIPTS = ("LATIN", "CJK", "TAMIL", "ARABIC", "THAI", "DEVANAGARI", "CYRILLIC", "HANGUL", "HIRAGANA", "KATAKANA")
@@ -400,10 +404,11 @@ def main():
     ap.add_argument("--shard", default="0/1")
     ap.add_argument("--config", type=Path, default=None, help="overrides for DEFAULTS")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--joined", action="store_true", help="write the joined rows (melati.join) instead")
     args = ap.parse_args()
     import pyarrow as pa
     import pyarrow.parquet as pq
-    from melati.pipeline import export_rows
+    from melati.pipeline import export_rows, joined_rows
 
     cfg = dict(DEFAULTS, **(json.loads(args.config.read_text()) if args.config else {}))
     args.out.mkdir(parents=True, exist_ok=True)
@@ -415,7 +420,10 @@ def main():
         todo = todo[: args.limit]
     rows, dropped = [], {}
     for k, rec in enumerate(todo, 1):
-        for row, x in export_rows(args.work, rec, cfg, dropped=dropped):
+        made = export_rows(args.work, rec, cfg, audio=not args.joined, dropped=dropped)
+        if args.joined:
+            made = joined_rows(args.work, rec, cfg, seg_rows=[r for r, _ in made])
+        for row, x in made:
             A.write_flac(args.out / row["audio"], x, SR_OUT)
             rows.append(row)
         if k % 100 == 0:

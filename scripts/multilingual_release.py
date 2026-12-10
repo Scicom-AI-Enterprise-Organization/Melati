@@ -6,17 +6,17 @@ CPU; the audio is copied as packed, not decoded.
         --report results/multilingual/pilot.json --report results/multilingual/rest.json --hf <release folder>
 
 Each --run is a run folder packed by build_hf_dataset.py (hf/data/train-*.parquet); each --report is
-scripts/multilingual_report.py's summary of the run in the same order. The shards are hard-linked (copied across
-file systems) into <hf>/multilingual/train-<run>-NNNNN.parquet, and <hf>/multilingual/stats.json holds the
+scripts/multilingual_report.py's summary of the run in the same order. The shards are copied into
+<hf>/multilingual/train-<run>-NNNNN.parquet with `source` and `youtube_id` set (place()), and <hf>/multilingual/stats.json holds the
 per-language totals the card prints. Stops if a row id repeats or a shard's columns differ from the default
 configuration's.
 """
 import argparse
 import json
-import os
-import shutil
+import re
 from pathlib import Path
 
+import pyarrow as pa
 import pyarrow.parquet as pq
 
 SOURCE = "Amphion/Emilia-Dataset"
@@ -49,13 +49,19 @@ def merge(reports: list[dict]) -> dict:
     return out
 
 
+EMILIA_ID = re.compile(r"^y[a-z]{2}[A-Z]{2}_(.{11})_W\d+$")      # Emilia-YODAS: y<lang><LANG>_<video>_W<index>
+
+
 def place(src: Path, dst: Path):
+    """The shard as the pack wrote it, with its source named: the pack wrote the podcasts' name into every row, and
+    no youtube_id (the video is in Emilia's clip id)."""
     if dst.exists():
         dst.unlink()
-    try:
-        os.link(src, dst)
-    except OSError:
-        shutil.copy2(src, dst)
+    t = pq.read_table(src)
+    vids = [(m.group(1) if (m := EMILIA_ID.match(r)) else None) for r in t.column("recording").to_pylist()]
+    for name, col in (("source", pa.array([SOURCE] * t.num_rows, pa.string())), ("youtube_id", pa.array(vids, pa.string()))):
+        t = t.set_column(t.schema.get_field_index(name), name, col)
+    pq.write_table(t, dst, compression="zstd", row_group_size=100)
 
 
 def main():

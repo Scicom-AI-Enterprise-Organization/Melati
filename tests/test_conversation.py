@@ -212,3 +212,9 @@ def test_the_export_writes_conversation_rows_beside_the_segments(tmp_path):
     x, sr = sf.read(str(out / talks[0]["audio"]))
     assert sr == P.SR24 and abs(len(x) / sr - talks[0]["duration"]) < 0.001 and talks[0]["duration"] > 23
     assert talks[0]["source_stem"] == "episode" and talks[0]["lufs"] is not None
+
+
+def test_a_youtube_id_holding_p_is_not_a_piece():
+    from melati.conversation import is_piece
+    assert is_piece("ytja_83Fs_pOSIG4_p0003") and not is_piece("ytja_83Fs_pOSIG4_0003")
+    assert not is_piece("ytja_83Fs_pOSIG4_c0000") and is_piece("ytja_83Fs_pOSIG4_p0000_2")

@@ -78,6 +78,29 @@ already removed most sounds that are not speech from these clips, so they carry 
 | Korean | 18,875 | 44.4 | 91% | 99.0% | 9.7% | 0.96 | 58 | 2.6 |
 | Mandarin | 13,852 | 31.7 | 91% | 99.3% | 14.4% | 0.93 | 55 | 2.0 |
 
+On the FLEURS test sets, with the language given, the pipeline's transcriber has a word error rate of 5.5% in German
+and 7.7% in French, and a character error rate of 11.1% in Japanese, 4.9% in Korean and 11.4% in Mandarin.
+Stock whisper-large-v3 has 4.5%, 7.1%, 9.8%, 4.9% and 10.1% (`roundtrip/stt_bench.py`,
+`results/multilingual/fleurs.json`).
+
+**Whole videos.** 221 [YODAS2](https://huggingface.co/datasets/espnet/yodas2) videos (47.2 h, CC BY 3.0) that some of
+those clips were cut from went whole through Melati-Pipe and Emilia2-Pipe, measured by `scripts/compare_emilia.py`
+(`results/multilingual/uncut_emilia2.json`, `uncut_joined.json`). Joined rows (`melati/join.py`) put one speaker's
+neighbouring segment rows back together across a pause of at most 1 s that holds no other speech.
+
+| rows | count | share kept | median | under 3 s | first or last word cut | loudness spread (LU) |
+|---|---|---|---|---|---|---|
+| Emilia2-Pipe | 7,901 | 71% | 13.8 s | 18% | 52.0% | 6.2 |
+| Melati, segments | 20,448 | 67% | 3.4 s | 44% | 6.1% | 3.9 |
+| Melati, joined | 14,116 | 69% | 5.7 s | 30% | 6.3% | 4.2 |
+
+Under the same taggers the whole videos give more laughs an hour than Emilia's clips of them: German 5.6 against
+1.6, Japanese 16.2 against 5.7, Korean 5.5 against 0.9, Mandarin 6.6 against 2.8, French 3.6 against 3.4
+(`scripts/yodas_compare.py`, `results/multilingual/uncut.json`). 3,703 more videos (612 h) gave 252,547 segment
+rows (376 h: German 89.1, French 76.4, Mandarin 75.5, Korean 60.6, Japanese 53.7, English 20.5), 172,187 joined rows
+(median 5.5 s) and 21,052 conversation rows (362 h), with 10.3 laughs an hour (`results/multilingual/
+yodas_scale_stats.json`). They are not published.
+
 ## Melati beside Emilia, Emilia2 and Emilia-NV
 
 | | Melati | [Emilia](https://arxiv.org/abs/2501.15907) | [Emilia2](https://arxiv.org/abs/2611.13614) | [Emilia-NV](https://huggingface.co/datasets/Amphion/Emilia-NV) |

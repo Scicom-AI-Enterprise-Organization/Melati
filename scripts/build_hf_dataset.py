@@ -16,7 +16,9 @@ tag was decided at.
 
 Where the conv stage has run, the same block also becomes <out>/conversations/train-BBBBB.parquet: one row per
 stretch of conversation, every speaker in it, with its own audio (melati.pipeline.conversation_rows), the dataset's
-second configuration.
+second configuration. The same block's joined rows (melati.join: one speaker's neighbouring segment rows across the
+silent pauses between them, melati.pipeline.joined_rows) become <out>/joined/train-BBBBB.parquet, the third;
+--joined-only adds them to blocks packed before they existed.
 """
 import argparse
 import io
@@ -75,13 +77,44 @@ def conv_features():
     return Features(f)
 
 
-def conv_row_of(r, flac: bytes):
+def conv_row_of(r, flac: bytes, source: str = SOURCE):
     stem = r.get("source_stem") or ""
     m = YT.search(stem)
     out = {k: v for k, v in r.items() if k not in ("audio", "source_stem")}
-    out.update(audio={"bytes": flac, "path": f"{r['recording']}/{r['id']}.flac"}, source=SOURCE,
+    out.update(audio={"bytes": flac, "path": f"{r['recording']}/{r['id']}.flac"}, source=source,
                source_title=YT.sub("", stem) if m else stem, youtube_id=m.group(1) if m else None)
     return out
+
+
+def joined_features():
+    from datasets import Audio, Features, Value
+    f = {"audio": Audio(sampling_rate=SR)}
+    s, d, i, b = Value("string"), Value("float64"), Value("int64"), Value("bool")
+    for k, t in [("id", s), ("recording", s), ("speaker", s), ("start", d), ("end", d), ("duration", d),
+                 ("language", s), ("text", s), ("tagged_text", s), ("tagged_text_hesitates", s), ("annotation", s),
+                 ("segments", [s]), ("n_segments", i), ("pause_s", d), ("longest_pause_s", d), ("n_events", i),
+                 ("n_pauses", i), ("n_sound_tags", i), ("n_fillers", i), ("audio_version", s), ("mos", d),
+                 ("mos_min", d), ("dnsmos", d), ("align_score_min", d), ("edge_clip_start", b), ("edge_clip_end", b),
+                 ("sounds", [{"label": s, "p": d}]), ("lufs", d), ("peak_db", d), ("prev", s), ("next", s),
+                 ("source", s), ("source_title", s), ("youtube_id", s)]:
+        f[k] = t
+    return Features(f)
+
+
+def joined_path(out: Path, b: int) -> Path:
+    return out / "joined" / f"train-{b:05d}.parquet"
+
+
+def joined_stats(rows, seg_rows: int):
+    """The joined rows, for the card: how long they are against the segment rows they hold."""
+    if not rows:
+        return {"rows": 0}
+    dur = np.array([r["duration"] for r in rows])
+    return {"rows": len(rows), "hours": round(float(dur.sum()) / 3600, 1), "segment_rows": seg_rows,
+            "joined_rows": int(sum(r["n_segments"] > 1 for r in rows)),
+            "duration_s": {str(p): round(float(np.percentile(dur, p)), 3) for p in (10, 50, 90, 99)},
+            "share_lt_3s": round(float((dur < 3).mean()), 4), "pauses": int(sum(r["n_pauses"] for r in rows)),
+            "duration_hist": np.histogram(dur, bins=np.arange(0, 31, 1))[0].tolist()}
 
 
 def conv_path(out: Path, b: int) -> Path:
@@ -95,7 +128,7 @@ def flac_of(x) -> bytes:
     return buf.getvalue()
 
 
-def row_of(r, flac: bytes):
+def row_of(r, flac: bytes, source: str = SOURCE):
     ann = json.loads(r["annotation"])
     kinds = Counter(e["kind"] for e in ann.get("events") or [])
     stem = r.get("source_stem") or ""
@@ -104,7 +137,7 @@ def row_of(r, flac: bytes):
     out.update(audio={"bytes": flac, "path": f"{r['recording']}/{r['id']}.flac"}, n_breaths=kinds["breathes"],
                n_laughs=kinds["laughs"], n_coughs=kinds["coughs"], n_sniffs=kinds["sniffs"],
                n_throat_clears=kinds["clears throat"],
-               whispered=any(d["label"] == "whisper" for d in ann.get("delivery") or []), source=SOURCE,
+               whispered=any(d["label"] == "whisper" for d in ann.get("delivery") or []), source=source,
                source_title=YT.sub("", stem) if m else stem, youtube_id=m.group(1) if m else None)
     return out
 
@@ -123,18 +156,29 @@ def pack(job):
     """One block -> one shard: every finished recording's segments, FLAC-encoded in memory."""
     import pyarrow as pa
     import pyarrow.parquet as pq
-    from melati.pipeline import conversation_rows, export_rows
-    b, recs, work, out = job
-    rows, dropped, talks, why, conv = [], {}, [], {}, False
+    from melati.pipeline import conversation_rows, export_rows, joined_rows
+    b, recs, work, out, joined_only, source = job
+    rows, dropped, talks, why, conv, joined = [], {}, [], {}, False, []
     for rec in recs:
         if not (Path(work) / rec["id"] / "fill.jsonl").exists():
             continue
-        mine = export_rows(Path(work), rec, {}, dropped=dropped)
-        rows += [row_of(r, flac_of(x)) for r, x in mine]
+        mine = export_rows(Path(work), rec, {}, audio=not joined_only, dropped=dropped)
+        joined += [conv_row_of(r, flac_of(x), source) for r, x in joined_rows(Path(work), rec, {}, seg_rows=[r for r, _ in mine])]
+        if joined_only:
+            continue
+        rows += [row_of(r, flac_of(x), source) for r, x in mine]
         if (Path(work) / rec["id"] / "conv.json").exists():
             conv = True
-            talks += [conv_row_of(r, flac_of(x)) for r, x in
+            talks += [conv_row_of(r, flac_of(x), source) for r, x in
                       conversation_rows(Path(work), rec, {}, seg_rows=[r for r, _ in mine], stats=why)]
+    # written before the segments' shard, which is what marks a block done
+    (Path(out) / "joined").mkdir(exist_ok=True)
+    tmp = joined_path(Path(out), b).with_suffix(".part")
+    pq.write_table(pa.Table.from_pylist(joined, schema=joined_features().arrow_schema), tmp, compression="zstd",
+                   row_group_size=50)
+    tmp.replace(joined_path(Path(out), b))
+    if joined_only:
+        return b, len(joined), joined_path(Path(out), b).stat().st_size
     left = left_out_path(Path(out), b)
     left.parent.mkdir(parents=True, exist_ok=True)
     left.write_text(json.dumps(dropped))
@@ -226,6 +270,7 @@ def stats(rows, src):
 
 def conv_stats(talks, seg_s: dict, why: dict, files):
     """The conversation rows, for the card: how long, how many speakers, and what they hold that no segment row does."""
+    from melati.conversation import is_piece
     if not talks:
         return {"rows": 0}
     dur = np.array([r["duration"] for r in talks])
@@ -235,7 +280,7 @@ def conv_stats(talks, seg_s: dict, why: dict, files):
     for r in talks:
         ann = json.loads(r["annotation"])
         ev.update(e["kind"] for e in ann["events"] if e["source"].endswith("between"))
-        tok.update(w["text"].strip(".,!?").lower() for t in ann["turns"] for i in t["ids"] if "_p" in i
+        tok.update(w["text"].strip(".,!?").lower() for t in ann["turns"] for i in t["ids"] if is_piece(i)
                    for w in ann["words"][t["first"]:t["last"] + 1] if len(t["ids"]) == 1)
     many = [r for r in talks if r["n_speakers"] >= 2]
     rich = [r for r in many if 20 <= r["duration"] <= 45 and r["n_turns"] >= 4 and "[" in r["tagged_text"]
@@ -293,7 +338,8 @@ def main():
     ap.add_argument("--block", type=int, default=64, help="recordings per shard (fixed: changing it re-cuts every shard)")
     ap.add_argument("--workers", type=int, default=16)
     ap.add_argument("--final", action="store_true", help="the run is over: pack every block, leaving out what failed")
-    ap.add_argument("--source", default=SOURCE, help="the source's name in stats.json")
+    ap.add_argument("--source", default=SOURCE, help="the source's name, in every row and in stats.json")
+    ap.add_argument("--joined-only", action="store_true", help="only add joined rows to blocks already packed")
     args = ap.parse_args()
     srcs = [json.loads(l) for l in args.sources.open()]
     blocks = [srcs[i:i + args.block] for i in range(0, len(srcs), args.block)]
@@ -305,11 +351,13 @@ def main():
     empty = lambda r: r.get("bytes", EMPTY) < EMPTY  # noqa: E731
     todo = [b for b, recs in enumerate(blocks) if not shard_path(args.out, b).exists()
             and (args.final or all(tagged(r) or empty(r) for r in recs))]
+    if args.joined_only:
+        todo = [b for b in range(len(blocks)) if shard_path(args.out, b).exists() and not joined_path(args.out, b).exists()]
     print(f"[hf] {len(blocks)} blocks of {args.block}; {len(blocks) - len(todo)} packed or waiting, packing {len(todo)}",
           flush=True)
     total = 0
     with ProcessPoolExecutor(args.workers) as ex:
-        for k, (b, n, size) in enumerate(ex.map(pack, [(b, blocks[b], str(args.work), str(args.out)) for b in todo]), 1):
+        for k, (b, n, size) in enumerate(ex.map(pack, [(b, blocks[b], str(args.work), str(args.out), args.joined_only, args.source) for b in todo]), 1):
             total += size
             if k % 10 == 0 or k == len(todo):
                 print(f"[hf] {k}/{len(todo)} blocks packed, {total / 2 ** 30:.1f} GiB", flush=True)
@@ -344,11 +392,17 @@ def main():
         ccols = [c for c in conv_features() if c != "audio"]
         talks = [r for f in cfiles for r in pq.read_table(f, columns=ccols).to_pylist()]
         st["conversations"] = conv_stats(talks, {r["id"]: r["duration"] for r in rows}, why, cfiles)
+    jfiles = [joined_path(args.out, b) for b in packed if joined_path(args.out, b).exists()]
+    if jfiles:
+        jcols = ["duration", "n_segments", "n_pauses"]
+        st["joined"] = joined_stats([r for f in jfiles for r in pq.read_table(f, columns=jcols).to_pylist()], len(rows))
     (args.out / "stats.json").write_text(json.dumps(st, indent=1))
     print(f"[hf] {json.dumps({k: st[k] for k in ('blocks_packed', 'segments', 'hours', 'speakers', 'parquet_gib')})}")
     if cfiles:
         c = st["conversations"]
         print(f"[hf] conversations: {json.dumps({k: c.get(k) for k in ('rows', 'hours', 'duration_s', 'speakers', 'added_turns', 'overlaps', 'between_events', 'not_written')})}")
+    if jfiles:
+        print(f"[hf] joined: {json.dumps({k: st['joined'].get(k) for k in ('rows', 'hours', 'duration_s', 'share_lt_3s')})}")
     print("HF_BUILD_DONE")
 
 

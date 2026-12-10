@@ -43,13 +43,13 @@ def mp3(flac: bytes) -> bytes:
 
 
 def turn_html(ann, k):
-    from melati.conversation import turn_annotation
+    from melati.conversation import is_piece, turn_annotation
     from melati.tags import render
     t = ann["turns"][k]
     text = html.escape(render(turn_annotation(ann, k)))
     for a, b in (("&lt;overlap&gt;", '<span class="overlap">'), ("&lt;/overlap&gt;", "</span>")):
         text = text.replace(a, b)
-    added = all("_p" in i for i in t["ids"]) and not any(s["turn"] == k for s in ann["overlap"])
+    added = all(is_piece(i) for i in t["ids"]) and not any(s["turn"] == k for s in ann["overlap"])
     colour = COLOURS[t["speaker"] % len(COLOURS)]
     return (f'<div class="turn"><span class="spk" style="color:{colour}">speaker {t["speaker"]}</span> '
             f'<span class="{"added" if added else ""}">{text}</span> '

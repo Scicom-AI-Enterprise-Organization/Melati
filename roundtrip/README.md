@@ -614,39 +614,46 @@ best passing take of each row joins 60,000 recorded rows, and the TTS trains one
 | 1 | 442,120 | 7.2% | 13,815 | 147 | 67 | 24 |
 | 2 | 546,588 | 8.7% | 16,967 | 529 | 279 | 83 |
 | 3 | 546,377 | 12.1% | 20,024 | 743 | 569 | 146 |
+| 4 | 546,231 | 15.3% | 22,135 | 897 | 1,062 | 258 |
+| 5 | 546,233 | 17.7% | 23,433 | 1,007 | 1,510 | 318 |
 
-The pass rate rises each round: the model makes more takes the judges accept (`self{1,2,3}_select.json`).
+The pass rate rises each round: the model makes more takes the judges accept (`self{1,2,3,4,5}_select.json`).
 
 Round 6's rows and Whisper. Short sounds (gasps, coughs, crying, pauses, sighs, throat clearing, sniffs) found, then
 all tags but delivery as recall / precision (`score_self*.json`):
 
-| | control | round 1 | round 2 | round 3 |
-|---|---|---|---|---|
-| clean voices, short sounds | 0.22 | 0.28 | 0.31 | 0.37 |
-| carrying voices, short sounds | 0.29 | 0.36 | 0.39 | 0.43 |
-| no speaker, short sounds | 0.24 | 0.34 | 0.40 | 0.43 |
-| no speaker, guidance 2, short sounds | 0.39 | 0.44 | 0.47 | 0.56 |
-| clean voices, all tags | 0.37 / 0.70 | 0.39 / 0.71 | 0.38 / 0.71 | 0.40 / 0.71 |
-| no speaker, all tags | 0.50 / 0.75 | 0.53 / 0.77 | 0.54 / 0.77 | 0.56 / 0.77 |
-| no speaker, guidance 2, all tags | 0.70 / 0.77 | 0.73 / 0.78 | 0.73 / 0.79 | 0.75 / 0.79 |
-| no speaker, word error rate | 0.29 | 0.24 | 0.21 | 0.22 |
+| | control | round 1 | round 2 | round 3 | round 4 | round 5 |
+|---|---|---|---|---|---|---|
+| clean voices, short sounds | 0.22 | 0.28 | 0.31 | 0.37 | 0.38 | 0.43 |
+| carrying voices, short sounds | 0.29 | 0.36 | 0.39 | 0.43 | 0.48 | 0.53 |
+| no speaker, short sounds | 0.24 | 0.34 | 0.40 | 0.43 | 0.52 | 0.52 |
+| no speaker, guidance 2, short sounds | 0.39 | 0.44 | 0.47 | 0.56 | 0.58 | 0.62 |
+| clean voices, all tags | 0.37 / 0.70 | 0.39 / 0.71 | 0.38 / 0.71 | 0.40 / 0.71 | 0.39 / 0.71 | 0.43 / 0.72 |
+| no speaker, all tags | 0.50 / 0.75 | 0.53 / 0.77 | 0.54 / 0.77 | 0.56 / 0.77 | 0.58 / 0.76 | 0.59 / 0.76 |
+| no speaker, guidance 2, all tags | 0.70 / 0.77 | 0.73 / 0.78 | 0.73 / 0.79 | 0.75 / 0.79 | 0.75 / 0.78 | 0.77 / 0.80 |
+| no speaker, word error rate | 0.29 | 0.24 | 0.21 | 0.22 | 0.20 | 0.23 |
 
-- **The short sounds rise every round, at the same precision.** With no speaker named they go from 0.24 to 0.43 in
-  three rounds. Coughs 0.16 to 0.41, throat clearing 0.29 to 0.50, pauses 0.15 to 0.35. Labels, frame weights and
+- **The short sounds rise every round, at the same precision.** With no speaker named they go from 0.24 to 0.52 in
+  four rounds. Coughs 0.16 to 0.43, throat clearing 0.29 to 0.50, pauses 0.15 to 0.45. Labels, frame weights and
   more rows had left these flat.
 - **The outside judge hears it too** (`sounds_self*.json`). A generated cough's median probability is 0.008 for the
-  control, then 0.036, 0.089 and 0.231 (recorded 0.42). Throat clearing 0.03 to 0.16 (recorded 0.25), sniffs 0.14 to
-  0.35 (0.25).
-- **Gasps and crying do not move.** Gasps 0.03 to 0.09 found, crying 0.08 to 0.05, and their generated medians stay
-  near 0.08 and 0.03 (recorded 0.17 and 0.25). Few takes pass for them, so few are kept.
-- **The words get better, not worse.** Word error rate 0.29 to 0.22 with no speaker: a passing take must also say
+  control, then 0.036, 0.089, 0.231, 0.358 and 0.519 (recorded 0.42: round 5's coughs are louder than recorded ones). Throat clearing 0.03 to 0.16 in round 3 and 0.12 in round 4 (recorded 0.25), sniffs
+  0.14 to 0.39 (0.25).
+- **Gasps and crying move last.** Through round 3 they stayed flat (gasps 0.03 to 0.09 found, crying 0.08 to 0.05),
+  because few takes passed for them. Round 4 kept nearly twice round 3's gasps and crying takes (1,062 and 258), and gasps
+  went to 0.27, crying to 0.18; their generated medians to 0.11 and 0.10 (recorded 0.17 and 0.25).
+- **The words get better, not worse.** Word error rate 0.29 to 0.20 with no speaker by round 4: a passing take must also say
   the text.
 - **Delivery holds** (`delivery_self*_novoice.json`): fast +1.19 syllables a second, slow -1.27, loud +3.7 dB, soft
-  -7.6 dB with no speaker (control +1.08, -1.28, +3.3, -9.7).
+  -7.6 dB with no speaker after round 3, +1.02, -1.24, +4.3, -7.6 after round 4 (control +1.08, -1.28, +3.3, -9.7).
 - On round 5's rows under round 5's Whisper (`score_self*_stt5.json`), no speaker: 0.49 / 0.76 (control) to 0.55 /
-  0.78 (round 3).
+  0.78 (round 3), 0.57 / 0.77 (round 4) and 0.58 / 0.78 (round 5).
 - **Self-training is the first change since guidance that moves the short sounds.** With no speaker named the gains
-  are 0.10, 0.06 and 0.03 a round: smaller each time, but not yet zero.
+  are 0.10, 0.06, 0.03, 0.09 and 0.00 a round. Round 4's gain came from the kinds that had not moved, once enough of
+  their takes passed.
+- **Round 5 is where it stops with no speaker named.** Short sounds stay at 0.52, crying falls from 0.18 to 0.13 and
+  the word error rate rises from 0.20 to 0.23, though more takes pass (17.7%). The named voices still gain (clean
+  0.38 to 0.43, carrying 0.48 to 0.53), as does guidance (0.58 to 0.62).
 
 ## Tags re-drawn by agreement with outside labellers (`roundtrip/agree.py`, `roundtrip/outside.py`, `scripts/agreed_release.py`)
 

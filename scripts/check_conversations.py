@@ -21,7 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 
 def faults(r, seg_words, cfg):
-    from melati.conversation import text_of
+    from melati.conversation import is_piece, text_of
     from melati.tags import well_formed
     ann, bad = json.loads(r["annotation"]), []
     words, turns, dur = ann["words"], ann["turns"], r["duration"]
@@ -45,7 +45,7 @@ def faults(r, seg_words, cfg):
     if (r["n_turns"], r["n_speakers"], r["n_pauses"], r["n_overlaps"], r["n_fillers"]) != (
             len(turns), len(ann["speakers"]), n[True], len(ann["overlap"]), sum(w["filler"] for w in words)):
         bad.append("a count is not the annotation's")
-    if r["n_segments"] != len(r["segments"]) or sorted({s for t in turns for s in t["ids"] if "_p" not in s}) != \
+    if r["n_segments"] != len(r["segments"]) or sorted({s for t in turns for s in t["ids"] if not is_piece(s)}) != \
             sorted(r["segments"]):
         bad.append("the segments named are not the turns'")
     said = [w["text"] for w in words]
