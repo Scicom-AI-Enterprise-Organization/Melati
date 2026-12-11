@@ -101,6 +101,32 @@ rows (376 h: German 89.1, French 76.4, Mandarin 75.5, Korean 60.6, Japanese 53.7
 (median 5.5 s) and 21,052 conversation rows (362 h), with 10.3 laughs an hour (`results/multilingual/
 yodas_scale_stats.json`). They are not published.
 
+**Mined videos.** To raise the rare tags, YODAS2 is mined before the pipeline runs: the AudioSet tagger scores every
+10 s of each candidate video (`scripts/yodas_mine.py`), and a variety pick takes, language by language, the videos
+that add the most of the vocal sounds held least (`scripts/yodas_select.py`). The top 10% of videos hold 95 to 100% of
+each sound. From 1,200 h scanned in 16 languages (German, French, Japanese, Korean, Mandarin, English, Spanish,
+Russian, Portuguese, Vietnamese, Indonesian, Italian, Turkish, Thai, Hindi, Arabic), 224 h were picked and run:
+100,650 segment rows (141 h, 2,537 speakers), 69,657 joined rows and 8,576 conversation rows, none failed. A row
+whose language the recogniser heard in under 10% of its video is left out (8,167 rows, mostly short unclear clips)
+(`results/multilingual/mine_select.json`, `mined_stats.json`). In the six languages the random videos also cover,
+tags an hour of rows (`scripts/tags_by_language.py`, `results/multilingual/mined_tags.json`):
+
+| | random videos | mined videos |
+|---|---:|---:|
+| laughs | 10.3 | 19.6 |
+| coughs | 0.14 | 0.65 |
+| clears throat | 0.17 | 0.42 |
+| breathes | 100 | 146 |
+| anger | 55 | 95 |
+| sadness | 6.9 | 6.6 |
+
+The mining also picked for crying, sighs, gasps and shouts, but the dataset's text does not tag those kinds yet; they
+are in each row's `sounds` column. On FLEURS the pipeline's transcriber is within a point of stock large-v3 in the ten
+new languages (Spanish 3.6% against 3.3% word error, Russian 6.3% against 6.0%), and better in Hindi (26.6% against
+31.5%); Hindi and Arabic (16.4%) are weak for both (`results/multilingual/fleurs_new.json`). Published as the
+dataset's `yodas`, `yodas_joined` and `yodas_conversations` configurations (`scripts/yodas_release.py`), CC BY 3.0 as
+the source.
+
 ## Melati beside Emilia, Emilia2 and Emilia-NV
 
 | | Melati | [Emilia](https://arxiv.org/abs/2501.15907) | [Emilia2](https://arxiv.org/abs/2611.13614) | [Emilia-NV](https://huggingface.co/datasets/Amphion/Emilia-NV) |

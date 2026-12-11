@@ -171,6 +171,12 @@ def test_the_release_keeps_only_languages_the_model_heard():
     assert release_drop(zh, {"language": "zh", "detected_language": "zh"}, {"zh": 0.9}, cfg) == "wrong_script"
     assert release_drop({"language": "en", "text": "شكرا"}, {"detected_language": "en"}, {"en": 1.0}, cfg) == "wrong_script"
     assert release_drop({"language": "en", "text": "..."}, {"detected_language": "en"}, {"en": 1.0}, cfg) == "no_text"
+    assert release_drop({"language": "th", "text": "อื้ม"}, {"detected_language": "th"}, {"ru": 0.98, "th": 0.02}, cfg) is None
+    cfg["min_language_share"] = 0.1
+    assert release_drop({"language": "th", "text": "อื้ม"}, {"detected_language": "th"}, {"ru": 0.98, "th": 0.02},
+                        cfg) == "language_stray"
+    assert release_drop({"language": "en", "text": "all teams"}, {"detected_language": "en"}, {"es": 0.8, "en": 0.2}, cfg) is None
+    cfg["min_language_share"] = None
     assert release_drop({"language": "ms", "text": "17, 18, 19."}, {"detected_language": "ms"}, {"ms": 1.0}, cfg) is None
 
 

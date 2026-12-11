@@ -96,6 +96,10 @@ DEFAULTS = {
     # their labels held up (about 99% right). Any row whose letters are mostly in a script its language is not
     # written in (Quranic Arabic labelled Malay or English), or with no text at all, is left out too.
     "minority_languages": {"ta": 0.5, "zh": 0.5},
+    # the same share asked of every language, None to ask it of none. For a run that allows many languages, where a
+    # short unclear clip comes back in a language nobody in the recording speaks (build_hf_dataset.py
+    # --min-language-share; the mined YODAS2 videos are packed with 0.1)
+    "min_language_share": None,
     # AudioSet's frame-level taggers (nonverbal/audioset_pass.py: the average of PretrainedSED's BEATs, ATST-F and M2D,
     # fine-tuned on AudioSet's strong labels, MIT), for sounds where one of their thresholds holds on labelled speech
     # they never trained on (nonverbal/audioset_eval.py; results/nonverbal/audioset_BEATs+ATST-F+M2D.json). Each was
@@ -163,6 +167,9 @@ def release_drop(row: dict, asr: dict | None, heard: dict, cfg: dict) -> str | N
             return "language_fallback"
         if heard.get(lang, 0.0) < share:
             return "language_stray"
+    least = cfg.get("min_language_share")
+    if least is not None and heard.get(lang, 0.0) < least:
+        return "language_stray"
     if not any(ch.isalnum() for ch in row["text"]):
         return "no_text"                 # the aligner placed none of the words; numbers read out are kept
     letters = [script_of(ch) for ch in row["text"] if ch.isalpha()]

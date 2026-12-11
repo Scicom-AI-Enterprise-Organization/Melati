@@ -44,6 +44,8 @@ def main():
     ap.add_argument("--lang", required=True)
     ap.add_argument("--emilia", type=Path, action="append", default=[])
     ap.add_argument("--all", action="store_true", help="every video of the tar, not only those Emilia cut")
+    ap.add_argument("--videos", type=Path, default=None,
+                    help="a file of video ids, one a line (scripts/yodas_select.py's picks): only those")
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args()
     root = a.tar.parent.parent                      # data/<subset>
@@ -55,6 +57,7 @@ def main():
         if len(parts) >= 2:
             dur[parts[0]] = float(parts[-1])
     em = emilia_videos(a.emilia) if a.emilia else {}
+    only = set(a.videos.read_text().split()) if a.videos else None
     clips = a.out / "audio" / a.lang
     clips.mkdir(parents=True, exist_ok=True)
     taken = secs = 0
@@ -64,6 +67,8 @@ def main():
                 continue
             vid = Path(m.name).stem
             if em and not a.all and vid not in em:
+                continue
+            if only is not None and vid not in only:
                 continue
             p = clips / f"{vid}.wav"
             p.write_bytes(tf.extractfile(m).read())

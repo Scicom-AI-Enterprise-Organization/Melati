@@ -466,6 +466,41 @@ ml = load_dataset("{repo}", "multilingual", split="train")
 ja = ml.filter(lambda r: r["language"] == "ja")
 ```"""])
 
+    # whole YODAS2 videos picked for their vocal sounds (scripts/yodas_release.py)
+    yo = st.get("yodas") or {}
+    yo_section = ""
+    if yo.get("languages"):
+        names = {"de": "German", "fr": "French", "ja": "Japanese", "ko": "Korean", "zh": "Mandarin", "en": "English",
+                 "es": "Spanish", "ru": "Russian", "pt": "Portuguese", "vi": "Vietnamese", "id": "Indonesian",
+                 "it": "Italian", "tr": "Turkish", "th": "Thai", "hi": "Hindi", "ar": "Arabic"}
+        seg, joi, con = yo["yodas"], yo["yodas_joined"], yo["yodas_conversations"]
+        weak = [names.get(k, k) for k, v in yo["languages"].items() if v["fleurs"] and v["fleurs"]["error_rate"] > 0.15]
+        cols = ("language", "videos", "segments", "hours", "breaths/h", "laughs/h", "anger/h", "happiness/h",
+                "sadness/h", "FLEURS error")
+        yo_section = "\n\n".join([
+            "## Expressive videos", bullets([
+                f"Whole [YODAS2]({HUB}/datasets/{yo['source']}) videos ({yo['videos']:,}) in {len(yo['languages'])} "
+                "languages, picked with an AudioSet tagger for laughs, coughs, crying and other vocal sounds.",
+                f"`yodas`: {seg['rows']:,} segments, {seg['hours']:,.1f} h, {yo['speakers']:,} speakers, the same "
+                "columns as `default`.",
+                f"`yodas_joined`: one speaker's neighbouring segments joined across pauses of at most 1 s, "
+                f"{joi['rows']:,} rows, {joi['hours']:,.1f} h, median {joi['median_s']:.1f} s.",
+                f"`yodas_conversations`: {con['rows']:,} rows, {con['hours']:,.1f} h, as `conversations`.",
+                "The three hold the same speech cut three ways, so do not add their hours together.",
+                "FLEURS error is the transcriber's on read speech, by word (by character in Japanese, Korean, Mandarin "
+                "and Thai)." + (f" It is high in {' and '.join(weak)}, so expect wrong words there." if weak else ""),
+                "No outside labeller has checked the tags in these languages.",
+                f"Licence: {yo['source_licence']}, as the source. `youtube_id` names each row's video."]),
+            table(cols,
+                  [(names.get(k, k), f"{v['videos']:,}", f"{v['rows']:,}", f"{v['hours']:,.1f}",
+                    *(f"{v['per_hour'].get(t, 0):.1f}" for t in ("breathes", "laughs", "angry", "happy", "sad")),
+                    f"{100 * v['fleurs']['error_rate']:.1f}%" if v["fleurs"] else "")
+                   for k, v in yo["languages"].items()], right=cols[1:]),
+            f"""```python
+yo = load_dataset("{repo}", "yodas", split="train", streaming=True)
+es = yo.filter(lambda r: r["language"] == "es")
+```"""])
+
     # subsets
     ef, sf_ = st["emilia_filter"], st.get("strict_filter")
     eg_sound = next((k for k in ("Dog", "Clapping", "Applause", "Vehicle") if k in heard),
@@ -545,7 +580,8 @@ ja = ml.filter(lambda r: r["language"] == "ja")
 
     front = "\n".join([
         "---", "license: cc-by-nc-4.0", "language:",
-        *[f"- {k}" for k in langs + [x for x in (ml.get("languages") or {}) if x not in langs]], "pretty_name: Melati",
+        *[f"- {k}" for k in dict.fromkeys([*langs, *(ml.get("languages") or {}), *(yo.get("languages") or {})])],
+        "pretty_name: Melati",
         "size_categories:", f"- {size}", "task_categories:", "- text-to-speech", "- automatic-speech-recognition",
         "- audio-classification", "tags:", "- speech", "- emotion", "- non-verbal", "- laughter", "- breath",
         "- filler", "- audioset", "- podcast", "- malaysian", "configs:", "- config_name: default", "  data_files:",
@@ -557,7 +593,10 @@ ja = ml.filter(lambda r: r["language"] == "ja")
         *(["- config_name: agreed", "  data_files:", "  - split: train", "    path: agreed/train-*"]
           if ag.get("rows") else []),
         *(["- config_name: multilingual", "  data_files:", "  - split: train", "    path: multilingual/train-*"]
-          if ml.get("rows") else []), "---"])
+          if ml.get("rows") else []),
+        *([x for c in ("yodas", "yodas_joined", "yodas_conversations") for x in (
+            f"- config_name: {c}", "  data_files:", "  - split: train", f"    path: {c}/train-*")]
+          if yo.get("languages") else []), "---"])
     blocks = [
         front,
         "# Melati",
@@ -599,6 +638,7 @@ no_music = ds.filter(lambda r: not hears(r, "Music"))
         rt_section,
         ag_section,
         ml_section,
+        yo_section,
         "## Columns",
         table(("column", "what"), [(", ".join(f"`{x.strip()}`" for x in a.split(",")),
                                     b.replace("{langs}", ", ".join(f"`{k}`" for k in langs))) for a, b in COLUMNS]),
@@ -629,6 +669,8 @@ def main():
         st["agreed"] = json.loads((args.hf / "agreed" / "stats.json").read_text())
     if (args.hf / "multilingual" / "stats.json").exists():
         st["multilingual"] = json.loads((args.hf / "multilingual" / "stats.json").read_text())
+    if (args.hf / "yodas" / "stats.json").exists():
+        st["yodas"] = json.loads((args.hf / "yodas" / "stats.json").read_text())
     cfg = json.loads((args.hf / "export_config.json").read_text())
     img = figures(args.hf, st, args.repo)
     (args.hf / "README.md").write_text(card(st, cfg, args.repo, pf_numbers(cfg), img, audioset_numbers(cfg)))

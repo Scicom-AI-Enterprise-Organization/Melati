@@ -35,6 +35,8 @@ ap.add_argument("--min-s", type=float, default=2.0)
 ap.add_argument("--max-s", type=float, default=20.0)
 ap.add_argument("--speakers", type=int, default=16)
 ap.add_argument("--seed", type=int, default=0)
+ap.add_argument("--by-language", action="store_true",
+                help="--per-kind rows of each kind in each language, each spoken by --speakers voices of its language")
 args = ap.parse_args()
 args.out.mkdir(parents=True, exist_ok=True)
 rng = random.Random(args.seed)
@@ -75,25 +77,29 @@ pq.write_table(pa.Table.from_pylist([{k: v for k, v in r.items() if k != "tags"}
 # the rows the TTS speaks: test rows of a speakable length, by kind, and as many with no tag
 ok = [r for r in rows if r["split"] == "test" and args.min_s <= r["duration"] <= args.max_s and not r["squeezed_words"]]
 rng.shuffle(ok)
+langs = sorted({r["language"] for r in ok}) if args.by_language else [None]
 chosen, seen = [], set()
-for kind in KINDS:
-    for r in [r for r in ok if r["tags"][kind]][:args.per_kind]:
-        if r["id"] not in seen:
-            seen.add(r["id"]); chosen.append(r)
-for r in [r for r in ok if not r["tags"]][:args.per_kind]:
-    seen.add(r["id"]); chosen.append(r)
+for lang in langs:
+    mine = [r for r in ok if lang is None or r["language"] == lang]
+    for kind in KINDS:
+        for r in [r for r in mine if r["tags"][kind]][:args.per_kind]:
+            if r["id"] not in seen:
+                seen.add(r["id"]); chosen.append(r)
+    for r in [r for r in mine if not r["tags"]][:args.per_kind]:
+        seen.add(r["id"]); chosen.append(r)
 
-# the voices: the train speakers with the most clean speech
-spk = Counter()
+# the voices: the train speakers with the most clean speech (of the row's own language, with --by-language)
+spk = defaultdict(Counter)
 for r in rows:
     if r["split"] == "train" and (r["mos"] or 0) >= 3.5 and not r["tags"]["whisper"]:
-        spk[r["speaker"]] += r["duration"]
-speakers = [s for s, _ in spk.most_common(args.speakers)]
+        spk[r["language"] if args.by_language else None][r["speaker"]] += r["duration"]
+speakers = {lang: [s for s, _ in spk[lang].most_common(args.speakers)] for lang in spk}
 with open(args.out / "roundtrip.jsonl", "w") as f:
     for i, r in enumerate(chosen):
+        mine = speakers[r["language"] if args.by_language else None]
         f.write(json.dumps({"id": r["id"], "tagged_text": r["tagged_text"], "language": r["language"],
-                            "duration": r["duration"], "voice": speakers[i % len(speakers)]}, ensure_ascii=False) + "\n")
-json.dump(speakers, open(args.out / "speakers.json", "w"), indent=1)
+                            "duration": r["duration"], "voice": mine[i % len(mine)]}, ensure_ascii=False) + "\n")
+json.dump(speakers if args.by_language else speakers[None], open(args.out / "speakers.json", "w"), indent=1)
 
 
 def summary(split):
@@ -111,7 +117,8 @@ for r in chosen:
     rt.update(r["tags"])
 stats = {"train": summary("train"), "test": summary("test"),
          "roundtrip": {"rows": len(chosen), "rows_without_tags": sum(1 for r in chosen if not r["tags"]),
-                       "tags": {k: rt[k] for k in KINDS}, "voices": len(speakers)},
+                       "tags": {k: rt[k] for k in KINDS}, "voices": sum(len(v) for v in speakers.values()),
+                       "rows_by_language": dict(Counter(r["language"] for r in chosen))},
          "settings": {k: v for k, v in vars(args).items() if k not in ("hf", "out")}}
 json.dump(stats, open(args.out / "split.json", "w"), indent=1)
 print(json.dumps(stats, indent=1))

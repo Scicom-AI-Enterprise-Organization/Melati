@@ -157,20 +157,20 @@ def pack(job):
     import pyarrow as pa
     import pyarrow.parquet as pq
     from melati.pipeline import conversation_rows, export_rows, joined_rows
-    b, recs, work, out, joined_only, source = job
+    b, recs, work, out, joined_only, source, cfg = job
     rows, dropped, talks, why, conv, joined = [], {}, [], {}, False, []
     for rec in recs:
         if not (Path(work) / rec["id"] / "fill.jsonl").exists():
             continue
-        mine = export_rows(Path(work), rec, {}, audio=not joined_only, dropped=dropped)
-        joined += [conv_row_of(r, flac_of(x), source) for r, x in joined_rows(Path(work), rec, {}, seg_rows=[r for r, _ in mine])]
+        mine = export_rows(Path(work), rec, cfg, audio=not joined_only, dropped=dropped)
+        joined += [conv_row_of(r, flac_of(x), source) for r, x in joined_rows(Path(work), rec, cfg, seg_rows=[r for r, _ in mine])]
         if joined_only:
             continue
         rows += [row_of(r, flac_of(x), source) for r, x in mine]
         if (Path(work) / rec["id"] / "conv.json").exists():
             conv = True
             talks += [conv_row_of(r, flac_of(x), source) for r, x in
-                      conversation_rows(Path(work), rec, {}, seg_rows=[r for r, _ in mine], stats=why)]
+                      conversation_rows(Path(work), rec, cfg, seg_rows=[r for r, _ in mine], stats=why)]
     # written before the segments' shard, which is what marks a block done
     (Path(out) / "joined").mkdir(exist_ok=True)
     tmp = joined_path(Path(out), b).with_suffix(".part")
@@ -339,6 +339,8 @@ def main():
     ap.add_argument("--workers", type=int, default=16)
     ap.add_argument("--final", action="store_true", help="the run is over: pack every block, leaving out what failed")
     ap.add_argument("--source", default=SOURCE, help="the source's name, in every row and in stats.json")
+    ap.add_argument("--min-language-share", type=float, default=None,
+                    help="leave out a row whose language the ASR model heard in less of its recording's segments")
     ap.add_argument("--joined-only", action="store_true", help="only add joined rows to blocks already packed")
     args = ap.parse_args()
     srcs = [json.loads(l) for l in args.sources.open()]
@@ -355,14 +357,16 @@ def main():
         todo = [b for b in range(len(blocks)) if shard_path(args.out, b).exists() and not joined_path(args.out, b).exists()]
     print(f"[hf] {len(blocks)} blocks of {args.block}; {len(blocks) - len(todo)} packed or waiting, packing {len(todo)}",
           flush=True)
+    cfg = {} if args.min_language_share is None else {"min_language_share": args.min_language_share}
     total = 0
     with ProcessPoolExecutor(args.workers) as ex:
-        for k, (b, n, size) in enumerate(ex.map(pack, [(b, blocks[b], str(args.work), str(args.out), args.joined_only, args.source) for b in todo]), 1):
+        for k, (b, n, size) in enumerate(ex.map(pack, [(b, blocks[b], str(args.work), str(args.out), args.joined_only, args.source, cfg)
+                                             for b in todo]), 1):
             total += size
             if k % 10 == 0 or k == len(todo):
                 print(f"[hf] {k}/{len(todo)} blocks packed, {total / 2 ** 30:.1f} GiB", flush=True)
     from melati.stage_export import DEFAULTS
-    (args.out / "export_config.json").write_text(json.dumps(DEFAULTS, indent=1))
+    (args.out / "export_config.json").write_text(json.dumps(dict(DEFAULTS, **cfg), indent=1))
     packed = [b for b in range(len(blocks)) if shard_path(args.out, b).exists()]
     recs = [r for b in packed for r in blocks[b]]
     sep = lambda r: args.work / r["id"] / "sep.json"  # noqa: E731

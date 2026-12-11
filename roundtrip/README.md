@@ -692,3 +692,63 @@ Mean kappa with the outside labellers, on 55,583 rows of their clips:
   labeller agrees with it at kappa 0.4 or more and no outside labeller under 0.2: happy, angry, breathes, laughs,
   coughs, clears throat and sniffs. Against `tagged_text`, laughs go from 47,745 to 103,212, coughs 311 to 3,156,
   throat clearing 152 to 1,670, breaths 82,373 to 118,051. Sniffs fall from 1,277 to 674.
+
+## Other languages: whole YODAS2 videos (`split.py --by-language`, `roundtrip/by_language.py`)
+
+The released TTS fine-tuned on the 3,703 whole YODAS2 videos run through the pipeline: German, French, Japanese,
+Korean, Mandarin and some English. Split by recording, 361 h train and 15 h test. The round-trip rows are up to 60
+test rows of each kind in each language, 1,239 in all, each spoken by one of the four cleanest train voices of its own
+language. Three epochs (1,425 steps, 20% of the documents name no speaker). The judge is the released tag-writing
+Whisper (`Scicom-intl/Melati-Tags-Whisper-Large-V3`), which was trained on Malay and English rows only
+(`results/roundtrip/score_yodas.json`, `yodas_by_language.json`, `yodas_split.json`).
+
+Recall / precision over every tag kind. `real` is the judge on the rows' recorded audio, so it is the ceiling.
+`named` is the fine-tuned TTS in a voice of the language, `no speaker` the same with no voice named, `released` the
+TTS before fine-tuning.
+
+| language | tags given | real | named | no speaker | released | tags written, untagged text |
+| --- | ---: | --- | --- | --- | --- | ---: |
+| German | 335 | 0.61 / 0.63 | 0.27 / 0.47 | 0.31 / 0.62 | 0.16 / 0.25 | 114 |
+| French | 350 | 0.18 / 0.43 | 0.12 / 0.45 | 0.14 / 0.42 | 0.09 / 0.16 | 33 |
+| Japanese | 154 | 0.52 / 0.57 | 0.21 / 0.31 | 0.29 / 0.49 | 0.10 / 0.10 | 53 |
+| Korean | 221 | 0.72 / 0.25 | 0.42 / 0.23 | 0.62 / 0.31 | 0.45 / 0.18 | 177 |
+| Mandarin | 256 | 0.27 / 0.56 | 0.16 / 0.65 | 0.17 / 0.56 | 0.08 / 0.13 | 23 |
+| all six | 1,331 | 0.44 / 0.42 | 0.23 / 0.35 | 0.28 / 0.42 | 0.17 / 0.17 | 413 |
+
+By kind, all languages together (real, no speaker): laughs 0.71 / 0.71 and 0.41 / 0.76; breathes 0.71 / 0.59 and
+0.53 / 0.50; anger 0.36 / 0.54 and 0.32 / 0.57; happiness 0.50 / 0.56 and 0.21 / 0.46; sadness 0.16 / 0.59 and
+0.13 / 0.61.
+
+- **With no speaker named the TTS returns 65% of what the judge hears in recorded audio** (0.28 against 0.44), at the
+  same precision. In the podcasts it was 0.61 against 0.81 (75%).
+- **Anger comes back almost whole** (0.32 against 0.36), laughs at 0.41 with precision 0.76.
+- **The judge limits the test.** It never heard these languages tagged: in recorded French and Mandarin it finds
+  under 30% of the tags, fear and surprise not at all (57 and 129 given), and whispers, coughs and throat clearing are
+  too few to count. Korean is the reverse: the judge writes many tags nobody gave (precision 0.25 on recorded audio).
+- **Naming a voice costs tags**, as in Malay: 0.23 named against 0.28 with no speaker.
+- The judge's transcripts differ from the pipeline's by 17 to 31% in characters or words, 59% in Mandarin (punctuation
+  removed and both sides in simplified characters). The two disagree, so this is not the pipeline's error rate.
+
+**A judge that has heard these languages.** The released Whisper one epoch more on the 361 h of train rows (980 steps
+of 256 clips, rare kinds shown about 3,000 times; `results/roundtrip/score_yodas_ft.json`,
+`yodas_by_language_ft.json`). Its transcripts now differ from the pipeline's by 3 to 8% (13.6% in English, 15 rows),
+so it reads these languages as the pipeline does.
+
+| language | real | named | no speaker | released | tags written, untagged text |
+| --- | --- | --- | --- | --- | ---: |
+| German | 0.63 / 0.82 | 0.34 / 0.56 | 0.40 / 0.73 | 0.29 / 0.31 | 101 |
+| French | 0.36 / 0.74 | 0.17 / 0.69 | 0.27 / 0.60 | 0.22 / 0.23 | 23 |
+| Japanese | 0.55 / 0.73 | 0.24 / 0.65 | 0.40 / 0.76 | 0.12 / 0.18 | 9 |
+| Korean | 0.65 / 0.73 | 0.34 / 0.62 | 0.48 / 0.58 | 0.35 / 0.35 | 66 |
+| Mandarin | 0.49 / 0.75 | 0.22 / 0.73 | 0.30 / 0.68 | 0.20 / 0.28 | 29 |
+| all six | 0.53 / 0.76 | 0.26 / 0.62 | 0.36 / 0.66 | 0.24 / 0.27 | 235 |
+
+By kind (real, no speaker): laughs 0.84 / 0.89 and 0.51 / 0.89; breathes 0.80 and 0.60; sadness 0.45 and 0.31 at
+0.84 precision; anger 0.23 and 0.32; happiness 0.48 and 0.24; fear 0.09 and 0.12; surprise 0.13 and 0.02.
+
+- **With no speaker named the TTS now returns 68% of what the judge hears in recorded audio** (0.36 against 0.53), at
+  0.66 precision against 0.42 under the released judge. Untagged text gets 210 tags against 533.
+- **Sadness, which the released judge barely heard, is performed**: 0.31 at 0.84 precision.
+- Anger is found more often in the TTS's speech than in the recordings (0.32 against 0.23): the TTS speaks it more
+  plainly than the people it learned from.
+- Fear and surprise stay near zero on recorded audio too, so nothing can be said about the TTS there.

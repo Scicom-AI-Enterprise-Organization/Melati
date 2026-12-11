@@ -1,0 +1,190 @@
+{
+ "dataset": "google/fleurs, test",
+ "decoding": "greedy, language given, transcribe, no suppressed tokens",
+ "models": {
+  "melati": {
+   "es": {
+    "clips": 908,
+    "unit": "word",
+    "error_rate": 0.0363,
+    "reference_units": 23303,
+    "clips_given_a_tag": 0,
+    "clips_returned_empty": 0,
+    "tags_written": {}
+   },
+   "ru": {
+    "clips": 775,
+    "unit": "word",
+    "error_rate": 0.0633,
+    "reference_units": 14999,
+    "clips_given_a_tag": 0,
+    "clips_returned_empty": 1,
+    "tags_written": {}
+   },
+   "pt": {
+    "clips": 919,
+    "unit": "word",
+    "error_rate": 0.0432,
+    "reference_units": 21328,
+    "clips_given_a_tag": 0,
+    "clips_returned_empty": 0,
+    "tags_written": {}
+   },
+   "vi": {
+    "clips": 857,
+    "unit": "word",
+    "error_rate": 0.0863,
+    "reference_units": 25953,
+    "clips_given_a_tag": 0,
+    "clips_returned_empty": 1,
+    "tags_written": {}
+   },
+   "id": {
+    "clips": 687,
+    "unit": "word",
+    "error_rate": 0.0664,
+    "reference_units": 13392,
+    "clips_given_a_tag": 0,
+    "clips_returned_empty": 0,
+    "tags_written": {}
+   },
+   "it": {
+    "clips": 865,
+    "unit": "word",
+    "error_rate": 0.0301,
+    "reference_units": 21205,
+    "clips_given_a_tag": 0,
+    "clips_returned_empty": 0,
+    "tags_written": {}
+   },
+   "tr": {
+    "clips": 743,
+    "unit": "word",
+    "error_rate": 0.0722,
+    "reference_units": 13209,
+    "clips_given_a_tag": 0,
+    "clips_returned_empty": 1,
+    "tags_written": {}
+   },
+   "th": {
+    "clips": 1021,
+    "unit": "character",
+    "error_rate": 0.097,
+    "reference_units": 123842,
+    "clips_given_a_tag": 0,
+    "clips_returned_empty": 0,
+    "tags_written": {}
+   },
+   "hi": {
+    "clips": 418,
+    "unit": "word",
+    "error_rate": 0.2659,
+    "reference_units": 10264,
+    "clips_given_a_tag": 0,
+    "clips_returned_empty": 4,
+    "tags_written": {}
+   },
+   "ar": {
+    "clips": 428,
+    "unit": "word",
+    "error_rate": 0.1636,
+    "reference_units": 8012,
+    "clips_given_a_tag": 0,
+    "clips_returned_empty": 0,
+    "tags_written": {}
+   }
+  },
+  "base": {
+   "es": {
+    "clips": 908,
+    "unit": "word",
+    "error_rate": 0.0328,
+    "reference_units": 23303,
+    "clips_given_a_tag": 0,
+    "clips_returned_empty": 0,
+    "tags_written": {}
+   },
+   "ru": {
+    "clips": 775,
+    "unit": "word",
+    "error_rate": 0.06,
+    "reference_units": 14999,
+    "clips_given_a_tag": 0,
+    "clips_returned_empty": 0,
+    "tags_written": {}
+   },
+   "pt": {
+    "clips": 919,
+    "unit": "word",
+    "error_rate": 0.0415,
+    "reference_units": 21328,
+    "clips_given_a_tag": 0,
+    "clips_returned_empty": 0,
+    "tags_written": {}
+   },
+   "vi": {
+    "clips": 857,
+    "unit": "word",
+    "error_rate": 0.0872,
+    "reference_units": 25953,
+    "clips_given_a_tag": 0,
+    "clips_returned_empty": 0,
+    "tags_written": {}
+   },
+   "id": {
+    "clips": 687,
+    "unit": "word",
+    "error_rate": 0.0616,
+    "reference_units": 13392,
+    "clips_given_a_tag": 0,
+    "clips_returned_empty": 0,
+    "tags_written": {}
+   },
+   "it": {
+    "clips": 865,
+    "unit": "word",
+    "error_rate": 0.0285,
+    "reference_units": 21205,
+    "clips_given_a_tag": 0,
+    "clips_returned_empty": 0,
+    "tags_written": {}
+   },
+   "tr": {
+    "clips": 743,
+    "unit": "word",
+    "error_rate": 0.0662,
+    "reference_units": 13209,
+    "clips_given_a_tag": 0,
+    "clips_returned_empty": 0,
+    "tags_written": {}
+   },
+   "th": {
+    "clips": 1021,
+    "unit": "character",
+    "error_rate": 0.0875,
+    "reference_units": 123842,
+    "clips_given_a_tag": 0,
+    "clips_returned_empty": 0,
+    "tags_written": {}
+   },
+   "hi": {
+    "clips": 418,
+    "unit": "word",
+    "error_rate": 0.3153,
+    "reference_units": 10264,
+    "clips_given_a_tag": 0,
+    "clips_returned_empty": 0,
+    "tags_written": {}
+   },
+   "ar": {
+    "clips": 428,
+    "unit": "word",
+    "error_rate": 0.161,
+    "reference_units": 8012,
+    "clips_given_a_tag": 0,
+    "clips_returned_empty": 0,
+    "tags_written": {}
+   }
+  }
+ }
+}
