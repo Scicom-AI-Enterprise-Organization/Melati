@@ -112,8 +112,15 @@ DEFAULTS = {
     # on Expresso it covers 99% of the whispered utterances and none of the 10,000 in its other styles. Sighs, gasps,
     # sneezes, groans and the rest are not tagged: imprecise where labelled, never heard in podcasts, or (sighs) with
     # no labelled conversational speech to measure them on.
-    "audioset_thresholds": {"laugh": 0.3, "sniff": 0.15, "throat_clear": 0.2, "cough": 0.5},
-    "audioset_delivery": {"whisper": 0.3},
+    "audioset_thresholds": {"laugh": 0.3, "sniff": 0.15, "throat_clear": 0.2, "cough": 0.5,
+                            "sigh": 0.05, "gasp": 0.1, "cry": 0.3},
+    "audioset_delivery": {"whisper": 0.3, "shout": 0.15},
+    # ...but these only in a row where a second labeller wrote the same kind (confirm.jsonl in the work dir, written by
+    # scripts/confirm_sounds.py from the released tag-writing Whisper; none there, none tagged). Alone the taggers agree
+    # with NVSpeech and Scribe at kappa 0.05 to 0.16 (results/retag/agree.json, whose best thresholds these are); the
+    # tag Whisper returns these kinds at 0.84 to 1.0 precision on held-out recorded rows. Round 6's rule: two
+    # labellers, the same kind, the AudioSet taggers giving the time.
+    "audioset_confirm": ["sigh", "gasp", "cry", "shout"],
     # Melati's own AudioSet tagger (the sounds stage, Scicom-intl/Melati-AudioSet-EAT-Large): a row's `sounds` keeps
     # every label at this probability or more, highest first, for a reader to threshold label by label (the model
     # card lists each label's average precision on AudioSet's evaluation set). None where the stage has not run, which
@@ -271,8 +278,11 @@ def build(seg, asr, al, mos, tag, fill, stems, cfg):
     # AudioSet's taggers (nonverbal/audioset_pass.py): the sounds the heads do not tag, and more of those they do, where
     # no event of the kind lies within 0.3 s; whispering as a delivery over the words it covers
     au = (tag or {}).get("audioset") or {}
+    need, seconded = set(cfg.get("audioset_confirm") or ()), set((tag or {}).get("confirm") or ())
     for cls, t in (cfg.get("audioset_thresholds") or {}).items() if au else ():
         if t is None or not au.get(cls) or cls not in TO_TAG:
+            continue
+        if cls in need and TO_TAG[cls] not in seconded:
             continue
         fps, kind = au.get("fps", 10), TO_TAG[cls]
         for a_, b_, peak in NF.events(np.asarray(au[cls], np.float32), t):
@@ -283,6 +293,8 @@ def build(seg, asr, al, mos, tag, fill, stems, cfg):
                            "src": "audioset"})
     for cls, t in (cfg.get("audioset_delivery") or {}).items() if au and words else ():
         if t is None or not au.get(cls) or cls not in TO_DELIVERY:
+            continue
+        if cls in need and TO_DELIVERY[cls] not in seconded:
             continue
         fps = au.get("fps", 10)
         for a_, b_, peak in NF.events(np.asarray(au[cls], np.float32), t):

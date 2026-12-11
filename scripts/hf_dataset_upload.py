@@ -55,6 +55,7 @@ ap.add_argument("--message", default=None, help="the commit message, with --one-
 ap.add_argument("--prune", action="store_true", help="with --one-commit: remove the repo's shards and figures not in the folder")
 ap.add_argument("--only", nargs="+", default=None, help="send these patterns alone (README.md roundtrip/*): a part "
                 "of the folder, the rest of the repo untouched")
+ap.add_argument("--delete", nargs="+", default=None, help="with --one-commit: repo paths matching these go, unless sent")
 ap.add_argument("--rate-mb", type=float, default=None, help="upload at no more than this many MB (10^6 bytes) a second")
 args = ap.parse_args()
 if args.rate_mb:
@@ -74,8 +75,8 @@ else:
     if args.one_commit:
         api.upload_folder(repo_id=args.repo, folder_path=str(args.folder), repo_type="dataset",
                           allow_patterns=patterns, commit_message=args.message or "Re-pack every shard",
-                          delete_patterns=["data/*.parquet", "conversations/*.parquet", "figures/*.png"]
-                          if args.prune else None)
+                          delete_patterns=(["data/*.parquet", "conversations/*.parquet", "figures/*.png"]
+                                           if args.prune else []) + (args.delete or []) or None)
     else:
         api.upload_large_folder(repo_id=args.repo, folder_path=str(args.folder), repo_type="dataset",
                                 allow_patterns=patterns, num_workers=args.workers, print_report_every=300)

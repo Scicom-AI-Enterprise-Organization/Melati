@@ -679,6 +679,8 @@ def export_rows(work: Path, rec, cfg, audio: bool = True, dropped: dict | None =
         tg[seg] = dict(tg.get(seg) or {}, audioset=a)
     for seg, a in load_jsonl(d / "sounds.jsonl").items():            # the sounds stage, where it has run
         tg[seg] = dict(tg.get(seg) or {}, sounds=a)
+    for seg, a in load_jsonl(d / "confirm.jsonl").items():           # a second labeller's kinds (confirm_sounds.py)
+        tg[seg] = dict(tg.get(seg) or {}, confirm=a["kinds"])
     stems = dict(np.load(d / "stems.npz"))
     meta = json.loads((d / "sep.json").read_text())
     said = [r for r in asr_.values() if r.get("text")]

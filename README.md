@@ -99,7 +99,7 @@ Under the same taggers the whole videos give more laughs an hour than Emilia's c
 (`scripts/yodas_compare.py`, `results/multilingual/uncut.json`). 3,703 more videos (612 h) gave 252,547 segment
 rows (376 h: German 89.1, French 76.4, Mandarin 75.5, Korean 60.6, Japanese 53.7, English 20.5), 172,187 joined rows
 (median 5.5 s) and 21,052 conversation rows (362 h), with 10.3 laughs an hour (`results/multilingual/
-yodas_scale_stats.json`). They are not published.
+yodas_scale_stats.json`).
 
 **Mined videos.** To raise the rare tags, YODAS2 is mined before the pipeline runs: the AudioSet tagger scores every
 10 s of each candidate video (`scripts/yodas_mine.py`), and a variety pick takes, language by language, the videos
@@ -120,12 +120,18 @@ tags an hour of rows (`scripts/tags_by_language.py`, `results/multilingual/mined
 | anger | 55 | 95 |
 | sadness | 6.9 | 6.6 |
 
-The mining also picked for crying, sighs, gasps and shouts, but the dataset's text does not tag those kinds yet; they
-are in each row's `sounds` column. On FLEURS the pipeline's transcriber is within a point of stock large-v3 in the ten
+The mining also picked for crying, sighs, gasps and shouts. The AudioSet taggers alone agree with outside labellers on
+those at kappa 0.05 to 0.16 (`results/retag/agree.json`), so the text tags them only where the released tag-writing
+Whisper also writes the kind in the row, the taggers giving the time (`scripts/confirm_sounds.py`,
+`melati/stage_export.py` `audioset_confirm`). It confirms 4 to 19% of the taggers' crying and gasps and 1 to 4% of
+their sighs, and writes these kinds in under 0.1% of the rows the taggers heard none in
+(`results/multilingual/confirm_sounds_*.json`): 25 `[sighs]`, 187 `[gasps]`, 8 `[cries]` and 1 `<shout>` in all, so
+most such sounds stay untagged. On FLEURS the pipeline's transcriber is within a point of stock large-v3 in the ten
 new languages (Spanish 3.6% against 3.3% word error, Russian 6.3% against 6.0%), and better in Hindi (26.6% against
-31.5%); Hindi and Arabic (16.4%) are weak for both (`results/multilingual/fleurs_new.json`). Published as the
-dataset's `yodas`, `yodas_joined` and `yodas_conversations` configurations (`scripts/yodas_release.py`), CC BY 3.0 as
-the source.
+31.5%); Hindi and Arabic (16.4%) are weak for both (`results/multilingual/fleurs_new.json`). The mined and the random
+videos are published together as the dataset's `yodas`, `yodas_joined` and `yodas_conversations` configurations
+(`scripts/yodas_release.py`, `results/multilingual/yodas_release_stats.json`): 344,951 segment rows, 510 h, from 3,714
+videos, CC BY 3.0 as the source. Two random videos lost their conversation rows to a damaged diarization file.
 
 ## Melati beside Emilia, Emilia2 and Emilia-NV
 

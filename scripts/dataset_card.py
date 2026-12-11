@@ -28,6 +28,7 @@ NV = "Scicom-intl/Melati-NonVerbal-Whisper-Large-V3"
 AS = "Scicom-intl/Melati-AudioSet-EAT-Large"
 AS_REV = rev(AS)                        # the weights the `sounds` column was written with
 HUB = "https://huggingface.co"
+TAGS_STT = "Scicom-intl/Melati-Tags-Whisper-Large-V3"
 COLLECTION = f"{HUB}/collections/Scicom-intl/melati-6adb680852d20fe5ea6a77ae"
 # what is on nearly every row or under most of them: named beside the chart of sounds, not drawn in it
 VOICE_AND_MUSIC = ("Speech", "Male speech, man speaking", "Female speech, woman speaking", "Narration, monologue",
@@ -474,13 +475,21 @@ ja = ml.filter(lambda r: r["language"] == "ja")
                  "es": "Spanish", "ru": "Russian", "pt": "Portuguese", "vi": "Vietnamese", "id": "Indonesian",
                  "it": "Italian", "tr": "Turkish", "th": "Thai", "hi": "Hindi", "ar": "Arabic"}
         seg, joi, con = yo["yodas"], yo["yodas_joined"], yo["yodas_conversations"]
+        pk = yo.get("packs") or {}
+        four = {k: round(sum(v["per_hour"].get(t, 0) * v["hours"] for v in yo["languages"].values()))
+                for k, t in (("[sighs]", "sighs"), ("[gasps]", "gasps"), ("[cries]", "cries"), ("<shout>", "shout"))}
         weak = [names.get(k, k) for k, v in yo["languages"].items() if v["fleurs"] and v["fleurs"]["error_rate"] > 0.15]
         cols = ("language", "videos", "segments", "hours", "breaths/h", "laughs/h", "anger/h", "happiness/h",
                 "sadness/h", "FLEURS error")
         yo_section = "\n\n".join([
-            "## Expressive videos", bullets([
+            "## YODAS2 videos", bullets([
                 f"Whole [YODAS2]({HUB}/datasets/{yo['source']}) videos ({yo['videos']:,}) in {len(yo['languages'])} "
-                "languages, picked with an AudioSet tagger for laughs, coughs, crying and other vocal sounds.",
+                "languages, run through the whole pipeline.",
+                *([f"{pk['mined']['videos']:,} videos ({pk['mined']['yodas']['hours']:,.0f} h of segments) were picked "
+                   f"with an AudioSet tagger for laughs, coughs, crying and other vocal sounds; "
+                   f"{pk['random']['videos']:,} ({pk['random']['yodas']['hours']:,.0f} h) were taken as they come. "
+                   "Shard names say which (`train-mined-*`, `train-random-*`)."]
+                  if {"mined", "random"} <= set(pk) else []),
                 f"`yodas`: {seg['rows']:,} segments, {seg['hours']:,.1f} h, {yo['speakers']:,} speakers, the same "
                 "columns as `default`.",
                 f"`yodas_joined`: one speaker's neighbouring segments joined across pauses of at most 1 s, "
@@ -489,6 +498,9 @@ ja = ml.filter(lambda r: r["language"] == "ja")
                 "The three hold the same speech cut three ways, so do not add their hours together.",
                 "FLEURS error is the transcriber's on read speech, by word (by character in Japanese, Korean, Mandarin "
                 "and Thai)." + (f" It is high in {' and '.join(weak)}, so expect wrong words there." if weak else ""),
+                f"Sighs, gasps, crying and shouting are tagged only where the AudioSet taggers and the "
+                f"[tag-writing Whisper]({HUB}/{TAGS_STT}) both put the kind in the row: "
+                + ", ".join(f"`{k}` {n:,}" for k, n in four.items()) + " tags. So most of them are missed.",
                 "No outside labeller has checked the tags in these languages.",
                 f"Licence: {yo['source_licence']}, as the source. `youtube_id` names each row's video."]),
             table(cols,

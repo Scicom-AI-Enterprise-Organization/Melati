@@ -195,6 +195,24 @@ def test_audioset_sniffs_and_whispering_become_tags():
     assert [e["kind"] for e in ev] == ["sniffs"] and ev[0]["source"] == "audioset"
 
 
+def test_a_sigh_is_tagged_only_where_a_second_labeller_wrote_one():
+    seg = {"seg": "r1_0006", "rec": "r1", "speaker": "S01", "start": 0.0, "end": 4.0}
+    al = {"words": [{"w": "aduh", "s": 0.2, "e": 0.6, "c": 0.9}, {"w": "penat", "s": 1.6, "e": 1.9, "c": 0.9},
+                    {"w": "betul", "s": 2.0, "e": 2.5, "c": 0.9}, {"w": "ni", "s": 2.6, "e": 2.8, "c": 0.9}],
+          "score": 0.9, "tail_s": 1.2}
+    au = {"fps": 10, "sigh": [0.0] * 40, "shout": [0.0] * 40}
+    au["sigh"][9:13] = [0.3] * 4                  # 0.9 to 1.3 s, after "aduh"
+    au["shout"][19:28] = [0.5] * 9                # over "betul ni"
+    text = {"text": "aduh penat betul ni"}
+    alone, _, _ = build(seg, text, al, {}, {"audioset": au}, {}, stems(), dict(DEFAULTS))
+    assert alone["tagged_text"] == "aduh penat betul ni", alone["tagged_text"]
+    sighed, _, _ = build(seg, text, al, {}, {"audioset": au, "confirm": ["sighs"]}, {}, stems(), dict(DEFAULTS))
+    assert sighed["tagged_text"] == "aduh [sighs] penat betul ni", sighed["tagged_text"]
+    both, _, _ = build(seg, text, al, {}, {"audioset": au, "confirm": ["sighs", "shout"]}, {}, stems(), dict(DEFAULTS))
+    assert both["tagged_text"] == "aduh [sighs] penat <shout>betul ni</shout>", both["tagged_text"]
+    assert well_formed(both["tagged_text"])
+
+
 def test_an_event_timed_past_the_segment_ends_with_its_audio():
     seg = {"seg": "r1_0006", "rec": "r1", "speaker": "S01", "start": 0.0, "end": 2.0}
     al = {"words": [{"w": "okay", "s": 0.2, "e": 0.6, "c": 0.9}, {"w": "lah", "s": 0.7, "e": 1.5, "c": 0.9}],

@@ -1,0 +1,425 @@
+{
+ "source": "espnet/yodas2",
+ "source_licence": "CC BY 3.0",
+ "packs": {
+  "mined": {
+   "yodas": {
+    "rows": 100650,
+    "hours": 141.13
+   },
+   "videos": 452,
+   "speakers": 2537,
+   "yodas_joined": {
+    "rows": 69656,
+    "hours": 144.67
+   },
+   "yodas_conversations": {
+    "rows": 8576,
+    "hours": 129.46
+   }
+  },
+  "random": {
+   "yodas": {
+    "rows": 244301,
+    "hours": 368.62
+   },
+   "videos": 3262,
+   "speakers": 7468,
+   "yodas_joined": {
+    "rows": 166432,
+    "hours": 377.03
+   },
+   "yodas_conversations": {
+    "rows": 20516,
+    "hours": 341.56
+   }
+  }
+ },
+ "yodas": {
+  "rows": 344951,
+  "hours": 509.75,
+  "shards": 66,
+  "gib": 43.05,
+  "median_s": 3.36
+ },
+ "yodas_joined": {
+  "rows": 236088,
+  "hours": 521.7,
+  "shards": 66,
+  "gib": 43.61,
+  "median_s": 5.4
+ },
+ "yodas_conversations": {
+  "rows": 29092,
+  "hours": 471.01,
+  "shards": 66,
+  "gib": 38.41,
+  "median_s": 52.55
+ },
+ "speakers": 10005,
+ "languages": {
+  "de": {
+   "rows": 56659,
+   "hours": 98.9,
+   "per_hour": {
+    "laughs": 6.137,
+    "sighs": 0.019,
+    "whisper": 0.15,
+    "clears throat": 0.235,
+    "happy": 42.174,
+    "sniffs": 1.027,
+    "fearful": 4.59,
+    "surprised": 11.079,
+    "coughs": 0.324,
+    "breathes": 145.482,
+    "angry": 12.892,
+    "sad": 8.506,
+    "gasps": 0.125
+   },
+   "videos": 562,
+   "fleurs": {
+    "unit": "word",
+    "error_rate": 0.0546
+   }
+  },
+  "fr": {
+   "rows": 44361,
+   "hours": 85.19,
+   "per_hour": {
+    "laughs": 6.162,
+    "whisper": 0.032,
+    "sighs": 0.009,
+    "clears throat": 0.231,
+    "happy": 31.458,
+    "sniffs": 1.384,
+    "fearful": 3.724,
+    "surprised": 21.408,
+    "coughs": 0.091,
+    "breathes": 141.778,
+    "angry": 69.816,
+    "sad": 6.163,
+    "gasps": 0.08
+   },
+   "videos": 684,
+   "fleurs": {
+    "unit": "word",
+    "error_rate": 0.0771
+   }
+  },
+  "zh": {
+   "rows": 54881,
+   "hours": 83.92,
+   "per_hour": {
+    "laughs": 4.174,
+    "whisper": 0.012,
+    "clears throat": 0.063,
+    "happy": 41.098,
+    "sniffs": 0.515,
+    "fearful": 0.165,
+    "surprised": 2.753,
+    "coughs": 0.146,
+    "breathes": 64.897,
+    "angry": 75.521,
+    "sad": 2.272,
+    "gasps": 0.063
+   },
+   "videos": 578,
+   "fleurs": {
+    "unit": "character",
+    "error_rate": 0.1142
+   }
+  },
+  "ko": {
+   "rows": 55553,
+   "hours": 69.73,
+   "per_hour": {
+    "laughs": 13.592,
+    "sighs": 0.146,
+    "whisper": 0.086,
+    "clears throat": 0.301,
+    "happy": 39.049,
+    "sniffs": 1.445,
+    "fearful": 2.726,
+    "surprised": 27.538,
+    "coughs": 0.089,
+    "breathes": 85.749,
+    "angry": 67.862,
+    "sad": 8.515,
+    "gasps": 0.676
+   },
+   "videos": 748,
+   "fleurs": {
+    "unit": "character",
+    "error_rate": 0.0488
+   }
+  },
+  "ja": {
+   "rows": 52286,
+   "hours": 58.57,
+   "per_hour": {
+    "laughs": 29.706,
+    "whisper": 1.025,
+    "sighs": 0.054,
+    "clears throat": 0.259,
+    "happy": 107.857,
+    "sniffs": 1.829,
+    "fearful": 5.671,
+    "surprised": 22.694,
+    "shout": 0.018,
+    "coughs": 0.222,
+    "breathes": 63.787,
+    "angry": 96.432,
+    "sad": 7.064,
+    "gasps": 1.311
+   },
+   "videos": 731,
+   "fleurs": {
+    "unit": "character",
+    "error_rate": 0.1112
+   }
+  },
+  "en": {
+   "rows": 22108,
+   "hours": 34.73,
+   "per_hour": {
+    "laughs": 19.09,
+    "sighs": 0.085,
+    "whisper": 0.115,
+    "clears throat": 0.116,
+    "happy": 45.209,
+    "sniffs": 0.607,
+    "cries": 0.03,
+    "surprised": 6.882,
+    "fearful": 2.131,
+    "coughs": 0.487,
+    "breathes": 125.805,
+    "angry": 57.156,
+    "sad": 6.049,
+    "gasps": 0.464
+   },
+   "videos": 418,
+   "fleurs": {
+    "unit": "word",
+    "error_rate": 0.0532
+   }
+  },
+  "ru": {
+   "rows": 6927,
+   "hours": 10.46,
+   "per_hour": {
+    "laughs": 21.7,
+    "whisper": 0.48,
+    "clears throat": 0.19,
+    "happy": 46.75,
+    "sniffs": 0.76,
+    "cries": 0.57,
+    "surprised": 3.54,
+    "fearful": 15.3,
+    "coughs": 0.86,
+    "breathes": 114.26,
+    "angry": 109.86,
+    "sad": 10.71,
+    "gasps": 0.38
+   },
+   "videos": 21,
+   "fleurs": {
+    "unit": "word",
+    "error_rate": 0.0633
+   }
+  },
+  "es": {
+   "rows": 6880,
+   "hours": 10.13,
+   "per_hour": {
+    "laughs": 13.53,
+    "sighs": 0.1,
+    "clears throat": 0.49,
+    "happy": 64.39,
+    "sniffs": 0.79,
+    "fearful": 1.88,
+    "surprised": 7.51,
+    "coughs": 1.28,
+    "breathes": 106.55,
+    "angry": 28.05,
+    "sad": 0.89
+   },
+   "videos": 30,
+   "fleurs": {
+    "unit": "word",
+    "error_rate": 0.0363
+   }
+  },
+  "pt": {
+   "rows": 8018,
+   "hours": 9.79,
+   "per_hour": {
+    "laughs": 24.63,
+    "sighs": 0.31,
+    "whisper": 0.1,
+    "clears throat": 0.1,
+    "happy": 101.27,
+    "sniffs": 0.72,
+    "fearful": 3.58,
+    "surprised": 8.69,
+    "coughs": 0.92,
+    "breathes": 52.12,
+    "angry": 31.88,
+    "sad": 13.69,
+    "gasps": 0.31
+   },
+   "videos": 23,
+   "fleurs": {
+    "unit": "word",
+    "error_rate": 0.0432
+   }
+  },
+  "vi": {
+   "rows": 7405,
+   "hours": 9.34,
+   "per_hour": {
+    "laughs": 20.35,
+    "clears throat": 0.21,
+    "happy": 198.06,
+    "sniffs": 1.18,
+    "fearful": 0.54,
+    "surprised": 8.46,
+    "coughs": 0.86,
+    "breathes": 105.94,
+    "angry": 51.42,
+    "sad": 0.86,
+    "gasps": 1.39
+   },
+   "videos": 23,
+   "fleurs": {
+    "unit": "word",
+    "error_rate": 0.0863
+   }
+  },
+  "it": {
+   "rows": 4239,
+   "hours": 8.81,
+   "per_hour": {
+    "laughs": 13.74,
+    "sighs": 0.11,
+    "whisper": 0.11,
+    "clears throat": 0.23,
+    "happy": 35.09,
+    "sniffs": 1.93,
+    "fearful": 1.59,
+    "surprised": 8.97,
+    "coughs": 1.48,
+    "breathes": 104.12,
+    "angry": 63.36,
+    "sad": 7.27,
+    "gasps": 0.23
+   },
+   "videos": 18,
+   "fleurs": {
+    "unit": "word",
+    "error_rate": 0.0301
+   }
+  },
+  "id": {
+   "rows": 6986,
+   "hours": 8.06,
+   "per_hour": {
+    "laughs": 36.85,
+    "sighs": 0.12,
+    "clears throat": 0.99,
+    "happy": 67.37,
+    "sniffs": 0.62,
+    "cries": 0.12,
+    "surprised": 2.85,
+    "fearful": 5.21,
+    "coughs": 0.99,
+    "breathes": 73.94,
+    "angry": 182.51,
+    "sad": 1.99
+   },
+   "videos": 40,
+   "fleurs": {
+    "unit": "word",
+    "error_rate": 0.0664
+   }
+  },
+  "ar": {
+   "rows": 6428,
+   "hours": 8.04,
+   "per_hour": {
+    "laughs": 3.98,
+    "clears throat": 0.37,
+    "happy": 35.55,
+    "sniffs": 0.12,
+    "fearful": 10.07,
+    "surprised": 10.32,
+    "breathes": 79.81,
+    "angry": 199.03,
+    "sad": 7.46
+   },
+   "videos": 30,
+   "fleurs": {
+    "unit": "word",
+    "error_rate": 0.1636
+   }
+  },
+  "tr": {
+   "rows": 6313,
+   "hours": 7.98,
+   "per_hour": {
+    "laughs": 15.28,
+    "clears throat": 0.38,
+    "happy": 39.58,
+    "sniffs": 0.38,
+    "fearful": 2.0,
+    "surprised": 26.43,
+    "coughs": 0.25,
+    "breathes": 47.73,
+    "angry": 41.09,
+    "sad": 4.26
+   },
+   "videos": 29,
+   "fleurs": {
+    "unit": "word",
+    "error_rate": 0.0722
+   }
+  },
+  "hi": {
+   "rows": 2484,
+   "hours": 3.14,
+   "per_hour": {
+    "laughs": 16.55,
+    "happy": 67.8,
+    "sniffs": 1.91,
+    "surprised": 0.32,
+    "coughs": 0.95,
+    "breathes": 52.84,
+    "angry": 128.27,
+    "sad": 24.83
+   },
+   "videos": 22,
+   "fleurs": {
+    "unit": "word",
+    "error_rate": 0.2659
+   }
+  },
+  "th": {
+   "rows": 3423,
+   "hours": 2.95,
+   "per_hour": {
+    "laughs": 12.53,
+    "happy": 96.86,
+    "fearful": 3.05,
+    "surprised": 18.63,
+    "breathes": 80.95,
+    "angry": 86.36,
+    "sad": 1.02
+   },
+   "videos": 17,
+   "fleurs": {
+    "unit": "character",
+    "error_rate": 0.097
+   }
+  }
+ },
+ "videos": 3714
+}

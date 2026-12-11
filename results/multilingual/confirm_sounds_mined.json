@@ -1,0 +1,32 @@
+{
+ "labeller": "Scicom-intl/Melati-Tags-Whisper-Large-V3",
+ "kinds": {
+  "sighs": {
+   "tagger_rows": 311,
+   "confirmed_rows": 11,
+   "confirmed_share": 0.0354,
+   "stt_in_other_rows": 0.0
+  },
+  "gasps": {
+   "tagger_rows": 350,
+   "confirmed_rows": 37,
+   "confirmed_share": 0.1057,
+   "stt_in_other_rows": 0.001
+  },
+  "cries": {
+   "tagger_rows": 21,
+   "confirmed_rows": 4,
+   "confirmed_share": 0.1905,
+   "stt_in_other_rows": 0.00033
+  },
+  "shout": {
+   "tagger_rows": 44,
+   "confirmed_rows": 0,
+   "confirmed_share": 0.0,
+   "stt_in_other_rows": 0.0
+  }
+ },
+ "candidate_rows": 685,
+ "other_rows": 3000,
+ "recordings_with_confirm": 32
+}
