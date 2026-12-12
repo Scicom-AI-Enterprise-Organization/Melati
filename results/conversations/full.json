@@ -1,8 +1,8 @@
 {
  "segments": {
-  "segments": 937264,
+  "segments": 937261,
   "hours": 1586.5,
-  "speakers": 41960,
+  "speakers": 41959,
   "release_recordings": 19092,
   "source_recordings": 19092
  },
@@ -14,9 +14,9 @@
   "99": 28.018
  },
  "conversations": {
-  "rows": 101561,
+  "rows": 101556,
   "hours": 1678.7,
-  "recordings": 18413,
+  "recordings": 18411,
   "segment_hours": 1429.7,
   "share_of_segment_hours": 0.901,
   "duration_s": {
@@ -29,22 +29,22 @@
   "duration_hist": [
    0,
    0,
-   20368,
-   14007,
-   10326,
-   10412,
-   11077,
-   8769,
-   7146,
-   6518,
-   6720,
+   20363,
+   14003,
+   10325,
+   10415,
+   11081,
+   8767,
+   7147,
+   6515,
+   6722,
    6214,
    4
   ],
   "speakers": {
-   "1": 49356,
-   "2": 39049,
-   "3": 11361,
+   "1": 49350,
+   "2": 39047,
+   "3": 11364,
    "4": 1509,
    "5": 183,
    "6": 64,
@@ -58,9 +58,9 @@
    "19": 1
   },
   "hours_by_speakers": {
-   "1": 948.38,
-   "2": 556.66,
-   "3": 148.78,
+   "1": 948.3,
+   "2": 556.67,
+   "3": 148.84,
    "4": 20.61,
    "5": 2.57,
    "6": 1.04,
@@ -74,29 +74,29 @@
    "19": 0.03
   },
   "two_or_more": {
-   "rows": 52205,
-   "hours": 730.3
+   "rows": 52206,
+   "hours": 730.4
   },
   "turns": {
    "10": 1.0,
    "50": 2.0,
    "90": 9.0
   },
-  "turns_total": 378868,
-  "segments": 762560,
-  "added_turns": 531900,
-  "overlaps": 254158,
-  "overlap_hours": 49.53,
-  "rows_with_overlap": 50451,
-  "pause_hours": 57.7,
-  "pauses_tagged": 56780,
+  "turns_total": 378906,
+  "segments": 762576,
+  "added_turns": 531957,
+  "overlaps": 254189,
+  "overlap_hours": 49.54,
+  "rows_with_overlap": 50450,
+  "pause_hours": 57.69,
+  "pauses_tagged": 56739,
   "longest_pause_s": {
    "50": 0.49,
    "90": 1.44
   },
   "unwritten_hours": 2.227,
   "between_events": {
-   "laughs": 2739,
+   "laughs": 2740,
    "breathes": 528,
    "coughs": 9
   },
@@ -105,15 +105,15 @@
    "breathes": 0.31,
    "coughs": 0.01
   },
-  "events": 107612,
-  "fillers": 329536,
+  "events": 108932,
+  "fillers": 329545,
   "hours_by_language": {
-   "en": 76.39,
-   "ms": 1602.28
+   "en": 76.41,
+   "ms": 1602.24
   },
   "audio_version": {
-   "mix": 58978,
-   "vocal": 42583
+   "mix": 58970,
+   "vocal": 42586
   },
   "mos": {
    "10": 2.63,
@@ -122,17 +122,17 @@
   },
   "not_written": {
    "align": 57058,
-   "inside_a_row": 47478,
-   "items": 1996166,
-   "items_in_rows": 1548618,
-   "language_fallback": 22394,
+   "inside_a_row": 47590,
+   "items": 1996146,
+   "items_in_rows": 1548722,
+   "language_fallback": 22393,
    "language_stray": 4937,
-   "no_text": 40994,
+   "no_text": 40993,
    "out_of_order": 12,
-   "segment_left_out": 36442,
+   "segment_left_out": 36445,
    "squeezed": 26277,
    "too_fast": 430,
-   "unowned": 59383,
+   "unowned": 59272,
    "wrong_script": 11
   },
   "shards": 299,

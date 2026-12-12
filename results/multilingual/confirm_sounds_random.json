@@ -1,32 +1,68 @@
 {
- "labeller": "Scicom-intl/Melati-Tags-Whisper-Large-V3",
- "kinds": {
-  "sighs": {
-   "tagger_rows": 901,
-   "confirmed_rows": 13,
-   "confirmed_share": 0.0144,
-   "stt_in_other_rows": 0.0
+ "pick": {
+  "rows": 244301,
+  "candidates": 5647,
+  "others_total": 238654,
+  "others_sampled": 3000,
+  "floor": 0.5,
+  "kinds_at_floor": {
+   "gasps": 3666,
+   "sighs": 2613,
+   "cries": 117,
+   "shout": 361
   },
-  "gasps": {
-   "tagger_rows": 823,
-   "confirmed_rows": 123,
-   "confirmed_share": 0.1495,
-   "stt_in_other_rows": 0.0
+  "cut_moved": 2373
+ },
+ "write": {
+  "labellers": [
+   "released",
+   "y"
+  ],
+  "kinds": {
+   "sighs": {
+    "tagger_rows_at_floor": 2613,
+    "confirmed_rows_at_floor": 425,
+    "confirmed_share": 0.1626,
+    "stt_in_other_rows": 0.00133
+   },
+   "gasps": {
+    "tagger_rows_at_floor": 3666,
+    "confirmed_rows_at_floor": 817,
+    "confirmed_share": 0.2229,
+    "stt_in_other_rows": 0.00033
+   },
+   "cries": {
+    "tagger_rows_at_floor": 117,
+    "confirmed_rows_at_floor": 11,
+    "confirmed_share": 0.094,
+    "stt_in_other_rows": 0.0
+   },
+   "shout": {
+    "tagger_rows_at_floor": 361,
+    "confirmed_rows_at_floor": 38,
+    "confirmed_share": 0.1053,
+    "stt_in_other_rows": 0.0
+   }
   },
-  "cries": {
-   "tagger_rows": 12,
-   "confirmed_rows": 0,
-   "confirmed_share": 0.0,
-   "stt_in_other_rows": 0.0
+  "candidate_rows": 5647,
+  "other_rows": 3000,
+  "recordings_with_confirm": 457,
+  "floor": 0.5
+ },
+ "config": {
+  "audioset_thresholds": {
+   "laugh": 0.3,
+   "sniff": 0.15,
+   "throat_clear": 0.2,
+   "cough": 0.5,
+   "sigh": 0.05,
+   "gasp": 0.1,
+   "cry": 0.2
   },
-  "shout": {
-   "tagger_rows": 115,
-   "confirmed_rows": 1,
-   "confirmed_share": 0.0087,
-   "stt_in_other_rows": 0.00033
+  "audioset_delivery": {
+   "whisper": 0.3,
+   "shout": 0.2
   }
  },
- "candidate_rows": 1685,
- "other_rows": 3000,
- "recordings_with_confirm": 60
+ "labels": "the released tag Whisper and two cross-fold tag Whispers (each labelling the half of the videos it did not train on)"
 }

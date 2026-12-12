@@ -54,13 +54,15 @@ bash examples/run_pipeline.sh /path/to/audio out/
 
 | | segment rows (`default`) | conversation rows (`conversations`) |
 |---|---|---|
-| rows | 937,264 | 101,561 |
+| rows | 937,261 | 101,556 |
 | hours | 1,586.5 (Malay 1,503.0, English 83.5) | 1,678.7 |
 | one row is | one speaker between two pauses | 20 to 120 s as the recording ran: every speaker, pauses, overlaps |
-| speakers | 41,960 | 2 or more in 52,205 rows |
+| speakers | 41,959 | 2 or more in 52,206 rows |
 
 Tags in the segment rows, per hour of audio: 199 fillers, 52 breaths, 30 laughs, 0.8 sniffs, 0.2 coughs, 0.1 throat
-clearings, and emotion spans (happy, angry, surprised, fearful, sad). Every row also keeps the timed events the tags are
+clearings, and emotion spans (happy, angry, surprised, fearful, sad). Gasps (1,326), crying (681), sighs (107) and
+shouting (17 spans) are tagged only where the AudioSet taggers and a tag-writing Whisper that never trained on the
+recording agree (below). Every row also keeps the timed events the tags are
 rendered from, MOS and DNSMOS scores, loudness, alignment confidence and AudioSet sounds, so a filter is a query: the
 Emilia-Pipe filter (3 to 30 s, DNSMOS 3 or more) keeps 483 h. Nothing was filtered out before release.
 
@@ -121,13 +123,25 @@ tags an hour of rows (`scripts/tags_by_language.py`, `results/multilingual/mined
 | sadness | 6.9 | 6.6 |
 
 The mining also picked for crying, sighs, gasps and shouts. The AudioSet taggers alone agree with outside labellers on
-those at kappa 0.05 to 0.16 (`results/retag/agree.json`), so the text tags them only where the released tag-writing
-Whisper also writes the kind in the row, the taggers giving the time (`scripts/confirm_sounds.py`,
-`melati/stage_export.py` `audioset_confirm`). It confirms 4 to 19% of the taggers' crying and gasps and 1 to 4% of
-their sighs, and writes these kinds in under 0.1% of the rows the taggers heard none in
-(`results/multilingual/confirm_sounds_*.json`): 25 `[sighs]`, 187 `[gasps]`, 8 `[cries]` and 1 `<shout>` in all, so
-most such sounds stay untagged. On FLEURS the pipeline's transcriber is within a point of stock large-v3 in the ten
-new languages (Spanish 3.6% against 3.3% word error, Russian 6.3% against 6.0%), and better in Hindi (26.6% against
+those at kappa 0.05 to 0.16 (`results/retag/agree.json`), so the text tags them only where a tag-writing Whisper that
+never trained on the recording also writes the kind in the row, the taggers giving the time
+(`scripts/confirm_sounds.py`, `melati/stage_export.py` `audioset_confirm`). Each release takes the tagger threshold
+where the two agree most (Cohen's kappa over every row; `build_hf_dataset.py --config`, the pack's
+`export_config.json`):
+
+| | second labeller | kappa with the taggers | `[sighs]` | `[gasps]` | `[cries]` | `<shout>` |
+|---|---|---:|---:|---:|---:|---:|
+| Malay (`default`) | round 3's cross-fold Whisper pair (`roundtrip/`) | 0.29 to 0.49 | 107 | 1,326 | 681 | 17 |
+| YODAS2 (`yodas`) | the released tag Whisper, or a cross-fold pair continued from it on half the videos each | 0.23 to 0.55 | 334 | 780 | 33 | 17 |
+
+The released tag Whisper alone agrees with the taggers on YODAS2 at kappa 0.31 at best, so the cross-fold pair finds
+most of these; the first version of the `yodas` configurations, with
+the released Whisper alone, had 221 such tags in all and the Malay release none
+(`results/release/confirm_sweep.json`, `results/multilingual/confirm_sweep.json`, `confirm_sounds_*.json`). Most such
+sounds still go untagged, and no outside labeller has checked these.
+
+On FLEURS the pipeline's transcriber is within a point of stock large-v3 in the ten new
+languages (Spanish 3.6% against 3.3% word error, Russian 6.3% against 6.0%), and better in Hindi (26.6% against
 31.5%); Hindi and Arabic (16.4%) are weak for both (`results/multilingual/fleurs_new.json`). The mined and the random
 videos are published together as the dataset's `yodas`, `yodas_joined` and `yodas_conversations` configurations
 (`scripts/yodas_release.py`, `results/multilingual/yodas_release_stats.json`): 344,951 segment rows, 510 h, from 3,714
@@ -143,7 +157,7 @@ videos, CC BY 3.0 as the source. Two random videos lost their conversation rows 
 | emotion | 5 kinds, as spans over words | none | among the instruction attributes | none |
 | fillers | as spoken (`um`, `erm`, `emm`) | not marked | not stated | `[Uhm]` |
 | word times | every word | none | not stated | none |
-| multi-speaker rows | 101,561 conversation rows | none | long-form and dialogue windows | none |
+| multi-speaker rows | 101,556 conversation rows | none | long-form and dialogue windows | none |
 | filtered before release | no: every score is a column | 3 to 30 s, DNSMOS 3.0 or more | 0.5 to 30 s, DNSMOS | not stated |
 | released | yes, CC BY-NC 4.0 | yes, CC BY-NC 4.0 | test set only | yes, CC BY-NC-SA 4.0 |
 

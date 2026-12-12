@@ -1,0 +1,702 @@
+{
+ "rows": 344951,
+ "floor": 0.5,
+ "labellers": {
+  "released": {
+   "rows_labelled": 14434,
+   "kinds": {
+    "sighs": {
+     "current": 0.05,
+     "best": 0.2,
+     "grid": [
+      {
+       "threshold": 0.03,
+       "both": 26,
+       "tagger_only": 2977,
+       "labeller_only": 2,
+       "kappa": 0.017
+      },
+      {
+       "threshold": 0.05,
+       "both": 22,
+       "tagger_only": 1306,
+       "labeller_only": 6,
+       "kappa": 0.0323
+      },
+      {
+       "threshold": 0.075,
+       "both": 17,
+       "tagger_only": 639,
+       "labeller_only": 11,
+       "kappa": 0.0496
+      },
+      {
+       "threshold": 0.1,
+       "both": 14,
+       "tagger_only": 358,
+       "labeller_only": 14,
+       "kappa": 0.0699
+      },
+      {
+       "threshold": 0.15,
+       "both": 8,
+       "tagger_only": 134,
+       "labeller_only": 20,
+       "kappa": 0.094
+      },
+      {
+       "threshold": 0.2,
+       "both": 5,
+       "tagger_only": 53,
+       "labeller_only": 23,
+       "kappa": 0.1162
+      },
+      {
+       "threshold": 0.3,
+       "both": 2,
+       "tagger_only": 10,
+       "labeller_only": 26,
+       "kappa": 0.1
+      },
+      {
+       "threshold": 0.4,
+       "both": 1,
+       "tagger_only": 2,
+       "labeller_only": 27,
+       "kappa": 0.0645
+      },
+      {
+       "threshold": 0.5,
+       "both": 0,
+       "tagger_only": 0,
+       "labeller_only": 28,
+       "kappa": 0.0
+      }
+     ]
+    },
+    "gasps": {
+     "current": 0.1,
+     "best": 0.15,
+     "grid": [
+      {
+       "threshold": 0.05,
+       "both": 200,
+       "tagger_only": 5436,
+       "labeller_only": 4,
+       "kappa": 0.0674
+      },
+      {
+       "threshold": 0.075,
+       "both": 191,
+       "tagger_only": 2219,
+       "labeller_only": 13,
+       "kappa": 0.1452
+      },
+      {
+       "threshold": 0.1,
+       "both": 156,
+       "tagger_only": 1187,
+       "labeller_only": 48,
+       "kappa": 0.2009
+      },
+      {
+       "threshold": 0.15,
+       "both": 106,
+       "tagger_only": 364,
+       "labeller_only": 98,
+       "kappa": 0.314
+      },
+      {
+       "threshold": 0.2,
+       "both": 51,
+       "tagger_only": 82,
+       "labeller_only": 153,
+       "kappa": 0.3023
+      },
+      {
+       "threshold": 0.3,
+       "both": 1,
+       "tagger_only": 2,
+       "labeller_only": 203,
+       "kappa": 0.0096
+      },
+      {
+       "threshold": 0.4,
+       "both": 0,
+       "tagger_only": 0,
+       "labeller_only": 204,
+       "kappa": 0.0
+      },
+      {
+       "threshold": 0.5,
+       "both": 0,
+       "tagger_only": 0,
+       "labeller_only": 204,
+       "kappa": 0.0
+      }
+     ]
+    },
+    "cries": {
+     "current": 0.3,
+     "best": 0.2,
+     "grid": [
+      {
+       "threshold": 0.15,
+       "both": 16,
+       "tagger_only": 204,
+       "labeller_only": 17,
+       "kappa": 0.1263
+      },
+      {
+       "threshold": 0.2,
+       "both": 12,
+       "tagger_only": 108,
+       "labeller_only": 21,
+       "kappa": 0.1567
+      },
+      {
+       "threshold": 0.3,
+       "both": 5,
+       "tagger_only": 34,
+       "labeller_only": 28,
+       "kappa": 0.1388
+      },
+      {
+       "threshold": 0.4,
+       "both": 3,
+       "tagger_only": 15,
+       "labeller_only": 30,
+       "kappa": 0.1176
+      },
+      {
+       "threshold": 0.5,
+       "both": 1,
+       "tagger_only": 4,
+       "labeller_only": 32,
+       "kappa": 0.0526
+      }
+     ]
+    },
+    "shout": {
+     "current": 0.15,
+     "best": 0.2,
+     "grid": [
+      {
+       "threshold": 0.075,
+       "both": 1,
+       "tagger_only": 523,
+       "labeller_only": 0,
+       "kappa": 0.0038
+      },
+      {
+       "threshold": 0.1,
+       "both": 1,
+       "tagger_only": 447,
+       "labeller_only": 0,
+       "kappa": 0.0044
+      },
+      {
+       "threshold": 0.15,
+       "both": 1,
+       "tagger_only": 269,
+       "labeller_only": 0,
+       "kappa": 0.0074
+      },
+      {
+       "threshold": 0.2,
+       "both": 1,
+       "tagger_only": 169,
+       "labeller_only": 0,
+       "kappa": 0.0117
+      },
+      {
+       "threshold": 0.3,
+       "both": 0,
+       "tagger_only": 61,
+       "labeller_only": 1,
+       "kappa": -0.0
+      },
+      {
+       "threshold": 0.4,
+       "both": 0,
+       "tagger_only": 23,
+       "labeller_only": 1,
+       "kappa": -0.0
+      },
+      {
+       "threshold": 0.5,
+       "both": 0,
+       "tagger_only": 8,
+       "labeller_only": 1,
+       "kappa": -0.0
+      }
+     ]
+    }
+   }
+  },
+  "y": {
+   "rows_labelled": 14434,
+   "kinds": {
+    "sighs": {
+     "current": 0.05,
+     "best": 0.05,
+     "grid": [
+      {
+       "threshold": 0.03,
+       "both": 523,
+       "tagger_only": 2480,
+       "labeller_only": 604,
+       "kappa": 0.2497
+      },
+      {
+       "threshold": 0.05,
+       "both": 343,
+       "tagger_only": 985,
+       "labeller_only": 784,
+       "kappa": 0.2769
+      },
+      {
+       "threshold": 0.075,
+       "both": 217,
+       "tagger_only": 439,
+       "labeller_only": 910,
+       "kappa": 0.2416
+      },
+      {
+       "threshold": 0.1,
+       "both": 142,
+       "tagger_only": 230,
+       "labeller_only": 985,
+       "kappa": 0.1882
+      },
+      {
+       "threshold": 0.15,
+       "both": 71,
+       "tagger_only": 71,
+       "labeller_only": 1056,
+       "kappa": 0.1113
+      },
+      {
+       "threshold": 0.2,
+       "both": 36,
+       "tagger_only": 22,
+       "labeller_only": 1091,
+       "kappa": 0.0605
+      },
+      {
+       "threshold": 0.3,
+       "both": 8,
+       "tagger_only": 4,
+       "labeller_only": 1119,
+       "kappa": 0.014
+      },
+      {
+       "threshold": 0.4,
+       "both": 2,
+       "tagger_only": 1,
+       "labeller_only": 1125,
+       "kappa": 0.0035
+      },
+      {
+       "threshold": 0.5,
+       "both": 0,
+       "tagger_only": 0,
+       "labeller_only": 1127,
+       "kappa": 0.0
+      }
+     ]
+    },
+    "gasps": {
+     "current": 0.1,
+     "best": 0.1,
+     "grid": [
+      {
+       "threshold": 0.05,
+       "both": 1210,
+       "tagger_only": 4426,
+       "labeller_only": 199,
+       "kappa": 0.3392
+      },
+      {
+       "threshold": 0.075,
+       "both": 1007,
+       "tagger_only": 1403,
+       "labeller_only": 402,
+       "kappa": 0.5249
+      },
+      {
+       "threshold": 0.1,
+       "both": 751,
+       "tagger_only": 592,
+       "labeller_only": 658,
+       "kappa": 0.5439
+      },
+      {
+       "threshold": 0.15,
+       "both": 333,
+       "tagger_only": 137,
+       "labeller_only": 1076,
+       "kappa": 0.353
+      },
+      {
+       "threshold": 0.2,
+       "both": 100,
+       "tagger_only": 33,
+       "labeller_only": 1309,
+       "kappa": 0.1291
+      },
+      {
+       "threshold": 0.3,
+       "both": 3,
+       "tagger_only": 0,
+       "labeller_only": 1406,
+       "kappa": 0.0042
+      },
+      {
+       "threshold": 0.4,
+       "both": 0,
+       "tagger_only": 0,
+       "labeller_only": 1409,
+       "kappa": 0.0
+      },
+      {
+       "threshold": 0.5,
+       "both": 0,
+       "tagger_only": 0,
+       "labeller_only": 1409,
+       "kappa": 0.0
+      }
+     ]
+    },
+    "cries": {
+     "current": 0.3,
+     "best": 0.3,
+     "grid": [
+      {
+       "threshold": 0.15,
+       "both": 20,
+       "tagger_only": 200,
+       "labeller_only": 34,
+       "kappa": 0.146
+      },
+      {
+       "threshold": 0.2,
+       "both": 19,
+       "tagger_only": 101,
+       "labeller_only": 35,
+       "kappa": 0.2187
+      },
+      {
+       "threshold": 0.3,
+       "both": 11,
+       "tagger_only": 28,
+       "labeller_only": 43,
+       "kappa": 0.2374
+      },
+      {
+       "threshold": 0.4,
+       "both": 6,
+       "tagger_only": 12,
+       "labeller_only": 48,
+       "kappa": 0.1675
+      },
+      {
+       "threshold": 0.5,
+       "both": 2,
+       "tagger_only": 3,
+       "labeller_only": 52,
+       "kappa": 0.0682
+      }
+     ]
+    },
+    "shout": {
+     "current": 0.15,
+     "best": 0.2,
+     "grid": [
+      {
+       "threshold": 0.075,
+       "both": 45,
+       "tagger_only": 479,
+       "labeller_only": 11,
+       "kappa": 0.1549
+      },
+      {
+       "threshold": 0.1,
+       "both": 45,
+       "tagger_only": 403,
+       "labeller_only": 11,
+       "kappa": 0.1783
+      },
+      {
+       "threshold": 0.15,
+       "both": 32,
+       "tagger_only": 238,
+       "labeller_only": 24,
+       "kappa": 0.1961
+      },
+      {
+       "threshold": 0.2,
+       "both": 26,
+       "tagger_only": 144,
+       "labeller_only": 30,
+       "kappa": 0.2299
+      },
+      {
+       "threshold": 0.3,
+       "both": 12,
+       "tagger_only": 49,
+       "labeller_only": 44,
+       "kappa": 0.205
+      },
+      {
+       "threshold": 0.4,
+       "both": 5,
+       "tagger_only": 18,
+       "labeller_only": 51,
+       "kappa": 0.1265
+      },
+      {
+       "threshold": 0.5,
+       "both": 1,
+       "tagger_only": 7,
+       "labeller_only": 55,
+       "kappa": 0.0312
+      }
+     ]
+    }
+   }
+  },
+  "any": {
+   "rows_labelled": 14434,
+   "kinds": {
+    "sighs": {
+     "current": 0.05,
+     "best": 0.05,
+     "grid": [
+      {
+       "threshold": 0.03,
+       "both": 523,
+       "tagger_only": 2480,
+       "labeller_only": 604,
+       "kappa": 0.2497
+      },
+      {
+       "threshold": 0.05,
+       "both": 343,
+       "tagger_only": 985,
+       "labeller_only": 784,
+       "kappa": 0.2769
+      },
+      {
+       "threshold": 0.075,
+       "both": 217,
+       "tagger_only": 439,
+       "labeller_only": 910,
+       "kappa": 0.2416
+      },
+      {
+       "threshold": 0.1,
+       "both": 142,
+       "tagger_only": 230,
+       "labeller_only": 985,
+       "kappa": 0.1882
+      },
+      {
+       "threshold": 0.15,
+       "both": 71,
+       "tagger_only": 71,
+       "labeller_only": 1056,
+       "kappa": 0.1113
+      },
+      {
+       "threshold": 0.2,
+       "both": 36,
+       "tagger_only": 22,
+       "labeller_only": 1091,
+       "kappa": 0.0605
+      },
+      {
+       "threshold": 0.3,
+       "both": 8,
+       "tagger_only": 4,
+       "labeller_only": 1119,
+       "kappa": 0.014
+      },
+      {
+       "threshold": 0.4,
+       "both": 2,
+       "tagger_only": 1,
+       "labeller_only": 1125,
+       "kappa": 0.0035
+      },
+      {
+       "threshold": 0.5,
+       "both": 0,
+       "tagger_only": 0,
+       "labeller_only": 1127,
+       "kappa": 0.0
+      }
+     ]
+    },
+    "gasps": {
+     "current": 0.1,
+     "best": 0.1,
+     "grid": [
+      {
+       "threshold": 0.05,
+       "both": 1219,
+       "tagger_only": 4417,
+       "labeller_only": 200,
+       "kappa": 0.3412
+      },
+      {
+       "threshold": 0.075,
+       "both": 1016,
+       "tagger_only": 1394,
+       "labeller_only": 403,
+       "kappa": 0.5282
+      },
+      {
+       "threshold": 0.1,
+       "both": 756,
+       "tagger_only": 587,
+       "labeller_only": 663,
+       "kappa": 0.5455
+      },
+      {
+       "threshold": 0.15,
+       "both": 334,
+       "tagger_only": 136,
+       "labeller_only": 1085,
+       "kappa": 0.3522
+      },
+      {
+       "threshold": 0.2,
+       "both": 101,
+       "tagger_only": 32,
+       "labeller_only": 1318,
+       "kappa": 0.1295
+      },
+      {
+       "threshold": 0.3,
+       "both": 3,
+       "tagger_only": 0,
+       "labeller_only": 1416,
+       "kappa": 0.0042
+      },
+      {
+       "threshold": 0.4,
+       "both": 0,
+       "tagger_only": 0,
+       "labeller_only": 1419,
+       "kappa": 0.0
+      },
+      {
+       "threshold": 0.5,
+       "both": 0,
+       "tagger_only": 0,
+       "labeller_only": 1419,
+       "kappa": 0.0
+      }
+     ]
+    },
+    "cries": {
+     "current": 0.3,
+     "best": 0.2,
+     "grid": [
+      {
+       "threshold": 0.15,
+       "both": 30,
+       "tagger_only": 190,
+       "labeller_only": 50,
+       "kappa": 0.2
+      },
+      {
+       "threshold": 0.2,
+       "both": 25,
+       "tagger_only": 95,
+       "labeller_only": 55,
+       "kappa": 0.2503
+      },
+      {
+       "threshold": 0.3,
+       "both": 13,
+       "tagger_only": 26,
+       "labeller_only": 67,
+       "kappa": 0.2191
+      },
+      {
+       "threshold": 0.4,
+       "both": 7,
+       "tagger_only": 11,
+       "labeller_only": 73,
+       "kappa": 0.1433
+      },
+      {
+       "threshold": 0.5,
+       "both": 2,
+       "tagger_only": 3,
+       "labeller_only": 78,
+       "kappa": 0.0472
+      }
+     ]
+    },
+    "shout": {
+     "current": 0.15,
+     "best": 0.2,
+     "grid": [
+      {
+       "threshold": 0.075,
+       "both": 45,
+       "tagger_only": 479,
+       "labeller_only": 11,
+       "kappa": 0.1549
+      },
+      {
+       "threshold": 0.1,
+       "both": 45,
+       "tagger_only": 403,
+       "labeller_only": 11,
+       "kappa": 0.1783
+      },
+      {
+       "threshold": 0.15,
+       "both": 32,
+       "tagger_only": 238,
+       "labeller_only": 24,
+       "kappa": 0.1961
+      },
+      {
+       "threshold": 0.2,
+       "both": 26,
+       "tagger_only": 144,
+       "labeller_only": 30,
+       "kappa": 0.2299
+      },
+      {
+       "threshold": 0.3,
+       "both": 12,
+       "tagger_only": 49,
+       "labeller_only": 44,
+       "kappa": 0.205
+      },
+      {
+       "threshold": 0.4,
+       "both": 5,
+       "tagger_only": 18,
+       "labeller_only": 51,
+       "kappa": 0.1265
+      },
+      {
+       "threshold": 0.5,
+       "both": 1,
+       "tagger_only": 7,
+       "labeller_only": 55,
+       "kappa": 0.0312
+      }
+     ]
+    }
+   }
+  }
+ }
+}

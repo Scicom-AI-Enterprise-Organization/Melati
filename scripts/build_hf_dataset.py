@@ -342,6 +342,8 @@ def main():
     ap.add_argument("--min-language-share", type=float, default=None,
                     help="leave out a row whose language the ASR model heard in less of its recording's segments")
     ap.add_argument("--joined-only", action="store_true", help="only add joined rows to blocks already packed")
+    ap.add_argument("--config", type=Path, default=None,
+                    help="a JSON object of melati.stage_export settings over DEFAULTS (a source's own thresholds)")
     args = ap.parse_args()
     srcs = [json.loads(l) for l in args.sources.open()]
     blocks = [srcs[i:i + args.block] for i in range(0, len(srcs), args.block)]
@@ -358,6 +360,8 @@ def main():
     print(f"[hf] {len(blocks)} blocks of {args.block}; {len(blocks) - len(todo)} packed or waiting, packing {len(todo)}",
           flush=True)
     cfg = {} if args.min_language_share is None else {"min_language_share": args.min_language_share}
+    if args.config:
+        cfg.update(json.loads(args.config.read_text()))
     total = 0
     with ProcessPoolExecutor(args.workers) as ex:
         for k, (b, n, size) in enumerate(ex.map(pack, [(b, blocks[b], str(args.work), str(args.out), args.joined_only, args.source, cfg)

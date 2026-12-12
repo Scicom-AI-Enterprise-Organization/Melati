@@ -1,0 +1,67 @@
+{
+ "pick": {
+  "rows": 937261,
+  "candidates": 35358,
+  "others_total": 901903,
+  "others_sampled": 20000,
+  "floor": 0.5,
+  "kinds_at_floor": {
+   "gasps": 27105,
+   "cries": 1548,
+   "sighs": 12909,
+   "shout": 653
+  },
+  "cut_moved": 14334
+ },
+ "write": {
+  "labellers": [
+   "h"
+  ],
+  "kinds": {
+   "sighs": {
+    "tagger_rows_at_floor": 12909,
+    "confirmed_rows_at_floor": 337,
+    "confirmed_share": 0.0261,
+    "stt_in_other_rows": 0.0
+   },
+   "gasps": {
+    "tagger_rows_at_floor": 27105,
+    "confirmed_rows_at_floor": 2961,
+    "confirmed_share": 0.1092,
+    "stt_in_other_rows": 0.0
+   },
+   "cries": {
+    "tagger_rows_at_floor": 1548,
+    "confirmed_rows_at_floor": 538,
+    "confirmed_share": 0.3475,
+    "stt_in_other_rows": 0.00035
+   },
+   "shout": {
+    "tagger_rows_at_floor": 653,
+    "confirmed_rows_at_floor": 89,
+    "confirmed_share": 0.1363,
+    "stt_in_other_rows": 0.0
+   }
+  },
+  "candidate_rows": 35358,
+  "other_rows": 20000,
+  "recordings_with_confirm": 1458,
+  "floor": 0.5
+ },
+ "config": {
+  "audioset_thresholds": {
+   "laugh": 0.3,
+   "sniff": 0.15,
+   "throat_clear": 0.2,
+   "cough": 0.5,
+   "sigh": 0.15,
+   "gasp": 0.15,
+   "cry": 0.15
+  },
+  "audioset_delivery": {
+   "whisper": 0.3,
+   "shout": 0.3
+  }
+ },
+ "labels": "round 3's cross-fold tag Whispers (roundtrip2 h0, h1): each row labelled by the one that never trained on its recording"
+}

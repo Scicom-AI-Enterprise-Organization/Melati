@@ -116,10 +116,11 @@ DEFAULTS = {
                             "sigh": 0.05, "gasp": 0.1, "cry": 0.3},
     "audioset_delivery": {"whisper": 0.3, "shout": 0.15},
     # ...but these only in a row where a second labeller wrote the same kind (confirm.jsonl in the work dir, written by
-    # scripts/confirm_sounds.py from the released tag-writing Whisper; none there, none tagged). Alone the taggers agree
-    # with NVSpeech and Scribe at kappa 0.05 to 0.16 (results/retag/agree.json, whose best thresholds these are); the
-    # tag Whisper returns these kinds at 0.84 to 1.0 precision on held-out recorded rows. Round 6's rule: two
-    # labellers, the same kind, the AudioSet taggers giving the time.
+    # scripts/confirm_sounds.py from tag-writing Whispers that never trained on the row's recording; none there, none
+    # tagged). Alone the taggers agree with NVSpeech and Scribe at kappa 0.05 to 0.16 (results/retag/agree.json, whose
+    # best thresholds these are). Round 6's rule: two labellers, the same kind, the AudioSet taggers giving the time.
+    # A release sets its own thresholds for these four where the taggers agree most with its second labellers
+    # (confirm_sounds.py sweep; build_hf_dataset.py --config; the pack's export_config.json says which).
     "audioset_confirm": ["sigh", "gasp", "cry", "shout"],
     # Melati's own AudioSet tagger (the sounds stage, Scicom-intl/Melati-AudioSet-EAT-Large): a row's `sounds` keeps
     # every label at this probability or more, highest first, for a reader to threshold label by label (the model

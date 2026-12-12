@@ -299,6 +299,13 @@ def card(st: dict, cfg: dict, repo: str, pf: dict, img: dict, asn: dict) -> str:
         ("whispering", "`<whisper>...</whisper>`", f"{(st.get('delivery_per_hour') or {}).get('whisper', 0):.2f}",
          f"covers {pc(wh['found'])} of Expresso's whispered utterances, {pc(wh['others'])} of its other styles"
          if wh else ""),
+        *[(name, form, f"{rate:.2f}", "where the AudioSet taggers and a tag-writing Whisper that never trained on the "
+           "recording both put it in the segment; not measured")
+          for name, form, rate in (("sigh", "`[sighs]`", ev.get("sighs", 0)), ("gasp", "`[gasps]`", ev.get("gasps", 0)),
+                                   ("crying", "`[cries]`", ev.get("cries", 0)),
+                                   ("shouting", "`<shout>...</shout>`",
+                                    (st.get("delivery_per_hour") or {}).get("shout", 0)))
+          if rate],
         ("filler", "`um`, `erm`, `emm`; `[hesitates]` in `tagged_text_hesitates`", f"{st['fillers_per_hour']:.0f}", ""),
         ("sound", sound_form, f"{sum((st.get('sound_tags') or {}).values()) / hours:.1f}",
          "0.9 precise on AudioSet's time-stamped clips; not measured on podcasts")]
@@ -306,7 +313,9 @@ def card(st: dict, cfg: dict, repo: str, pf: dict, img: dict, asn: dict) -> str:
         "Every tag is a rendering of time-stamped events kept in `annotation`, so another tag format needs no "
         "re-annotation.",
         "A tag is written only where its precision was measured on labelled speech no model trained on, at a threshold "
-        "chosen on other labelled speech. Every threshold is in `export_config.json`.",
+        "chosen on other labelled speech"
+        + (", or (sighs, gasps, crying, shouting) where two labellers agree, at the threshold where they agree most"
+           if ev.get("gasps") else "") + ". Every threshold is in `export_config.json`.",
         "Neutral is untagged, and disgust is never tagged.",
         f"{st['laughs_over_speech']:,} of the laughs are over speech.",
         "The NonverbalTTS figures are for AudioSet's taggers alone." if "sniff" in asn or "cough" in asn else "",
@@ -498,8 +507,9 @@ ja = ml.filter(lambda r: r["language"] == "ja")
                 "The three hold the same speech cut three ways, so do not add their hours together.",
                 "FLEURS error is the transcriber's on read speech, by word (by character in Japanese, Korean, Mandarin "
                 "and Thai)." + (f" It is high in {' and '.join(weak)}, so expect wrong words there." if weak else ""),
-                f"Sighs, gasps, crying and shouting are tagged only where the AudioSet taggers and the "
-                f"[tag-writing Whisper]({HUB}/{TAGS_STT}) both put the kind in the row: "
+                f"Sighs, gasps, crying and shouting are tagged only where the AudioSet taggers and a tag-writing "
+                f"Whisper that never trained on the video (the [released one]({HUB}/{TAGS_STT}), or one of two "
+                "trained on the other half of the videos) both put the kind in the row: "
                 + ", ".join(f"`{k}` {n:,}" for k, n in four.items()) + " tags. So most of them are missed.",
                 "No outside labeller has checked the tags in these languages.",
                 f"Licence: {yo['source_licence']}, as the source. `youtube_id` names each row's video."]),
@@ -584,8 +594,10 @@ es = yo.filter(lambda r: r["language"] == "es")
         "Speaker ids hold within one recording only"
         + (f", and within one ten-minute window in the {w['recordings']:,} recordings ({w['hours']:,.0f} h) diarized "
            "in windows." if w.get("recordings") else "."),
-        "Coughs, sniffs, throat clearing and whispering are tagged only where precise, so most are missed. Sighs, "
-        "gasps, crying, humming, singing and shouting are not tagged.",
+        "Coughs, sniffs, throat clearing and whispering are tagged only where precise, so most are missed. "
+        + ("Sighs, gasps, crying and shouting only where two labellers agree, so most of them are missed too. Humming "
+           "and singing are not tagged." if ev.get("gasps") else
+           "Sighs, gasps, crying, humming, singing and shouting are not tagged."),
         "The five emotion heads on the Hub were trained again: the ones that tagged these rows were not kept.",
         f"Licence: CC BY-NC 4.0, as the [source]({HUB}/datasets/{st['source']}). The audio belongs to its owners and "
         "is shared for non-commercial research."]

@@ -45,7 +45,7 @@ FILLERS = {"um", "umm", "uh", "uhh", "er", "erm", "err", "ah", "ahh", "eh", "ehh
            "えー", "ええと", "えっと", "うーん", "あのー",     # Japanese
            "음", "어", "으음", "어어",                          # Korean
            "äh", "ähm", "öhm", "hmm",                            # German
-           "euh", "heu", "bah"}                                  # French
+           "euh", "heu"}                 # French ("bah" is a discourse particle in Sabah Malay as in French: not one)
 # Chinese and Japanese are written without spaces. The aligner times each character as a word, so joining words
 # with spaces wrote "你 好 吗"; a space between two of these characters is an artefact, never a pause.
 _CJK = "\u3000-\u303f\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff00-\uffef"

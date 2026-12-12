@@ -26,17 +26,17 @@
    "hours": 0.13
   }
  },
- "recordings_with_rows": 18947,
- "segments": 937264,
+ "recordings_with_rows": 18946,
+ "segments": 937261,
  "hours": 1586.5,
- "speakers": 41960,
+ "speakers": 41959,
  "hours_by_language": {
-  "ms": 1503.0,
-  "en": 83.46,
+  "ms": 1503.02,
+  "en": 83.47,
   "zh": 0.0
  },
  "segments_by_language": {
-  "ms": 847579,
+  "ms": 847576,
   "en": 89684,
   "zh": 1
  },
@@ -48,65 +48,76 @@
   "99": 28.018
  },
  "duration_hist": [
-  3182,
-  215527,
-  179585,
-  123511,
-  84929,
-  57937,
-  40766,
+  3167,
+  215478,
+  179614,
+  123523,
+  84943,
+  57940,
+  40768,
   30201,
-  23311,
-  18038,
-  15235,
-  13006,
+  23314,
+  18035,
+  15237,
+  13007,
   10935,
   9971,
   8782,
-  8543,
+  8542,
   8143,
-  7707,
+  7708,
   7513,
   7280,
-  6963,
-  6871,
+  6962,
+  6872,
   6575,
-  6630,
-  6586,
+  6629,
+  6585,
   6475,
-  6682,
-  6867,
+  6681,
+  6868,
   6966,
   2547
  ],
  "events": {
   "breathes": 82373,
   "laughs": 47745,
+  "gasps": 1326,
+  "cries": 681,
   "sniffs": 1277,
   "coughs": 311,
+  "sighs": 107,
   "clears throat": 152
  },
  "events_per_hour": {
   "breathes": 51.92,
-  "laughs": 30.1,
+  "laughs": 30.09,
+  "gasps": 0.84,
+  "cries": 0.43,
   "sniffs": 0.8,
   "coughs": 0.2,
+  "sighs": 0.07,
   "clears throat": 0.1
  },
  "event_sources": {
   "breathes/heads-gap": 82373,
   "laughs/heads-frames": 26468,
   "laughs/audioset": 21277,
+  "gasps/audioset": 1326,
+  "cries/audioset": 681,
   "sniffs/audioset": 1277,
   "coughs/audioset": 247,
+  "sighs/audioset": 107,
   "clears throat/audioset": 152,
   "coughs/heads-frames": 64
  },
  "delivery_spans": {
-  "whisper": 41
+  "whisper": 41,
+  "shout": 17
  },
  "delivery_per_hour": {
-  "whisper": 0.03
+  "whisper": 0.03,
+  "shout": 0.01
  },
  "laughs_over_speech": 14092,
  "emotion_spans": {
@@ -117,7 +128,7 @@
   "fearful": 7090
  },
  "emotion_segments": {
-  "neutral": 415863,
+  "neutral": 415860,
   "happy": 342843,
   "angry": 94333,
   "sad": 40276,
@@ -125,10 +136,10 @@
   "surprised": 9946,
   "fearful": 22529
  },
- "fillers": 315188,
+ "fillers": 315187,
  "fillers_per_hour": 198.7,
  "audio_version": {
-  "mix": 786130,
+  "mix": 786127,
   "vocal": 151134
  },
  "mos": {
@@ -162,11 +173,11 @@
   17976,
   28586,
   46303,
-  71135,
+  71134,
   100440,
   125179,
-  132793,
-  122201,
+  132792,
+  122200,
   97429,
   70370,
   46355,
@@ -204,10 +215,10 @@
   34260,
   45618,
   57957,
-  68382,
-  77236,
+  68381,
+  77235,
   84343,
-  88605,
+  88604,
   93788,
   95673,
   89039,
@@ -232,12 +243,12 @@
  "asr_looped": 20,
  "squeezed": {
   "segments": 8714,
-  "hours": 19.46
+  "hours": 19.47
  },
  "edge_clipped": 253207,
  "emilia_filter": {
-  "segments": 226876,
-  "hours": 483.0
+  "segments": 226880,
+  "hours": 483.01
  },
  "strict_filter": {
   "segments": 81064,
@@ -245,20 +256,20 @@
  },
  "text_forms": {
   "with_digit": 68688,
-  "with_acronym": 59548
+  "with_acronym": 59547
  },
  "windowed": {
   "recordings": 719,
-  "hours": 556.05
+  "hours": 556.08
  },
  "sound_tags": {},
  "sound_tags_per_hour": {},
  "rows_with_sound_tags": 0,
  "sounds": {
-  "rows": 937264,
+  "rows": 937261,
   "heard_at_0.5": {
-   "Speech": 931513,
-   "Music": 209921,
+   "Speech": 931510,
+   "Music": 209919,
    "Female speech, woman speaking": 76630,
    "Male speech, man speaking": 74334,
    "Narration, monologue": 52852,
@@ -291,8 +302,8 @@
   "labels_heard": 298,
   "labels_heard_in_5_rows": 191,
   "heard": {
-   "Speech": 931513,
-   "Music": 209921,
+   "Speech": 931510,
+   "Music": 209919,
    "Female speech, woman speaking": 76630,
    "Male speech, man speaking": 74334,
    "Narration, monologue": 52852,
@@ -590,19 +601,19 @@
    "Toilet flush": 1,
    "Toot": 1
   },
-  "music_rows": 209921,
-  "music_hours": 714.2,
+  "music_rows": 209919,
+  "music_hours": 714.19,
   "music_by_audio_version": {
-   "mix": 161504,
+   "mix": 161502,
    "vocal": 48417
   }
  },
  "shards": 299,
  "parquet_gib": 135.7,
  "conversations": {
-  "rows": 101561,
+  "rows": 101556,
   "hours": 1678.7,
-  "recordings": 18413,
+  "recordings": 18411,
   "segment_hours": 1429.7,
   "share_of_segment_hours": 0.901,
   "duration_s": {
@@ -615,22 +626,22 @@
   "duration_hist": [
    0,
    0,
-   20368,
-   14007,
-   10326,
-   10412,
-   11077,
-   8769,
-   7146,
-   6518,
-   6720,
+   20363,
+   14003,
+   10325,
+   10415,
+   11081,
+   8767,
+   7147,
+   6515,
+   6722,
    6214,
    4
   ],
   "speakers": {
-   "1": 49356,
-   "2": 39049,
-   "3": 11361,
+   "1": 49350,
+   "2": 39047,
+   "3": 11364,
    "4": 1509,
    "5": 183,
    "6": 64,
@@ -644,9 +655,9 @@
    "19": 1
   },
   "hours_by_speakers": {
-   "1": 948.38,
-   "2": 556.66,
-   "3": 148.78,
+   "1": 948.3,
+   "2": 556.67,
+   "3": 148.84,
    "4": 20.61,
    "5": 2.57,
    "6": 1.04,
@@ -660,29 +671,29 @@
    "19": 0.03
   },
   "two_or_more": {
-   "rows": 52205,
-   "hours": 730.3
+   "rows": 52206,
+   "hours": 730.4
   },
   "turns": {
    "10": 1.0,
    "50": 2.0,
    "90": 9.0
   },
-  "turns_total": 378868,
-  "segments": 762560,
-  "added_turns": 531900,
-  "overlaps": 254158,
-  "overlap_hours": 49.53,
-  "rows_with_overlap": 50451,
-  "pause_hours": 57.7,
-  "pauses_tagged": 56780,
+  "turns_total": 378906,
+  "segments": 762576,
+  "added_turns": 531957,
+  "overlaps": 254189,
+  "overlap_hours": 49.54,
+  "rows_with_overlap": 50450,
+  "pause_hours": 57.69,
+  "pauses_tagged": 56739,
   "longest_pause_s": {
    "50": 0.49,
    "90": 1.44
   },
   "unwritten_hours": 2.227,
   "between_events": {
-   "laughs": 2739,
+   "laughs": 2740,
    "breathes": 528,
    "coughs": 9
   },
@@ -691,37 +702,37 @@
    "breathes": 0.31,
    "coughs": 0.01
   },
-  "events": 107612,
-  "fillers": 329536,
+  "events": 108932,
+  "fillers": 329545,
   "added_turn_words": {
-   "okay": 6085,
-   "ya": 5729,
-   "hmm": 5297,
-   "yeah": 4660,
+   "okay": 6088,
+   "ya": 5730,
+   "hmm": 5298,
+   "yeah": 4658,
    "betul": 4591,
    "tu": 4120,
    "tak": 3825,
    "oh": 3562,
    "dia": 3462,
    "lah": 3319,
-   "ada": 2438,
+   "ada": 2439,
    "ni": 2377,
    "haa": 2269,
    "eh": 2165,
    "you": 2024,
    "apa": 1874,
    "macam": 1739,
-   "yes": 1727,
-   "yang": 1723,
-   "kan": 1700
+   "yes": 1728,
+   "yang": 1724,
+   "kan": 1701
   },
   "hours_by_language": {
-   "en": 76.39,
-   "ms": 1602.28
+   "en": 76.41,
+   "ms": 1602.24
   },
   "audio_version": {
-   "mix": 58978,
-   "vocal": 42583
+   "mix": 58970,
+   "vocal": 42586
   },
   "mos": {
    "10": 2.63,
@@ -730,17 +741,17 @@
   },
   "not_written": {
    "align": 57058,
-   "inside_a_row": 47478,
-   "items": 1996166,
-   "items_in_rows": 1548618,
-   "language_fallback": 22394,
+   "inside_a_row": 47590,
+   "items": 1996146,
+   "items_in_rows": 1548722,
+   "language_fallback": 22393,
    "language_stray": 4937,
-   "no_text": 40994,
+   "no_text": 40993,
    "out_of_order": 12,
-   "segment_left_out": 36442,
+   "segment_left_out": 36445,
    "squeezed": 26277,
    "too_fast": 430,
-   "unowned": 59383,
+   "unowned": 59272,
    "wrong_script": 11
   },
   "shards": 299,
