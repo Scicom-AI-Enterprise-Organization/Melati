@@ -24,7 +24,7 @@ LANG = {"ms": "Malay", "en": "English", "id": "Indonesian", "zh": "Mandarin", "y
 # the second release (2026-12-08): round 6's Whisper, one more pass with read speech in 77 languages
 FILES = {"score": "score_round6_sttzh.json", "fleurs": "stt_fleurs_zh.json", "loops": "stt_fleurs_loops_zh.json",
          "loops_model": "new", "join": "round6_join.json", "replay": "stt_zh_replay.json",
-         "before": "stt_fleurs_loops.json", "before_revision": "8052f179"}
+         "before": "stt_fleurs_loops.json", "before_revision": "8052f179", "compare": "compare_e2e.json"}
 RESULTS = tuple(v for v in FILES.values() if v.endswith(".json"))
 
 
@@ -63,6 +63,92 @@ def figure_kinds(real, path):
     ax.set_ylim(0, 1.0)
     st.legend_below(ax, ncol=2, pad=0.34)
     _save(fig, path)
+
+
+CMP_MODELS = (("melati", "this model"), ("qwen3-omni", "Qwen3-Omni-30B-A3B, prompted"),
+              ("sensevoice", "SenseVoice-Small"), ("whisper", "whisper-large-v3"))
+CMP_KINDS = ("laughs", "breathes", "coughs", "happy")
+
+
+def figure_compare(cmp, path):
+    """F1 by kind on NonverbalTTS test for the models that write tags."""
+    import matplotlib.pyplot as plt
+
+    import melati.plotstyle as st
+    nv = cmp["nvtts"]
+    models = [(m, n) for m, n in CMP_MODELS[:3] if m in nv]
+    fig, ax = plt.subplots(figsize=(6.4, 2.7))
+    st.frame(ax, None, st.better("F1 on NonverbalTTS test", lower=False), axis="y")
+    x = list(range(len(CMP_KINDS)))
+    w = 0.8 / len(models)
+    for j, ((m, name), c) in enumerate(zip(models, (st.S1, st.S2, st.S4))):
+        vs = [nv[m]["per_kind"].get(k, {}).get("f1") or 0 for k in CMP_KINDS]
+        off = (j - (len(models) - 1) / 2) * w
+        ax.bar([i + off for i in x], vs, w * 0.95, color=c, label=name, zorder=3)
+        for i, v in zip(x, vs):
+            ax.text(i + off, v + 0.01, f"{v:.2f}", ha="center", va="bottom", fontsize=6.2, color=st.TEXT)
+    ax.set_xticks(x); ax.set_xticklabels(CMP_KINDS)
+    ax.set_ylim(0, 1.0)
+    st.legend_below(ax, ncol=3, pad=0.2)
+    _save(fig, path)
+
+
+def _rp(x, n=False) -> str:
+    if not x or not x.get("written"):
+        return "none written"
+    f = lambda v: "n/a" if v is None else f"{v:.2f}"   # noqa: E731
+    return f"{f(x['recall'])} / {f(x['precision'])}" + (f" ({x['written']:,})" if n else "")
+
+
+def compare_section(cmp, img) -> str:
+    nv, ext = cmp["nvtts"], cmp["ext"]
+    def cell(m, k):
+        return _rp(nv[m]["per_kind"].get(k))
+    ref = {k: next(nv[m]["per_kind"][k]["reference"] for m in nv if k in nv[m]["per_kind"]) for k in CMP_KINDS}
+    head = " | ".join(f"{k} ({ref[k]} clips)" for k in CMP_KINDS)
+    rows = "\n".join(f"| {name} | " + " | ".join(cell(m, k) for k in CMP_KINDS) + " | "
+                      + (f"{100 * nv[m]['wer']:.1f}%" if nv[m]["wer"] is not None else "not kept") + " |"
+                      for m, name in CMP_MODELS if m in nv)
+    def ox(m, who, k):
+        return _rp(ext[m][who]["per_kind"].get(k), n=True)
+    sc, nvs = ext["melati"]["scribe"], ext["melati"]["nvspeech"]
+    ext_rows = "\n".join(f"| {k} | {ox('melati', 'scribe', k)} | {ox('sensevoice', 'scribe', k)} | "
+                          f"{ox('melati', 'nvspeech', k)} | {ox('sensevoice', 'nvspeech', k)} |"
+                          for k in ("laughs", "coughs", "breathes", "sighs", "clears throat"))
+    return f"""## Beside other models
+
+[NonverbalTTS](https://huggingface.co/datasets/deepvk/NonverbalTTS) test: {nv['melati']['clips']} English VoxCeleb
+clips whose non-verbal sounds three annotators marked, and whose emotion emotion2vec+ proposed and the annotators
+checked. None of these models trained on it. A kind counts when the clip holds it anywhere; each cell is recall /
+precision. Word error rate is over the text with tags and punctuation removed.
+
+| model | {head} | word error rate |
+|---|---|---|---|---|---|
+{rows}
+
+{img("compare", "F1 by kind on NonverbalTTS test beside other models")}
+
+- SenseVoice-Small writes its emotion and event tokens before the text; they are read here as tags.
+- Qwen3-Omni was asked for a tagged transcript with a closed list of sounds (the best of three prompts); its
+  transcripts were not kept, so it has no word error rate.
+- This model's training labels average seven emotion models, emotion2vec+ among them, so the happy column may
+  favour it. The pipeline that made them set some sound thresholds on NonverbalTTS's training clips, never its test
+  clips.
+- NVSpeech's own tagger (Multilingual-NVASR) and NV-Bench are gated and were not available to compare.
+
+The same models on automatic labels from outside Melati: {sc['clips']:,} English
+[Emilia](https://huggingface.co/datasets/amphion/Emilia-Dataset) clips tagged by ElevenLabs Scribe and
+{nvs['clips']:,} Mandarin [Emilia-NV](https://huggingface.co/datasets/amphion/Emilia-NV) clips tagged by NVSpeech
+(recall / precision against them, and in brackets the clips given the tag).
+
+| sound | this model, Scribe | SenseVoice-Small, Scribe | this model, NVSpeech | SenseVoice-Small, NVSpeech |
+|---|---|---|---|---|
+{ext_rows}
+
+Scribe marks breaths in under 1% of clips, so most of the breaths this model writes count as wrong there. Mandarin
+tags were not part of its training, and it finds few of NVSpeech's.
+
+"""
 
 
 def figure_fleurs(fl, lp, path):
@@ -159,8 +245,7 @@ tags:
 # Melati-Tags-Whisper-Large-V3
 
 whisper-large-v3 fine-tuned to write what was said together with how it was said: emotion spans, non-verbal sounds
-and delivery, in the tag format of the [Melati dataset]({DATA}). Its training tags are pseudo-labels, kept where
-two automatic labellers agree. No human labelled anything.
+and delivery, in the tag format of the [Melati dataset]({DATA}).
 
 - Code and method: [{CODE.split('github.com/')[1]}]({CODE}) (`roundtrip/`)
 - Dataset: [Scicom-intl/Melati]({DATA})
@@ -212,7 +297,7 @@ and other-sound columns are the ones that should be near zero.
 
 {img("fleurs", "Error rate on FLEURS beside whisper-large-v3")}
 
-## Training
+{compare_section(rd("compare"), img)}## Training
 
 - Full fine-tune of whisper-large-v3 on {pod['rows']:,} podcast rows ({pod['hours']:,.0f} h, Malay and English) of
   the Melati dataset, then one more epoch with {expr['rows']:,} rows ({expr['hours']:,.0f} h) from Malay films and
@@ -227,8 +312,8 @@ and other-sound columns are the ones that should be near zero.
 
 ## Limits
 
-- The reference tags are pseudo-labels, so the scores above measure agreement with the labelling rule the model
-  was trained toward. They are not accuracy against human labels.
+- The tags of the recorded test rows are pseudo-labels, so those scores measure agreement with the labelling rule
+  the model was trained toward. Only the NonverbalTTS scores are against human labels, and only in English.
 - Weakest kinds: {", ".join(weak)}. Loud and soft need the level of the audio, which Whisper's input features
   normalise away.
 - Its tags were trained on Malay and English only, in segments of 1 to 30 s of Malaysian podcasts, films and
@@ -262,6 +347,8 @@ pass the stock `suppress_tokens` back in.
 ## Licence
 
 CC BY-NC 4.0, the licence of the Melati dataset it was trained on. The base model is MIT.
+
+Its training tags are pseudo-labels, kept where two automatic labellers agree. No human labelled anything.
 """
 
 
@@ -275,6 +362,7 @@ def main():
     rd = lambda k: json.loads((a.results / "roundtrip" / FILES[k]).read_text())   # noqa: E731
     figure_kinds(rd("score")["real"], a.out / "figures/kinds.png")
     figure_fleurs(rd("fleurs"), rd("loops")["models"][FILES["loops_model"]], a.out / "figures/fleurs.png")
+    figure_compare(rd("compare"), a.out / "figures/compare.png")
     text = card(a.results, a.repo, a.out)
     assert chr(0x2014) not in text
     (a.out / "README.md").write_text(text)

@@ -213,6 +213,17 @@ cough the other labeller mostly agrees. It writes fewer of them, as its threshol
 | [Melati-Emotion-Heads](https://huggingface.co/Scicom-intl/Melati-Emotion-Heads) | seven emotions | UAR 0.598 on held-out corpora, seven models averaged |
 | [Melati-AudioSet-EAT-Large](https://huggingface.co/Scicom-intl/Melati-AudioSet-EAT-Large) | AudioSet's 527 sounds | mAP 0.515 |
 
+Beside other models that write a transcript with tags, on NonverbalTTS's human-checked test split (359 English
+clips, none of these models trained on them; recall / precision at clip level, `roundtrip/compare_e2e.py`,
+`results/roundtrip/compare_e2e.json`):
+
+| model | laughs (56) | breaths (306) | coughs (29) | happy (66) | word error rate |
+|---|---|---|---|---|---|
+| Melati-Tags-Whisper-Large-V3 | 0.36 / 0.91 | 0.21 / 0.93 | 0.28 / 0.80 | 0.45 / 0.75 | 10.0% |
+| Qwen3-Omni-30B-A3B, prompted | 0.39 / 0.73 | 0.13 / 0.87 | 0.17 / 0.25 | none | not kept |
+| SenseVoice-Small | none | none | none | 0.24 / 0.42 | 10.1% |
+| whisper-large-v3 | none | none | none | none | 12.6% |
+
 Each card has the full evaluation and licence. [`docs/models.md`](docs/models.md) lists every model the pipeline runs,
 [`docs/pipeline.md`](docs/pipeline.md) every stage, and [`docs/emilia_bugs.md`](docs/emilia_bugs.md) what Emilia-Pipe
 does to the audio and the text.
