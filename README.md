@@ -138,7 +138,19 @@ The released tag Whisper alone agrees with the taggers on YODAS2 at kappa 0.31 a
 most of these; the first version of the `yodas` configurations, with
 the released Whisper alone, had 221 such tags in all and the Malay release none
 (`results/release/confirm_sweep.json`, `results/multilingual/confirm_sweep.json`, `confirm_sounds_*.json`). Most such
-sounds still go untagged, and no outside labeller has checked these.
+sounds still go untagged. Against the outside labellers (NVSpeech on 5,000 Emilia-NV clips, Scribe on 15,824 English
+clips; `scripts/confirm_sounds.py outside`, `results/release/confirm_outside.json`), the rule at the Malay thresholds
+writes a sigh in 9 clips, 4 of them marked by the outside labeller, and finds under 1% of their sighs; at the YODAS2
+thresholds 17, with 8 marked. Only Scribe marks gasps: 4 of the 46 clips where the rule writes one. The two mark
+crying in 5 clips and shouting in none, so those stay unmeasured.
+
+A second test needs no outside labels (`roundtrip/confirm_rt.py`, `results/roundtrip/confirm_rt.json`): two
+fine-tunes of the released TTS on the same Malay release rows and audio, one with the four kinds in the text and one
+without, each asked for one tag inserted into 100 untagged test rows of each kind, with no speaker named. For sighs
+(71 training rows) the frame taggers tell the asked rows from the others at AUC 0.84 against 0.64 without the tags,
+and round 6's tag Whisper writes the sigh back in 13 rows against 0. Gasps (759 rows) move less, 0.61 against 0.51;
+crying (219 rows) and shouting (17) stay at chance. So the sigh labels mark a sound a TTS can learn, the gasp labels
+weakly, and the crying labels show no sign of it.
 
 On FLEURS the pipeline's transcriber is within a point of stock large-v3 in the ten new
 languages (Spanish 3.6% against 3.3% word error, Russian 6.3% against 6.0%), and better in Hindi (26.6% against

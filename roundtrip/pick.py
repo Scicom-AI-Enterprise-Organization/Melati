@@ -32,7 +32,10 @@ ap.add_argument("--inserted", type=int, default=60)
 ap.add_argument("--min-s", type=float, default=2.0)
 ap.add_argument("--max-s", type=float, default=20.0)
 ap.add_argument("--seed", type=int, default=0)
+ap.add_argument("--kinds", default="", help="comma-separated: pick and insert only these kinds (default: all)")
 args = ap.parse_args()
+if args.kinds:
+    KINDS = [k for k in KINDS if k in args.kinds.split(",")]
 rng = random.Random(args.seed)
 speakers = json.load(open(args.speakers))
 

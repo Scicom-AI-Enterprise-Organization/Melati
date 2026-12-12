@@ -1,0 +1,1975 @@
+{
+ "rows": 41044,
+ "clips": 20824,
+ "rows_unlabelled": {
+  "released": 0,
+  "h0": 0
+ },
+ "labellers": [
+  "released",
+  "h0",
+  "any"
+ ],
+ "configs": {
+  "malay": {
+   "thresholds": {
+    "sighs": 0.15,
+    "gasps": 0.15,
+    "cries": 0.15
+   },
+   "score": {
+    "nvspeech": {
+     "sighs": {
+      "clips": 5000,
+      "outside_clips": 219,
+      "taggers": {
+       "written": 73,
+       "precision": 0.3014,
+       "recall": 0.1005,
+       "kappa": 0.1317
+      },
+      "released": {
+       "written": 0,
+       "precision": null,
+       "recall": 0.0,
+       "kappa": 0.0
+      },
+      "rule_released": {
+       "written": 0,
+       "precision": null,
+       "recall": 0.0,
+       "kappa": 0.0
+      },
+      "h0": {
+       "written": 14,
+       "precision": 0.2143,
+       "recall": 0.0137,
+       "kappa": 0.0206
+      },
+      "rule_h0": {
+       "written": 6,
+       "precision": 0.5,
+       "recall": 0.0137,
+       "kappa": 0.0244
+      },
+      "any": {
+       "written": 14,
+       "precision": 0.2143,
+       "recall": 0.0137,
+       "kappa": 0.0206
+      },
+      "rule_any": {
+       "written": 6,
+       "precision": 0.5,
+       "recall": 0.0137,
+       "kappa": 0.0244
+      }
+     },
+     "gasps": {
+      "clips": 5000,
+      "outside_clips": 0,
+      "taggers": {
+       "written": 51,
+       "precision": 0.0,
+       "recall": null,
+       "kappa": 0.0
+      },
+      "released": {
+       "written": 6,
+       "precision": 0.0,
+       "recall": null,
+       "kappa": 0.0
+      },
+      "rule_released": {
+       "written": 3,
+       "precision": 0.0,
+       "recall": null,
+       "kappa": 0.0
+      },
+      "h0": {
+       "written": 53,
+       "precision": 0.0,
+       "recall": null,
+       "kappa": 0.0
+      },
+      "rule_h0": {
+       "written": 20,
+       "precision": 0.0,
+       "recall": null,
+       "kappa": 0.0
+      },
+      "any": {
+       "written": 54,
+       "precision": 0.0,
+       "recall": null,
+       "kappa": 0.0
+      },
+      "rule_any": {
+       "written": 21,
+       "precision": 0.0,
+       "recall": null,
+       "kappa": 0.0
+      }
+     },
+     "cries": {
+      "clips": 5000,
+      "outside_clips": 1,
+      "taggers": {
+       "written": 14,
+       "precision": 0.0,
+       "recall": 0.0,
+       "kappa": -0.0004
+      },
+      "released": {
+       "written": 0,
+       "precision": null,
+       "recall": 0.0,
+       "kappa": 0.0
+      },
+      "rule_released": {
+       "written": 0,
+       "precision": null,
+       "recall": 0.0,
+       "kappa": 0.0
+      },
+      "h0": {
+       "written": 4,
+       "precision": 0.0,
+       "recall": 0.0,
+       "kappa": -0.0003
+      },
+      "rule_h0": {
+       "written": 1,
+       "precision": 0.0,
+       "recall": 0.0,
+       "kappa": -0.0002
+      },
+      "any": {
+       "written": 4,
+       "precision": 0.0,
+       "recall": 0.0,
+       "kappa": -0.0003
+      },
+      "rule_any": {
+       "written": 1,
+       "precision": 0.0,
+       "recall": 0.0,
+       "kappa": -0.0002
+      }
+     }
+    },
+    "scribe": {
+     "sighs": {
+      "clips": 15824,
+      "outside_clips": 244,
+      "taggers": {
+       "written": 14,
+       "precision": 0.6429,
+       "recall": 0.0369,
+       "kappa": 0.0682
+      },
+      "released": {
+       "written": 10,
+       "precision": 0.7,
+       "recall": 0.0287,
+       "kappa": 0.054
+      },
+      "rule_released": {
+       "written": 3,
+       "precision": 0.3333,
+       "recall": 0.0041,
+       "kappa": 0.0077
+      },
+      "h0": {
+       "written": 10,
+       "precision": 0.7,
+       "recall": 0.0287,
+       "kappa": 0.054
+      },
+      "rule_h0": {
+       "written": 1,
+       "precision": 1.0,
+       "recall": 0.0041,
+       "kappa": 0.008
+      },
+      "any": {
+       "written": 14,
+       "precision": 0.5714,
+       "recall": 0.0328,
+       "kappa": 0.0604
+      },
+      "rule_any": {
+       "written": 3,
+       "precision": 0.3333,
+       "recall": 0.0041,
+       "kappa": 0.0077
+      }
+     },
+     "gasps": {
+      "clips": 15824,
+      "outside_clips": 61,
+      "taggers": {
+       "written": 50,
+       "precision": 0.04,
+       "recall": 0.0328,
+       "kappa": 0.0327
+      },
+      "released": {
+       "written": 27,
+       "precision": 0.3333,
+       "recall": 0.1475,
+       "kappa": 0.2027
+      },
+      "rule_released": {
+       "written": 12,
+       "precision": 0.0833,
+       "recall": 0.0164,
+       "kappa": 0.0262
+      },
+      "h0": {
+       "written": 62,
+       "precision": 0.1774,
+       "recall": 0.1803,
+       "kappa": 0.1757
+      },
+      "rule_h0": {
+       "written": 23,
+       "precision": 0.0435,
+       "recall": 0.0164,
+       "kappa": 0.0217
+      },
+      "any": {
+       "written": 63,
+       "precision": 0.1746,
+       "recall": 0.1803,
+       "kappa": 0.1742
+      },
+      "rule_any": {
+       "written": 24,
+       "precision": 0.0417,
+       "recall": 0.0164,
+       "kappa": 0.0214
+      }
+     },
+     "cries": {
+      "clips": 15824,
+      "outside_clips": 4,
+      "taggers": {
+       "written": 7,
+       "precision": 0.0,
+       "recall": 0.0,
+       "kappa": -0.0003
+      },
+      "released": {
+       "written": 4,
+       "precision": 0.0,
+       "recall": 0.0,
+       "kappa": -0.0003
+      },
+      "rule_released": {
+       "written": 1,
+       "precision": 0.0,
+       "recall": 0.0,
+       "kappa": -0.0001
+      },
+      "h0": {
+       "written": 10,
+       "precision": 0.0,
+       "recall": 0.0,
+       "kappa": -0.0004
+      },
+      "rule_h0": {
+       "written": 1,
+       "precision": 0.0,
+       "recall": 0.0,
+       "kappa": -0.0001
+      },
+      "any": {
+       "written": 13,
+       "precision": 0.0,
+       "recall": 0.0,
+       "kappa": -0.0004
+      },
+      "rule_any": {
+       "written": 1,
+       "precision": 0.0,
+       "recall": 0.0,
+       "kappa": -0.0001
+      }
+     }
+    }
+   }
+  },
+  "yodas": {
+   "thresholds": {
+    "sighs": 0.05,
+    "gasps": 0.1,
+    "cries": 0.2
+   },
+   "score": {
+    "nvspeech": {
+     "sighs": {
+      "clips": 5000,
+      "outside_clips": 219,
+      "taggers": {
+       "written": 297,
+       "precision": 0.1582,
+       "recall": 0.2146,
+       "kappa": 0.1387
+      },
+      "released": {
+       "written": 0,
+       "precision": null,
+       "recall": 0.0,
+       "kappa": 0.0
+      },
+      "rule_released": {
+       "written": 0,
+       "precision": null,
+       "recall": 0.0,
+       "kappa": 0.0
+      },
+      "h0": {
+       "written": 14,
+       "precision": 0.2143,
+       "recall": 0.0137,
+       "kappa": 0.0206
+      },
+      "rule_h0": {
+       "written": 9,
+       "precision": 0.3333,
+       "recall": 0.0137,
+       "kappa": 0.0229
+      },
+      "any": {
+       "written": 14,
+       "precision": 0.2143,
+       "recall": 0.0137,
+       "kappa": 0.0206
+      },
+      "rule_any": {
+       "written": 9,
+       "precision": 0.3333,
+       "recall": 0.0137,
+       "kappa": 0.0229
+      }
+     },
+     "gasps": {
+      "clips": 5000,
+      "outside_clips": 0,
+      "taggers": {
+       "written": 200,
+       "precision": 0.0,
+       "recall": null,
+       "kappa": 0.0
+      },
+      "released": {
+       "written": 6,
+       "precision": 0.0,
+       "recall": null,
+       "kappa": 0.0
+      },
+      "rule_released": {
+       "written": 5,
+       "precision": 0.0,
+       "recall": null,
+       "kappa": 0.0
+      },
+      "h0": {
+       "written": 53,
+       "precision": 0.0,
+       "recall": null,
+       "kappa": 0.0
+      },
+      "rule_h0": {
+       "written": 41,
+       "precision": 0.0,
+       "recall": null,
+       "kappa": 0.0
+      },
+      "any": {
+       "written": 54,
+       "precision": 0.0,
+       "recall": null,
+       "kappa": 0.0
+      },
+      "rule_any": {
+       "written": 42,
+       "precision": 0.0,
+       "recall": null,
+       "kappa": 0.0
+      }
+     },
+     "cries": {
+      "clips": 5000,
+      "outside_clips": 1,
+      "taggers": {
+       "written": 4,
+       "precision": 0.0,
+       "recall": 0.0,
+       "kappa": -0.0003
+      },
+      "released": {
+       "written": 0,
+       "precision": null,
+       "recall": 0.0,
+       "kappa": 0.0
+      },
+      "rule_released": {
+       "written": 0,
+       "precision": null,
+       "recall": 0.0,
+       "kappa": 0.0
+      },
+      "h0": {
+       "written": 4,
+       "precision": 0.0,
+       "recall": 0.0,
+       "kappa": -0.0003
+      },
+      "rule_h0": {
+       "written": 0,
+       "precision": null,
+       "recall": 0.0,
+       "kappa": 0.0
+      },
+      "any": {
+       "written": 4,
+       "precision": 0.0,
+       "recall": 0.0,
+       "kappa": -0.0003
+      },
+      "rule_any": {
+       "written": 0,
+       "precision": null,
+       "recall": 0.0,
+       "kappa": 0.0
+      }
+     }
+    },
+    "scribe": {
+     "sighs": {
+      "clips": 15824,
+      "outside_clips": 244,
+      "taggers": {
+       "written": 111,
+       "precision": 0.2793,
+       "recall": 0.127,
+       "kappa": 0.1666
+      },
+      "released": {
+       "written": 10,
+       "precision": 0.7,
+       "recall": 0.0287,
+       "kappa": 0.054
+      },
+      "rule_released": {
+       "written": 8,
+       "precision": 0.625,
+       "recall": 0.0205,
+       "kappa": 0.0387
+      },
+      "h0": {
+       "written": 10,
+       "precision": 0.7,
+       "recall": 0.0287,
+       "kappa": 0.054
+      },
+      "rule_h0": {
+       "written": 5,
+       "precision": 1.0,
+       "recall": 0.0205,
+       "kappa": 0.0396
+      },
+      "any": {
+       "written": 14,
+       "precision": 0.5714,
+       "recall": 0.0328,
+       "kappa": 0.0604
+      },
+      "rule_any": {
+       "written": 8,
+       "precision": 0.625,
+       "recall": 0.0205,
+       "kappa": 0.0387
+      }
+     },
+     "gasps": {
+      "clips": 15824,
+      "outside_clips": 61,
+      "taggers": {
+       "written": 230,
+       "precision": 0.0348,
+       "recall": 0.1311,
+       "kappa": 0.0492
+      },
+      "released": {
+       "written": 27,
+       "precision": 0.3333,
+       "recall": 0.1475,
+       "kappa": 0.2027
+      },
+      "rule_released": {
+       "written": 18,
+       "precision": 0.1667,
+       "recall": 0.0492,
+       "kappa": 0.0743
+      },
+      "h0": {
+       "written": 62,
+       "precision": 0.1774,
+       "recall": 0.1803,
+       "kappa": 0.1757
+      },
+      "rule_h0": {
+       "written": 45,
+       "precision": 0.0889,
+       "recall": 0.0656,
+       "kappa": 0.0724
+      },
+      "any": {
+       "written": 63,
+       "precision": 0.1746,
+       "recall": 0.1803,
+       "kappa": 0.1742
+      },
+      "rule_any": {
+       "written": 46,
+       "precision": 0.087,
+       "recall": 0.0656,
+       "kappa": 0.0717
+      }
+     },
+     "cries": {
+      "clips": 15824,
+      "outside_clips": 4,
+      "taggers": {
+       "written": 5,
+       "precision": 0.0,
+       "recall": 0.0,
+       "kappa": -0.0003
+      },
+      "released": {
+       "written": 4,
+       "precision": 0.0,
+       "recall": 0.0,
+       "kappa": -0.0003
+      },
+      "rule_released": {
+       "written": 1,
+       "precision": 0.0,
+       "recall": 0.0,
+       "kappa": -0.0001
+      },
+      "h0": {
+       "written": 10,
+       "precision": 0.0,
+       "recall": 0.0,
+       "kappa": -0.0004
+      },
+      "rule_h0": {
+       "written": 1,
+       "precision": 0.0,
+       "recall": 0.0,
+       "kappa": -0.0001
+      },
+      "any": {
+       "written": 13,
+       "precision": 0.0,
+       "recall": 0.0,
+       "kappa": -0.0004
+      },
+      "rule_any": {
+       "written": 1,
+       "precision": 0.0,
+       "recall": 0.0,
+       "kappa": -0.0001
+      }
+     }
+    }
+   }
+  }
+ },
+ "grid": {
+  "0.02": {
+   "nvspeech": {
+    "sighs": {
+     "clips": 5000,
+     "outside_clips": 219,
+     "taggers": {
+      "written": 751,
+      "precision": 0.0972,
+      "recall": 0.3333,
+      "kappa": 0.0887
+     },
+     "any": {
+      "written": 14,
+      "precision": 0.2143,
+      "recall": 0.0137,
+      "kappa": 0.0206
+     },
+     "rule_any": {
+      "written": 14,
+      "precision": 0.2143,
+      "recall": 0.0137,
+      "kappa": 0.0206
+     }
+    },
+    "gasps": {
+     "clips": 5000,
+     "outside_clips": 0,
+     "taggers": {
+      "written": 3047,
+      "precision": 0.0,
+      "recall": null,
+      "kappa": 0.0
+     },
+     "any": {
+      "written": 54,
+      "precision": 0.0,
+      "recall": null,
+      "kappa": 0.0
+     },
+     "rule_any": {
+      "written": 54,
+      "precision": 0.0,
+      "recall": null,
+      "kappa": 0.0
+     }
+    },
+    "cries": {
+     "clips": 5000,
+     "outside_clips": 1,
+     "taggers": {
+      "written": 205,
+      "precision": 0.0,
+      "recall": 0.0,
+      "kappa": -0.0004
+     },
+     "any": {
+      "written": 4,
+      "precision": 0.0,
+      "recall": 0.0,
+      "kappa": -0.0003
+     },
+     "rule_any": {
+      "written": 3,
+      "precision": 0.0,
+      "recall": 0.0,
+      "kappa": -0.0003
+     }
+    }
+   },
+   "scribe": {
+    "sighs": {
+     "clips": 15824,
+     "outside_clips": 244,
+     "taggers": {
+      "written": 445,
+      "precision": 0.1551,
+      "recall": 0.2828,
+      "kappa": 0.184
+     },
+     "any": {
+      "written": 14,
+      "precision": 0.5714,
+      "recall": 0.0328,
+      "kappa": 0.0604
+     },
+     "rule_any": {
+      "written": 13,
+      "precision": 0.6154,
+      "recall": 0.0328,
+      "kappa": 0.0608
+     }
+    },
+    "gasps": {
+     "clips": 15824,
+     "outside_clips": 61,
+     "taggers": {
+      "written": 4641,
+      "precision": 0.0097,
+      "recall": 0.7377,
+      "kappa": 0.0116
+     },
+     "any": {
+      "written": 63,
+      "precision": 0.1746,
+      "recall": 0.1803,
+      "kappa": 0.1742
+     },
+     "rule_any": {
+      "written": 62,
+      "precision": 0.1774,
+      "recall": 0.1803,
+      "kappa": 0.1757
+     }
+    },
+    "cries": {
+     "clips": 15824,
+     "outside_clips": 4,
+     "taggers": {
+      "written": 361,
+      "precision": 0.0,
+      "recall": 0.0,
+      "kappa": -0.0005
+     },
+     "any": {
+      "written": 13,
+      "precision": 0.0,
+      "recall": 0.0,
+      "kappa": -0.0004
+     },
+     "rule_any": {
+      "written": 8,
+      "precision": 0.0,
+      "recall": 0.0,
+      "kappa": -0.0003
+     }
+    }
+   }
+  },
+  "0.03": {
+   "nvspeech": {
+    "sighs": {
+     "clips": 5000,
+     "outside_clips": 219,
+     "taggers": {
+      "written": 502,
+      "precision": 0.1255,
+      "recall": 0.2877,
+      "kappa": 0.1212
+     },
+     "any": {
+      "written": 14,
+      "precision": 0.2143,
+      "recall": 0.0137,
+      "kappa": 0.0206
+     },
+     "rule_any": {
+      "written": 12,
+      "precision": 0.25,
+      "recall": 0.0137,
+      "kappa": 0.0215
+     }
+    },
+    "gasps": {
+     "clips": 5000,
+     "outside_clips": 0,
+     "taggers": {
+      "written": 2437,
+      "precision": 0.0,
+      "recall": null,
+      "kappa": 0.0
+     },
+     "any": {
+      "written": 54,
+      "precision": 0.0,
+      "recall": null,
+      "kappa": 0.0
+     },
+     "rule_any": {
+      "written": 53,
+      "precision": 0.0,
+      "recall": null,
+      "kappa": 0.0
+     }
+    },
+    "cries": {
+     "clips": 5000,
+     "outside_clips": 1,
+     "taggers": {
+      "written": 135,
+      "precision": 0.0,
+      "recall": 0.0,
+      "kappa": -0.0004
+     },
+     "any": {
+      "written": 4,
+      "precision": 0.0,
+      "recall": 0.0,
+      "kappa": -0.0003
+     },
+     "rule_any": {
+      "written": 3,
+      "precision": 0.0,
+      "recall": 0.0,
+      "kappa": -0.0003
+     }
+    }
+   },
+   "scribe": {
+    "sighs": {
+     "clips": 15824,
+     "outside_clips": 244,
+     "taggers": {
+      "written": 253,
+      "precision": 0.1858,
+      "recall": 0.1926,
+      "kappa": 0.1762
+     },
+     "any": {
+      "written": 14,
+      "precision": 0.5714,
+      "recall": 0.0328,
+      "kappa": 0.0604
+     },
+     "rule_any": {
+      "written": 12,
+      "precision": 0.5833,
+      "recall": 0.0287,
+      "kappa": 0.0533
+     }
+    },
+    "gasps": {
+     "clips": 15824,
+     "outside_clips": 61,
+     "taggers": {
+      "written": 3323,
+      "precision": 0.0114,
+      "recall": 0.623,
+      "kappa": 0.015
+     },
+     "any": {
+      "written": 63,
+      "precision": 0.1746,
+      "recall": 0.1803,
+      "kappa": 0.1742
+     },
+     "rule_any": {
+      "written": 59,
+      "precision": 0.1695,
+      "recall": 0.1639,
+      "kappa": 0.1635
+     }
+    },
+    "cries": {
+     "clips": 15824,
+     "outside_clips": 4,
+     "taggers": {
+      "written": 213,
+      "precision": 0.0,
+      "recall": 0.0,
+      "kappa": -0.0005
+     },
+     "any": {
+      "written": 13,
+      "precision": 0.0,
+      "recall": 0.0,
+      "kappa": -0.0004
+     },
+     "rule_any": {
+      "written": 8,
+      "precision": 0.0,
+      "recall": 0.0,
+      "kappa": -0.0003
+     }
+    }
+   }
+  },
+  "0.05": {
+   "nvspeech": {
+    "sighs": {
+     "clips": 5000,
+     "outside_clips": 219,
+     "taggers": {
+      "written": 297,
+      "precision": 0.1582,
+      "recall": 0.2146,
+      "kappa": 0.1387
+     },
+     "any": {
+      "written": 14,
+      "precision": 0.2143,
+      "recall": 0.0137,
+      "kappa": 0.0206
+     },
+     "rule_any": {
+      "written": 9,
+      "precision": 0.3333,
+      "recall": 0.0137,
+      "kappa": 0.0229
+     }
+    },
+    "gasps": {
+     "clips": 5000,
+     "outside_clips": 0,
+     "taggers": {
+      "written": 1175,
+      "precision": 0.0,
+      "recall": null,
+      "kappa": 0.0
+     },
+     "any": {
+      "written": 54,
+      "precision": 0.0,
+      "recall": null,
+      "kappa": 0.0
+     },
+     "rule_any": {
+      "written": 50,
+      "precision": 0.0,
+      "recall": null,
+      "kappa": 0.0
+     }
+    },
+    "cries": {
+     "clips": 5000,
+     "outside_clips": 1,
+     "taggers": {
+      "written": 64,
+      "precision": 0.0,
+      "recall": 0.0,
+      "kappa": -0.0004
+     },
+     "any": {
+      "written": 4,
+      "precision": 0.0,
+      "recall": 0.0,
+      "kappa": -0.0003
+     },
+     "rule_any": {
+      "written": 2,
+      "precision": 0.0,
+      "recall": 0.0,
+      "kappa": -0.0003
+     }
+    }
+   },
+   "scribe": {
+    "sighs": {
+     "clips": 15824,
+     "outside_clips": 244,
+     "taggers": {
+      "written": 111,
+      "precision": 0.2793,
+      "recall": 0.127,
+      "kappa": 0.1666
+     },
+     "any": {
+      "written": 14,
+      "precision": 0.5714,
+      "recall": 0.0328,
+      "kappa": 0.0604
+     },
+     "rule_any": {
+      "written": 8,
+      "precision": 0.625,
+      "recall": 0.0205,
+      "kappa": 0.0387
+     }
+    },
+    "gasps": {
+     "clips": 15824,
+     "outside_clips": 61,
+     "taggers": {
+      "written": 1365,
+      "precision": 0.019,
+      "recall": 0.4262,
+      "kappa": 0.0293
+     },
+     "any": {
+      "written": 63,
+      "precision": 0.1746,
+      "recall": 0.1803,
+      "kappa": 0.1742
+     },
+     "rule_any": {
+      "written": 58,
+      "precision": 0.1724,
+      "recall": 0.1639,
+      "kappa": 0.1649
+     }
+    },
+    "cries": {
+     "clips": 15824,
+     "outside_clips": 4,
+     "taggers": {
+      "written": 85,
+      "precision": 0.0,
+      "recall": 0.0,
+      "kappa": -0.0005
+     },
+     "any": {
+      "written": 13,
+      "precision": 0.0,
+      "recall": 0.0,
+      "kappa": -0.0004
+     },
+     "rule_any": {
+      "written": 6,
+      "precision": 0.0,
+      "recall": 0.0,
+      "kappa": -0.0003
+     }
+    }
+   }
+  },
+  "0.075": {
+   "nvspeech": {
+    "sighs": {
+     "clips": 5000,
+     "outside_clips": 219,
+     "taggers": {
+      "written": 195,
+      "precision": 0.2,
+      "recall": 0.1781,
+      "kappa": 0.1535
+     },
+     "any": {
+      "written": 14,
+      "precision": 0.2143,
+      "recall": 0.0137,
+      "kappa": 0.0206
+     },
+     "rule_any": {
+      "written": 9,
+      "precision": 0.3333,
+      "recall": 0.0137,
+      "kappa": 0.0229
+     }
+    },
+    "gasps": {
+     "clips": 5000,
+     "outside_clips": 0,
+     "taggers": {
+      "written": 418,
+      "precision": 0.0,
+      "recall": null,
+      "kappa": 0.0
+     },
+     "any": {
+      "written": 54,
+      "precision": 0.0,
+      "recall": null,
+      "kappa": 0.0
+     },
+     "rule_any": {
+      "written": 49,
+      "precision": 0.0,
+      "recall": null,
+      "kappa": 0.0
+     }
+    },
+    "cries": {
+     "clips": 5000,
+     "outside_clips": 1,
+     "taggers": {
+      "written": 38,
+      "precision": 0.0,
+      "recall": 0.0,
+      "kappa": -0.0004
+     },
+     "any": {
+      "written": 4,
+      "precision": 0.0,
+      "recall": 0.0,
+      "kappa": -0.0003
+     },
+     "rule_any": {
+      "written": 2,
+      "precision": 0.0,
+      "recall": 0.0,
+      "kappa": -0.0003
+     }
+    }
+   },
+   "scribe": {
+    "sighs": {
+     "clips": 15824,
+     "outside_clips": 244,
+     "taggers": {
+      "written": 51,
+      "precision": 0.4118,
+      "recall": 0.0861,
+      "kappa": 0.1378
+     },
+     "any": {
+      "written": 14,
+      "precision": 0.5714,
+      "recall": 0.0328,
+      "kappa": 0.0604
+     },
+     "rule_any": {
+      "written": 6,
+      "precision": 0.6667,
+      "recall": 0.0164,
+      "kappa": 0.0313
+     }
+    },
+    "gasps": {
+     "clips": 15824,
+     "outside_clips": 61,
+     "taggers": {
+      "written": 522,
+      "precision": 0.0326,
+      "recall": 0.2787,
+      "kappa": 0.0518
+     },
+     "any": {
+      "written": 63,
+      "precision": 0.1746,
+      "recall": 0.1803,
+      "kappa": 0.1742
+     },
+     "rule_any": {
+      "written": 55,
+      "precision": 0.1818,
+      "recall": 0.1639,
+      "kappa": 0.1694
+     }
+    },
+    "cries": {
+     "clips": 15824,
+     "outside_clips": 4,
+     "taggers": {
+      "written": 41,
+      "precision": 0.0,
+      "recall": 0.0,
+      "kappa": -0.0005
+     },
+     "any": {
+      "written": 13,
+      "precision": 0.0,
+      "recall": 0.0,
+      "kappa": -0.0004
+     },
+     "rule_any": {
+      "written": 4,
+      "precision": 0.0,
+      "recall": 0.0,
+      "kappa": -0.0003
+     }
+    }
+   }
+  },
+  "0.1": {
+   "nvspeech": {
+    "sighs": {
+     "clips": 5000,
+     "outside_clips": 219,
+     "taggers": {
+      "written": 132,
+      "precision": 0.2576,
+      "recall": 0.1553,
+      "kappa": 0.1663
+     },
+     "any": {
+      "written": 14,
+      "precision": 0.2143,
+      "recall": 0.0137,
+      "kappa": 0.0206
+     },
+     "rule_any": {
+      "written": 8,
+      "precision": 0.375,
+      "recall": 0.0137,
+      "kappa": 0.0234
+     }
+    },
+    "gasps": {
+     "clips": 5000,
+     "outside_clips": 0,
+     "taggers": {
+      "written": 200,
+      "precision": 0.0,
+      "recall": null,
+      "kappa": 0.0
+     },
+     "any": {
+      "written": 54,
+      "precision": 0.0,
+      "recall": null,
+      "kappa": 0.0
+     },
+     "rule_any": {
+      "written": 42,
+      "precision": 0.0,
+      "recall": null,
+      "kappa": 0.0
+     }
+    },
+    "cries": {
+     "clips": 5000,
+     "outside_clips": 1,
+     "taggers": {
+      "written": 32,
+      "precision": 0.0,
+      "recall": 0.0,
+      "kappa": -0.0004
+     },
+     "any": {
+      "written": 4,
+      "precision": 0.0,
+      "recall": 0.0,
+      "kappa": -0.0003
+     },
+     "rule_any": {
+      "written": 2,
+      "precision": 0.0,
+      "recall": 0.0,
+      "kappa": -0.0003
+     }
+    }
+   },
+   "scribe": {
+    "sighs": {
+     "clips": 15824,
+     "outside_clips": 244,
+     "taggers": {
+      "written": 34,
+      "precision": 0.4412,
+      "recall": 0.0615,
+      "kappa": 0.1045
+     },
+     "any": {
+      "written": 14,
+      "precision": 0.5714,
+      "recall": 0.0328,
+      "kappa": 0.0604
+     },
+     "rule_any": {
+      "written": 4,
+      "precision": 0.5,
+      "recall": 0.0082,
+      "kappa": 0.0156
+     }
+    },
+    "gasps": {
+     "clips": 15824,
+     "outside_clips": 61,
+     "taggers": {
+      "written": 230,
+      "precision": 0.0348,
+      "recall": 0.1311,
+      "kappa": 0.0492
+     },
+     "any": {
+      "written": 63,
+      "precision": 0.1746,
+      "recall": 0.1803,
+      "kappa": 0.1742
+     },
+     "rule_any": {
+      "written": 46,
+      "precision": 0.087,
+      "recall": 0.0656,
+      "kappa": 0.0717
+     }
+    },
+    "cries": {
+     "clips": 15824,
+     "outside_clips": 4,
+     "taggers": {
+      "written": 18,
+      "precision": 0.0,
+      "recall": 0.0,
+      "kappa": -0.0004
+     },
+     "any": {
+      "written": 13,
+      "precision": 0.0,
+      "recall": 0.0,
+      "kappa": -0.0004
+     },
+     "rule_any": {
+      "written": 3,
+      "precision": 0.0,
+      "recall": 0.0,
+      "kappa": -0.0002
+     }
+    }
+   }
+  },
+  "0.15": {
+   "nvspeech": {
+    "sighs": {
+     "clips": 5000,
+     "outside_clips": 219,
+     "taggers": {
+      "written": 73,
+      "precision": 0.3014,
+      "recall": 0.1005,
+      "kappa": 0.1317
+     },
+     "any": {
+      "written": 14,
+      "precision": 0.2143,
+      "recall": 0.0137,
+      "kappa": 0.0206
+     },
+     "rule_any": {
+      "written": 6,
+      "precision": 0.5,
+      "recall": 0.0137,
+      "kappa": 0.0244
+     }
+    },
+    "gasps": {
+     "clips": 5000,
+     "outside_clips": 0,
+     "taggers": {
+      "written": 51,
+      "precision": 0.0,
+      "recall": null,
+      "kappa": 0.0
+     },
+     "any": {
+      "written": 54,
+      "precision": 0.0,
+      "recall": null,
+      "kappa": 0.0
+     },
+     "rule_any": {
+      "written": 21,
+      "precision": 0.0,
+      "recall": null,
+      "kappa": 0.0
+     }
+    },
+    "cries": {
+     "clips": 5000,
+     "outside_clips": 1,
+     "taggers": {
+      "written": 14,
+      "precision": 0.0,
+      "recall": 0.0,
+      "kappa": -0.0004
+     },
+     "any": {
+      "written": 4,
+      "precision": 0.0,
+      "recall": 0.0,
+      "kappa": -0.0003
+     },
+     "rule_any": {
+      "written": 1,
+      "precision": 0.0,
+      "recall": 0.0,
+      "kappa": -0.0002
+     }
+    }
+   },
+   "scribe": {
+    "sighs": {
+     "clips": 15824,
+     "outside_clips": 244,
+     "taggers": {
+      "written": 14,
+      "precision": 0.6429,
+      "recall": 0.0369,
+      "kappa": 0.0682
+     },
+     "any": {
+      "written": 14,
+      "precision": 0.5714,
+      "recall": 0.0328,
+      "kappa": 0.0604
+     },
+     "rule_any": {
+      "written": 3,
+      "precision": 0.3333,
+      "recall": 0.0041,
+      "kappa": 0.0077
+     }
+    },
+    "gasps": {
+     "clips": 15824,
+     "outside_clips": 61,
+     "taggers": {
+      "written": 50,
+      "precision": 0.04,
+      "recall": 0.0328,
+      "kappa": 0.0327
+     },
+     "any": {
+      "written": 63,
+      "precision": 0.1746,
+      "recall": 0.1803,
+      "kappa": 0.1742
+     },
+     "rule_any": {
+      "written": 24,
+      "precision": 0.0417,
+      "recall": 0.0164,
+      "kappa": 0.0214
+     }
+    },
+    "cries": {
+     "clips": 15824,
+     "outside_clips": 4,
+     "taggers": {
+      "written": 7,
+      "precision": 0.0,
+      "recall": 0.0,
+      "kappa": -0.0003
+     },
+     "any": {
+      "written": 13,
+      "precision": 0.0,
+      "recall": 0.0,
+      "kappa": -0.0004
+     },
+     "rule_any": {
+      "written": 1,
+      "precision": 0.0,
+      "recall": 0.0,
+      "kappa": -0.0001
+     }
+    }
+   }
+  },
+  "0.2": {
+   "nvspeech": {
+    "sighs": {
+     "clips": 5000,
+     "outside_clips": 219,
+     "taggers": {
+      "written": 45,
+      "precision": 0.4,
+      "recall": 0.0822,
+      "kappa": 0.1233
+     },
+     "any": {
+      "written": 14,
+      "precision": 0.2143,
+      "recall": 0.0137,
+      "kappa": 0.0206
+     },
+     "rule_any": {
+      "written": 5,
+      "precision": 0.6,
+      "recall": 0.0137,
+      "kappa": 0.0249
+     }
+    },
+    "gasps": {
+     "clips": 5000,
+     "outside_clips": 0,
+     "taggers": {
+      "written": 14,
+      "precision": 0.0,
+      "recall": null,
+      "kappa": 0.0
+     },
+     "any": {
+      "written": 54,
+      "precision": 0.0,
+      "recall": null,
+      "kappa": 0.0
+     },
+     "rule_any": {
+      "written": 6,
+      "precision": 0.0,
+      "recall": null,
+      "kappa": 0.0
+     }
+    },
+    "cries": {
+     "clips": 5000,
+     "outside_clips": 1,
+     "taggers": {
+      "written": 4,
+      "precision": 0.0,
+      "recall": 0.0,
+      "kappa": -0.0003
+     },
+     "any": {
+      "written": 4,
+      "precision": 0.0,
+      "recall": 0.0,
+      "kappa": -0.0003
+     },
+     "rule_any": {
+      "written": 0,
+      "precision": null,
+      "recall": 0.0,
+      "kappa": 0.0
+     }
+    }
+   },
+   "scribe": {
+    "sighs": {
+     "clips": 15824,
+     "outside_clips": 244,
+     "taggers": {
+      "written": 10,
+      "precision": 0.6,
+      "recall": 0.0246,
+      "kappa": 0.0461
+     },
+     "any": {
+      "written": 14,
+      "precision": 0.5714,
+      "recall": 0.0328,
+      "kappa": 0.0604
+     },
+     "rule_any": {
+      "written": 3,
+      "precision": 0.3333,
+      "recall": 0.0041,
+      "kappa": 0.0077
+     }
+    },
+    "gasps": {
+     "clips": 15824,
+     "outside_clips": 61,
+     "taggers": {
+      "written": 12,
+      "precision": 0.0,
+      "recall": 0.0,
+      "kappa": -0.0013
+     },
+     "any": {
+      "written": 63,
+      "precision": 0.1746,
+      "recall": 0.1803,
+      "kappa": 0.1742
+     },
+     "rule_any": {
+      "written": 6,
+      "precision": 0.0,
+      "recall": 0.0,
+      "kappa": -0.0007
+     }
+    },
+    "cries": {
+     "clips": 15824,
+     "outside_clips": 4,
+     "taggers": {
+      "written": 5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "kappa": -0.0003
+     },
+     "any": {
+      "written": 13,
+      "precision": 0.0,
+      "recall": 0.0,
+      "kappa": -0.0004
+     },
+     "rule_any": {
+      "written": 1,
+      "precision": 0.0,
+      "recall": 0.0,
+      "kappa": -0.0001
+     }
+    }
+   }
+  },
+  "0.3": {
+   "nvspeech": {
+    "sighs": {
+     "clips": 5000,
+     "outside_clips": 219,
+     "taggers": {
+      "written": 17,
+      "precision": 0.5882,
+      "recall": 0.0457,
+      "kappa": 0.0789
+     },
+     "any": {
+      "written": 14,
+      "precision": 0.2143,
+      "recall": 0.0137,
+      "kappa": 0.0206
+     },
+     "rule_any": {
+      "written": 1,
+      "precision": 1.0,
+      "recall": 0.0046,
+      "kappa": 0.0087
+     }
+    },
+    "gasps": {
+     "clips": 5000,
+     "outside_clips": 0,
+     "taggers": {
+      "written": 0,
+      "precision": null,
+      "recall": null,
+      "kappa": null
+     },
+     "any": {
+      "written": 54,
+      "precision": 0.0,
+      "recall": null,
+      "kappa": 0.0
+     },
+     "rule_any": {
+      "written": 0,
+      "precision": null,
+      "recall": null,
+      "kappa": null
+     }
+    },
+    "cries": {
+     "clips": 5000,
+     "outside_clips": 1,
+     "taggers": {
+      "written": 1,
+      "precision": 0.0,
+      "recall": 0.0,
+      "kappa": -0.0002
+     },
+     "any": {
+      "written": 4,
+      "precision": 0.0,
+      "recall": 0.0,
+      "kappa": -0.0003
+     },
+     "rule_any": {
+      "written": 0,
+      "precision": null,
+      "recall": 0.0,
+      "kappa": 0.0
+     }
+    }
+   },
+   "scribe": {
+    "sighs": {
+     "clips": 15824,
+     "outside_clips": 244,
+     "taggers": {
+      "written": 2,
+      "precision": 1.0,
+      "recall": 0.0082,
+      "kappa": 0.016
+     },
+     "any": {
+      "written": 14,
+      "precision": 0.5714,
+      "recall": 0.0328,
+      "kappa": 0.0604
+     },
+     "rule_any": {
+      "written": 0,
+      "precision": null,
+      "recall": 0.0,
+      "kappa": 0.0
+     }
+    },
+    "gasps": {
+     "clips": 15824,
+     "outside_clips": 61,
+     "taggers": {
+      "written": 0,
+      "precision": null,
+      "recall": 0.0,
+      "kappa": 0.0
+     },
+     "any": {
+      "written": 63,
+      "precision": 0.1746,
+      "recall": 0.1803,
+      "kappa": 0.1742
+     },
+     "rule_any": {
+      "written": 0,
+      "precision": null,
+      "recall": 0.0,
+      "kappa": 0.0
+     }
+    },
+    "cries": {
+     "clips": 15824,
+     "outside_clips": 4,
+     "taggers": {
+      "written": 2,
+      "precision": 0.0,
+      "recall": 0.0,
+      "kappa": -0.0002
+     },
+     "any": {
+      "written": 13,
+      "precision": 0.0,
+      "recall": 0.0,
+      "kappa": -0.0004
+     },
+     "rule_any": {
+      "written": 1,
+      "precision": 0.0,
+      "recall": 0.0,
+      "kappa": -0.0001
+     }
+    }
+   }
+  },
+  "0.4": {
+   "nvspeech": {
+    "sighs": {
+     "clips": 5000,
+     "outside_clips": 219,
+     "taggers": {
+      "written": 4,
+      "precision": 1.0,
+      "recall": 0.0183,
+      "kappa": 0.0344
+     },
+     "any": {
+      "written": 14,
+      "precision": 0.2143,
+      "recall": 0.0137,
+      "kappa": 0.0206
+     },
+     "rule_any": {
+      "written": 0,
+      "precision": null,
+      "recall": 0.0,
+      "kappa": 0.0
+     }
+    },
+    "gasps": {
+     "clips": 5000,
+     "outside_clips": 0,
+     "taggers": {
+      "written": 0,
+      "precision": null,
+      "recall": null,
+      "kappa": null
+     },
+     "any": {
+      "written": 54,
+      "precision": 0.0,
+      "recall": null,
+      "kappa": 0.0
+     },
+     "rule_any": {
+      "written": 0,
+      "precision": null,
+      "recall": null,
+      "kappa": null
+     }
+    },
+    "cries": {
+     "clips": 5000,
+     "outside_clips": 1,
+     "taggers": {
+      "written": 0,
+      "precision": null,
+      "recall": 0.0,
+      "kappa": 0.0
+     },
+     "any": {
+      "written": 4,
+      "precision": 0.0,
+      "recall": 0.0,
+      "kappa": -0.0003
+     },
+     "rule_any": {
+      "written": 0,
+      "precision": null,
+      "recall": 0.0,
+      "kappa": 0.0
+     }
+    }
+   },
+   "scribe": {
+    "sighs": {
+     "clips": 15824,
+     "outside_clips": 244,
+     "taggers": {
+      "written": 2,
+      "precision": 1.0,
+      "recall": 0.0082,
+      "kappa": 0.016
+     },
+     "any": {
+      "written": 14,
+      "precision": 0.5714,
+      "recall": 0.0328,
+      "kappa": 0.0604
+     },
+     "rule_any": {
+      "written": 0,
+      "precision": null,
+      "recall": 0.0,
+      "kappa": 0.0
+     }
+    },
+    "gasps": {
+     "clips": 15824,
+     "outside_clips": 61,
+     "taggers": {
+      "written": 0,
+      "precision": null,
+      "recall": 0.0,
+      "kappa": 0.0
+     },
+     "any": {
+      "written": 63,
+      "precision": 0.1746,
+      "recall": 0.1803,
+      "kappa": 0.1742
+     },
+     "rule_any": {
+      "written": 0,
+      "precision": null,
+      "recall": 0.0,
+      "kappa": 0.0
+     }
+    },
+    "cries": {
+     "clips": 15824,
+     "outside_clips": 4,
+     "taggers": {
+      "written": 0,
+      "precision": null,
+      "recall": 0.0,
+      "kappa": 0.0
+     },
+     "any": {
+      "written": 13,
+      "precision": 0.0,
+      "recall": 0.0,
+      "kappa": -0.0004
+     },
+     "rule_any": {
+      "written": 0,
+      "precision": null,
+      "recall": 0.0,
+      "kappa": 0.0
+     }
+    }
+   }
+  },
+  "0.5": {
+   "nvspeech": {
+    "sighs": {
+     "clips": 5000,
+     "outside_clips": 219,
+     "taggers": {
+      "written": 1,
+      "precision": 1.0,
+      "recall": 0.0046,
+      "kappa": 0.0087
+     },
+     "any": {
+      "written": 14,
+      "precision": 0.2143,
+      "recall": 0.0137,
+      "kappa": 0.0206
+     },
+     "rule_any": {
+      "written": 0,
+      "precision": null,
+      "recall": 0.0,
+      "kappa": 0.0
+     }
+    },
+    "gasps": {
+     "clips": 5000,
+     "outside_clips": 0,
+     "taggers": {
+      "written": 0,
+      "precision": null,
+      "recall": null,
+      "kappa": null
+     },
+     "any": {
+      "written": 54,
+      "precision": 0.0,
+      "recall": null,
+      "kappa": 0.0
+     },
+     "rule_any": {
+      "written": 0,
+      "precision": null,
+      "recall": null,
+      "kappa": null
+     }
+    },
+    "cries": {
+     "clips": 5000,
+     "outside_clips": 1,
+     "taggers": {
+      "written": 0,
+      "precision": null,
+      "recall": 0.0,
+      "kappa": 0.0
+     },
+     "any": {
+      "written": 4,
+      "precision": 0.0,
+      "recall": 0.0,
+      "kappa": -0.0003
+     },
+     "rule_any": {
+      "written": 0,
+      "precision": null,
+      "recall": 0.0,
+      "kappa": 0.0
+     }
+    }
+   },
+   "scribe": {
+    "sighs": {
+     "clips": 15824,
+     "outside_clips": 244,
+     "taggers": {
+      "written": 0,
+      "precision": null,
+      "recall": 0.0,
+      "kappa": 0.0
+     },
+     "any": {
+      "written": 14,
+      "precision": 0.5714,
+      "recall": 0.0328,
+      "kappa": 0.0604
+     },
+     "rule_any": {
+      "written": 0,
+      "precision": null,
+      "recall": 0.0,
+      "kappa": 0.0
+     }
+    },
+    "gasps": {
+     "clips": 15824,
+     "outside_clips": 61,
+     "taggers": {
+      "written": 0,
+      "precision": null,
+      "recall": 0.0,
+      "kappa": 0.0
+     },
+     "any": {
+      "written": 63,
+      "precision": 0.1746,
+      "recall": 0.1803,
+      "kappa": 0.1742
+     },
+     "rule_any": {
+      "written": 0,
+      "precision": null,
+      "recall": 0.0,
+      "kappa": 0.0
+     }
+    },
+    "cries": {
+     "clips": 15824,
+     "outside_clips": 4,
+     "taggers": {
+      "written": 0,
+      "precision": null,
+      "recall": 0.0,
+      "kappa": 0.0
+     },
+     "any": {
+      "written": 13,
+      "precision": 0.0,
+      "recall": 0.0,
+      "kappa": -0.0004
+     },
+     "rule_any": {
+      "written": 0,
+      "precision": null,
+      "recall": 0.0,
+      "kappa": 0.0
+     }
+    }
+   }
+  }
+ }
+}

@@ -17,6 +17,10 @@ cross-fold Whisper trained on the other half of the recordings with the taggers'
     python scripts/confirm_sounds.py sweep --out <dir> --labels a=<dir>/labels_a.jsonl ... --stats <json>
     # CPU: <work>/<recording>/confirm.jsonl from every labeller named, and what they agreed on
     python scripts/confirm_sounds.py write --sources ... --work ... --out <dir> --labels a=... --stats <json>
+    # CPU: the rule scored against labellers outside Melati, clip by clip (roundtrip/outside.py's set; the peaks from
+    # roundtrip/candidates.py --peaks), at each release's thresholds and over a grid
+    python scripts/confirm_sounds.py outside --meta <ext>/meta.parquet --peaks <nva>/meta.parquet --peaks ... \
+        --labels a=<ext>/eval/a/split_ext.jsonl --config malay=<json> --stats <json>
 
 The random rows say how often a labeller writes a kind where the taggers heard none; the sweep weights them by how
 many rows they stand for.
@@ -321,6 +325,65 @@ def write(a):
     print("WRITE_DONE")
 
 
+def outside(a):
+    """Clip-level precision, recall and kappa against an outside labeller (NVSpeech, Scribe) of the taggers alone,
+    each Whisper alone and the rule (both in the same row), sighs, gasps and crying (no outside labeller has shouts)."""
+    import pyarrow.parquet as pq
+
+    kinds = ("sighs", "gasps", "cries")
+    pk = {}
+    for p in a.peaks:
+        for r in pq.read_table(p, columns=["id", "peaks"]).to_pylist():
+            v = json.loads(r["peaks"] or "{}")
+            pk[r["id"]] = {k: v.get(f"{k}|audioset", 0.0) for k in kinds}
+    ext = [r for r in pq.read_table(a.meta, columns=["id", "recording", "labeller", "outside"]).to_pylist()
+           if r["id"] in pk]
+    lab = written(a.labels)
+    lab["any"] = {i: set().union(*(lab[n].get(i, set()) for n in list(lab))) for i in pk}
+    missing = {n: sum(1 for r in ext if r["id"] not in d) for n, d in lab.items() if n != "any"}
+    clips = defaultdict(lambda: {"rows": [], "labeller": None, "outside": set()})
+    for r in ext:
+        c = clips[r["recording"]]
+        c["rows"].append(r["id"]); c["labeller"] = r["labeller"]; c["outside"] = set(json.loads(r["outside"] or "[]"))
+
+    def table(pred, truth):
+        a_ = sum(1 for p, t in zip(pred, truth) if p and t); b = sum(1 for p, t in zip(pred, truth) if p and not t)
+        c_ = sum(1 for p, t in zip(pred, truth) if not p and t); d = len(pred) - a_ - b - c_
+        return {"written": a_ + b, "precision": round(a_ / (a_ + b), 4) if a_ + b else None,
+                "recall": round(a_ / (a_ + c_), 4) if a_ + c_ else None, "kappa": kappa(a_, b, c_, d)}
+
+    def score(thr, names):
+        out = {}
+        for who in sorted({c["labeller"] for c in clips.values()}):
+            cs = [c for c in clips.values() if c["labeller"] == who]
+            per = {}
+            for k in kinds:
+                truth = [k in c["outside"] for c in cs]
+                tag = [any(pk[i][k] >= thr[k] for i in c["rows"]) for c in cs]
+                per[k] = {"clips": len(cs), "outside_clips": sum(truth), "taggers": table(tag, truth)}
+                for n in names:
+                    stt = [any(k in lab[n].get(i, ()) for i in c["rows"]) for c in cs]
+                    both = [any(pk[i][k] >= thr[k] and k in lab[n].get(i, ()) for i in c["rows"]) for c in cs]
+                    per[k][n] = table(stt, truth); per[k][f"rule_{n}"] = table(both, truth)
+            out[who] = per
+        return out
+
+    names = [n for n in lab if n != "any"] + ["any"]
+    res = {"rows": len(ext), "clips": len(clips), "rows_unlabelled": missing, "labellers": names, "configs": {},
+           "grid": {}}
+    for spec in a.config or []:
+        name, path = spec.split("=", 1)
+        cfg = json.loads(Path(path).read_text())
+        thr = {k: cfg["audioset_thresholds"][CLS[k]] for k in kinds}
+        res["configs"][name] = {"thresholds": thr, "score": score(thr, names)}
+    for t in GRID:
+        res["grid"][str(t)] = score({k: t for k in kinds}, ["any"])
+    text = json.dumps(res, indent=1)
+    if a.stats:
+        a.stats.write_text(text + "\n")
+    print(text[:3000])
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = ap.add_subparsers(dest="cmd", required=True)
@@ -353,8 +416,14 @@ def main():
         p.add_argument("--stats", type=Path, default=None)
     sp.choices["write"].add_argument("--sources", type=Path, required=True)
     sp.choices["write"].add_argument("--work", type=Path, required=True)
+    p = sp.add_parser("outside")
+    p.add_argument("--meta", type=Path, required=True, help="roundtrip/outside.py build's meta.parquet")
+    p.add_argument("--peaks", type=Path, action="append", required=True, help="candidates.py --peaks meta; repeat")
+    p.add_argument("--labels", action="append", required=True, help="name=labels.jsonl ({id, hyp} a line); repeat")
+    p.add_argument("--config", action="append", help="name=export config JSON (a release's thresholds); repeat")
+    p.add_argument("--stats", type=Path, default=None)
     a = ap.parse_args()
-    {"pick": pick, "meta": meta, "label": label, "sweep": sweep, "write": write}[a.cmd](a)
+    {"pick": pick, "meta": meta, "label": label, "sweep": sweep, "write": write, "outside": outside}[a.cmd](a)
 
 
 if __name__ == "__main__":
