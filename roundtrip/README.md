@@ -489,6 +489,18 @@ release, so their votes are not either.
 
 ## The released recogniser (`roundtrip/stt_release.py`, `roundtrip/stt_card.py`, `roundtrip/stt_bench.py`)
 
+**The third version** (2026-12-13, `roundtrip/retext.py`, `roundtrip/bench_report.py`, `results/roundtrip/stt_v3*.json`)
+continues the second over Melati's own labels only: round 6's podcast rows with their sounds re-drawn at the `agreed`
+thresholds and the release's four confirmed tags (126,308 rows changed), 60,000 film and cartoon rows, the YODAS2
+random and mined rows in 16 languages (333,207), and Common Voice 22 in 77 languages twice; one pass, learning rate
+5e-6, 3,112 steps. Against the second version: NonverbalTTS laughs 0.36 / 0.91 to 0.79 / 0.73, breaths 0.21 / 0.93
+to 0.44 / 0.94, coughs 0.28 / 0.80 to 0.45 / 0.81; NVSpeech's Mandarin laughs 0.04 to 0.40 found at 0.87 precision,
+breaths 0.04 to 0.59; Scribe laughs 0.22 to 0.34, throat clearing 0.09 to 0.22; YODAS2 test 0.26 / 0.61 to 0.50 /
+0.69 (Mandarin 0.01 to 0.41) with word error lower in every language (German 9.2% to 5.0%); FLEURS Malay 9.2% to
+9.0%, Mandarin 15.2% to 14.3%, Cantonese 16.6% to 14.9%. It writes more laughs and breaths than before, so their
+precision falls where the reference is strict (NonverbalTTS laughs 0.91 to 0.73). The sections below describe the
+first two versions.
+
 Round 6's Whisper is public as
 [Scicom-intl/Melati-Tags-Whisper-Large-V3](https://huggingface.co/Scicom-intl/Melati-Tags-Whisper-Large-V3)
 (CC BY-NC 4.0, as the dataset). `deploy/box_rt_release_stt.sh` draws the card from the result files, stages the

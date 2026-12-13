@@ -7,6 +7,10 @@ The models, each as published:
     whisper      openai/whisper-large-v3, the base model: words only, for the word error rate
     sensevoice   FunAudioLLM/SenseVoiceSmall: emotion (HAPPY, SAD, ANGRY, FEARFUL, DISGUSTED, SURPRISED) and audio
                  events (Laughter, Cough, Sneeze, Breath, Cry) as tokens before the text, read here as Melati's tags
+    nvasr        CharlesNi/Multilingual-NVASR: SenseVoice-Small fine-tuned on NonverbalTTS, Emilia-NV and other
+                 tagged sets to write [Laughter], [Cough], [Sigh], [Breathing] and interjections in the text (gated)
+    laughwhisper truongkp/asr-laughter-whisper: whisper-large-v2 fine-tuned on Switchboard and Buckeye to write
+                 laughter as <laugh> (Ho et al., Interspeech 2025), run by roundtrip/stt_eval.py
     qwen3-omni   Qwen/Qwen3-Omni-30B-A3B-Instruct asked for a tagged transcript (scripts/eval_nonverbal_llm.py; its
                  per-class counts in results/nonverbal/nonverbaltts_omni.json, no transcript kept)
 
@@ -19,7 +23,8 @@ The test sets, which none of them trained on:
 
     python -m roundtrip.compare_e2e build --parquet <nvtts test parquet> --out $MELATI_DATA/e2e/nvtts      # CPU
     python -m roundtrip.stt_eval --rt <nvtts> --stt <model> --stt-name melati --source split:nvtts --gpus 0  # .venv-rt
-    python -m roundtrip.compare_e2e sensevoice --rt <nvtts> --source split:nvtts --gpus 0,1              # .venv-sv
+    python -m roundtrip.compare_e2e sensevoice --rt <nvtts> --source split:nvtts --gpus 0,1              # .venv-nvasr
+    python -m roundtrip.compare_e2e nvasr --rt <nvtts> --source split:nvtts --gpus 0,1                   # .venv-nvasr
     python -m roundtrip.compare_e2e score --nvtts <nvtts> --ext <ext> --omni results/nonverbal/nonverbaltts_omni.json \
         --out results/roundtrip/compare_e2e.json                                                          # CPU
 
@@ -40,6 +45,8 @@ NV_RE = re.compile("|".join(sorted(map(re.escape, NVTTS), key=len, reverse=True)
 EMOTIONS = ("happy", "sad", "angry", "fearful", "disgusted", "surprised")
 SV_EVENTS = {"Laughter": "laughs", "Cough": "coughs", "Sneeze": "sneezes", "Breath": "breathes", "Cry": "cries"}
 SV_TOKEN = re.compile(r"<\|([^|]+)\|>")
+NVASR_TAGS = {"Laughter": "laughs", "Cough": "coughs", "Sigh": "sighs", "Breathing": "breathes", "Crying": "cries"}
+NVASR_TAG = re.compile(r"\[([A-Za-z]+(?:-[a-z]+)?)\]")
 KINDS = ("laughs", "breathes", "coughs", "sighs", "sniffs", "clears throat", "sneezes", "cries", "groans") + EMOTIONS
 
 
@@ -58,6 +65,21 @@ def sensevoice_text(raw: str) -> str:
     emo = next((t.lower() for t in toks if t.lower() in EMOTIONS), None)
     text = f"{events} {words}".strip()
     return f"<{emo}>{text}</{emo}>" if emo else text
+
+
+def nvasr_text(raw: str) -> str:
+    """NVASR's text with its sound tags as Melati's; its interjection tags ([Uhm], [Surprise-oh]) are dropped, as
+    Melati writes interjections as words. Any SenseVoice event or emotion token it still writes is read as above."""
+    text = NVASR_TAG.sub(lambda m: f" [{NVASR_TAGS[m.group(1)]}] " if m.group(1) in NVASR_TAGS else " ", raw)
+    return re.sub(r"\s+", " ", sensevoice_text(text)).strip()
+
+
+def laughwhisper_text(raw: str) -> str:
+    return re.sub(r"\s+", " ", re.sub(r"</?laugh>", " [laughs] ", raw)).strip()
+
+
+# a model's own text read as Melati's tags, before scoring (models run by stt_eval.py write their raw text)
+NORMALIZE = {"laughwhisper": laughwhisper_text}
 
 
 def build(a):
@@ -88,12 +110,18 @@ def build(a):
     print(f"{len(meta)} clips -> {a.out}")
 
 
-def sv_worker(rank, gpus, items, out, batch):
+def sv_worker(rank, gpus, items, out, batch, which="sensevoice"):
     os.environ["CUDA_VISIBLE_DEVICES"] = str(gpus[rank])
     import numpy as np
     from funasr import AutoModel
 
-    model = AutoModel(model="FunAudioLLM/SenseVoiceSmall", hub="hf", device="cuda:0", disable_update=True)
+    if which == "nvasr":
+        from huggingface_hub import snapshot_download
+        model = AutoModel(model=snapshot_download("CharlesNi/Multilingual-NVASR"), device="cuda:0", disable_update=True)
+        read = nvasr_text
+    else:
+        model = AutoModel(model="FunAudioLLM/SenseVoiceSmall", hub="hf", device="cuda:0", disable_update=True)
+        read = sensevoice_text
     mine = items[rank::len(gpus)]
     by_lang = {}
     for it in mine:
@@ -108,18 +136,18 @@ def sv_worker(rank, gpus, items, out, batch):
                                      else "auto", use_itn=True, batch_size=len(wavs))
                 for it, r in zip(chunk, res):
                     f.write(json.dumps({"id": it["id"], "ref": it["ref"], "raw": r["text"],
-                                        "hyp": sensevoice_text(r["text"])}, ensure_ascii=False) + "\n")
+                                        "hyp": read(r["text"])}, ensure_ascii=False) + "\n")
 
 
 def sensevoice(a):
     from roundtrip.stt_eval import load_items
 
     items = load_items(a.rt, a.source, 0)
-    out = a.rt / "eval" / "sensevoice" / f"{a.source.replace(':', '_')}.jsonl"
+    out = a.rt / "eval" / a.cmd / f"{a.source.replace(':', '_')}.jsonl"
     out.parent.mkdir(parents=True, exist_ok=True)
     gpus = a.gpus.split(",")
     ctx = mp.get_context("spawn")
-    ps = [ctx.Process(target=sv_worker, args=(k, gpus, items, out, a.batch)) for k in range(len(gpus))]
+    ps = [ctx.Process(target=sv_worker, args=(k, gpus, items, out, a.batch, a.cmd)) for k in range(len(gpus))]
     for p in ps:
         p.start()
     for p in ps:
@@ -171,6 +199,8 @@ def score(a):
     res = {"nvtts": {}, "ext": {}}
     for name in sorted(p.name for p in (a.nvtts / "eval").iterdir() if (p / "split_nvtts.jsonl").exists()):
         rows = [json.loads(x) for x in open(a.nvtts / "eval" / name / "split_nvtts.jsonl")]
+        for r in rows:
+            r["hyp"] = NORMALIZE.get(name, str)(r["hyp"])
         e = sum(edits(norm(r["ref"]), norm(r["hyp"])) for r in rows)
         n = sum(len(norm(r["ref"])) for r in rows)
         res["nvtts"][name] = {"clips": len(rows), "wer": round(e / n, 4),
@@ -192,7 +222,7 @@ def score(a):
         for name, f in (x.split("=", 1) for x in a.ext_labels or []):
             hyp = {}
             for r in map(json.loads, open(f)):
-                hyp[r["id"]] = kinds_of(r["hyp"])
+                hyp[r["id"]] = kinds_of(NORMALIZE.get(name, str)(r["hyp"]))
             clips = {}
             for r in meta:
                 if r["id"] not in hyp:
@@ -214,11 +244,12 @@ def main():
     p = sp.add_parser("build")
     p.add_argument("--parquet", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
-    p = sp.add_parser("sensevoice")
-    p.add_argument("--rt", type=Path, required=True)
-    p.add_argument("--source", required=True)
-    p.add_argument("--gpus", required=True)
-    p.add_argument("--batch", type=int, default=32)
+    for name in ("sensevoice", "nvasr"):
+        p = sp.add_parser(name)
+        p.add_argument("--rt", type=Path, required=True)
+        p.add_argument("--source", required=True)
+        p.add_argument("--gpus", required=True)
+        p.add_argument("--batch", type=int, default=32)
     p = sp.add_parser("score")
     p.add_argument("--nvtts", type=Path, required=True)
     p.add_argument("--omni", type=Path, default=None)
@@ -226,7 +257,7 @@ def main():
     p.add_argument("--ext-labels", action="append", help="name=<ext>/eval/<name>/split_ext.jsonl; repeat")
     p.add_argument("--out", type=Path, required=True)
     a = ap.parse_args()
-    {"build": build, "sensevoice": sensevoice, "score": score}[a.cmd](a)
+    {"build": build, "sensevoice": sensevoice, "nvasr": sensevoice, "score": score}[a.cmd](a)
 
 
 if __name__ == "__main__":

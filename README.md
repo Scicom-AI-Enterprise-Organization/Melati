@@ -207,20 +207,24 @@ cough the other labeller mostly agrees. It writes fewer of them, as its threshol
 
 | model | what it does | how well |
 |---|---|---|
-| [Melati-Tags-Whisper-Large-V3](https://huggingface.co/Scicom-intl/Melati-Tags-Whisper-Large-V3) | transcription with the tags written inline | 0.82 of the dataset's tags on held-out recordings at 0.91 precision |
+| [Melati-Tags-Whisper-Large-V3](https://huggingface.co/Scicom-intl/Melati-Tags-Whisper-Large-V3) | transcription with the tags written inline, in Malay, English and 16 YODAS2 languages | 0.76 of the dataset's tags on held-out recordings at 0.71 precision; YODAS2 test 0.50 / 0.69 |
 | [Melati-Whisper-Large-V3](https://huggingface.co/Scicom-intl/Melati-Whisper-Large-V3) | transcription that writes nothing over non-speech | words over 0.0% of silent clips (whisper-large-v3: 61.9%) |
 | [Melati-NonVerbal-Whisper-Large-V3](https://huggingface.co/Scicom-intl/Melati-NonVerbal-Whisper-Large-V3) | breaths, laughs and coughs with their times | 70% of breaths at 83% precision, 71% of laughs at 77% |
 | [Melati-Emotion-Heads](https://huggingface.co/Scicom-intl/Melati-Emotion-Heads) | seven emotions | UAR 0.598 on held-out corpora, seven models averaged |
 | [Melati-AudioSet-EAT-Large](https://huggingface.co/Scicom-intl/Melati-AudioSet-EAT-Large) | AudioSet's 527 sounds | mAP 0.515 |
 
 Beside other models that write a transcript with tags, on NonverbalTTS's human-checked test split (359 English
-clips, none of these models trained on them; recall / precision at clip level, `roundtrip/compare_e2e.py`,
-`results/roundtrip/compare_e2e.json`):
+clips; recall / precision at clip level, `roundtrip/compare_e2e.py`, `results/roundtrip/compare_e2e.json`).
+Multilingual-NVASR lists NonverbalTTS among its training sets, so its row may include clips it trained on; no other
+model here trained on them.
 
 | model | laughs (56) | breaths (306) | coughs (29) | happy (66) | word error rate |
 |---|---|---|---|---|---|
-| Melati-Tags-Whisper-Large-V3 | 0.36 / 0.91 | 0.21 / 0.93 | 0.28 / 0.80 | 0.45 / 0.75 | 10.0% |
+| Melati-Tags-Whisper-Large-V3 (third version) | 0.79 / 0.73 | 0.44 / 0.94 | 0.45 / 0.81 | 0.47 / 0.78 | 10.1% |
+| Melati-Tags-Whisper-Large-V3 (second version) | 0.36 / 0.91 | 0.21 / 0.93 | 0.28 / 0.80 | 0.45 / 0.75 | 10.0% |
+| Multilingual-NVASR | 0.38 / 0.91 | 0.89 / 0.95 | 0.79 / 0.96 | 0.20 / 0.45 | 9.3% |
 | Qwen3-Omni-30B-A3B, prompted | 0.39 / 0.73 | 0.13 / 0.87 | 0.17 / 0.25 | none | not kept |
+| asr-laughter-whisper | 0.41 / 0.72 | none | none | none | 51.6% |
 | SenseVoice-Small | none | none | none | 0.24 / 0.42 | 10.1% |
 | whisper-large-v3 | none | none | none | none | 12.6% |
 

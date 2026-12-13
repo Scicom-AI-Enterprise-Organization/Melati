@@ -1,0 +1,157 @@
+{
+ "dataset": "google/fleurs, test",
+ "loop_test": "the answer's bytes compress by more than 2.4",
+ "decodings": {
+  "greedy": "greedy, language given, transcribe, no suppressed tokens",
+  "cap": "greedy, at most 15 tokens a second of audio",
+  "fallback": "decoded again at temperature 0.2 to 1.0 while the tokens compress by more than 1.35"
+ },
+ "models": {
+  "new": {
+   "zh": {
+    "greedy": {
+     "clips": 945,
+     "unit": "character",
+     "error_rate": 0.1426,
+     "looped_clips": 0,
+     "error_rate_without_them": 0.1426,
+     "clips_given_a_tag": 5
+    },
+    "fallback": {
+     "clips": 945,
+     "unit": "character",
+     "error_rate": 0.1428,
+     "looped_clips": 0,
+     "error_rate_without_them": 0.1428,
+     "clips_given_a_tag": 5
+    }
+   },
+   "ms": {
+    "greedy": {
+     "clips": 749,
+     "unit": "word",
+     "error_rate": 0.0902,
+     "looped_clips": 0,
+     "error_rate_without_them": 0.0902,
+     "clips_given_a_tag": 105
+    },
+    "fallback": {
+     "clips": 749,
+     "unit": "word",
+     "error_rate": 0.0902,
+     "looped_clips": 0,
+     "error_rate_without_them": 0.0902,
+     "clips_given_a_tag": 105
+    }
+   },
+   "en": {
+    "greedy": {
+     "clips": 647,
+     "unit": "word",
+     "error_rate": 0.0606,
+     "looped_clips": 0,
+     "error_rate_without_them": 0.0606,
+     "clips_given_a_tag": 1
+    },
+    "fallback": {
+     "clips": 647,
+     "unit": "word",
+     "error_rate": 0.0606,
+     "looped_clips": 0,
+     "error_rate_without_them": 0.0606,
+     "clips_given_a_tag": 1
+    }
+   },
+   "id": {
+    "greedy": {
+     "clips": 687,
+     "unit": "word",
+     "error_rate": 0.0732,
+     "looped_clips": 0,
+     "error_rate_without_them": 0.0732,
+     "clips_given_a_tag": 6
+    },
+    "fallback": {
+     "clips": 687,
+     "unit": "word",
+     "error_rate": 0.0736,
+     "looped_clips": 0,
+     "error_rate_without_them": 0.0736,
+     "clips_given_a_tag": 6
+    }
+   },
+   "ta": {
+    "greedy": {
+     "clips": 591,
+     "unit": "word",
+     "error_rate": 0.4825,
+     "looped_clips": 225,
+     "error_rate_without_them": 0.4577,
+     "clips_given_a_tag": 0
+    },
+    "fallback": {
+     "clips": 591,
+     "unit": "word",
+     "error_rate": 0.5156,
+     "looped_clips": 213,
+     "error_rate_without_them": 0.4623,
+     "clips_given_a_tag": 1
+    }
+   },
+   "yue": {
+    "greedy": {
+     "clips": 819,
+     "unit": "character",
+     "error_rate": 0.1492,
+     "looped_clips": 0,
+     "error_rate_without_them": 0.1492,
+     "clips_given_a_tag": 49
+    },
+    "fallback": {
+     "clips": 819,
+     "unit": "character",
+     "error_rate": 0.1496,
+     "looped_clips": 0,
+     "error_rate_without_them": 0.1496,
+     "clips_given_a_tag": 50
+    }
+   },
+   "ja": {
+    "greedy": {
+     "clips": 650,
+     "unit": "character",
+     "error_rate": 0.0929,
+     "looped_clips": 0,
+     "error_rate_without_them": 0.0929,
+     "clips_given_a_tag": 25
+    },
+    "fallback": {
+     "clips": 650,
+     "unit": "character",
+     "error_rate": 0.0929,
+     "looped_clips": 0,
+     "error_rate_without_them": 0.0929,
+     "clips_given_a_tag": 25
+    }
+   },
+   "ko": {
+    "greedy": {
+     "clips": 382,
+     "unit": "character",
+     "error_rate": 0.057,
+     "looped_clips": 0,
+     "error_rate_without_them": 0.057,
+     "clips_given_a_tag": 9
+    },
+    "fallback": {
+     "clips": 382,
+     "unit": "character",
+     "error_rate": 0.057,
+     "looped_clips": 0,
+     "error_rate_without_them": 0.057,
+     "clips_given_a_tag": 9
+    }
+   }
+  }
+ }
+}
