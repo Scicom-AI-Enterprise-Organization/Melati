@@ -27,7 +27,8 @@ FILES = {"bench": "stt_expre.json", "heldout": "stt_expre_heldout.json", "random
 RESULTS = tuple(FILES.values())
 NEW, OLD = "expre", "v4c"              # names in the result files: this model, the parent's fourth version
 MIN_TAGS = 30
-SETS = (("manglish", None, "synthetic, ElevenLabs v3"),
+UNNAMED = "Malay and English lines in two Malaysian voices (not public)"
+SETS = (("manglish", None, "synthetic, ElevenLabs v3"),          # a set that is not public: no name, no link
         ("eleven", "laion/elevenlabs-v4-five-language-voice-acting", "synthetic, ElevenLabs v4"),
         ("gemini", "laion/gemini-2.5-pro-tts-voice-profiles", "synthetic, Gemini 2.5 Pro TTS"),
         ("gbursts", "laion/gemini_pro_25_tts_voice_acting_vocal_burst_tags", "synthetic, Gemini 2.5 Pro TTS"),
@@ -161,7 +162,7 @@ def card(res: Path, repo: str, out: Path) -> str:
     # training
     by = tr["train_by_source"]
     set_rows = "\n".join(
-        f"| [{hub}](https://huggingface.co/datasets/{hub}) | {what} | {by[s]['rows']:,} | {by[s]['hours']:,.0f} | "
+        f"| {f'[{hub}](https://huggingface.co/datasets/{hub})' if hub else UNNAMED} | {what} | {by[s]['rows']:,} | {by[s]['hours']:,.0f} | "
         f"{', '.join(g for g, n in by[s]['languages'].items() if n >= 100)} |" for s, hub, what in SETS)
     mel = by["melati"]
     expr_rows, expr_hours = (sum(by[s][c] for s, _, _ in SETS) for c in ("rows", "hours"))
@@ -177,7 +178,7 @@ def card(res: Path, repo: str, out: Path) -> str:
     lr = f"{tr['peak_learning_rate_logged']:.0e}".replace("e-0", "e-")
     img = lambda name, alt: st.card_img(out / f"figures/{name}.png", alt, st.hf_url(repo, f"figures/{name}.png"))   # noqa: E731
     lang_yaml = "\n".join(f"- {g}" for g in langs)
-    data_yaml = "\n".join(f"- {hub}" for _, hub, _ in SETS)
+    data_yaml = "\n".join(f"- {hub}" for _, hub, _ in SETS if hub)
     ao, an = tot(ho, own), tot(hn, own)
     return f"""---
 license: cc-by-nc-4.0

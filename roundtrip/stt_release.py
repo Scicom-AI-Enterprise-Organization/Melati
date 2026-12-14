@@ -171,7 +171,8 @@ def card(a):
     api = HfApi(token=os.environ["HF_TOKEN"])
     files = [("README.md", a.card / "README.md")]
     files += [(f"figures/{f.name}", f) for f in sorted((a.card / "figures").glob("*.png"))]
-    files += [(f"results/{name}", a.results / name) for name in RESULTS]
+    files += [(f"results/{name}", a.results / name)
+              for name in (importlib.import_module(a.card_module).RESULTS if a.card_module else RESULTS)]
     info = api.create_commit(a.repo, [CommitOperationAdd(path_in_repo=k, path_or_fileobj=str(f)) for k, f in files],
                              commit_message=a.message, repo_type="model")
     print("card pushed", a.repo, info.oid, [k for k, _ in files])
@@ -209,6 +210,7 @@ def main():
     k.add_argument("--card", type=Path, required=True); k.add_argument("--results", type=Path, required=True)
     k.add_argument("--repo", required=True); k.add_argument("--message", default="The card, its charts and results")
     k.add_argument("--rate-mb", type=float, default=None)
+    k.add_argument("--card-module", default=None)
     a = ap.parse_args()
     {"build": build, "check": check, "push": push, "public": public, "fallback": fallback, "card": card}[a.cmd](a)
 
