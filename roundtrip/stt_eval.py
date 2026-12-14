@@ -57,7 +57,7 @@ def load_items(rt: Path, source: str, n_random: int):
     return items
 
 
-def worker(rank, gpus, items, stt, out, batch):
+def worker(rank, gpus, items, stt, out, batch, timestamps=False):
     os.environ["CUDA_VISIBLE_DEVICES"] = str(gpus[rank])
     import numpy as np
     import soundfile as sf
@@ -88,7 +88,13 @@ def worker(rank, gpus, items, stt, out, batch):
                 feats = proc.feature_extractor(audio, sampling_rate=16000, return_tensors="pt").input_features
                 with torch.no_grad():
                     ids = model.generate(feats.cuda().to(torch.bfloat16), language=lang, task="transcribe",
-                                         max_new_tokens=440, num_beams=1)
+                                         max_new_tokens=440, num_beams=1, return_timestamps=timestamps)
+                if timestamps:                          # the answer with its <|0.00|> tokens, and without them
+                    from roundtrip.timed import untimed
+                    for it, h in zip(chunk, proc.batch_decode(ids, skip_special_tokens=True, decode_with_timestamps=True)):
+                        f.write(json.dumps({"id": it["id"], "ref": it["ref"], "hyp": untimed(h), "timed": h.strip()},
+                                           ensure_ascii=False) + "\n")
+                    continue
                 for it, h in zip(chunk, proc.batch_decode(ids, skip_special_tokens=True)):
                     f.write(json.dumps({"id": it["id"], "ref": it["ref"], "hyp": h.strip()}, ensure_ascii=False) + "\n")
 
@@ -126,6 +132,8 @@ if __name__ == "__main__":
     ap.add_argument("--gpus", required=True)
     ap.add_argument("--batch", type=int, default=32)
     ap.add_argument("--random", type=int, default=2000)
+    ap.add_argument("--timestamps", action="store_true",
+                    help="decode with timestamps; files and scores are named <source>_timed (roundtrip/timed_eval.py)")
     args = ap.parse_args()
     gpus = [int(g) for g in args.gpus.split(",")]
     d = args.rt / "eval" / args.stt_name
@@ -133,9 +141,10 @@ if __name__ == "__main__":
     mp.set_start_method("spawn")
     scores = json.load(open(d / "score.json")) if (d / "score.json").exists() else {}
     for source in args.source:
-        out = d / f"{source.replace(':', '_').replace('/', 'of')}.jsonl"
+        out = d / f"{source.replace(':', '_').replace('/', 'of')}{'_timed' if args.timestamps else ''}.jsonl"
         items = load_items(args.rt, source, args.random)
-        procs = [mp.Process(target=worker, args=(r, gpus, items, args.stt, out, args.batch)) for r in range(len(gpus))]
+        procs = [mp.Process(target=worker, args=(r, gpus, items, args.stt, out, args.batch, args.timestamps))
+                 for r in range(len(gpus))]
         for p in procs:
             p.start()
         for p in procs:
@@ -144,7 +153,8 @@ if __name__ == "__main__":
             for r in range(len(gpus)):
                 part = out.with_suffix(f".part{r}")
                 f.write(part.read_text()); part.unlink()
-        scores[source] = score(out)
-        print(source, json.dumps(scores[source]))
+        key = source + ("_timed" if args.timestamps else "")
+        scores[key] = score(out)
+        print(key, json.dumps(scores[key]))
         json.dump(scores, open(d / "score.json", "w"), indent=1)
     print("STT_EVAL_DONE")

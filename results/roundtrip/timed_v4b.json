@@ -1,0 +1,176 @@
+{
+ "rows": 4000,
+ "well_formed": 3998,
+ "point_tags": {
+  "reference": 858,
+  "given_a_segment": 677,
+  "start_error": {
+   "n": 677,
+   "median_s": 0.02,
+   "within_0.2s": 0.7858,
+   "within_0.5s": 0.8656
+  },
+  "end_error": {
+   "n": 677,
+   "median_s": 0.02,
+   "within_0.2s": 0.7799,
+   "within_0.5s": 0.8449
+  }
+ },
+ "per_kind": {
+  "breathes": {
+   "reference": 507,
+   "given_a_segment": 403,
+   "start_error": {
+    "n": 403,
+    "median_s": 0.02,
+    "within_0.2s": 0.866,
+    "within_0.5s": 0.8908
+   },
+   "end_error": {
+    "n": 403,
+    "median_s": 0.02,
+    "within_0.2s": 0.8437,
+    "within_0.5s": 0.8834
+   }
+  },
+  "laughs": {
+   "reference": 287,
+   "given_a_segment": 231,
+   "start_error": {
+    "n": 231,
+    "median_s": 0.08,
+    "within_0.2s": 0.6494,
+    "within_0.5s": 0.8095
+   },
+   "end_error": {
+    "n": 231,
+    "median_s": 0.02,
+    "within_0.2s": 0.6667,
+    "within_0.5s": 0.7576
+   }
+  },
+  "coughs": {
+   "reference": 18,
+   "given_a_segment": 17,
+   "start_error": {
+    "n": 17,
+    "median_s": 0.0,
+    "within_0.2s": 0.7647,
+    "within_0.5s": 0.9412
+   },
+   "end_error": {
+    "n": 17,
+    "median_s": 0.02,
+    "within_0.2s": 0.8824,
+    "within_0.5s": 0.9412
+   }
+  },
+  "pause": {
+   "reference": 14,
+   "given_a_segment": 3,
+   "start_error": {
+    "n": 3,
+    "median_s": 0.38,
+    "within_0.2s": 0.3333,
+    "within_0.5s": 0.6667
+   },
+   "end_error": {
+    "n": 3,
+    "median_s": 0.0,
+    "within_0.2s": 1.0,
+    "within_0.5s": 1.0
+   }
+  },
+  "clears throat": {
+   "reference": 13,
+   "given_a_segment": 9,
+   "start_error": {
+    "n": 9,
+    "median_s": 0.1,
+    "within_0.2s": 0.8889,
+    "within_0.5s": 1.0
+   },
+   "end_error": {
+    "n": 9,
+    "median_s": 0.2,
+    "within_0.2s": 0.4444,
+    "within_0.5s": 1.0
+   }
+  },
+  "sniffs": {
+   "reference": 10,
+   "given_a_segment": 8,
+   "start_error": {
+    "n": 8,
+    "median_s": 0.15,
+    "within_0.2s": 0.625,
+    "within_0.5s": 0.875
+   },
+   "end_error": {
+    "n": 8,
+    "median_s": 0.15,
+    "within_0.2s": 0.75,
+    "within_0.5s": 0.875
+   }
+  },
+  "gasps": {
+   "reference": 5,
+   "given_a_segment": 4,
+   "start_error": {
+    "n": 4,
+    "median_s": 0.0,
+    "within_0.2s": 1.0,
+    "within_0.5s": 1.0
+   },
+   "end_error": {
+    "n": 4,
+    "median_s": 0.0,
+    "within_0.2s": 1.0,
+    "within_0.5s": 1.0
+   }
+  },
+  "cries": {
+   "reference": 3,
+   "given_a_segment": 2,
+   "start_error": {
+    "n": 2,
+    "median_s": 0.02,
+    "within_0.2s": 1.0,
+    "within_0.5s": 1.0
+   },
+   "end_error": {
+    "n": 2,
+    "median_s": 0.03,
+    "within_0.2s": 1.0,
+    "within_0.5s": 1.0
+   }
+  },
+  "sighs": {
+   "reference": 1,
+   "given_a_segment": 0,
+   "start_error": {
+    "n": 0
+   },
+   "end_error": {
+    "n": 0
+   }
+  }
+ },
+ "word_segments": {
+  "reference": 6976,
+  "same_words": 4352,
+  "start_error": {
+   "n": 4352,
+   "median_s": 0.0,
+   "within_0.2s": 0.9862,
+   "within_0.5s": 0.9931
+  },
+  "end_error": {
+   "n": 4352,
+   "median_s": 0.0,
+   "within_0.2s": 0.9922,
+   "within_0.5s": 0.9947
+  }
+ }
+}

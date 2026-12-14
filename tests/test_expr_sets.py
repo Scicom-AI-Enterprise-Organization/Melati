@@ -62,3 +62,23 @@ def test_confirm():
     sc2 = Script("Aku bayar sembilan ratus ringgit untuk telefon ni".split(), [(0, "sighs")], [])
     out, cer, _ = confirm_row(row(sc2), "[sighs] Aku bayar RM900 untuk telefon ni.", None, {}, -20.0, 0.15)
     assert cer == 0 and out.render() == "[sighs] Aku bayar RM900 untuk telefon ni."
+
+
+def test_adopt_keeps_what_the_labeller_wrote():
+    sc = Script("I am so tired today".split(), [(3, "sighs")], [(0, 5, "sad")])
+    r = {"source": sc.to_json(), "origin": "prompted", "level_db": -20.0}
+    heard = "<happy>I am [laughs] so tired</happy> today [breathes]"
+    # as before: its breath alone, and the script's sadness that emotion2vec+ confirms
+    out, _, _ = confirm_row(r, heard, None, {"sad": 0.7}, -20.0, 0.3)
+    assert out.render() == "<sad>I am so tired today [breathes]</sad>"
+    # adopted: its laugh and its emotion too, the earlier scope winning where two emotions overlap
+    out, _, why = confirm_row(r, heard, None, {"sad": 0.7}, -20.0, 0.3, adopt=True)
+    assert out.render() == "<happy>I am [laughs] so tired</happy> today [breathes]"
+    assert why[("scopes", "adopted")] == 1 and why[("sighs", "dropped")] == 1
+    # a kind left to the sources is not adopted
+    out, _, _ = confirm_row(r, heard, None, {"sad": 0.7}, -20.0, 0.3, adopt=True, leave=("laughs", "happy"))
+    assert out.render() == "<sad>I am so tired today [breathes]</sad>"
+    # a scope that never closes is not adopted
+    out, _, _ = confirm_row(r, "<happy>I am so tired today", None, {}, -20.0, 0.3, adopt=True)
+    assert out.render() == "I am so tired today"
+

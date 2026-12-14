@@ -14,7 +14,8 @@ three changes: the task is stated ("transcribe": a fine-tune left to predict the
 
 `check` is the card's own snippet (a transformers pipeline, the language given) on the round's recorded test rows
 that hold a tag, and the same rows with nothing passed at all. It fails if the tags do not come back, which is what
-a repository shipped with the stock suppression list would do. `push` uploads to a private repository, so the check
+a repository shipped with the stock suppression list would do. With --timestamps the rows are asked a third time
+with `return_timestamps=True`, and nine in ten must come back as segments that each have a start and an end. `push` uploads to a private repository, so the check
 can be run again from the Hub in an empty cache before `public` opens it.
 
 `fallback` runs the card's second snippet (Whisper's temperature fallback, for a language the model did not train
@@ -64,28 +65,36 @@ def check(a):
              .astype(np.float32) / 32768 for it in items]
     asr = pipeline("automatic-speech-recognition", str(a.model), torch_dtype=torch.bfloat16, device="cuda")
     out = {"model": str(a.model), "rows": len(items), "suppress_tokens": asr.model.generation_config.suppress_tokens}
-    for name, kw in (("language_given", True), ("nothing_passed", False)):
-        both = ref = hyp = 0
+    runs = [("language_given", True, False), ("nothing_passed", False, False)]
+    runs += [("with_timestamps", True, True)] if a.timestamps else []
+    for name, kw, ts in runs:
+        both = ref = hyp = timed = 0
         kinds = Counter()
         for k in range(0, len(items), 16):
             chunk = items[k:k + 16]
             for lang in sorted({it["language"] for it in chunk}):
                 idx = [i for i, it in enumerate(chunk) if it["language"] == lang]
                 ins = [{"raw": audio[k + i], "sampling_rate": 16000} for i in idx]
-                res = asr(ins, batch_size=len(ins),
+                res = asr(ins, batch_size=len(ins), **({"return_timestamps": True} if ts else {}),
                           generate_kwargs={"language": lang, "task": "transcribe"} if kw else {})
                 for i, r in zip(idx, res):
+                    ch = r.get("chunks") or []
+                    timed += bool(ch) and all(c["timestamp"][0] is not None and c["timestamp"][1] is not None
+                                              and c["timestamp"][0] <= c["timestamp"][1] for c in ch)
                     for kind, (b, rr, hh) in match(tags(chunk[i]["ref"]), tags(r["text"])).items():
                         both += b; ref += rr; hyp += hh
                         kinds[kind] += hh
         out[name] = {"tags_in_the_rows": ref, "tags_written": hyp, "in_both": both,
                      "recall": round(both / max(ref, 1), 3), "precision": round(both / max(hyp, 1), 3),
                      "written_by_kind": dict(kinds.most_common())}
+        if ts:
+            out[name]["rows_with_timed_segments"] = timed
         print(name, json.dumps(out[name]), flush=True)
     if a.out:
         a.out.parent.mkdir(parents=True, exist_ok=True)
         a.out.write_text(json.dumps(out, indent=1) + "\n")
-    ok = out["suppress_tokens"] is None and all(out[n]["recall"] >= a.floor for n in ("language_given", "nothing_passed"))
+    ok = out["suppress_tokens"] is None and all(out[n]["recall"] >= a.floor for n, _, _ in runs)
+    ok = ok and (not a.timestamps or out["with_timestamps"]["rows_with_timed_segments"] >= 0.9 * len(items))
     print("STT_CHECK_OK" if ok else "STT_CHECK_FAILED")
     raise SystemExit(0 if ok else 1)
 
@@ -184,6 +193,7 @@ def main():
     c.add_argument("--model", required=True); c.add_argument("--rt", type=Path, required=True)
     c.add_argument("--rows", type=int, default=96); c.add_argument("--floor", type=float, default=0.6)
     c.add_argument("--out", type=Path, default=None)
+    c.add_argument("--timestamps", action="store_true", help="also ask for timestamps and count the timed answers")
     p = sub.add_parser("push")
     p.add_argument("--out", type=Path, required=True); p.add_argument("--repo", required=True)
     p.add_argument("--message", default="The tag-writing Whisper, its card and results")

@@ -10,7 +10,9 @@ A source tag is either what a TTS was asked to perform (`prompted`) or what anot
 where a labeller that never saw the prompt hears it (confirm): the released tag Whisper (`rel`), NVASR for the four
 sounds it knows, emotion2vec+ for emotions (its top label), and the clip's level for whisper and shout. A confirmed
 sound goes where the labeller placed it. The released Whisper's breaths and pauses are added (no source scripts them;
-without them a model trained on these clips would learn to drop its own). A kept clip's words are the released
+without them a model trained on these clips would learn to drop its own); with --adopt every tag the labeller
+wrote is added, sound, delivery and emotion alike, since a laugh it hears that no script asked for teaches the same
+thing when left out; --leave names the kinds that stay the sources' alone (the ones the labeller writes too freely). A kept clip's words are the released
 Whisper's (numbers, names and e-mail addresses written as the release writes them, where a script spells them out),
 and a clip whose letters, numbers left out, are more than --max-cer from the script's is left out: the script is not
 what was said.
@@ -526,6 +528,21 @@ def placed(script_words, hyp: str, kinds):
     return out
 
 
+def scopes_of(text: str, n_words: int) -> list:
+    """The scopes a labeller wrote, over the indices of its own words; none if its tags do not close in order."""
+    out, open_, n = [], [], 0
+    for m in re.finditer(r"\[[a-z][a-z ]*[a-z]\]|<(/?)([a-z]+)>|[^\s\[\]<>]+", text):
+        if m.group(2) is None:
+            n += not m.group(0).startswith("[")
+        elif not m.group(1):
+            open_.append((m.group(2), n))
+        elif open_ and open_[-1][0] == m.group(2):
+            out.append((open_.pop()[1], n, m.group(2)))
+        else:
+            return []
+    return out if not open_ and n == n_words else []
+
+
 def edits(a, b):
     d = list(range(len(b) + 1))
     for i, x in enumerate(a, 1):
@@ -547,7 +564,7 @@ def letters(words) -> str:
     return "".join(w for w in norm_words(words) if not re.search(r"\d", w) and w not in NUMBER_WORDS)
 
 
-def confirm_row(row, rel, nv, e2v, level_ref, max_cer):
+def confirm_row(row, rel, nv, e2v, level_ref, max_cer, adopt=False, leave=()):
     """One row's confirmed Script, on the released Whisper's words (the release's way of writing numbers and
     names), and why each source tag stayed or went (Counter of (kind, outcome)). None where the words are more than
     `max_cer` (letters, numbers left out) from the script's."""
@@ -578,7 +595,8 @@ def confirm_row(row, rel, nv, e2v, level_ref, max_cer):
             why[(k, "dropped")] += 1
     pts = sorted(set(pts))
     have = {k for _, k in pts}
-    pts += [p for p in placed(rw, rel, {"breathes", "pause"}) if p[1] not in have]
+    from roundtrip.tags import SOUNDS
+    pts += [p for p in placed(rw, rel, set(SOUNDS) - set(leave) if adopt else {"breathes", "pause"}) if p[1] not in have]
     top = max(e2v, key=e2v.get) if e2v else None
     scs = []
     for i0, i1, k in sc.scopes:
@@ -592,6 +610,10 @@ def confirm_row(row, rel, nv, e2v, level_ref, max_cer):
         if ok:
             scs.append((m[i0], m[i1], k))
         why[(k, src if ok else "dropped")] += 1
+    if adopt:                                   # the labeller's own scopes first: render keeps the earlier of two
+        mine = [x for x in scopes_of(rel, len(rw)) if x[2] not in leave]
+        why[("scopes", "adopted")] += len(mine)
+        scs = mine + [s for s in scs if s not in mine]
     return Script(rw, sorted(pts), scs), cer, why
 
 
@@ -607,7 +629,9 @@ def confirm(a):
     meta = pq.read_table(src).to_pylist()
     load = lambda d: {r["id"]: r for p in sorted((a.rt / "eval" / d).glob("split_*.jsonl"))  # noqa: E731
                       for r in map(json.loads, open(p))} if (a.rt / "eval" / d).exists() else {}
-    rel, nv = load("rel"), load("nvasr")
+    rel, nv = load(a.rel), load("nvasr")
+    tail = "" if a.rel == "rel" else f"_{a.rel}"   # another labeller's rows go beside the first, not over them
+    tail = f"_{a.name}" if a.name else tail
     e2v = {r["id"]: r["scores"] for r in map(json.loads, open(a.rt / "eval" / "e2v" / "all.jsonl"))} \
         if (a.rt / "eval" / "e2v" / "all.jsonl").exists() else {}
     by_spk = {}
@@ -617,7 +641,7 @@ def confirm(a):
     why, kept, out = Counter(), Counter(), []
     for r in meta:
         sc, wer, w = confirm_row(r, rel.get(r["id"], {}).get("hyp"), nv.get(r["id"], {}).get("hyp"),
-                                 e2v.get(r["id"]), med[r["speaker"]], a.max_cer)
+                                 e2v.get(r["id"]), med[r["speaker"]], a.max_cer, a.adopt, tuple(a.leave))
         why.update(w)
         kept["rows"] += 1
         if sc is None:
@@ -625,12 +649,12 @@ def confirm(a):
             continue
         r = dict(r, script=r["tagged_text"], tagged_text=sc.render(), cer_rel=round(wer, 4))
         out.append(r)
-    pq.write_table(pa.Table.from_pylist(out), a.rt / "meta.parquet")
-    rep = {"rows": kept["rows"], "kept": len(out), "words_too_far": kept["words_too_far"], "max_cer": a.max_cer,
+    pq.write_table(pa.Table.from_pylist(out), a.rt / f"meta{tail}.parquet")
+    rep = {"labeller": a.rel, "adopt": a.adopt, "leave": a.leave, "rows": kept["rows"], "kept": len(out), "words_too_far": kept["words_too_far"], "max_cer": a.max_cer,
            "split": Counter(r["split"] for r in out), "hours": round(sum(r["duration"] for r in out) / 3600, 2),
            "tags": kind_counts(r["tagged_text"] for r in out),
            "source_tags": {f"{k}|{o}": n for (k, o), n in sorted(why.items())}}
-    (a.rt / "confirm.json").write_text(json.dumps(rep, indent=1) + "\n")
+    (a.rt / f"confirm{tail}.json").write_text(json.dumps(rep, indent=1) + "\n")
     print(json.dumps(rep, indent=1))
 
 
@@ -646,7 +670,7 @@ def join(a):
     cols = ["id", "recording", "language", "tagged_text", "split", "duration"]
     rows, stats = [], {}
     for rt in a.set:
-        m = pq.read_table(rt / "meta.parquet").to_pylist()
+        m = pq.read_table(rt / a.meta).to_pylist()
         rows += [{c: r[c] for c in cols} | {"set": r["set"]} for r in m]
         for p in (rt / "pcm").iterdir():
             dst = a.out / "pcm" / f"{rt.name}-{p.name}"      # two folders may both hold train-00000.*
@@ -654,7 +678,8 @@ def join(a):
                 dst.symlink_to(p.resolve())
         stats[rt.name] = Counter(r["split"] for r in m)
     if a.melati:
-        m = pq.read_table(a.melati / "meta.parquet", columns=cols).to_pylist()
+        timed = ["timed_text"] if "timed_text" in pq.read_schema(a.melati / "meta.parquet").names else []
+        m = pq.read_table(a.melati / "meta.parquet", columns=cols + timed).to_pylist()   # roundtrip/timed.py's text
         train = [r for r in m if r["split"] == "train" and r["duration"] <= MAX_S]
         pick = random.Random(0).sample(train, min(a.melati_rows, len(train)))
         rows += [r | {"set": "melati"} for r in pick]
@@ -663,6 +688,8 @@ def join(a):
             if not dst.exists():
                 dst.symlink_to(p.resolve())
         stats["melati"] = {"train": len(pick)}
+        for r in rows if timed else []:                  # the first row's keys are the table's columns
+            r.setdefault("timed_text", None)
     pq.write_table(pa.Table.from_pylist(rows), a.out / "meta.parquet")
     print(json.dumps(stats, default=dict))
 
@@ -680,11 +707,16 @@ def main():
     p = sp.add_parser("confirm")
     p.add_argument("--rt", type=Path, required=True)
     p.add_argument("--max-cer", type=float, default=0.15)
+    p.add_argument("--rel", default="rel", help="the eval folder of the tag Whisper whose words and tags are used")
+    p.add_argument("--adopt", action="store_true", help="add every tag the labeller wrote, not its breaths and pauses alone")
+    p.add_argument("--leave", action="append", default=[], help="a kind --adopt does not add; repeat")
+    p.add_argument("--name", default="", help="the rows go to meta_<name>.parquet and confirm_<name>.json")
     p = sp.add_parser("join")
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--set", type=Path, action="append", required=True)
     p.add_argument("--melati", type=Path, default=None)
     p.add_argument("--melati-rows", type=int, default=100000)
+    p.add_argument("--meta", default="meta.parquet", help="each set's rows, e.g. meta_v3.parquet")
     a = ap.parse_args()
     {"build": build, "emotion": emotion, "confirm": confirm, "join": join}[a.cmd](a)
 

@@ -1,0 +1,208 @@
+{
+ "kinds": [
+  "laughs",
+  "breathes",
+  "coughs",
+  "sighs"
+ ],
+ "rows": 1447729,
+ "changed": 68782,
+ "with_stt": 688848,
+ "with_outside": 688848,
+ "settings": {
+  "slack": 2,
+  "min_ratio": 0.6
+ },
+ "tags": {
+  "laughs": {
+   "before": 115199,
+   "after": 89947,
+   "by": {
+    "dropped": 30055,
+    "row+outside": 9007,
+    "row+stt": 34064,
+    "row+stt+outside": 25345,
+    "row, one voter absent": 2577,
+    "stt+outside": 4803
+   }
+  },
+  "breathes": {
+   "before": 182879,
+   "after": 154255,
+   "by": {
+    "dropped": 35263,
+    "row+outside": 6522,
+    "row+stt": 76655,
+    "row+stt+outside": 21207,
+    "row, one voter absent": 6914,
+    "stt+outside": 6639
+   }
+  },
+  "coughs": {
+   "before": 3557,
+   "after": 2230,
+   "by": {
+    "dropped": 1687,
+    "row+outside": 267,
+    "row+stt": 812,
+    "row+stt+outside": 518,
+    "row, one voter absent": 72,
+    "stt+outside": 360
+   }
+  },
+  "sighs": {
+   "before": 388,
+   "after": 301,
+   "by": {
+    "dropped": 111,
+    "row+outside": 28,
+    "row+stt": 51,
+    "row+stt+outside": 61,
+    "row, one voter absent": 11,
+    "stt+outside": 24
+   }
+  }
+ },
+ "by_set": {
+  "film:pool": {
+   "before": {
+    "laughs": 3408,
+    "breathes": 7068,
+    "coughs": 136,
+    "sighs": 101
+   },
+   "after": {
+    "laughs": 3408,
+    "breathes": 7068,
+    "coughs": 136,
+    "sighs": 101
+   }
+  },
+  "film:test": {
+   "before": {
+    "laughs": 254,
+    "breathes": 629,
+    "coughs": 24,
+    "sighs": 23
+   },
+   "after": {
+    "laughs": 275,
+    "breathes": 572,
+    "coughs": 22,
+    "sighs": 17
+   }
+  },
+  "film:train": {
+   "before": {
+    "laughs": 2036,
+    "breathes": 4418,
+    "coughs": 88,
+    "sighs": 56
+   },
+   "after": {
+    "laughs": 2190,
+    "breathes": 4078,
+    "coughs": 68,
+    "sighs": 53
+   }
+  },
+  "podcast:pool": {
+   "before": {
+    "laughs": 10743,
+    "breathes": 29250,
+    "coughs": 65,
+    "sighs": 25
+   },
+   "after": {
+    "laughs": 10743,
+    "breathes": 29250,
+    "coughs": 65,
+    "sighs": 25
+   }
+  },
+  "podcast:test": {
+   "before": {
+    "laughs": 6842,
+    "breathes": 8150,
+    "coughs": 421,
+    "sighs": 9
+   },
+   "after": {
+    "laughs": 5531,
+    "breathes": 7106,
+    "coughs": 313,
+    "sighs": 12
+   }
+  },
+  "podcast:train": {
+   "before": {
+    "laughs": 85627,
+    "breathes": 80651,
+    "coughs": 2670,
+    "sighs": 71
+   },
+   "after": {
+    "laughs": 62002,
+    "breathes": 61861,
+    "coughs": 1439,
+    "sighs": 59
+   }
+  },
+  "yodas_mined:test": {
+   "before": {
+    "laughs": 81,
+    "breathes": 562,
+    "coughs": 3,
+    "sighs": 0
+   },
+   "after": {
+    "laughs": 74,
+    "breathes": 429,
+    "coughs": 5,
+    "sighs": 0
+   }
+  },
+  "yodas_mined:train": {
+   "before": {
+    "laughs": 2599,
+    "breathes": 15280,
+    "coughs": 103,
+    "sighs": 90
+   },
+   "after": {
+    "laughs": 2315,
+    "breathes": 12713,
+    "coughs": 120,
+    "sighs": 23
+   }
+  },
+  "yodas_random:test": {
+   "before": {
+    "laughs": 125,
+    "breathes": 1781,
+    "coughs": 14,
+    "sighs": 1
+   },
+   "after": {
+    "laughs": 116,
+    "breathes": 1635,
+    "coughs": 17,
+    "sighs": 1
+   }
+  },
+  "yodas_random:train": {
+   "before": {
+    "laughs": 3484,
+    "breathes": 35090,
+    "coughs": 33,
+    "sighs": 12
+   },
+   "after": {
+    "laughs": 3293,
+    "breathes": 29543,
+    "coughs": 45,
+    "sighs": 10
+   }
+  }
+ }
+}

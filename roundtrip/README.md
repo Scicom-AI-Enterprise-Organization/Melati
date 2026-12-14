@@ -489,6 +489,28 @@ release, so their votes are not either.
 
 ## The released recogniser (`roundtrip/stt_release.py`, `roundtrip/stt_card.py`, `roundtrip/stt_bench.py`)
 
+**The fourth version** (2026-12-14, `roundtrip/revote.py`, `roundtrip/timed.py`, `roundtrip/timed_eval.py`,
+`results/roundtrip/stt_v4*.json`, `timed_v4*.json`, `revote_v4*.json`) continues the third for one pass with two
+changes. Timestamps: each row's text is written again with Whisper's timestamp tokens around every sound tag and
+every phrase, at the times of the release's word alignment and events (1,447,721 of 1,447,729 rows), and a row is
+shown that way half of the time. A vote: two recognisers that never trained on a row's recording and
+Multilingual-NVASR label the training rows again (688,848 rows), and a laugh, breath, cough or sigh is kept or added
+where two of the row's label, the held-out recogniser and Multilingual-NVASR have it. Three candidates were trained.
+With the vote free to remove tags it drops far more than it adds (laughs 115,199 to 89,947, breaths 182,879 to
+154,255), and both candidates trained on those rows, one from the second version and one from the third, lose
+laugh recall on NonverbalTTS (0.55 and 0.61 against the third version's 0.79, at 0.84 and 0.83 precision). The
+released candidate lets the vote add laughs and breaths but not remove them (`revote.py --keep laughs --keep
+breathes`: laughs 120,002, breaths 189,518, 11,891 rows changed; coughs 3,557 to 2,230 and sighs 388 to 301 by two
+of three). Against the third version: NonverbalTTS laughs 0.79 / 0.73 to 0.79 / 0.75, breaths 0.44 / 0.94 to 0.49 /
+0.92, coughs 0.45 / 0.81 to 0.59 / 0.89, happy 0.47 to 0.41 found; NVSpeech breaths 0.59 to 0.62, coughs 0.06 to
+0.08; Scribe coughs 0.25 to 0.32; YODAS2 test 0.50 / 0.69 to 0.54 / 0.67; FLEURS Malay 9.0% to 9.3%, Mandarin 14.3%
+to 14.0%; word error on round 6's recorded rows 11.1% to 12.0%, on 4,000 held-out rows 11.3% to 11.4%. Asked for
+timestamps it answers in well-formed segments on 3,998 of 4,000 held-out rows; 762 of 858 reference sound tags get
+a segment of their own (674 and 677 for the other two candidates), 86% of those start within 0.5 s of the
+reference (median 0.02 s), and 99% of its word segments start within 0.2 s. Multilingual-NVASR still finds twice
+its breaths on NonverbalTTS (0.89). The release check now also asks for timestamps (`stt_release.py check
+--timestamps`).
+
 **The third version** (2026-12-13, `roundtrip/retext.py`, `roundtrip/bench_report.py`, `results/roundtrip/stt_v3*.json`)
 continues the second over Melati's own labels only: round 6's podcast rows with their sounds re-drawn at the `agreed`
 thresholds and the release's four confirmed tags (126,308 rows changed), 60,000 film and cartoon rows, the YODAS2

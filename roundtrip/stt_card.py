@@ -3,12 +3,12 @@
 
     python -m roundtrip.stt_card --results results --out <dir> [--repo Scicom-intl/Melati-Tags-Whisper-Large-V3]
 
-Reads, under results/roundtrip/ (FILES), for the third version and the second beside it: held-out rows of the third
+Reads, under results/roundtrip/ (FILES), for the fourth version and the third beside it: held-out rows of the fourth
 version's training folder scored against their tags (roundtrip/stt_eval.py --source random), the YODAS2 test rows
-by language and the expressive tests (roundtrip/bench_report.py), read speech beside stock whisper-large-v3
-(roundtrip/stt_bench.py), the answers that are a loop under greedy decoding and the temperature fallback
-(roundtrip/stt_loops.py), the first release's loops (`before`), other models on NonverbalTTS and on outside labels
-(roundtrip/compare_e2e.py) and what the third version trained on. Writes <out>/README.md and <out>/figures/. Every
+by language (roundtrip/bench_report.py), read speech beside stock whisper-large-v3 (roundtrip/stt_bench.py), the
+answers that are a loop under greedy decoding and the temperature fallback (roundtrip/stt_loops.py), the first
+release's loops (`before`), other models on NonverbalTTS and on outside labels (roundtrip/compare_e2e.py), where its
+timestamps put the tags (roundtrip/timed_eval.py) and what the fourth version trained on. Writes <out>/README.md and <out>/figures/. Every
 number in the card is read from those files.
 """
 import argparse
@@ -26,13 +26,14 @@ MIN_ROWS = 30
 LANG = {"ms": "Malay", "en": "English", "id": "Indonesian", "zh": "Mandarin", "yue": "Cantonese", "de": "German",
         "fr": "French", "ja": "Japanese", "ko": "Korean", "es": "Spanish", "ru": "Russian", "pt": "Portuguese",
         "vi": "Vietnamese", "it": "Italian", "tr": "Turkish", "th": "Thai", "hi": "Hindi", "ar": "Arabic"}
-# the third version (2026-12-13): the second, one more pass over the re-labelled rows and YODAS2 rows in 16 languages
-FILES = {"test": "stt_v3_test.json", "bench": "stt_v3.json", "fleurs": "stt_fleurs_v3.json",
-         "loops": "stt_fleurs_loops_v3.json", "loops_model": "new", "before": "stt_fleurs_loops.json",
-         "before_revision": "8052f179", "previous_revision": "24630bb2", "train": "stt_v3_train.json",
-         "compare": "compare_e2e.json"}
+# the fourth version (2026-12-14): the third, one more pass over its rows after a vote that only adds laughs and
+# breaths, half of the rows shown with timestamps
+FILES = {"test": "stt_v4_test.json", "test_key": "kept_labels", "bench": "stt_v4.json", "fleurs": "stt_fleurs_v4.json",
+         "loops": "stt_fleurs_loops_v4.json", "loops_model": "new", "before": "stt_fleurs_loops.json",
+         "before_revision": "8052f179", "previous_revision": "5664fbf0", "train": "stt_v4_train.json",
+         "compare": "compare_e2e.json", "timed": "timed_v4c.json"}
 RESULTS = tuple(v for v in FILES.values() if v.endswith(".json"))
-NEW, OLD = "v3", "rel"                 # names in the bench files; compare_e2e.py names the second version `melati`
+NEW, OLD = "v4c", "v3"                 # names in the result files; compare_e2e.py names the second version `melati`
 
 
 def total(v, drop=()):
@@ -92,8 +93,9 @@ def figure_languages(bench, path):
     _save(fig, path)
 
 
-CMP_MODELS = (("v3", "this model"), ("melati", "previous version"), ("nvasr", "Multilingual-NVASR"),
-              ("qwen3-omni", "Qwen3-Omni-30B-A3B, prompted"), ("laughwhisper", "asr-laughter-whisper"),
+CMP_MODELS = ((NEW, "this model"), (OLD, "previous version"), ("nvasr", "Multilingual-NVASR"),
+              ("qwen3-omni", "Qwen3-Omni-30B-A3B, prompted"), ("melati", "second version"),
+              ("laughwhisper", "asr-laughter-whisper"),
               ("sensevoice", "SenseVoice-Small"), ("whisper", "whisper-large-v3"))
 CMP_KINDS = ("laughs", "breathes", "coughs", "happy")
 
@@ -161,16 +163,16 @@ def compare_section(cmp, img) -> str:
     rows = "\n".join(f"| {name} | " + " | ".join(_rp(nv[m]["per_kind"].get(k)) for k in CMP_KINDS) + " | "
                      + (f"{100 * nv[m]['wer']:.1f}%" if nv[m]["wer"] is not None else "not kept") + " |"
                      for m, name in CMP_MODELS if m in nv)
-    who = [m for m in ("v3", "melati", "nvasr", "sensevoice") if m in ext]
+    who = [m for m in (NEW, OLD, "nvasr", "sensevoice") if m in ext]
     name = dict(CMP_MODELS)
-    sc, nvs = ext["v3"]["scribe"], ext["v3"]["nvspeech"]
+    sc, nvs = ext[NEW]["scribe"], ext[NEW]["nvspeech"]
     ext_rows = "\n".join(f"| {k} | " + " | ".join(_rp(ext[m]["scribe"]["per_kind"].get(k)) for m in who) + " | "
                          + " | ".join(_rp(ext[m]["nvspeech"]["per_kind"].get(k)) for m in who) + " |"
                          for k in ("laughs", "breathes", "coughs", "sighs", "clears throat"))
     ext_head = " | ".join(f"{name[m]}, Scribe" for m in who) + " | " + " | ".join(f"{name[m]}, NVSpeech" for m in who)
     return f"""## Beside other models
 
-[NonverbalTTS](https://huggingface.co/datasets/deepvk/NonverbalTTS) test: {nv['v3']['clips']} English VoxCeleb clips
+[NonverbalTTS](https://huggingface.co/datasets/deepvk/NonverbalTTS) test: {nv[NEW]['clips']} English VoxCeleb clips
 whose non-verbal sounds three annotators marked, and whose emotion emotion2vec+ proposed and the annotators checked.
 A kind counts when the clip holds it anywhere; each cell is recall / precision. Word error rate is over the text
 with tags and punctuation removed.
@@ -209,8 +211,8 @@ come from the same family of taggers as Multilingual-NVASR, which trained on Emi
 def card(res: Path, repo: str, out: Path) -> str:
     import melati.plotstyle as st
     rd = lambda k: json.loads((res / "roundtrip" / FILES[k]).read_text())   # noqa: E731
-    test, bench, fl, tr, cmp = rd("test"), rd("bench"), rd("fleurs"), rd("train"), rd("compare")
-    s, sp = test["models"][NEW], test["models"][OLD]
+    test, bench, fl, tr, cmp, tm = rd("test"), rd("bench"), rd("fleurs"), rd("train"), rd("compare"), rd("timed")
+    s, sp = test[FILES["test_key"]][NEW], test[FILES["test_key"]][OLD]
     lp = rd("loops")["models"][FILES["loops_model"]]
     old_loops = rd("before")["models"]["tags"]
     rec, prec, n_tags = total(s, SPEED)
@@ -277,7 +279,9 @@ def card(res: Path, repo: str, out: Path) -> str:
 
     def listed(xs):
         return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
-    steps = tr["retext_steps"]
+    vote = tr["vote"]["tags"]
+    pt, ws = tm["point_tags"], tm["word_segments"]
+    r6n, r6o = bn["round6_rows"], bo["round6_rows"]
     lr = f"{tr['peak_learning_rate_logged']:.0e}".replace("e-0", "e-")
     weak = [k for k in order if s["per_kind"][k]["recall"] < 0.5]
     img = lambda name, alt: st.card_img(out / f"figures/{name}.png", alt, st.hf_url(repo, f"figures/{name}.png"))   # noqa: E731
@@ -314,17 +318,23 @@ An output looks like this (an illustration of the format):
 
 ## This version
 
-The third version (the previous one is revision {FILES['previous_revision']}). It trained on Melati's own labels only:
+The fourth version (the previous one is revision {FILES['previous_revision']}). It is the third continued for one
+pass, with two changes:
 
-- Tags in {len(ylangs)} languages from the dataset's YODAS2 configurations. On YODAS2 test rows it finds
-  {f2(yn['all_tags']['recall'])} of the tags at {f2(yn['all_tags']['precision'])} precision (previous version
-  {f2(yo['all_tags']['recall'])} / {f2(yo['all_tags']['precision'])}).
-- Podcast sounds at the dataset's `agreed` thresholds, set by agreement with outside labellers. On NonverbalTTS
-  test: laughs {pair(nv['v3'], 'laughs')} (previous {pair(nv['melati'], 'laughs')}), breaths
-  {pair(nv['v3'], 'breathes')} ({pair(nv['melati'], 'breathes')}), coughs {pair(nv['v3'], 'coughs')}
-  ({pair(nv['melati'], 'coughs')}). On NVSpeech's Mandarin labels: laughs {pair(ext['v3']['nvspeech'], 'laughs')}
-  ({pair(ext['melati']['nvspeech'], 'laughs')}).
-- The dataset's confirmed `[sighs]`, `[gasps]`, `[cries]` and `<shout>`.
+- **Timestamps.** Asked for timestamps, it puts every sound tag and every phrase between Whisper's timestamp tokens.
+  It gives a well-formed answer for {tm['well_formed']:,} of {tm['rows']:,} held-out rows, and
+  {100 * pt['start_error']['within_0.5s']:.0f}% of the sound tags it times start within 0.5 s of the dataset's
+  aligned time. The previous version was never shown timestamps.
+- **Sounds voted with outside labellers.** Two recognisers that never trained on a row's recording and
+  [Multilingual-NVASR](https://huggingface.co/CharlesNi/Multilingual-NVASR) labelled the training rows again. A laugh
+  or breath they both hear is added ({vote['laughs']['by']['stt+outside']:,} laughs,
+  {vote['breathes']['by']['stt+outside']:,} breaths); none is removed. A cough or sigh stays where two of the three
+  have it. On NonverbalTTS test: laughs {pair(nv[NEW], 'laughs')} (previous {pair(nv[OLD], 'laughs')}), breaths
+  {pair(nv[NEW], 'breathes')} ({pair(nv[OLD], 'breathes')}), coughs {pair(nv[NEW], 'coughs')}
+  ({pair(nv[OLD], 'coughs')}). On NVSpeech's Mandarin labels: breaths {pair(ext[NEW]['nvspeech'], 'breathes')}
+  ({pair(ext[OLD]['nvspeech'], 'breathes')}).
+- Tags in {len(ylangs)} languages, as before. On YODAS2 test rows it finds {f2(yn['all_tags']['recall'])} of the tags at {f2(yn['all_tags']['precision'])}
+  precision (previous version {f2(yo['all_tags']['recall'])} / {f2(yo['all_tags']['precision'])}).
 - Read speech in {tr['replay_languages']} languages replayed, so plain transcription holds: FLEURS Malay
   {100 * tg['ms']['error_rate']:.1f}%, Mandarin {100 * tg['zh']['error_rate']:.1f}% character error.
 
@@ -342,8 +352,8 @@ Fillers are written as the words spoken ("um", "erm", "emm"). Neutral speech car
 ## Recorded speech
 
 {s['rows']:,} rows drawn at random from recordings held out of training (podcasts, films, cartoons and YODAS2
-videos), scored against the tags this version trained toward. The previous version trained toward earlier labels
-of the same kinds, so its columns show how far the labels moved as much as the model.
+videos), scored against the tags this version trained toward. The previous version trained toward the same
+labels before the vote added laughs and breaths to them.
 
 | tag | group | tags in the test rows | recall | precision | previous recall | previous precision |
 |---|---|---|---|---|---|---|
@@ -357,6 +367,29 @@ of the same kinds, so its columns show how far the labels moved as much as the m
 - Its words differ from the dataset's transcript at a word error rate of {100 * s['wer_words']:.1f}% (tags removed;
   previous version {100 * sp['wer_words']:.1f}%).
 - Kinds with under {MIN_ROWS} test tags are left out of the table: {", ".join(sorted(few)) or "none"}.
+
+## Timestamps
+
+With `return_timestamps=True` the answer comes in segments. A sound tag is a segment of its own; the words between
+two sounds are a segment, cut again at a sentence's end or a pause; a span's opening and closing tags stay with its
+first and last words.
+
+    <|0.00|>[laughs]<|0.20|><|0.24|><happy>Okay, jom, minggu ni.</happy><|1.42|>
+
+Measured on {tm['rows']:,} held-out rows against the dataset's word alignment and event times:
+
+| | |
+|---|---|
+| answers with well-formed timestamps | {tm['well_formed']:,} of {tm['rows']:,} |
+| sound tags in the reference | {pt['reference']:,} |
+| of those, written as a segment of their own | {pt['given_a_segment']:,} |
+| their start within 0.2 s / 0.5 s of the reference | {100 * pt['start_error']['within_0.2s']:.0f}% / {100 * pt['start_error']['within_0.5s']:.0f}% |
+| their end within 0.2 s / 0.5 s | {100 * pt['end_error']['within_0.2s']:.0f}% / {100 * pt['end_error']['within_0.5s']:.0f}% |
+| median start error | {pt['start_error']['median_s']:.2f} s |
+| word segments starting within 0.2 s (segments with the reference's words) | {100 * ws['start_error']['within_0.2s']:.0f}% |
+
+The reference times are the pipeline's own (a forced aligner and sound taggers), not a human's. Timestamps were
+trained and measured on clips of at most 30 s.
 
 ## Other languages
 
@@ -387,14 +420,20 @@ and other-sound columns are the ones that should be near zero. {loops}
 {compare_section(cmp, img)}## Training
 
 One pass from the previous version over the rows below and {tr['replay_clips']:,} Common Voice 22 clips in
-{tr['replay_languages']} languages (shown twice), learning rate {lr}, {tr['steps']:,} steps.
+{tr['replay_languages']} languages (shown twice), learning rate {lr}, {tr['steps']:,} steps. A row with a timed text
+({tr['train_rows_with_timed_text']:,} of them) was shown with its timestamps half of the time.
 
 | source | rows | hours | languages |
 |---|---|---|---|
 {tr_rows}
 
-- Podcast rows: the sound tags re-drawn at the `agreed` thresholds ({steps['podcast_changed']:,} rows changed) and
-  the four confirmed tags added; every podcast row whose text changed and a sample of the rest are in the table.
+- The rows are the previous version's: podcast sounds at the dataset's `agreed` thresholds, the confirmed
+  `[sighs]`, `[gasps]`, `[cries]` and `<shout>`, and the YODAS2 configurations' tags.
+- The vote changed {tr['vote']['rows_changed']:,} rows. Laughs went from {vote['laughs']['before']:,} to
+  {vote['laughs']['after']:,} and breaths from {vote['breathes']['before']:,} to {vote['breathes']['after']:,}
+  (added only); coughs from {vote['coughs']['before']:,} to {vote['coughs']['after']:,} and sighs from
+  {vote['sighs']['before']:,} to {vote['sighs']['after']:,} (two of three labellers). Multilingual-NVASR is
+  CC BY-NC 4.0; it labelled rows and is not part of this model.
 - Film and cartoon tags are those that two of three labellers put at the same place.
 - Rows of a rare kind are shown more often. Fast and slow mark the fastest and slowest 5% of a language's rows in
   syllables a second; loud and soft mark a row 6 dB over or under its speaker's median level.
@@ -405,12 +444,13 @@ One pass from the previous version over the rows below and {tr['replay_clips']:,
   the model was trained toward. NonverbalTTS is human-checked, in English only.
 - Weakest kinds: {", ".join(weak) or "none"}. Loud and soft need the level of the audio, which Whisper's input
   features normalise away.
-- It writes more laughs and breaths than the previous version, and fewer of them are confirmed by NonverbalTTS's
-  annotators (laughs {f2(nv['v3']['per_kind']['laughs']['precision'])} against
-  {f2(nv['melati']['per_kind']['laughs']['precision'])}).
+- NonverbalTTS's annotators confirm fewer of its laughs than of the second version's
+  ({f2(nv[NEW]['per_kind']['laughs']['precision'])} against {f2(nv['melati']['per_kind']['laughs']['precision'])}),
+  for about twice the recall. Multilingual-NVASR still finds about twice its breaths there.
+- On {r6n['rows']:,} recorded Malay test rows of podcasts, films and cartoons its word error against the dataset's
+  transcript is {100 * r6n['wer_words']:.1f}%, the previous version's {100 * r6o['wer_words']:.1f}%.
 - {"Its words trail stock whisper-large-v3 in " + listed(worse) + " on FLEURS, so for plain transcription there the stock model is the better choice." if worse else "Its FLEURS error is within half a point of stock whisper-large-v3 or better in every language measured."}
-  Long-form decoding with timestamps was not trained or measured.
-- The tags hold no time stamps. The dataset's rows carry timed events; this model writes their rendering as text.
+  Long-form decoding (audio over 30 s) was not trained or measured.
 
 ## Use
 
@@ -421,6 +461,14 @@ from transformers import pipeline
 asr = pipeline("automatic-speech-recognition", "{repo}", torch_dtype=torch.bfloat16, device="cuda")
 out = asr("clip.wav", generate_kwargs={{"language": "ms", "task": "transcribe"}})
 print(out["text"])
+```
+
+With timestamps, read the segments from `chunks` (the joined `text` has no space between them):
+
+```python
+out = asr("clip.wav", return_timestamps=True, generate_kwargs={{"language": "ms", "task": "transcribe"}})
+for c in out["chunks"]:
+    print(c["timestamp"], c["text"])        # (0.0, 0.2) [laughs]
 ```
 
 Whisper's temperature fallback decodes an answer again when its tokens repeat, a guard against loops:
@@ -450,7 +498,7 @@ def main():
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     rd = lambda k: json.loads((a.results / "roundtrip" / FILES[k]).read_text())   # noqa: E731
-    figure_kinds(rd("test")["models"][NEW], a.out / "figures/kinds.png")
+    figure_kinds(rd("test")[FILES["test_key"]][NEW], a.out / "figures/kinds.png")
     figure_languages(rd("bench"), a.out / "figures/languages.png")
     figure_fleurs(rd("fleurs"), rd("loops")["models"][FILES["loops_model"]], a.out / "figures/fleurs.png")
     figure_compare(rd("compare"), a.out / "figures/compare.png")

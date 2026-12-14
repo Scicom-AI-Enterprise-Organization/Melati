@@ -1,0 +1,25 @@
+{
+ "rows": 1447729,
+ "timed": 1447721,
+ "segments": 3120625,
+ "not_timed": 5,
+ "no_annotation": 3,
+ "by_set": {
+  "podcast": {
+   "rows": 937264,
+   "timed": 937256
+  },
+  "film": {
+   "rows": 165514,
+   "timed": 165514
+  },
+  "yodas_random": {
+   "rows": 244301,
+   "timed": 244301
+  },
+  "yodas_mined": {
+   "rows": 100650,
+   "timed": 100650
+  }
+ }
+}

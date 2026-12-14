@@ -44,6 +44,8 @@ asr = pipeline("automatic-speech-recognition", "Scicom-intl/Melati-Tags-Whisper-
 print(asr("clip.wav", generate_kwargs={"language": "ms", "task": "transcribe"})["text"])
 ```
 
+With `return_timestamps=True` each sound tag and each phrase comes back as a timed segment in `chunks`.
+
 **Run the pipeline on your own audio** (Linux, NVIDIA GPUs; setup in [`docs/setup.md`](docs/setup.md)):
 
 ```bash
@@ -207,7 +209,7 @@ cough the other labeller mostly agrees. It writes fewer of them, as its threshol
 
 | model | what it does | how well |
 |---|---|---|
-| [Melati-Tags-Whisper-Large-V3](https://huggingface.co/Scicom-intl/Melati-Tags-Whisper-Large-V3) | transcription with the tags written inline, in Malay, English and 16 YODAS2 languages | 0.76 of the dataset's tags on held-out recordings at 0.71 precision; YODAS2 test 0.50 / 0.69 |
+| [Melati-Tags-Whisper-Large-V3](https://huggingface.co/Scicom-intl/Melati-Tags-Whisper-Large-V3) | transcription with the tags written inline, in Malay, English and 16 YODAS2 languages | 0.78 of the dataset's tags on held-out recordings at 0.73 precision; YODAS2 test 0.54 / 0.67; timestamps on the tags, 86% of timed sounds within 0.5 s |
 | [Melati-Whisper-Large-V3](https://huggingface.co/Scicom-intl/Melati-Whisper-Large-V3) | transcription that writes nothing over non-speech | words over 0.0% of silent clips (whisper-large-v3: 61.9%) |
 | [Melati-NonVerbal-Whisper-Large-V3](https://huggingface.co/Scicom-intl/Melati-NonVerbal-Whisper-Large-V3) | breaths, laughs and coughs with their times | 70% of breaths at 83% precision, 71% of laughs at 77% |
 | [Melati-Emotion-Heads](https://huggingface.co/Scicom-intl/Melati-Emotion-Heads) | seven emotions | UAR 0.598 on held-out corpora, seven models averaged |
@@ -220,6 +222,7 @@ model here trained on them.
 
 | model | laughs (56) | breaths (306) | coughs (29) | happy (66) | word error rate |
 |---|---|---|---|---|---|
+| Melati-Tags-Whisper-Large-V3 (fourth version) | 0.79 / 0.75 | 0.49 / 0.92 | 0.59 / 0.89 | 0.41 / 0.79 | 10.0% |
 | Melati-Tags-Whisper-Large-V3 (third version) | 0.79 / 0.73 | 0.44 / 0.94 | 0.45 / 0.81 | 0.47 / 0.78 | 10.1% |
 | Melati-Tags-Whisper-Large-V3 (second version) | 0.36 / 0.91 | 0.21 / 0.93 | 0.28 / 0.80 | 0.45 / 0.75 | 10.0% |
 | Multilingual-NVASR | 0.38 / 0.91 | 0.89 / 0.95 | 0.79 / 0.96 | 0.20 / 0.45 | 9.3% |
