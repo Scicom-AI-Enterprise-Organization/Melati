@@ -23,6 +23,7 @@ on) through the pipeline and counts the answers that are a loop with and without
 charts and the result files to a repository that exists, without the weights (deploy/box_rt_card_stt.sh).
 """
 import argparse
+import importlib
 import json
 import os
 import shutil
@@ -44,7 +45,7 @@ def build(a):
             shutil.copy2(f, a.out / f.name)
     (a.out / "generation_config.json").write_text(json.dumps(g, indent=2) + "\n")
     (a.out / "results").mkdir(exist_ok=True)
-    for name in RESULTS:
+    for name in (importlib.import_module(a.card_module).RESULTS if a.card_module else RESULTS):
         shutil.copy2(a.results / name, a.out / "results" / name)
     shutil.copy2(a.card / "README.md", a.out / "README.md")
     shutil.copytree(a.card / "figures", a.out / "figures", dirs_exist_ok=True)
@@ -189,6 +190,7 @@ def main():
     b = sub.add_parser("build")
     b.add_argument("--ckpt", type=Path, required=True); b.add_argument("--card", type=Path, required=True)
     b.add_argument("--results", type=Path, required=True); b.add_argument("--out", type=Path, required=True)
+    b.add_argument("--card-module", default=None, help="another card's module, for its RESULTS (roundtrip.expr_card)")
     c = sub.add_parser("check")
     c.add_argument("--model", required=True); c.add_argument("--rt", type=Path, required=True)
     c.add_argument("--rows", type=int, default=96); c.add_argument("--floor", type=float, default=0.6)

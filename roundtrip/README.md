@@ -568,7 +568,10 @@ from the Hub in an empty cache, and only then opens it. The TTS is not released.
 
 ## A recogniser continued on acted and synthetic speech (`roundtrip/expr_sets.py`, `results/roundtrip/stt_expre*.json`)
 
-Not released. Six sets of acted and synthetic expressive speech (`expr_sets.READERS`; 107,672 clips kept, 567 h)
+The third run below is released for research as
+[Expressive-Tags-Whisper-Large-V3](https://huggingface.co/Scicom-intl/Expressive-Tags-Whisper-Large-V3), a repository
+of its own, since it is no longer trained on Melati alone (`roundtrip/expr_card.py`; `deploy/box_rt_release_stt.sh`
+with `CARD=roundtrip.expr_card`). Six sets of acted and synthetic expressive speech (`expr_sets.READERS`; 107,672 clips kept, 567 h)
 hold kinds Melati's rows seldom do: crying, gasps, hums, groans, screams. Every source tag is mapped to Melati's
 kinds or dropped, a clip's words are the recogniser's own where they stay within 0.15 character error of the script,
 and a prompted tag stays only where a labeller hears it. The recogniser was continued for one pass over the six sets
