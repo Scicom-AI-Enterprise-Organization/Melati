@@ -566,6 +566,43 @@ from the Hub in an empty cache, and only then opens it. The TTS is not released.
   try with the zh-TW transcripts left traditional scored within 0.3 points of it everywhere. The card
   (`stt_card.py`'s `FILES`) reads these files; the first version's are kept for its note on what changed.
 
+## A recogniser continued on acted and synthetic speech (`roundtrip/expr_sets.py`, `results/roundtrip/stt_expre*.json`)
+
+Not released. Six sets of acted and synthetic expressive speech (`expr_sets.READERS`; 107,672 clips kept, 567 h)
+hold kinds Melati's rows seldom do: crying, gasps, hums, groans, screams. Every source tag is mapped to Melati's
+kinds or dropped, a clip's words are the recogniser's own where they stay within 0.15 character error of the script,
+and a prompted tag stays only where a labeller hears it. The recogniser was continued for one pass over the six sets
+and Melati rows under three label rules (`stt_expressive.json`, `stt_expre.json`, `expr_confirm_v3a.json`):
+
+| Labels of the six sets | Continued from | NonverbalTTS laughs | breaths | word error |
+|---|---|---|---|---|
+| the second version's words and breaths, prompted tags confirmed | third version | 0.43 / 0.89 | 0.33 / 0.92 | 11.8% |
+| the third version's words, breaths and pauses | third version | 0.36 / 0.77 | 0.42 / 0.93 | 13.8% |
+| the third version's, with its laughs, coughs, throat clearing, delivery and emotions adopted | fourth version | 0.70 / 0.71 | 0.44 / 0.94 | 10.2% |
+| (the fourth version itself) | | 0.79 / 0.75 | 0.49 / 0.92 | 10.0% |
+
+The first two rules lost the laughs on real speech. Their labels held only the laughs a script asked for, so a laugh
+the recogniser heard and no script named was a laugh the label left out, and 567 h of such labels taught it not to
+write them. Under the third rule (`expr_sets confirm --adopt`) the label takes what the labeller hears, except the
+kinds it writes far too often on acted speech (sighs, sniffs, gasps, crying, groans, screams, hums, sneezes:
+`--leave`), which stay the sources' own.
+
+The third run beside the fourth version it started from:
+
+- **Real speech is within a few points.** NVSpeech laughs 0.42 / 0.87 (0.40 / 0.89), breaths 0.61 / 0.72 (0.62 /
+  0.72); Scribe laughs 0.33 / 0.96 (0.35 / 0.96); NonverbalTTS coughs 0.59 / 0.89 (the same); YODAS2 test 0.54 / 0.68
+  (0.54 / 0.67); round 6's rows 0.76 / 0.74 at 11.6% word error (0.76 / 0.76 at 12.0%).
+- **What it costs.** NonverbalTTS laughs 39 of 56 found against 44. On 4,000 held-out Melati rows 12.4% word error
+  against 11.4%, and a tag in 436 of 2,476 untagged rows against 355. FLEURS Malay 9.6% against 9.3%, with a tag in
+  107 clips against 80. On round 6's rows sighs 0.52 found against 0.74 (27 rows) and gasps 0.49 against 0.63 (156).
+- **Timestamps hold**: well formed in 3,998 of 4,000 rows, 761 of 858 reference sound tags a segment of their own,
+  86% of those starting within 0.5 s (`timed_expre.json`).
+- **The six sets' held-out clips** (5,111 clips, 10,556 tags, `stt_expre_heldout.json`): 0.80 / 0.82 against 0.84 /
+  0.69. The kinds the sources supply: crying 0.81 / 0.74 (0.71 / 0.29), gasps 0.39 / 0.77 (0.21 / 0.28), hums 0.71 /
+  0.62 (none written), screams 0.95 / 0.75 (0.75 / 0.61), groans 0.50 / 0.46 (0.18 / 0.34), throat clearing 0.91 /
+  0.79 (0.55 / 0.79). The adopted kinds on these clips are the third version's own output, so they say nothing for
+  or against either model; the sources' kinds do not depend on it.
+
 ## A loss weighted on the event's frames (`roundtrip/event_times.py`, `pack.py --events`, `tts_train.py --event-weight`)
 
 The sounds that fail are a fraction of a second inside a clip of several, so their speech tokens are a small part

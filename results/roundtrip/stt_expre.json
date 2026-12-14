@@ -1,0 +1,6743 @@
+{
+ "models": {
+  "rel": {
+   "nonverbaltts": {
+    "clips": 359,
+    "wer": 0.1004,
+    "per_kind": {
+     "laughs": {
+      "reference": 56,
+      "written": 22,
+      "both": 20,
+      "precision": 0.9091,
+      "recall": 0.3571,
+      "f1": 0.5128
+     },
+     "breathes": {
+      "reference": 306,
+      "written": 69,
+      "both": 64,
+      "precision": 0.9275,
+      "recall": 0.2092,
+      "f1": 0.3413
+     },
+     "coughs": {
+      "reference": 29,
+      "written": 10,
+      "both": 8,
+      "precision": 0.8,
+      "recall": 0.2759,
+      "f1": 0.4103
+     },
+     "sighs": {
+      "reference": 0,
+      "written": 1,
+      "both": 0,
+      "precision": 0.0,
+      "recall": null,
+      "f1": 0.0
+     },
+     "sniffs": {
+      "reference": 0,
+      "written": 1,
+      "both": 0,
+      "precision": 0.0,
+      "recall": null,
+      "f1": 0.0
+     },
+     "groans": {
+      "reference": 3,
+      "written": 0,
+      "both": 0,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0
+     },
+     "happy": {
+      "reference": 66,
+      "written": 40,
+      "both": 30,
+      "precision": 0.75,
+      "recall": 0.4545,
+      "f1": 0.566
+     },
+     "sad": {
+      "reference": 6,
+      "written": 0,
+      "both": 0,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0
+     },
+     "angry": {
+      "reference": 1,
+      "written": 1,
+      "both": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+     }
+    }
+   },
+   "outside": {
+    "nvspeech": {
+     "clips": 10000,
+     "per_kind": {
+      "laughs": {
+       "reference": 1093,
+       "written": 55,
+       "both": 49,
+       "precision": 0.8909,
+       "recall": 0.0448,
+       "f1": 0.0854
+      },
+      "breathes": {
+       "reference": 4155,
+       "written": 263,
+       "both": 176,
+       "precision": 0.6692,
+       "recall": 0.0424,
+       "f1": 0.0797
+      },
+      "coughs": {
+       "reference": 218,
+       "written": 1,
+       "both": 1,
+       "precision": 1.0,
+       "recall": 0.0046,
+       "f1": 0.0091
+      },
+      "sighs": {
+       "reference": 422,
+       "written": 1,
+       "both": 1,
+       "precision": 1.0,
+       "recall": 0.0024,
+       "f1": 0.0047
+      },
+      "clears throat": {
+       "reference": 0,
+       "written": 3,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "cries": {
+       "reference": 3,
+       "written": 0,
+       "both": 0,
+       "precision": null,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "happy": {
+       "reference": 0,
+       "written": 91,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "sad": {
+       "reference": 0,
+       "written": 4,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "angry": {
+       "reference": 0,
+       "written": 63,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "fearful": {
+       "reference": 0,
+       "written": 1,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "disgusted": {
+       "reference": 0,
+       "written": 2,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "surprised": {
+       "reference": 0,
+       "written": 19,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      }
+     }
+    },
+    "scribe": {
+     "clips": 15824,
+     "per_kind": {
+      "laughs": {
+       "reference": 5062,
+       "written": 1144,
+       "both": 1128,
+       "precision": 0.986,
+       "recall": 0.2228,
+       "f1": 0.3635
+      },
+      "breathes": {
+       "reference": 130,
+       "written": 1513,
+       "both": 33,
+       "precision": 0.0218,
+       "recall": 0.2538,
+       "f1": 0.0402
+      },
+      "coughs": {
+       "reference": 139,
+       "written": 114,
+       "both": 36,
+       "precision": 0.3158,
+       "recall": 0.259,
+       "f1": 0.2846
+      },
+      "sighs": {
+       "reference": 244,
+       "written": 10,
+       "both": 7,
+       "precision": 0.7,
+       "recall": 0.0287,
+       "f1": 0.0551
+      },
+      "sniffs": {
+       "reference": 83,
+       "written": 45,
+       "both": 24,
+       "precision": 0.5333,
+       "recall": 0.2892,
+       "f1": 0.375
+      },
+      "clears throat": {
+       "reference": 451,
+       "written": 44,
+       "both": 42,
+       "precision": 0.9545,
+       "recall": 0.0931,
+       "f1": 0.1697
+      },
+      "cries": {
+       "reference": 4,
+       "written": 4,
+       "both": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "groans": {
+       "reference": 0,
+       "written": 2,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "happy": {
+       "reference": 0,
+       "written": 2522,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "sad": {
+       "reference": 0,
+       "written": 82,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "angry": {
+       "reference": 0,
+       "written": 279,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "fearful": {
+       "reference": 0,
+       "written": 3,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "disgusted": {
+       "reference": 0,
+       "written": 41,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "surprised": {
+       "reference": 0,
+       "written": 53,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      }
+     }
+    }
+   },
+   "round6_rows": {
+    "rows": 2617,
+    "wer_words": 0.1267,
+    "cer_words": 0.0553,
+    "all_tags": {
+     "ref": 4145,
+     "hyp": 3454,
+     "recall": 0.7469,
+     "precision": 0.8964
+    },
+    "untagged_rows_given_a_tag": [
+     15,
+     200
+    ],
+    "per_kind": {
+     "angry": {
+      "ref": 230,
+      "hyp": 202,
+      "recall": 0.8304,
+      "precision": 0.9455
+     },
+     "breathes": {
+      "ref": 590,
+      "hyp": 584,
+      "recall": 0.8695,
+      "precision": 0.8784
+     },
+     "clears throat": {
+      "ref": 34,
+      "hyp": 30,
+      "recall": 0.7353,
+      "precision": 0.8333
+     },
+     "coughs": {
+      "ref": 118,
+      "hyp": 79,
+      "recall": 0.6356,
+      "precision": 0.9494
+     },
+     "cries": {
+      "ref": 39,
+      "hyp": 32,
+      "recall": 0.6923,
+      "precision": 0.8438
+     },
+     "disgusted": {
+      "ref": 24,
+      "hyp": 22,
+      "recall": 0.7917,
+      "precision": 0.8636
+     },
+     "fearful": {
+      "ref": 39,
+      "hyp": 36,
+      "recall": 0.7179,
+      "precision": 0.7778
+     },
+     "gasps": {
+      "ref": 156,
+      "hyp": 132,
+      "recall": 0.7244,
+      "precision": 0.8561
+     },
+     "happy": {
+      "ref": 825,
+      "hyp": 814,
+      "recall": 0.9079,
+      "precision": 0.9201
+     },
+     "laughs": {
+      "ref": 432,
+      "hyp": 427,
+      "recall": 0.9074,
+      "precision": 0.918
+     },
+     "pause": {
+      "ref": 205,
+      "hyp": 108,
+      "recall": 0.4732,
+      "precision": 0.8981
+     },
+     "sad": {
+      "ref": 202,
+      "hyp": 155,
+      "recall": 0.703,
+      "precision": 0.9161
+     },
+     "shout": {
+      "ref": 1,
+      "hyp": 0,
+      "recall": 0.0,
+      "precision": null
+     },
+     "sighs": {
+      "ref": 27,
+      "hyp": 22,
+      "recall": 0.8148,
+      "precision": 1.0
+     },
+     "sniffs": {
+      "ref": 200,
+      "hyp": 161,
+      "recall": 0.79,
+      "precision": 0.9814
+     },
+     "surprised": {
+      "ref": 66,
+      "hyp": 55,
+      "recall": 0.8182,
+      "precision": 0.9818
+     }
+    }
+   },
+   "yodas_test": {
+    "all_tags": {
+     "ref": 4029,
+     "hyp": 1685,
+     "recall": 0.2552,
+     "precision": 0.6101
+    },
+    "rows": 8736,
+    "by_language": {
+     "de": {
+      "rows": 2585,
+      "error_rate": 0.0925,
+      "unit": "word",
+      "recall": 0.4245,
+      "precision": 0.7183
+     },
+     "en": {
+      "rows": 132,
+      "error_rate": 0.2544,
+      "unit": "word",
+      "recall": 0.2581,
+      "precision": 0.1212
+     },
+     "fr": {
+      "rows": 2073,
+      "error_rate": 0.067,
+      "unit": "word",
+      "recall": 0.079,
+      "precision": 0.349
+     },
+     "ja": {
+      "rows": 1773,
+      "error_rate": 0.1073,
+      "unit": "character",
+      "recall": 0.0774,
+      "precision": 0.5942
+     },
+     "ko": {
+      "rows": 433,
+      "error_rate": 0.0457,
+      "unit": "character",
+      "recall": 0.5355,
+      "precision": 0.6029
+     },
+     "zh": {
+      "rows": 1740,
+      "error_rate": 0.0777,
+      "unit": "character",
+      "recall": 0.0083,
+      "precision": 0.1724
+     }
+    }
+   },
+   "expressive_test": {
+    "eleven": {
+     "rows": 93,
+     "wer_words": 0.0,
+     "cer_words": 0.0,
+     "all_tags": {
+      "ref": 289,
+      "hyp": 166,
+      "recall": 0.5225,
+      "precision": 0.9096
+     },
+     "untagged_rows_given_a_tag": [
+      0,
+      13
+     ],
+     "per_kind": {
+      "angry": {
+       "ref": 1,
+       "hyp": 1,
+       "recall": 1.0,
+       "precision": 1.0
+      },
+      "breathes": {
+       "ref": 117,
+       "hyp": 112,
+       "recall": 0.8974,
+       "precision": 0.9375
+      },
+      "coughs": {
+       "ref": 0,
+       "hyp": 1,
+       "recall": null,
+       "precision": 0.0
+      },
+      "cries": {
+       "ref": 2,
+       "hyp": 0,
+       "recall": 0.0,
+       "precision": null
+      },
+      "fearful": {
+       "ref": 1,
+       "hyp": 0,
+       "recall": 0.0,
+       "precision": null
+      },
+      "gasps": {
+       "ref": 28,
+       "hyp": 1,
+       "recall": 0.0,
+       "precision": 0.0
+      },
+      "happy": {
+       "ref": 5,
+       "hyp": 1,
+       "recall": 0.2,
+       "precision": 1.0
+      },
+      "laughs": {
+       "ref": 20,
+       "hyp": 3,
+       "recall": 0.15,
+       "precision": 1.0
+      },
+      "pause": {
+       "ref": 36,
+       "hyp": 35,
+       "recall": 0.9722,
+       "precision": 1.0
+      },
+      "sad": {
+       "ref": 40,
+       "hyp": 1,
+       "recall": 0.0,
+       "precision": 0.0
+      },
+      "sighs": {
+       "ref": 32,
+       "hyp": 11,
+       "recall": 0.1875,
+       "precision": 0.5455
+      },
+      "surprised": {
+       "ref": 5,
+       "hyp": 0,
+       "recall": 0.0,
+       "precision": null
+      }
+     }
+    },
+    "gbursts": {
+     "rows": 1344,
+     "wer_words": 0.0006,
+     "cer_words": 0.0002,
+     "all_tags": {
+      "ref": 2497,
+      "hyp": 2314,
+      "recall": 0.8074,
+      "precision": 0.8712
+     },
+     "untagged_rows_given_a_tag": [
+      24,
+      414
+     ],
+     "per_kind": {
+      "angry": {
+       "ref": 4,
+       "hyp": 3,
+       "recall": 0.5,
+       "precision": 0.6667
+      },
+      "breathes": {
+       "ref": 1247,
+       "hyp": 1245,
+       "recall": 0.992,
+       "precision": 0.9936
+      },
+      "clears throat": {
+       "ref": 0,
+       "hyp": 7,
+       "recall": null,
+       "precision": 0.0
+      },
+      "coughs": {
+       "ref": 10,
+       "hyp": 32,
+       "recall": 0.8,
+       "precision": 0.25
+      },
+      "cries": {
+       "ref": 3,
+       "hyp": 3,
+       "recall": 0.0,
+       "precision": 0.0
+      },
+      "disgusted": {
+       "ref": 21,
+       "hyp": 2,
+       "recall": 0.0476,
+       "precision": 0.5
+      },
+      "fearful": {
+       "ref": 1,
+       "hyp": 1,
+       "recall": 0.0,
+       "precision": 0.0
+      },
+      "gasps": {
+       "ref": 2,
+       "hyp": 4,
+       "recall": 0.0,
+       "precision": 0.0
+      },
+      "happy": {
+       "ref": 193,
+       "hyp": 46,
+       "recall": 0.114,
+       "precision": 0.4783
+      },
+      "laughs": {
+       "ref": 72,
+       "hyp": 84,
+       "recall": 0.5139,
+       "precision": 0.4405
+      },
+      "pause": {
+       "ref": 697,
+       "hyp": 700,
+       "recall": 1.0,
+       "precision": 0.9957
+      },
+      "sad": {
+       "ref": 170,
+       "hyp": 2,
+       "recall": 0.0118,
+       "precision": 1.0
+      },
+      "sighs": {
+       "ref": 32,
+       "hyp": 116,
+       "recall": 0.1562,
+       "precision": 0.0431
+      },
+      "sniffs": {
+       "ref": 1,
+       "hyp": 25,
+       "recall": 0.0,
+       "precision": 0.0
+      },
+      "surprised": {
+       "ref": 42,
+       "hyp": 17,
+       "recall": 0.119,
+       "precision": 0.2941
+      }
+     }
+    },
+    "gemini": {
+     "rows": 1131,
+     "wer_words": 0.0007,
+     "cer_words": 0.0002,
+     "all_tags": {
+      "ref": 1887,
+      "hyp": 1943,
+      "recall": 0.902,
+      "precision": 0.876
+     },
+     "untagged_rows_given_a_tag": [
+      19,
+      380
+     ],
+     "per_kind": {
+      "angry": {
+       "ref": 2,
+       "hyp": 2,
+       "recall": 0.5,
+       "precision": 0.5
+      },
+      "breathes": {
+       "ref": 1122,
+       "hyp": 1062,
+       "recall": 0.9447,
+       "precision": 0.9981
+      },
+      "clears throat": {
+       "ref": 1,
+       "hyp": 7,
+       "recall": 1.0,
+       "precision": 0.1429
+      },
+      "coughs": {
+       "ref": 10,
+       "hyp": 27,
+       "recall": 0.8,
+       "precision": 0.2963
+      },
+      "cries": {
+       "ref": 1,
+       "hyp": 3,
+       "recall": 1.0,
+       "precision": 0.3333
+      },
+      "disgusted": {
+       "ref": 7,
+       "hyp": 2,
+       "recall": 0.1429,
+       "precision": 0.5
+      },
+      "fearful": {
+       "ref": 0,
+       "hyp": 1,
+       "recall": null,
+       "precision": 0.0
+      },
+      "gasps": {
+       "ref": 0,
+       "hyp": 4,
+       "recall": null,
+       "precision": 0.0
+      },
+      "happy": {
+       "ref": 35,
+       "hyp": 39,
+       "recall": 0.1143,
+       "precision": 0.1026
+      },
+      "laughs": {
+       "ref": 82,
+       "hyp": 71,
+       "recall": 0.5244,
+       "precision": 0.6056
+      },
+      "pause": {
+       "ref": 579,
+       "hyp": 577,
+       "recall": 0.9948,
+       "precision": 0.9983
+      },
+      "sad": {
+       "ref": 13,
+       "hyp": 2,
+       "recall": 0.0769,
+       "precision": 0.5
+      },
+      "sighs": {
+       "ref": 22,
+       "hyp": 94,
+       "recall": 0.1818,
+       "precision": 0.0426
+      },
+      "sniffs": {
+       "ref": 1,
+       "hyp": 19,
+       "recall": 1.0,
+       "precision": 0.0526
+      },
+      "surprised": {
+       "ref": 12,
+       "hyp": 13,
+       "recall": 0.0833,
+       "precision": 0.0769
+      }
+     }
+    },
+    "manglish": {
+     "rows": 485,
+     "wer_words": 0.0006,
+     "cer_words": 0.0001,
+     "all_tags": {
+      "ref": 171,
+      "hyp": 428,
+      "recall": 0.8421,
+      "precision": 0.3364
+     },
+     "untagged_rows_given_a_tag": [
+      151,
+      341
+     ],
+     "per_kind": {
+      "angry": {
+       "ref": 4,
+       "hyp": 12,
+       "recall": 1.0,
+       "precision": 0.3333
+      },
+      "breathes": {
+       "ref": 45,
+       "hyp": 45,
+       "recall": 1.0,
+       "precision": 1.0
+      },
+      "coughs": {
+       "ref": 0,
+       "hyp": 2,
+       "recall": null,
+       "precision": 0.0
+      },
+      "cries": {
+       "ref": 1,
+       "hyp": 1,
+       "recall": 1.0,
+       "precision": 1.0
+      },
+      "fearful": {
+       "ref": 6,
+       "hyp": 0,
+       "recall": 0.0,
+       "precision": null
+      },
+      "gasps": {
+       "ref": 0,
+       "hyp": 2,
+       "recall": null,
+       "precision": 0.0
+      },
+      "happy": {
+       "ref": 46,
+       "hyp": 140,
+       "recall": 0.7609,
+       "precision": 0.25
+      },
+      "laughs": {
+       "ref": 15,
+       "hyp": 12,
+       "recall": 0.8,
+       "precision": 1.0
+      },
+      "pause": {
+       "ref": 37,
+       "hyp": 37,
+       "recall": 1.0,
+       "precision": 1.0
+      },
+      "sad": {
+       "ref": 3,
+       "hyp": 5,
+       "recall": 0.0,
+       "precision": 0.0
+      },
+      "sighs": {
+       "ref": 10,
+       "hyp": 10,
+       "recall": 1.0,
+       "precision": 1.0
+      },
+      "surprised": {
+       "ref": 2,
+       "hyp": 6,
+       "recall": 0.0,
+       "precision": 0.0
+      },
+      "whisper": {
+       "ref": 2,
+       "hyp": 0,
+       "recall": 0.0,
+       "precision": null
+      }
+     }
+    },
+    "vabursts": {
+     "rows": 394,
+     "wer_words": 0.0,
+     "cer_words": 0.0,
+     "all_tags": {
+      "ref": 395,
+      "hyp": 512,
+      "recall": 0.8,
+      "precision": 0.6172
+     },
+     "untagged_rows_given_a_tag": [
+      47,
+      113
+     ],
+     "per_kind": {
+      "breathes": {
+       "ref": 120,
+       "hyp": 105,
+       "recall": 0.875,
+       "precision": 1.0
+      },
+      "clears throat": {
+       "ref": 2,
+       "hyp": 0,
+       "recall": 0.0,
+       "precision": null
+      },
+      "coughs": {
+       "ref": 20,
+       "hyp": 44,
+       "recall": 0.95,
+       "precision": 0.4318
+      },
+      "cries": {
+       "ref": 12,
+       "hyp": 9,
+       "recall": 0.6667,
+       "precision": 0.8889
+      },
+      "gasps": {
+       "ref": 15,
+       "hyp": 13,
+       "recall": 0.5333,
+       "precision": 0.6154
+      },
+      "happy": {
+       "ref": 0,
+       "hyp": 3,
+       "recall": null,
+       "precision": 0.0
+      },
+      "laughs": {
+       "ref": 33,
+       "hyp": 64,
+       "recall": 0.7576,
+       "precision": 0.3906
+      },
+      "pause": {
+       "ref": 119,
+       "hyp": 119,
+       "recall": 1.0,
+       "precision": 1.0
+      },
+      "shout": {
+       "ref": 0,
+       "hyp": 1,
+       "recall": null,
+       "precision": 0.0
+      },
+      "sighs": {
+       "ref": 11,
+       "hyp": 96,
+       "recall": 0.8182,
+       "precision": 0.0938
+      },
+      "sniffs": {
+       "ref": 3,
+       "hyp": 19,
+       "recall": 1.0,
+       "precision": 0.1579
+      }
+     }
+    },
+    "vbasr": {
+     "rows": 1669,
+     "wer_words": 0.0003,
+     "cer_words": 0.0002,
+     "all_tags": {
+      "ref": 830,
+      "hyp": 923,
+      "recall": 0.6253,
+      "precision": 0.5623
+     },
+     "untagged_rows_given_a_tag": [
+      84,
+      1051
+     ],
+     "per_kind": {
+      "angry": {
+       "ref": 0,
+       "hyp": 4,
+       "recall": null,
+       "precision": 0.0
+      },
+      "breathes": {
+       "ref": 341,
+       "hyp": 284,
+       "recall": 0.7977,
+       "precision": 0.9577
+      },
+      "clears throat": {
+       "ref": 34,
+       "hyp": 1,
+       "recall": 0.0294,
+       "precision": 1.0
+      },
+      "coughs": {
+       "ref": 18,
+       "hyp": 100,
+       "recall": 0.6667,
+       "precision": 0.12
+      },
+      "cries": {
+       "ref": 69,
+       "hyp": 50,
+       "recall": 0.4928,
+       "precision": 0.68
+      },
+      "fearful": {
+       "ref": 0,
+       "hyp": 1,
+       "recall": null,
+       "precision": 0.0
+      },
+      "gasps": {
+       "ref": 24,
+       "hyp": 8,
+       "recall": 0.25,
+       "precision": 0.75
+      },
+      "happy": {
+       "ref": 0,
+       "hyp": 82,
+       "recall": null,
+       "precision": 0.0
+      },
+      "laughs": {
+       "ref": 86,
+       "hyp": 172,
+       "recall": 0.4535,
+       "precision": 0.2267
+      },
+      "pause": {
+       "ref": 121,
+       "hyp": 120,
+       "recall": 0.9917,
+       "precision": 1.0
+      },
+      "sad": {
+       "ref": 0,
+       "hyp": 2,
+       "recall": null,
+       "precision": 0.0
+      },
+      "shout": {
+       "ref": 0,
+       "hyp": 1,
+       "recall": null,
+       "precision": 0.0
+      },
+      "sighs": {
+       "ref": 31,
+       "hyp": 23,
+       "recall": 0.2581,
+       "precision": 0.3478
+      },
+      "sniffs": {
+       "ref": 6,
+       "hyp": 10,
+       "recall": 0.1667,
+       "precision": 0.1
+      },
+      "surprised": {
+       "ref": 0,
+       "hyp": 2,
+       "recall": null,
+       "precision": 0.0
+      }
+     }
+    }
+   },
+   "fleurs": {
+    "ms": {
+     "clips": 749,
+     "unit": "word",
+     "error_rate": 0.0923,
+     "reference_units": 14556,
+     "clips_given_a_tag": 60,
+     "clips_returned_empty": 0,
+     "tags_written": {
+      "breathes": 56,
+      "soft": 10,
+      "slow": 1,
+      "coughs": 1
+     }
+    },
+    "en": {
+     "clips": 647,
+     "unit": "word",
+     "error_rate": 0.0605,
+     "reference_units": 14485,
+     "clips_given_a_tag": 1,
+     "clips_returned_empty": 0,
+     "tags_written": {
+      "soft": 1
+     }
+    },
+    "id": {
+     "clips": 687,
+     "unit": "word",
+     "error_rate": 0.0759,
+     "reference_units": 13392,
+     "clips_given_a_tag": 1,
+     "clips_returned_empty": 0,
+     "tags_written": {
+      "slow": 1
+     }
+    },
+    "zh": {
+     "clips": 945,
+     "unit": "character",
+     "error_rate": 0.1519,
+     "reference_units": 35696,
+     "clips_given_a_tag": 0,
+     "clips_returned_empty": 0,
+     "tags_written": {}
+    }
+   }
+  },
+  "v3": {
+   "nonverbaltts": {
+    "clips": 359,
+    "wer": 0.1013,
+    "per_kind": {
+     "laughs": {
+      "reference": 56,
+      "written": 60,
+      "both": 44,
+      "precision": 0.7333,
+      "recall": 0.7857,
+      "f1": 0.7586
+     },
+     "breathes": {
+      "reference": 306,
+      "written": 143,
+      "both": 134,
+      "precision": 0.9371,
+      "recall": 0.4379,
+      "f1": 0.5969
+     },
+     "coughs": {
+      "reference": 29,
+      "written": 16,
+      "both": 13,
+      "precision": 0.8125,
+      "recall": 0.4483,
+      "f1": 0.5778
+     },
+     "sighs": {
+      "reference": 0,
+      "written": 2,
+      "both": 0,
+      "precision": 0.0,
+      "recall": null,
+      "f1": 0.0
+     },
+     "sniffs": {
+      "reference": 0,
+      "written": 1,
+      "both": 0,
+      "precision": 0.0,
+      "recall": null,
+      "f1": 0.0
+     },
+     "clears throat": {
+      "reference": 0,
+      "written": 7,
+      "both": 0,
+      "precision": 0.0,
+      "recall": null,
+      "f1": 0.0
+     },
+     "groans": {
+      "reference": 3,
+      "written": 0,
+      "both": 0,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0
+     },
+     "happy": {
+      "reference": 66,
+      "written": 40,
+      "both": 31,
+      "precision": 0.775,
+      "recall": 0.4697,
+      "f1": 0.5849
+     },
+     "sad": {
+      "reference": 6,
+      "written": 0,
+      "both": 0,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0
+     },
+     "angry": {
+      "reference": 1,
+      "written": 2,
+      "both": 1,
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6667
+     },
+     "fearful": {
+      "reference": 0,
+      "written": 4,
+      "both": 0,
+      "precision": 0.0,
+      "recall": null,
+      "f1": 0.0
+     }
+    }
+   },
+   "outside": {
+    "nvspeech": {
+     "clips": 10000,
+     "per_kind": {
+      "laughs": {
+       "reference": 1093,
+       "written": 495,
+       "both": 432,
+       "precision": 0.8727,
+       "recall": 0.3952,
+       "f1": 0.5441
+      },
+      "breathes": {
+       "reference": 4155,
+       "written": 3352,
+       "both": 2439,
+       "precision": 0.7276,
+       "recall": 0.587,
+       "f1": 0.6498
+      },
+      "coughs": {
+       "reference": 218,
+       "written": 21,
+       "both": 13,
+       "precision": 0.619,
+       "recall": 0.0596,
+       "f1": 0.1088
+      },
+      "sighs": {
+       "reference": 422,
+       "written": 41,
+       "both": 21,
+       "precision": 0.5122,
+       "recall": 0.0498,
+       "f1": 0.0907
+      },
+      "sniffs": {
+       "reference": 0,
+       "written": 42,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "clears throat": {
+       "reference": 0,
+       "written": 27,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "cries": {
+       "reference": 3,
+       "written": 1,
+       "both": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "happy": {
+       "reference": 0,
+       "written": 2336,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "sad": {
+       "reference": 0,
+       "written": 51,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "angry": {
+       "reference": 0,
+       "written": 1892,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "fearful": {
+       "reference": 0,
+       "written": 123,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "disgusted": {
+       "reference": 0,
+       "written": 1,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "surprised": {
+       "reference": 0,
+       "written": 728,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      }
+     }
+    },
+    "scribe": {
+     "clips": 15824,
+     "per_kind": {
+      "laughs": {
+       "reference": 5062,
+       "written": 1789,
+       "both": 1719,
+       "precision": 0.9609,
+       "recall": 0.3396,
+       "f1": 0.5018
+      },
+      "breathes": {
+       "reference": 130,
+       "written": 2509,
+       "both": 45,
+       "precision": 0.0179,
+       "recall": 0.3462,
+       "f1": 0.0341
+      },
+      "coughs": {
+       "reference": 139,
+       "written": 150,
+       "both": 35,
+       "precision": 0.2333,
+       "recall": 0.2518,
+       "f1": 0.2422
+      },
+      "sighs": {
+       "reference": 244,
+       "written": 30,
+       "both": 18,
+       "precision": 0.6,
+       "recall": 0.0738,
+       "f1": 0.1314
+      },
+      "sniffs": {
+       "reference": 83,
+       "written": 72,
+       "both": 28,
+       "precision": 0.3889,
+       "recall": 0.3373,
+       "f1": 0.3613
+      },
+      "clears throat": {
+       "reference": 451,
+       "written": 124,
+       "both": 99,
+       "precision": 0.7984,
+       "recall": 0.2195,
+       "f1": 0.3443
+      },
+      "cries": {
+       "reference": 4,
+       "written": 2,
+       "both": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "groans": {
+       "reference": 0,
+       "written": 1,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "happy": {
+       "reference": 0,
+       "written": 2472,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "sad": {
+       "reference": 0,
+       "written": 81,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "angry": {
+       "reference": 0,
+       "written": 408,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "fearful": {
+       "reference": 0,
+       "written": 23,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "disgusted": {
+       "reference": 0,
+       "written": 10,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "surprised": {
+       "reference": 0,
+       "written": 99,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      }
+     }
+    }
+   },
+   "round6_rows": {
+    "rows": 2617,
+    "wer_words": 0.1112,
+    "cer_words": 0.0471,
+    "all_tags": {
+     "ref": 4145,
+     "hyp": 4141,
+     "recall": 0.7587,
+     "precision": 0.7595
+    },
+    "untagged_rows_given_a_tag": [
+     36,
+     200
+    ],
+    "per_kind": {
+     "angry": {
+      "ref": 230,
+      "hyp": 204,
+      "recall": 0.8304,
+      "precision": 0.9363
+     },
+     "breathes": {
+      "ref": 590,
+      "hyp": 881,
+      "recall": 0.9475,
+      "precision": 0.6345
+     },
+     "clears throat": {
+      "ref": 34,
+      "hyp": 81,
+      "recall": 1.0,
+      "precision": 0.4198
+     },
+     "coughs": {
+      "ref": 118,
+      "hyp": 150,
+      "recall": 0.9068,
+      "precision": 0.7133
+     },
+     "cries": {
+      "ref": 39,
+      "hyp": 34,
+      "recall": 0.5641,
+      "precision": 0.6471
+     },
+     "disgusted": {
+      "ref": 24,
+      "hyp": 20,
+      "recall": 0.75,
+      "precision": 0.9
+     },
+     "fearful": {
+      "ref": 39,
+      "hyp": 36,
+      "recall": 0.7436,
+      "precision": 0.8056
+     },
+     "gasps": {
+      "ref": 156,
+      "hyp": 112,
+      "recall": 0.6218,
+      "precision": 0.8661
+     },
+     "happy": {
+      "ref": 825,
+      "hyp": 816,
+      "recall": 0.9042,
+      "precision": 0.9142
+     },
+     "laughs": {
+      "ref": 432,
+      "hyp": 736,
+      "recall": 0.9306,
+      "precision": 0.5462
+     },
+     "pause": {
+      "ref": 205,
+      "hyp": 89,
+      "recall": 0.3561,
+      "precision": 0.8202
+     },
+     "sad": {
+      "ref": 202,
+      "hyp": 158,
+      "recall": 0.7327,
+      "precision": 0.9367
+     },
+     "shout": {
+      "ref": 1,
+      "hyp": 0,
+      "recall": 0.0,
+      "precision": null
+     },
+     "sighs": {
+      "ref": 27,
+      "hyp": 27,
+      "recall": 0.8148,
+      "precision": 0.8148
+     },
+     "sniffs": {
+      "ref": 200,
+      "hyp": 165,
+      "recall": 0.805,
+      "precision": 0.9758
+     },
+     "surprised": {
+      "ref": 66,
+      "hyp": 54,
+      "recall": 0.8182,
+      "precision": 1.0
+     }
+    }
+   },
+   "yodas_test": {
+    "all_tags": {
+     "ref": 4029,
+     "hyp": 2897,
+     "recall": 0.4971,
+     "precision": 0.6914
+    },
+    "rows": 8736,
+    "by_language": {
+     "de": {
+      "rows": 2585,
+      "error_rate": 0.0503,
+      "unit": "word",
+      "recall": 0.6406,
+      "precision": 0.7776
+     },
+     "en": {
+      "rows": 132,
+      "error_rate": 0.2166,
+      "unit": "word",
+      "recall": 0.4839,
+      "precision": 0.3488
+     },
+     "fr": {
+      "rows": 2073,
+      "error_rate": 0.0419,
+      "unit": "word",
+      "recall": 0.3042,
+      "precision": 0.5877
+     },
+     "ja": {
+      "rows": 1773,
+      "error_rate": 0.075,
+      "unit": "character",
+      "recall": 0.4,
+      "precision": 0.673
+     },
+     "ko": {
+      "rows": 433,
+      "error_rate": 0.0331,
+      "unit": "character",
+      "recall": 0.5935,
+      "precision": 0.7459
+     },
+     "zh": {
+      "rows": 1740,
+      "error_rate": 0.06,
+      "unit": "character",
+      "recall": 0.4116,
+      "precision": 0.5497
+     }
+    }
+   },
+   "expressive_test": {
+    "eleven": {
+     "rows": 93,
+     "wer_words": 0.0184,
+     "cer_words": 0.0056,
+     "all_tags": {
+      "ref": 289,
+      "hyp": 323,
+      "recall": 0.4879,
+      "precision": 0.4365
+     },
+     "untagged_rows_given_a_tag": [
+      9,
+      13
+     ],
+     "per_kind": {
+      "angry": {
+       "ref": 1,
+       "hyp": 7,
+       "recall": 1.0,
+       "precision": 0.1429
+      },
+      "breathes": {
+       "ref": 117,
+       "hyp": 206,
+       "recall": 0.8974,
+       "precision": 0.5097
+      },
+      "cries": {
+       "ref": 2,
+       "hyp": 0,
+       "recall": 0.0,
+       "precision": null
+      },
+      "fearful": {
+       "ref": 1,
+       "hyp": 18,
+       "recall": 1.0,
+       "precision": 0.0556
+      },
+      "gasps": {
+       "ref": 28,
+       "hyp": 2,
+       "recall": 0.0357,
+       "precision": 0.5
+      },
+      "happy": {
+       "ref": 5,
+       "hyp": 8,
+       "recall": 0.4,
+       "precision": 0.25
+      },
+      "laughs": {
+       "ref": 20,
+       "hyp": 10,
+       "recall": 0.35,
+       "precision": 0.7
+      },
+      "pause": {
+       "ref": 36,
+       "hyp": 5,
+       "recall": 0.1389,
+       "precision": 1.0
+      },
+      "sad": {
+       "ref": 40,
+       "hyp": 1,
+       "recall": 0.0,
+       "precision": 0.0
+      },
+      "sighs": {
+       "ref": 32,
+       "hyp": 60,
+       "recall": 0.5938,
+       "precision": 0.3167
+      },
+      "sniffs": {
+       "ref": 0,
+       "hyp": 5,
+       "recall": null,
+       "precision": 0.0
+      },
+      "surprised": {
+       "ref": 5,
+       "hyp": 1,
+       "recall": 0.0,
+       "precision": 0.0
+      }
+     }
+    },
+    "gbursts": {
+     "rows": 1344,
+     "wer_words": 0.0484,
+     "cer_words": 0.0124,
+     "all_tags": {
+      "ref": 2497,
+      "hyp": 4340,
+      "recall": 0.6167,
+      "precision": 0.3548
+     },
+     "untagged_rows_given_a_tag": [
+      289,
+      414
+     ],
+     "per_kind": {
+      "angry": {
+       "ref": 4,
+       "hyp": 8,
+       "recall": 0.5,
+       "precision": 0.25
+      },
+      "breathes": {
+       "ref": 1247,
+       "hyp": 2938,
+       "recall": 0.9671,
+       "precision": 0.4105
+      },
+      "clears throat": {
+       "ref": 0,
+       "hyp": 16,
+       "recall": null,
+       "precision": 0.0
+      },
+      "coughs": {
+       "ref": 10,
+       "hyp": 22,
+       "recall": 1.0,
+       "precision": 0.4545
+      },
+      "cries": {
+       "ref": 3,
+       "hyp": 4,
+       "recall": 0.6667,
+       "precision": 0.5
+      },
+      "disgusted": {
+       "ref": 21,
+       "hyp": 1,
+       "recall": 0.0,
+       "precision": 0.0
+      },
+      "fearful": {
+       "ref": 1,
+       "hyp": 39,
+       "recall": 0.0,
+       "precision": 0.0
+      },
+      "gasps": {
+       "ref": 2,
+       "hyp": 10,
+       "recall": 0.0,
+       "precision": 0.0
+      },
+      "happy": {
+       "ref": 193,
+       "hyp": 165,
+       "recall": 0.2902,
+       "precision": 0.3394
+      },
+      "laughs": {
+       "ref": 72,
+       "hyp": 156,
+       "recall": 0.75,
+       "precision": 0.3462
+      },
+      "pause": {
+       "ref": 697,
+       "hyp": 193,
+       "recall": 0.2468,
+       "precision": 0.8912
+      },
+      "sad": {
+       "ref": 170,
+       "hyp": 8,
+       "recall": 0.0176,
+       "precision": 0.375
+      },
+      "sighs": {
+       "ref": 32,
+       "hyp": 409,
+       "recall": 0.5625,
+       "precision": 0.044
+      },
+      "sniffs": {
+       "ref": 1,
+       "hyp": 96,
+       "recall": 1.0,
+       "precision": 0.0104
+      },
+      "surprised": {
+       "ref": 42,
+       "hyp": 263,
+       "recall": 0.381,
+       "precision": 0.0608
+      },
+      "whisper": {
+       "ref": 0,
+       "hyp": 4,
+       "recall": null,
+       "precision": 0.0
+      }
+     }
+    },
+    "gemini": {
+     "rows": 1131,
+     "wer_words": 0.0469,
+     "cer_words": 0.012,
+     "all_tags": {
+      "ref": 1887,
+      "hyp": 3714,
+      "recall": 0.6926,
+      "precision": 0.3519
+     },
+     "untagged_rows_given_a_tag": [
+      276,
+      380
+     ],
+     "per_kind": {
+      "angry": {
+       "ref": 2,
+       "hyp": 7,
+       "recall": 0.5,
+       "precision": 0.1429
+      },
+      "breathes": {
+       "ref": 1122,
+       "hyp": 2538,
+       "recall": 0.9519,
+       "precision": 0.4208
+      },
+      "clears throat": {
+       "ref": 1,
+       "hyp": 13,
+       "recall": 1.0,
+       "precision": 0.0769
+      },
+      "coughs": {
+       "ref": 10,
+       "hyp": 18,
+       "recall": 0.8,
+       "precision": 0.4444
+      },
+      "cries": {
+       "ref": 1,
+       "hyp": 4,
+       "recall": 1.0,
+       "precision": 0.25
+      },
+      "disgusted": {
+       "ref": 7,
+       "hyp": 1,
+       "recall": 0.0,
+       "precision": 0.0
+      },
+      "fearful": {
+       "ref": 0,
+       "hyp": 36,
+       "recall": null,
+       "precision": 0.0
+      },
+      "gasps": {
+       "ref": 0,
+       "hyp": 10,
+       "recall": null,
+       "precision": 0.0
+      },
+      "happy": {
+       "ref": 35,
+       "hyp": 143,
+       "recall": 0.2571,
+       "precision": 0.0629
+      },
+      "laughs": {
+       "ref": 82,
+       "hyp": 128,
+       "recall": 0.7317,
+       "precision": 0.4688
+      },
+      "pause": {
+       "ref": 579,
+       "hyp": 155,
+       "recall": 0.2383,
+       "precision": 0.8903
+      },
+      "sad": {
+       "ref": 13,
+       "hyp": 6,
+       "recall": 0.0769,
+       "precision": 0.1667
+      },
+      "sighs": {
+       "ref": 22,
+       "hyp": 330,
+       "recall": 0.7273,
+       "precision": 0.0485
+      },
+      "sniffs": {
+       "ref": 1,
+       "hyp": 87,
+       "recall": 1.0,
+       "precision": 0.0115
+      },
+      "surprised": {
+       "ref": 12,
+       "hyp": 227,
+       "recall": 0.25,
+       "precision": 0.0132
+      },
+      "whisper": {
+       "ref": 0,
+       "hyp": 4,
+       "recall": null,
+       "precision": 0.0
+      }
+     }
+    },
+    "manglish": {
+     "rows": 485,
+     "wer_words": 0.0363,
+     "cer_words": 0.012,
+     "all_tags": {
+      "ref": 171,
+      "hyp": 473,
+      "recall": 0.7193,
+      "precision": 0.26
+     },
+     "untagged_rows_given_a_tag": [
+      163,
+      341
+     ],
+     "per_kind": {
+      "angry": {
+       "ref": 4,
+       "hyp": 11,
+       "recall": 1.0,
+       "precision": 0.3636
+      },
+      "breathes": {
+       "ref": 45,
+       "hyp": 79,
+       "recall": 0.9556,
+       "precision": 0.5443
+      },
+      "clears throat": {
+       "ref": 0,
+       "hyp": 2,
+       "recall": null,
+       "precision": 0.0
+      },
+      "coughs": {
+       "ref": 0,
+       "hyp": 2,
+       "recall": null,
+       "precision": 0.0
+      },
+      "cries": {
+       "ref": 1,
+       "hyp": 0,
+       "recall": 0.0,
+       "precision": null
+      },
+      "fearful": {
+       "ref": 6,
+       "hyp": 0,
+       "recall": 0.0,
+       "precision": null
+      },
+      "gasps": {
+       "ref": 0,
+       "hyp": 1,
+       "recall": null,
+       "precision": 0.0
+      },
+      "happy": {
+       "ref": 46,
+       "hyp": 142,
+       "recall": 0.7174,
+       "precision": 0.2324
+      },
+      "laughs": {
+       "ref": 15,
+       "hyp": 30,
+       "recall": 1.0,
+       "precision": 0.5
+      },
+      "pause": {
+       "ref": 37,
+       "hyp": 20,
+       "recall": 0.4865,
+       "precision": 0.9
+      },
+      "sad": {
+       "ref": 3,
+       "hyp": 4,
+       "recall": 0.0,
+       "precision": 0.0
+      },
+      "sighs": {
+       "ref": 10,
+       "hyp": 10,
+       "recall": 1.0,
+       "precision": 1.0
+      },
+      "surprised": {
+       "ref": 2,
+       "hyp": 5,
+       "recall": 0.0,
+       "precision": 0.0
+      },
+      "whisper": {
+       "ref": 2,
+       "hyp": 0,
+       "recall": 0.0,
+       "precision": null
+      }
+     }
+    },
+    "vabursts": {
+     "rows": 394,
+     "wer_words": 0.0161,
+     "cer_words": 0.0253,
+     "all_tags": {
+      "ref": 395,
+      "hyp": 672,
+      "recall": 0.5772,
+      "precision": 0.3393
+     },
+     "untagged_rows_given_a_tag": [
+      60,
+      113
+     ],
+     "per_kind": {
+      "angry": {
+       "ref": 0,
+       "hyp": 3,
+       "recall": null,
+       "precision": 0.0
+      },
+      "breathes": {
+       "ref": 120,
+       "hyp": 292,
+       "recall": 0.8667,
+       "precision": 0.3562
+      },
+      "clears throat": {
+       "ref": 2,
+       "hyp": 0,
+       "recall": 0.0,
+       "precision": null
+      },
+      "coughs": {
+       "ref": 20,
+       "hyp": 25,
+       "recall": 0.9,
+       "precision": 0.72
+      },
+      "cries": {
+       "ref": 12,
+       "hyp": 12,
+       "recall": 0.6667,
+       "precision": 0.6667
+      },
+      "gasps": {
+       "ref": 15,
+       "hyp": 11,
+       "recall": 0.5333,
+       "precision": 0.7273
+      },
+      "happy": {
+       "ref": 0,
+       "hyp": 5,
+       "recall": null,
+       "precision": 0.0
+      },
+      "laughs": {
+       "ref": 33,
+       "hyp": 77,
+       "recall": 0.8485,
+       "precision": 0.3636
+      },
+      "pause": {
+       "ref": 119,
+       "hyp": 40,
+       "recall": 0.2773,
+       "precision": 0.825
+      },
+      "sad": {
+       "ref": 0,
+       "hyp": 1,
+       "recall": null,
+       "precision": 0.0
+      },
+      "sighs": {
+       "ref": 11,
+       "hyp": 152,
+       "recall": 0.9091,
+       "precision": 0.0658
+      },
+      "sniffs": {
+       "ref": 3,
+       "hyp": 25,
+       "recall": 0.6667,
+       "precision": 0.08
+      },
+      "surprised": {
+       "ref": 0,
+       "hyp": 3,
+       "recall": null,
+       "precision": 0.0
+      },
+      "whisper": {
+       "ref": 0,
+       "hyp": 1,
+       "recall": null,
+       "precision": 0.0
+      }
+     }
+    },
+    "vbasr": {
+     "rows": 1669,
+     "wer_words": 0.0901,
+     "cer_words": 0.0527,
+     "all_tags": {
+      "ref": 830,
+      "hyp": 1795,
+      "recall": 0.5807,
+      "precision": 0.2685
+     },
+     "untagged_rows_given_a_tag": [
+      317,
+      1051
+     ],
+     "per_kind": {
+      "angry": {
+       "ref": 0,
+       "hyp": 54,
+       "recall": null,
+       "precision": 0.0
+      },
+      "breathes": {
+       "ref": 341,
+       "hyp": 734,
+       "recall": 0.8182,
+       "precision": 0.3801
+      },
+      "clears throat": {
+       "ref": 34,
+       "hyp": 7,
+       "recall": 0.1176,
+       "precision": 0.5714
+      },
+      "coughs": {
+       "ref": 18,
+       "hyp": 62,
+       "recall": 0.8333,
+       "precision": 0.2419
+      },
+      "cries": {
+       "ref": 69,
+       "hyp": 155,
+       "recall": 0.6232,
+       "precision": 0.2774
+      },
+      "fearful": {
+       "ref": 0,
+       "hyp": 8,
+       "recall": null,
+       "precision": 0.0
+      },
+      "gasps": {
+       "ref": 24,
+       "hyp": 8,
+       "recall": 0.25,
+       "precision": 0.75
+      },
+      "happy": {
+       "ref": 0,
+       "hyp": 110,
+       "recall": null,
+       "precision": 0.0
+      },
+      "laughs": {
+       "ref": 86,
+       "hyp": 451,
+       "recall": 0.7791,
+       "precision": 0.1486
+      },
+      "pause": {
+       "ref": 121,
+       "hyp": 45,
+       "recall": 0.2066,
+       "precision": 0.5556
+      },
+      "sad": {
+       "ref": 0,
+       "hyp": 2,
+       "recall": null,
+       "precision": 0.0
+      },
+      "sighs": {
+       "ref": 31,
+       "hyp": 73,
+       "recall": 0.5161,
+       "precision": 0.2192
+      },
+      "sniffs": {
+       "ref": 6,
+       "hyp": 36,
+       "recall": 0.3333,
+       "precision": 0.0556
+      },
+      "surprised": {
+       "ref": 0,
+       "hyp": 7,
+       "recall": null,
+       "precision": 0.0
+      }
+     }
+    }
+   },
+   "fleurs": {
+    "ms": {
+     "clips": 749,
+     "unit": "word",
+     "error_rate": 0.0902,
+     "reference_units": 14556,
+     "clips_given_a_tag": 105,
+     "clips_returned_empty": 0,
+     "tags_written": {
+      "breathes": 122,
+      "soft": 6,
+      "clears throat": 4,
+      "coughs": 2,
+      "laughs": 2,
+      "sad": 1
+     }
+    },
+    "en": {
+     "clips": 647,
+     "unit": "word",
+     "error_rate": 0.0606,
+     "reference_units": 14485,
+     "clips_given_a_tag": 1,
+     "clips_returned_empty": 0,
+     "tags_written": {
+      "breathes": 1
+     }
+    },
+    "id": {
+     "clips": 687,
+     "unit": "word",
+     "error_rate": 0.0732,
+     "reference_units": 13392,
+     "clips_given_a_tag": 6,
+     "clips_returned_empty": 0,
+     "tags_written": {
+      "breathes": 7,
+      "slow": 1
+     }
+    },
+    "zh": {
+     "clips": 945,
+     "unit": "character",
+     "error_rate": 0.1426,
+     "reference_units": 35696,
+     "clips_given_a_tag": 5,
+     "clips_returned_empty": 0,
+     "tags_written": {
+      "breathes": 5
+     }
+    }
+   }
+  },
+  "v4c": {
+   "nonverbaltts": {
+    "clips": 359,
+    "wer": 0.1004,
+    "per_kind": {
+     "laughs": {
+      "reference": 56,
+      "written": 59,
+      "both": 44,
+      "precision": 0.7458,
+      "recall": 0.7857,
+      "f1": 0.7652
+     },
+     "breathes": {
+      "reference": 306,
+      "written": 163,
+      "both": 150,
+      "precision": 0.9202,
+      "recall": 0.4902,
+      "f1": 0.6397
+     },
+     "coughs": {
+      "reference": 29,
+      "written": 19,
+      "both": 17,
+      "precision": 0.8947,
+      "recall": 0.5862,
+      "f1": 0.7083
+     },
+     "sighs": {
+      "reference": 0,
+      "written": 2,
+      "both": 0,
+      "precision": 0.0,
+      "recall": null,
+      "f1": 0.0
+     },
+     "sniffs": {
+      "reference": 0,
+      "written": 2,
+      "both": 0,
+      "precision": 0.0,
+      "recall": null,
+      "f1": 0.0
+     },
+     "clears throat": {
+      "reference": 0,
+      "written": 6,
+      "both": 0,
+      "precision": 0.0,
+      "recall": null,
+      "f1": 0.0
+     },
+     "groans": {
+      "reference": 3,
+      "written": 0,
+      "both": 0,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0
+     },
+     "happy": {
+      "reference": 66,
+      "written": 34,
+      "both": 27,
+      "precision": 0.7941,
+      "recall": 0.4091,
+      "f1": 0.54
+     },
+     "sad": {
+      "reference": 6,
+      "written": 0,
+      "both": 0,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0
+     },
+     "angry": {
+      "reference": 1,
+      "written": 1,
+      "both": 1,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "fearful": {
+      "reference": 0,
+      "written": 2,
+      "both": 0,
+      "precision": 0.0,
+      "recall": null,
+      "f1": 0.0
+     }
+    }
+   },
+   "outside": {
+    "nvspeech": {
+     "clips": 10000,
+     "per_kind": {
+      "laughs": {
+       "reference": 1093,
+       "written": 487,
+       "both": 435,
+       "precision": 0.8932,
+       "recall": 0.398,
+       "f1": 0.5506
+      },
+      "breathes": {
+       "reference": 4155,
+       "written": 3615,
+       "both": 2589,
+       "precision": 0.7162,
+       "recall": 0.6231,
+       "f1": 0.6664
+      },
+      "coughs": {
+       "reference": 218,
+       "written": 24,
+       "both": 18,
+       "precision": 0.75,
+       "recall": 0.0826,
+       "f1": 0.1488
+      },
+      "sighs": {
+       "reference": 422,
+       "written": 37,
+       "both": 21,
+       "precision": 0.5676,
+       "recall": 0.0498,
+       "f1": 0.0915
+      },
+      "sniffs": {
+       "reference": 0,
+       "written": 42,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "clears throat": {
+       "reference": 0,
+       "written": 18,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "cries": {
+       "reference": 3,
+       "written": 0,
+       "both": 0,
+       "precision": null,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "groans": {
+       "reference": 0,
+       "written": 1,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "happy": {
+       "reference": 0,
+       "written": 2306,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "sad": {
+       "reference": 0,
+       "written": 52,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "angry": {
+       "reference": 0,
+       "written": 1915,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "fearful": {
+       "reference": 0,
+       "written": 119,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "disgusted": {
+       "reference": 0,
+       "written": 1,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "surprised": {
+       "reference": 0,
+       "written": 938,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      }
+     }
+    },
+    "scribe": {
+     "clips": 15824,
+     "per_kind": {
+      "laughs": {
+       "reference": 5062,
+       "written": 1827,
+       "both": 1761,
+       "precision": 0.9639,
+       "recall": 0.3479,
+       "f1": 0.5112
+      },
+      "breathes": {
+       "reference": 130,
+       "written": 2703,
+       "both": 53,
+       "precision": 0.0196,
+       "recall": 0.4077,
+       "f1": 0.0374
+      },
+      "coughs": {
+       "reference": 139,
+       "written": 155,
+       "both": 44,
+       "precision": 0.2839,
+       "recall": 0.3165,
+       "f1": 0.2993
+      },
+      "sighs": {
+       "reference": 244,
+       "written": 15,
+       "both": 10,
+       "precision": 0.6667,
+       "recall": 0.041,
+       "f1": 0.0772
+      },
+      "sniffs": {
+       "reference": 83,
+       "written": 64,
+       "both": 25,
+       "precision": 0.3906,
+       "recall": 0.3012,
+       "f1": 0.3401
+      },
+      "clears throat": {
+       "reference": 451,
+       "written": 108,
+       "both": 94,
+       "precision": 0.8704,
+       "recall": 0.2084,
+       "f1": 0.3363
+      },
+      "cries": {
+       "reference": 4,
+       "written": 1,
+       "both": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "happy": {
+       "reference": 0,
+       "written": 2378,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "sad": {
+       "reference": 0,
+       "written": 79,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "angry": {
+       "reference": 0,
+       "written": 398,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "fearful": {
+       "reference": 0,
+       "written": 14,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "disgusted": {
+       "reference": 0,
+       "written": 5,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "surprised": {
+       "reference": 0,
+       "written": 84,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      }
+     }
+    }
+   },
+   "round6_rows": {
+    "rows": 2617,
+    "wer_words": 0.1198,
+    "cer_words": 0.0519,
+    "all_tags": {
+     "ref": 4145,
+     "hyp": 4158,
+     "recall": 0.7575,
+     "precision": 0.7552
+    },
+    "untagged_rows_given_a_tag": [
+     36,
+     200
+    ],
+    "per_kind": {
+     "angry": {
+      "ref": 230,
+      "hyp": 197,
+      "recall": 0.8174,
+      "precision": 0.9543
+     },
+     "breathes": {
+      "ref": 590,
+      "hyp": 909,
+      "recall": 0.9441,
+      "precision": 0.6128
+     },
+     "clears throat": {
+      "ref": 34,
+      "hyp": 74,
+      "recall": 1.0,
+      "precision": 0.4595
+     },
+     "coughs": {
+      "ref": 118,
+      "hyp": 142,
+      "recall": 0.9237,
+      "precision": 0.7676
+     },
+     "cries": {
+      "ref": 39,
+      "hyp": 37,
+      "recall": 0.6154,
+      "precision": 0.6486
+     },
+     "disgusted": {
+      "ref": 24,
+      "hyp": 18,
+      "recall": 0.6667,
+      "precision": 0.8889
+     },
+     "fearful": {
+      "ref": 39,
+      "hyp": 29,
+      "recall": 0.6667,
+      "precision": 0.8966
+     },
+     "gasps": {
+      "ref": 156,
+      "hyp": 111,
+      "recall": 0.6282,
+      "precision": 0.8829
+     },
+     "happy": {
+      "ref": 825,
+      "hyp": 819,
+      "recall": 0.8994,
+      "precision": 0.906
+     },
+     "laughs": {
+      "ref": 432,
+      "hyp": 765,
+      "recall": 0.9537,
+      "precision": 0.5386
+     },
+     "pause": {
+      "ref": 205,
+      "hyp": 92,
+      "recall": 0.3805,
+      "precision": 0.8478
+     },
+     "sad": {
+      "ref": 202,
+      "hyp": 158,
+      "recall": 0.7277,
+      "precision": 0.9304
+     },
+     "shout": {
+      "ref": 1,
+      "hyp": 0,
+      "recall": 0.0,
+      "precision": null
+     },
+     "sighs": {
+      "ref": 27,
+      "hyp": 21,
+      "recall": 0.7407,
+      "precision": 0.9524
+     },
+     "sniffs": {
+      "ref": 200,
+      "hyp": 166,
+      "recall": 0.805,
+      "precision": 0.9699
+     },
+     "surprised": {
+      "ref": 66,
+      "hyp": 52,
+      "recall": 0.7879,
+      "precision": 1.0
+     }
+    }
+   },
+   "yodas_test": {
+    "all_tags": {
+     "ref": 4029,
+     "hyp": 3260,
+     "recall": 0.5433,
+     "precision": 0.6715
+    },
+    "rows": 8736,
+    "by_language": {
+     "de": {
+      "rows": 2585,
+      "error_rate": 0.0512,
+      "unit": "word",
+      "recall": 0.6755,
+      "precision": 0.762
+     },
+     "en": {
+      "rows": 132,
+      "error_rate": 0.2418,
+      "unit": "word",
+      "recall": 0.5484,
+      "precision": 0.4048
+     },
+     "fr": {
+      "rows": 2073,
+      "error_rate": 0.0443,
+      "unit": "word",
+      "recall": 0.3927,
+      "precision": 0.555
+     },
+     "ja": {
+      "rows": 1773,
+      "error_rate": 0.0805,
+      "unit": "character",
+      "recall": 0.4245,
+      "precision": 0.6798
+     },
+     "ko": {
+      "rows": 433,
+      "error_rate": 0.0337,
+      "unit": "character",
+      "recall": 0.6323,
+      "precision": 0.7577
+     },
+     "zh": {
+      "rows": 1740,
+      "error_rate": 0.063,
+      "unit": "character",
+      "recall": 0.4512,
+      "precision": 0.52
+     }
+    }
+   },
+   "expressive_test": {
+    "eleven": {
+     "rows": 93,
+     "wer_words": 0.0206,
+     "cer_words": 0.0073,
+     "all_tags": {
+      "ref": 289,
+      "hyp": 339,
+      "recall": 0.4879,
+      "precision": 0.4159
+     },
+     "untagged_rows_given_a_tag": [
+      10,
+      13
+     ],
+     "per_kind": {
+      "angry": {
+       "ref": 1,
+       "hyp": 8,
+       "recall": 1.0,
+       "precision": 0.125
+      },
+      "breathes": {
+       "ref": 117,
+       "hyp": 239,
+       "recall": 0.9573,
+       "precision": 0.4686
+      },
+      "cries": {
+       "ref": 2,
+       "hyp": 0,
+       "recall": 0.0,
+       "precision": null
+      },
+      "fearful": {
+       "ref": 1,
+       "hyp": 10,
+       "recall": 0.0,
+       "precision": 0.0
+      },
+      "gasps": {
+       "ref": 28,
+       "hyp": 2,
+       "recall": 0.0357,
+       "precision": 0.5
+      },
+      "happy": {
+       "ref": 5,
+       "hyp": 8,
+       "recall": 0.2,
+       "precision": 0.125
+      },
+      "laughs": {
+       "ref": 20,
+       "hyp": 14,
+       "recall": 0.5,
+       "precision": 0.7143
+      },
+      "pause": {
+       "ref": 36,
+       "hyp": 8,
+       "recall": 0.1389,
+       "precision": 0.625
+      },
+      "sad": {
+       "ref": 40,
+       "hyp": 2,
+       "recall": 0.0,
+       "precision": 0.0
+      },
+      "sighs": {
+       "ref": 32,
+       "hyp": 42,
+       "recall": 0.3438,
+       "precision": 0.2619
+      },
+      "sniffs": {
+       "ref": 0,
+       "hyp": 4,
+       "recall": null,
+       "precision": 0.0
+      },
+      "surprised": {
+       "ref": 5,
+       "hyp": 2,
+       "recall": 0.0,
+       "precision": 0.0
+      }
+     }
+    },
+    "gbursts": {
+     "rows": 1344,
+     "wer_words": 0.0533,
+     "cer_words": 0.0139,
+     "all_tags": {
+      "ref": 2497,
+      "hyp": 5075,
+      "recall": 0.6227,
+      "precision": 0.3064
+     },
+     "untagged_rows_given_a_tag": [
+      330,
+      414
+     ],
+     "per_kind": {
+      "angry": {
+       "ref": 4,
+       "hyp": 11,
+       "recall": 0.25,
+       "precision": 0.0909
+      },
+      "breathes": {
+       "ref": 1247,
+       "hyp": 3798,
+       "recall": 0.9864,
+       "precision": 0.3239
+      },
+      "clears throat": {
+       "ref": 0,
+       "hyp": 20,
+       "recall": null,
+       "precision": 0.0
+      },
+      "coughs": {
+       "ref": 10,
+       "hyp": 22,
+       "recall": 1.0,
+       "precision": 0.4545
+      },
+      "cries": {
+       "ref": 3,
+       "hyp": 6,
+       "recall": 0.6667,
+       "precision": 0.3333
+      },
+      "disgusted": {
+       "ref": 21,
+       "hyp": 0,
+       "recall": 0.0,
+       "precision": null
+      },
+      "fearful": {
+       "ref": 1,
+       "hyp": 28,
+       "recall": 0.0,
+       "precision": 0.0
+      },
+      "gasps": {
+       "ref": 2,
+       "hyp": 16,
+       "recall": 0.0,
+       "precision": 0.0
+      },
+      "happy": {
+       "ref": 193,
+       "hyp": 149,
+       "recall": 0.2332,
+       "precision": 0.302
+      },
+      "laughs": {
+       "ref": 72,
+       "hyp": 197,
+       "recall": 0.8333,
+       "precision": 0.3046
+      },
+      "pause": {
+       "ref": 697,
+       "hyp": 197,
+       "recall": 0.2453,
+       "precision": 0.868
+      },
+      "sad": {
+       "ref": 170,
+       "hyp": 8,
+       "recall": 0.0235,
+       "precision": 0.5
+      },
+      "sighs": {
+       "ref": 32,
+       "hyp": 306,
+       "recall": 0.5,
+       "precision": 0.0523
+      },
+      "sniffs": {
+       "ref": 1,
+       "hyp": 86,
+       "recall": 1.0,
+       "precision": 0.0116
+      },
+      "surprised": {
+       "ref": 42,
+       "hyp": 221,
+       "recall": 0.3571,
+       "precision": 0.0679
+      },
+      "whisper": {
+       "ref": 0,
+       "hyp": 3,
+       "recall": null,
+       "precision": 0.0
+      }
+     }
+    },
+    "gemini": {
+     "rows": 1131,
+     "wer_words": 0.0514,
+     "cer_words": 0.0134,
+     "all_tags": {
+      "ref": 1887,
+      "hyp": 4372,
+      "recall": 0.7133,
+      "precision": 0.3079
+     },
+     "untagged_rows_given_a_tag": [
+      311,
+      380
+     ],
+     "per_kind": {
+      "angry": {
+       "ref": 2,
+       "hyp": 10,
+       "recall": 0.5,
+       "precision": 0.1
+      },
+      "breathes": {
+       "ref": 1122,
+       "hyp": 3294,
+       "recall": 0.9804,
+       "precision": 0.3339
+      },
+      "clears throat": {
+       "ref": 1,
+       "hyp": 16,
+       "recall": 1.0,
+       "precision": 0.0625
+      },
+      "coughs": {
+       "ref": 10,
+       "hyp": 17,
+       "recall": 0.9,
+       "precision": 0.5294
+      },
+      "cries": {
+       "ref": 1,
+       "hyp": 4,
+       "recall": 1.0,
+       "precision": 0.25
+      },
+      "disgusted": {
+       "ref": 7,
+       "hyp": 0,
+       "recall": 0.0,
+       "precision": null
+      },
+      "fearful": {
+       "ref": 0,
+       "hyp": 26,
+       "recall": null,
+       "precision": 0.0
+      },
+      "gasps": {
+       "ref": 0,
+       "hyp": 15,
+       "recall": null,
+       "precision": 0.0
+      },
+      "happy": {
+       "ref": 35,
+       "hyp": 131,
+       "recall": 0.1714,
+       "precision": 0.0458
+      },
+      "laughs": {
+       "ref": 82,
+       "hyp": 164,
+       "recall": 0.8537,
+       "precision": 0.4268
+      },
+      "pause": {
+       "ref": 579,
+       "hyp": 166,
+       "recall": 0.2435,
+       "precision": 0.8494
+      },
+      "sad": {
+       "ref": 13,
+       "hyp": 6,
+       "recall": 0.0,
+       "precision": 0.0
+      },
+      "sighs": {
+       "ref": 22,
+       "hyp": 252,
+       "recall": 0.6364,
+       "precision": 0.0556
+      },
+      "sniffs": {
+       "ref": 1,
+       "hyp": 74,
+       "recall": 0.0,
+       "precision": 0.0
+      },
+      "surprised": {
+       "ref": 12,
+       "hyp": 188,
+       "recall": 0.25,
+       "precision": 0.016
+      },
+      "whisper": {
+       "ref": 0,
+       "hyp": 3,
+       "recall": null,
+       "precision": 0.0
+      }
+     }
+    },
+    "manglish": {
+     "rows": 485,
+     "wer_words": 0.0516,
+     "cer_words": 0.0159,
+     "all_tags": {
+      "ref": 171,
+      "hyp": 492,
+      "recall": 0.7427,
+      "precision": 0.2581
+     },
+     "untagged_rows_given_a_tag": [
+      170,
+      341
+     ],
+     "per_kind": {
+      "angry": {
+       "ref": 4,
+       "hyp": 11,
+       "recall": 1.0,
+       "precision": 0.3636
+      },
+      "breathes": {
+       "ref": 45,
+       "hyp": 84,
+       "recall": 0.9556,
+       "precision": 0.5119
+      },
+      "clears throat": {
+       "ref": 0,
+       "hyp": 2,
+       "recall": null,
+       "precision": 0.0
+      },
+      "coughs": {
+       "ref": 0,
+       "hyp": 2,
+       "recall": null,
+       "precision": 0.0
+      },
+      "cries": {
+       "ref": 1,
+       "hyp": 0,
+       "recall": 0.0,
+       "precision": null
+      },
+      "fearful": {
+       "ref": 6,
+       "hyp": 0,
+       "recall": 0.0,
+       "precision": null
+      },
+      "gasps": {
+       "ref": 0,
+       "hyp": 1,
+       "recall": null,
+       "precision": 0.0
+      },
+      "happy": {
+       "ref": 46,
+       "hyp": 148,
+       "recall": 0.7609,
+       "precision": 0.2365
+      },
+      "laughs": {
+       "ref": 15,
+       "hyp": 31,
+       "recall": 1.0,
+       "precision": 0.4839
+      },
+      "pause": {
+       "ref": 37,
+       "hyp": 25,
+       "recall": 0.5405,
+       "precision": 0.8
+      },
+      "sad": {
+       "ref": 3,
+       "hyp": 3,
+       "recall": 0.0,
+       "precision": 0.0
+      },
+      "sighs": {
+       "ref": 10,
+       "hyp": 10,
+       "recall": 1.0,
+       "precision": 1.0
+      },
+      "surprised": {
+       "ref": 2,
+       "hyp": 1,
+       "recall": 0.0,
+       "precision": 0.0
+      },
+      "whisper": {
+       "ref": 2,
+       "hyp": 0,
+       "recall": 0.0,
+       "precision": null
+      }
+     }
+    },
+    "vabursts": {
+     "rows": 394,
+     "wer_words": 0.0387,
+     "cer_words": 0.0424,
+     "all_tags": {
+      "ref": 395,
+      "hyp": 674,
+      "recall": 0.562,
+      "precision": 0.3294
+     },
+     "untagged_rows_given_a_tag": [
+      60,
+      113
+     ],
+     "per_kind": {
+      "angry": {
+       "ref": 0,
+       "hyp": 2,
+       "recall": null,
+       "precision": 0.0
+      },
+      "breathes": {
+       "ref": 120,
+       "hyp": 312,
+       "recall": 0.8583,
+       "precision": 0.3301
+      },
+      "clears throat": {
+       "ref": 2,
+       "hyp": 0,
+       "recall": 0.0,
+       "precision": null
+      },
+      "coughs": {
+       "ref": 20,
+       "hyp": 23,
+       "recall": 0.9,
+       "precision": 0.7826
+      },
+      "cries": {
+       "ref": 12,
+       "hyp": 12,
+       "recall": 0.6667,
+       "precision": 0.6667
+      },
+      "gasps": {
+       "ref": 15,
+       "hyp": 8,
+       "recall": 0.4667,
+       "precision": 0.875
+      },
+      "happy": {
+       "ref": 0,
+       "hyp": 5,
+       "recall": null,
+       "precision": 0.0
+      },
+      "laughs": {
+       "ref": 33,
+       "hyp": 91,
+       "recall": 0.9091,
+       "precision": 0.3297
+      },
+      "pause": {
+       "ref": 119,
+       "hyp": 41,
+       "recall": 0.2269,
+       "precision": 0.6585
+      },
+      "sad": {
+       "ref": 0,
+       "hyp": 1,
+       "recall": null,
+       "precision": 0.0
+      },
+      "sighs": {
+       "ref": 11,
+       "hyp": 134,
+       "recall": 0.9091,
+       "precision": 0.0746
+      },
+      "sniffs": {
+       "ref": 3,
+       "hyp": 18,
+       "recall": 1.0,
+       "precision": 0.1667
+      },
+      "surprised": {
+       "ref": 0,
+       "hyp": 3,
+       "recall": null,
+       "precision": 0.0
+      }
+     }
+    },
+    "vbasr": {
+     "rows": 1669,
+     "wer_words": 0.0977,
+     "cer_words": 0.0506,
+     "all_tags": {
+      "ref": 830,
+      "hyp": 1813,
+      "recall": 0.5892,
+      "precision": 0.2697
+     },
+     "untagged_rows_given_a_tag": [
+      337,
+      1051
+     ],
+     "per_kind": {
+      "angry": {
+       "ref": 0,
+       "hyp": 54,
+       "recall": null,
+       "precision": 0.0
+      },
+      "breathes": {
+       "ref": 341,
+       "hyp": 818,
+       "recall": 0.824,
+       "precision": 0.3435
+      },
+      "clears throat": {
+       "ref": 34,
+       "hyp": 8,
+       "recall": 0.1176,
+       "precision": 0.5
+      },
+      "coughs": {
+       "ref": 18,
+       "hyp": 67,
+       "recall": 0.8333,
+       "precision": 0.2239
+      },
+      "cries": {
+       "ref": 69,
+       "hyp": 163,
+       "recall": 0.6667,
+       "precision": 0.2822
+      },
+      "fearful": {
+       "ref": 0,
+       "hyp": 4,
+       "recall": null,
+       "precision": 0.0
+      },
+      "gasps": {
+       "ref": 24,
+       "hyp": 10,
+       "recall": 0.2083,
+       "precision": 0.5
+      },
+      "happy": {
+       "ref": 0,
+       "hyp": 113,
+       "recall": null,
+       "precision": 0.0
+      },
+      "laughs": {
+       "ref": 86,
+       "hyp": 335,
+       "recall": 0.8372,
+       "precision": 0.2149
+      },
+      "pause": {
+       "ref": 121,
+       "hyp": 45,
+       "recall": 0.1405,
+       "precision": 0.3778
+      },
+      "sad": {
+       "ref": 0,
+       "hyp": 3,
+       "recall": null,
+       "precision": 0.0
+      },
+      "shout": {
+       "ref": 0,
+       "hyp": 1,
+       "recall": null,
+       "precision": 0.0
+      },
+      "sighs": {
+       "ref": 31,
+       "hyp": 54,
+       "recall": 0.4839,
+       "precision": 0.2778
+      },
+      "sniffs": {
+       "ref": 6,
+       "hyp": 37,
+       "recall": 0.6667,
+       "precision": 0.1081
+      },
+      "surprised": {
+       "ref": 0,
+       "hyp": 10,
+       "recall": null,
+       "precision": 0.0
+      }
+     }
+    }
+   },
+   "fleurs": {
+    "ms": {
+     "clips": 749,
+     "unit": "word",
+     "error_rate": 0.0925,
+     "reference_units": 14556,
+     "clips_given_a_tag": 80,
+     "clips_returned_empty": 0,
+     "tags_written": {
+      "breathes": 78,
+      "soft": 10,
+      "sad": 4,
+      "pause": 3,
+      "clears throat": 3,
+      "coughs": 2
+     }
+    },
+    "en": {
+     "clips": 647,
+     "unit": "word",
+     "error_rate": 0.0612,
+     "reference_units": 14485,
+     "clips_given_a_tag": 1,
+     "clips_returned_empty": 0,
+     "tags_written": {
+      "breathes": 1
+     }
+    },
+    "id": {
+     "clips": 687,
+     "unit": "word",
+     "error_rate": 0.0741,
+     "reference_units": 13392,
+     "clips_given_a_tag": 9,
+     "clips_returned_empty": 0,
+     "tags_written": {
+      "breathes": 9,
+      "pause": 3,
+      "laughs": 1,
+      "slow": 1
+     }
+    },
+    "zh": {
+     "clips": 945,
+     "unit": "character",
+     "error_rate": 0.1404,
+     "reference_units": 35696,
+     "clips_given_a_tag": 10,
+     "clips_returned_empty": 0,
+     "tags_written": {
+      "breathes": 11
+     }
+    }
+   }
+  },
+  "exprb": {
+   "nonverbaltts": {
+    "clips": 359,
+    "wer": 0.1177,
+    "per_kind": {
+     "laughs": {
+      "reference": 56,
+      "written": 27,
+      "both": 24,
+      "precision": 0.8889,
+      "recall": 0.4286,
+      "f1": 0.5783
+     },
+     "breathes": {
+      "reference": 306,
+      "written": 109,
+      "both": 100,
+      "precision": 0.9174,
+      "recall": 0.3268,
+      "f1": 0.4819
+     },
+     "coughs": {
+      "reference": 29,
+      "written": 10,
+      "both": 8,
+      "precision": 0.8,
+      "recall": 0.2759,
+      "f1": 0.4103
+     },
+     "sniffs": {
+      "reference": 0,
+      "written": 1,
+      "both": 0,
+      "precision": 0.0,
+      "recall": null,
+      "f1": 0.0
+     },
+     "clears throat": {
+      "reference": 0,
+      "written": 5,
+      "both": 0,
+      "precision": 0.0,
+      "recall": null,
+      "f1": 0.0
+     },
+     "groans": {
+      "reference": 3,
+      "written": 0,
+      "both": 0,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0
+     },
+     "happy": {
+      "reference": 66,
+      "written": 23,
+      "both": 20,
+      "precision": 0.8696,
+      "recall": 0.303,
+      "f1": 0.4494
+     },
+     "sad": {
+      "reference": 6,
+      "written": 1,
+      "both": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+     },
+     "angry": {
+      "reference": 1,
+      "written": 1,
+      "both": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+     }
+    }
+   },
+   "outside": {
+    "nvspeech": {
+     "clips": 10000,
+     "per_kind": {
+      "laughs": {
+       "reference": 1093,
+       "written": 442,
+       "both": 384,
+       "precision": 0.8688,
+       "recall": 0.3513,
+       "f1": 0.5003
+      },
+      "breathes": {
+       "reference": 4155,
+       "written": 2190,
+       "both": 1547,
+       "precision": 0.7064,
+       "recall": 0.3723,
+       "f1": 0.4876
+      },
+      "coughs": {
+       "reference": 218,
+       "written": 16,
+       "both": 9,
+       "precision": 0.5625,
+       "recall": 0.0413,
+       "f1": 0.0769
+      },
+      "sighs": {
+       "reference": 422,
+       "written": 36,
+       "both": 19,
+       "precision": 0.5278,
+       "recall": 0.045,
+       "f1": 0.083
+      },
+      "sniffs": {
+       "reference": 0,
+       "written": 41,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "clears throat": {
+       "reference": 0,
+       "written": 25,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "cries": {
+       "reference": 3,
+       "written": 0,
+       "both": 0,
+       "precision": null,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "groans": {
+       "reference": 0,
+       "written": 1,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "happy": {
+       "reference": 0,
+       "written": 1446,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "sad": {
+       "reference": 0,
+       "written": 42,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "angry": {
+       "reference": 0,
+       "written": 1344,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "fearful": {
+       "reference": 0,
+       "written": 71,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "disgusted": {
+       "reference": 0,
+       "written": 2,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "surprised": {
+       "reference": 0,
+       "written": 397,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      }
+     }
+    },
+    "scribe": {
+     "clips": 15824,
+     "per_kind": {
+      "laughs": {
+       "reference": 5062,
+       "written": 987,
+       "both": 965,
+       "precision": 0.9777,
+       "recall": 0.1906,
+       "f1": 0.3191
+      },
+      "breathes": {
+       "reference": 130,
+       "written": 1783,
+       "both": 36,
+       "precision": 0.0202,
+       "recall": 0.2769,
+       "f1": 0.0376
+      },
+      "coughs": {
+       "reference": 139,
+       "written": 74,
+       "both": 27,
+       "precision": 0.3649,
+       "recall": 0.1942,
+       "f1": 0.2535
+      },
+      "sighs": {
+       "reference": 244,
+       "written": 4,
+       "both": 4,
+       "precision": 1.0,
+       "recall": 0.0164,
+       "f1": 0.0323
+      },
+      "sniffs": {
+       "reference": 83,
+       "written": 36,
+       "both": 19,
+       "precision": 0.5278,
+       "recall": 0.2289,
+       "f1": 0.3193
+      },
+      "clears throat": {
+       "reference": 451,
+       "written": 77,
+       "both": 64,
+       "precision": 0.8312,
+       "recall": 0.1419,
+       "f1": 0.2424
+      },
+      "cries": {
+       "reference": 4,
+       "written": 0,
+       "both": 0,
+       "precision": null,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "happy": {
+       "reference": 0,
+       "written": 1149,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "sad": {
+       "reference": 0,
+       "written": 55,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "angry": {
+       "reference": 0,
+       "written": 208,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "fearful": {
+       "reference": 0,
+       "written": 6,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "disgusted": {
+       "reference": 0,
+       "written": 3,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "surprised": {
+       "reference": 0,
+       "written": 35,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      }
+     }
+    }
+   },
+   "round6_rows": {
+    "rows": 2617,
+    "wer_words": 0.1148,
+    "cer_words": 0.0478,
+    "all_tags": {
+     "ref": 4145,
+     "hyp": 4123,
+     "recall": 0.7546,
+     "precision": 0.7587
+    },
+    "untagged_rows_given_a_tag": [
+     41,
+     200
+    ],
+    "per_kind": {
+     "angry": {
+      "ref": 230,
+      "hyp": 202,
+      "recall": 0.8217,
+      "precision": 0.9356
+     },
+     "breathes": {
+      "ref": 590,
+      "hyp": 893,
+      "recall": 0.9458,
+      "precision": 0.6249
+     },
+     "clears throat": {
+      "ref": 34,
+      "hyp": 77,
+      "recall": 0.9706,
+      "precision": 0.4286
+     },
+     "coughs": {
+      "ref": 118,
+      "hyp": 142,
+      "recall": 0.9068,
+      "precision": 0.7535
+     },
+     "cries": {
+      "ref": 39,
+      "hyp": 25,
+      "recall": 0.4103,
+      "precision": 0.64
+     },
+     "disgusted": {
+      "ref": 24,
+      "hyp": 16,
+      "recall": 0.625,
+      "precision": 0.9375
+     },
+     "fearful": {
+      "ref": 39,
+      "hyp": 26,
+      "recall": 0.5641,
+      "precision": 0.8462
+     },
+     "gasps": {
+      "ref": 156,
+      "hyp": 92,
+      "recall": 0.5064,
+      "precision": 0.8587
+     },
+     "happy": {
+      "ref": 825,
+      "hyp": 806,
+      "recall": 0.8921,
+      "precision": 0.9132
+     },
+     "laughs": {
+      "ref": 432,
+      "hyp": 711,
+      "recall": 0.9236,
+      "precision": 0.5612
+     },
+     "pause": {
+      "ref": 205,
+      "hyp": 93,
+      "recall": 0.3854,
+      "precision": 0.8495
+     },
+     "sad": {
+      "ref": 202,
+      "hyp": 169,
+      "recall": 0.7475,
+      "precision": 0.8935
+     },
+     "shout": {
+      "ref": 1,
+      "hyp": 0,
+      "recall": 0.0,
+      "precision": null
+     },
+     "sighs": {
+      "ref": 27,
+      "hyp": 16,
+      "recall": 0.5926,
+      "precision": 1.0
+     },
+     "sniffs": {
+      "ref": 200,
+      "hyp": 151,
+      "recall": 0.745,
+      "precision": 0.9868
+     },
+     "surprised": {
+      "ref": 66,
+      "hyp": 54,
+      "recall": 0.8182,
+      "precision": 1.0
+     }
+    }
+   },
+   "yodas_test": {
+    "all_tags": {
+     "ref": 4029,
+     "hyp": 2849,
+     "recall": 0.478,
+     "precision": 0.676
+    },
+    "rows": 8736,
+    "by_language": {
+     "de": {
+      "rows": 2585,
+      "error_rate": 0.0548,
+      "unit": "word",
+      "recall": 0.6323,
+      "precision": 0.747
+     },
+     "en": {
+      "rows": 132,
+      "error_rate": 0.233,
+      "unit": "word",
+      "recall": 0.4516,
+      "precision": 0.3111
+     },
+     "fr": {
+      "rows": 2073,
+      "error_rate": 0.058,
+      "unit": "word",
+      "recall": 0.2547,
+      "precision": 0.5791
+     },
+     "ja": {
+      "rows": 1773,
+      "error_rate": 0.0856,
+      "unit": "character",
+      "recall": 0.417,
+      "precision": 0.6758
+     },
+     "ko": {
+      "rows": 433,
+      "error_rate": 0.0349,
+      "unit": "character",
+      "recall": 0.6086,
+      "precision": 0.7022
+     },
+     "zh": {
+      "rows": 1740,
+      "error_rate": 0.0641,
+      "unit": "character",
+      "recall": 0.3504,
+      "precision": 0.545
+     }
+    }
+   },
+   "expressive_test": {
+    "eleven": {
+     "rows": 93,
+     "wer_words": 0.0118,
+     "cer_words": 0.0044,
+     "all_tags": {
+      "ref": 289,
+      "hyp": 206,
+      "recall": 0.5052,
+      "precision": 0.7087
+     },
+     "untagged_rows_given_a_tag": [
+      4,
+      13
+     ],
+     "per_kind": {
+      "angry": {
+       "ref": 1,
+       "hyp": 1,
+       "recall": 1.0,
+       "precision": 1.0
+      },
+      "breathes": {
+       "ref": 117,
+       "hyp": 131,
+       "recall": 0.8547,
+       "precision": 0.7634
+      },
+      "cries": {
+       "ref": 2,
+       "hyp": 0,
+       "recall": 0.0,
+       "precision": null
+      },
+      "fearful": {
+       "ref": 1,
+       "hyp": 0,
+       "recall": 0.0,
+       "precision": null
+      },
+      "gasps": {
+       "ref": 28,
+       "hyp": 5,
+       "recall": 0.0714,
+       "precision": 0.4
+      },
+      "happy": {
+       "ref": 5,
+       "hyp": 0,
+       "recall": 0.0,
+       "precision": null
+      },
+      "laughs": {
+       "ref": 20,
+       "hyp": 8,
+       "recall": 0.35,
+       "precision": 0.875
+      },
+      "pause": {
+       "ref": 36,
+       "hyp": 36,
+       "recall": 0.7778,
+       "precision": 0.7778
+      },
+      "sad": {
+       "ref": 40,
+       "hyp": 5,
+       "recall": 0.075,
+       "precision": 0.6
+      },
+      "sighs": {
+       "ref": 32,
+       "hyp": 19,
+       "recall": 0.1562,
+       "precision": 0.2632
+      },
+      "surprised": {
+       "ref": 5,
+       "hyp": 0,
+       "recall": 0.0,
+       "precision": null
+      },
+      "whisper": {
+       "ref": 0,
+       "hyp": 1,
+       "recall": null,
+       "precision": 0.0
+      }
+     }
+    },
+    "gbursts": {
+     "rows": 1344,
+     "wer_words": 0.0231,
+     "cer_words": 0.0065,
+     "all_tags": {
+      "ref": 2497,
+      "hyp": 2137,
+      "recall": 0.672,
+      "precision": 0.7852
+     },
+     "untagged_rows_given_a_tag": [
+      51,
+      414
+     ],
+     "per_kind": {
+      "angry": {
+       "ref": 4,
+       "hyp": 0,
+       "recall": 0.0,
+       "precision": null
+      },
+      "breathes": {
+       "ref": 1247,
+       "hyp": 1241,
+       "recall": 0.8348,
+       "precision": 0.8388
+      },
+      "clears throat": {
+       "ref": 0,
+       "hyp": 6,
+       "recall": null,
+       "precision": 0.0
+      },
+      "coughs": {
+       "ref": 10,
+       "hyp": 14,
+       "recall": 0.8,
+       "precision": 0.5714
+      },
+      "cries": {
+       "ref": 3,
+       "hyp": 4,
+       "recall": 0.3333,
+       "precision": 0.25
+      },
+      "disgusted": {
+       "ref": 21,
+       "hyp": 3,
+       "recall": 0.0,
+       "precision": 0.0
+      },
+      "fearful": {
+       "ref": 1,
+       "hyp": 0,
+       "recall": 0.0,
+       "precision": null
+      },
+      "gasps": {
+       "ref": 2,
+       "hyp": 3,
+       "recall": 0.0,
+       "precision": 0.0
+      },
+      "happy": {
+       "ref": 193,
+       "hyp": 15,
+       "recall": 0.0207,
+       "precision": 0.2667
+      },
+      "laughs": {
+       "ref": 72,
+       "hyp": 80,
+       "recall": 0.5556,
+       "precision": 0.5
+      },
+      "pause": {
+       "ref": 697,
+       "hyp": 705,
+       "recall": 0.8221,
+       "precision": 0.8128
+      },
+      "sad": {
+       "ref": 170,
+       "hyp": 17,
+       "recall": 0.0235,
+       "precision": 0.2353
+      },
+      "sighs": {
+       "ref": 32,
+       "hyp": 28,
+       "recall": 0.0938,
+       "precision": 0.1071
+      },
+      "sniffs": {
+       "ref": 1,
+       "hyp": 7,
+       "recall": 0.0,
+       "precision": 0.0
+      },
+      "surprised": {
+       "ref": 42,
+       "hyp": 5,
+       "recall": 0.0714,
+       "precision": 0.6
+      }
+     }
+    },
+    "gemini": {
+     "rows": 1131,
+     "wer_words": 0.021,
+     "cer_words": 0.0059,
+     "all_tags": {
+      "ref": 1887,
+      "hyp": 1788,
+      "recall": 0.7589,
+      "precision": 0.8009
+     },
+     "untagged_rows_given_a_tag": [
+      42,
+      380
+     ],
+     "per_kind": {
+      "angry": {
+       "ref": 2,
+       "hyp": 0,
+       "recall": 0.0,
+       "precision": null
+      },
+      "breathes": {
+       "ref": 1122,
+       "hyp": 1040,
+       "recall": 0.803,
+       "precision": 0.8663
+      },
+      "clears throat": {
+       "ref": 1,
+       "hyp": 6,
+       "recall": 1.0,
+       "precision": 0.1667
+      },
+      "coughs": {
+       "ref": 10,
+       "hyp": 12,
+       "recall": 0.7,
+       "precision": 0.5833
+      },
+      "cries": {
+       "ref": 1,
+       "hyp": 3,
+       "recall": 0.0,
+       "precision": 0.0
+      },
+      "disgusted": {
+       "ref": 7,
+       "hyp": 3,
+       "recall": 0.0,
+       "precision": 0.0
+      },
+      "gasps": {
+       "ref": 0,
+       "hyp": 1,
+       "recall": null,
+       "precision": 0.0
+      },
+      "happy": {
+       "ref": 35,
+       "hyp": 11,
+       "recall": 0.0,
+       "precision": 0.0
+      },
+      "laughs": {
+       "ref": 82,
+       "hyp": 64,
+       "recall": 0.5122,
+       "precision": 0.6562
+      },
+      "pause": {
+       "ref": 579,
+       "hyp": 594,
+       "recall": 0.8256,
+       "precision": 0.8047
+      },
+      "sad": {
+       "ref": 13,
+       "hyp": 15,
+       "recall": 0.0769,
+       "precision": 0.0667
+      },
+      "sighs": {
+       "ref": 22,
+       "hyp": 22,
+       "recall": 0.0455,
+       "precision": 0.0455
+      },
+      "sniffs": {
+       "ref": 1,
+       "hyp": 4,
+       "recall": 0.0,
+       "precision": 0.0
+      },
+      "surprised": {
+       "ref": 12,
+       "hyp": 4,
+       "recall": 0.0833,
+       "precision": 0.25
+      }
+     }
+    },
+    "manglish": {
+     "rows": 485,
+     "wer_words": 0.0374,
+     "cer_words": 0.0104,
+     "all_tags": {
+      "ref": 171,
+      "hyp": 162,
+      "recall": 0.7135,
+      "precision": 0.7531
+     },
+     "untagged_rows_given_a_tag": [
+      25,
+      341
+     ],
+     "per_kind": {
+      "angry": {
+       "ref": 4,
+       "hyp": 2,
+       "recall": 0.25,
+       "precision": 0.5
+      },
+      "breathes": {
+       "ref": 45,
+       "hyp": 42,
+       "recall": 0.8667,
+       "precision": 0.9286
+      },
+      "clears throat": {
+       "ref": 0,
+       "hyp": 2,
+       "recall": null,
+       "precision": 0.0
+      },
+      "coughs": {
+       "ref": 0,
+       "hyp": 1,
+       "recall": null,
+       "precision": 0.0
+      },
+      "cries": {
+       "ref": 1,
+       "hyp": 0,
+       "recall": 0.0,
+       "precision": null
+      },
+      "fearful": {
+       "ref": 6,
+       "hyp": 7,
+       "recall": 0.6667,
+       "precision": 0.5714
+      },
+      "gasps": {
+       "ref": 0,
+       "hyp": 1,
+       "recall": null,
+       "precision": 0.0
+      },
+      "happy": {
+       "ref": 46,
+       "hyp": 34,
+       "recall": 0.4348,
+       "precision": 0.5882
+      },
+      "laughs": {
+       "ref": 15,
+       "hyp": 17,
+       "recall": 1.0,
+       "precision": 0.8824
+      },
+      "pause": {
+       "ref": 37,
+       "hyp": 41,
+       "recall": 0.8649,
+       "precision": 0.7805
+      },
+      "sad": {
+       "ref": 3,
+       "hyp": 2,
+       "recall": 0.3333,
+       "precision": 0.5
+      },
+      "sighs": {
+       "ref": 10,
+       "hyp": 10,
+       "recall": 1.0,
+       "precision": 1.0
+      },
+      "surprised": {
+       "ref": 2,
+       "hyp": 1,
+       "recall": 0.0,
+       "precision": 0.0
+      },
+      "whisper": {
+       "ref": 2,
+       "hyp": 0,
+       "recall": 0.0,
+       "precision": null
+      }
+     }
+    },
+    "vabursts": {
+     "rows": 394,
+     "wer_words": 0.0123,
+     "cer_words": 0.0057,
+     "all_tags": {
+      "ref": 395,
+      "hyp": 430,
+      "recall": 0.7114,
+      "precision": 0.6535
+     },
+     "untagged_rows_given_a_tag": [
+      61,
+      113
+     ],
+     "per_kind": {
+      "breathes": {
+       "ref": 120,
+       "hyp": 122,
+       "recall": 0.7917,
+       "precision": 0.7787
+      },
+      "clears throat": {
+       "ref": 2,
+       "hyp": 0,
+       "recall": 0.0,
+       "precision": null
+      },
+      "coughs": {
+       "ref": 20,
+       "hyp": 25,
+       "recall": 0.95,
+       "precision": 0.76
+      },
+      "cries": {
+       "ref": 12,
+       "hyp": 15,
+       "recall": 0.6667,
+       "precision": 0.5333
+      },
+      "gasps": {
+       "ref": 15,
+       "hyp": 12,
+       "recall": 0.6,
+       "precision": 0.75
+      },
+      "laughs": {
+       "ref": 33,
+       "hyp": 38,
+       "recall": 0.697,
+       "precision": 0.6053
+      },
+      "pause": {
+       "ref": 119,
+       "hyp": 120,
+       "recall": 0.6723,
+       "precision": 0.6667
+      },
+      "sighs": {
+       "ref": 11,
+       "hyp": 5,
+       "recall": 0.0,
+       "precision": 0.0
+      },
+      "sniffs": {
+       "ref": 3,
+       "hyp": 6,
+       "recall": 0.6667,
+       "precision": 0.3333
+      }
+     }
+    },
+    "vbasr": {
+     "rows": 1669,
+     "wer_words": 0.0571,
+     "cer_words": 0.0259,
+     "all_tags": {
+      "ref": 830,
+      "hyp": 874,
+      "recall": 0.7373,
+      "precision": 0.7002
+     },
+     "untagged_rows_given_a_tag": [
+      105,
+      1051
+     ],
+     "per_kind": {
+      "breathes": {
+       "ref": 341,
+       "hyp": 364,
+       "recall": 0.7449,
+       "precision": 0.6978
+      },
+      "clears throat": {
+       "ref": 34,
+       "hyp": 37,
+       "recall": 0.9118,
+       "precision": 0.8378
+      },
+      "coughs": {
+       "ref": 18,
+       "hyp": 24,
+       "recall": 1.0,
+       "precision": 0.75
+      },
+      "cries": {
+       "ref": 69,
+       "hyp": 74,
+       "recall": 0.9275,
+       "precision": 0.8649
+      },
+      "gasps": {
+       "ref": 24,
+       "hyp": 19,
+       "recall": 0.6667,
+       "precision": 0.8421
+      },
+      "happy": {
+       "ref": 0,
+       "hyp": 9,
+       "recall": null,
+       "precision": 0.0
+      },
+      "laughs": {
+       "ref": 86,
+       "hyp": 100,
+       "recall": 0.8605,
+       "precision": 0.74
+      },
+      "pause": {
+       "ref": 121,
+       "hyp": 88,
+       "recall": 0.4463,
+       "precision": 0.6136
+      },
+      "sighs": {
+       "ref": 31,
+       "hyp": 23,
+       "recall": 0.4516,
+       "precision": 0.6087
+      },
+      "sniffs": {
+       "ref": 6,
+       "hyp": 16,
+       "recall": 0.6667,
+       "precision": 0.25
+      }
+     }
+    }
+   },
+   "fleurs": {
+    "ms": {
+     "clips": 749,
+     "unit": "word",
+     "error_rate": 0.0917,
+     "reference_units": 14556,
+     "clips_given_a_tag": 91,
+     "clips_returned_empty": 0,
+     "tags_written": {
+      "breathes": 54,
+      "soft": 36,
+      "sad": 8,
+      "clears throat": 5,
+      "pause": 5,
+      "laughs": 3,
+      "sniffs": 2,
+      "hums": 1,
+      "coughs": 1
+     }
+    },
+    "en": {
+     "clips": 647,
+     "unit": "word",
+     "error_rate": 0.0632,
+     "reference_units": 14485,
+     "clips_given_a_tag": 1,
+     "clips_returned_empty": 0,
+     "tags_written": {
+      "soft": 1
+     }
+    },
+    "id": {
+     "clips": 687,
+     "unit": "word",
+     "error_rate": 0.0771,
+     "reference_units": 13392,
+     "clips_given_a_tag": 4,
+     "clips_returned_empty": 0,
+     "tags_written": {
+      "breathes": 5,
+      "sad": 1
+     }
+    },
+    "zh": {
+     "clips": 945,
+     "unit": "character",
+     "error_rate": 0.1505,
+     "reference_units": 35696,
+     "clips_given_a_tag": 5,
+     "clips_returned_empty": 0,
+     "tags_written": {
+      "breathes": 5
+     }
+    }
+   }
+  },
+  "exprd": {
+   "nonverbaltts": {
+    "clips": 359,
+    "wer": 0.1381,
+    "per_kind": {
+     "laughs": {
+      "reference": 56,
+      "written": 26,
+      "both": 20,
+      "precision": 0.7692,
+      "recall": 0.3571,
+      "f1": 0.4878
+     },
+     "breathes": {
+      "reference": 306,
+      "written": 138,
+      "both": 129,
+      "precision": 0.9348,
+      "recall": 0.4216,
+      "f1": 0.5811
+     },
+     "coughs": {
+      "reference": 29,
+      "written": 9,
+      "both": 7,
+      "precision": 0.7778,
+      "recall": 0.2414,
+      "f1": 0.3684
+     },
+     "clears throat": {
+      "reference": 0,
+      "written": 3,
+      "both": 0,
+      "precision": 0.0,
+      "recall": null,
+      "f1": 0.0
+     },
+     "groans": {
+      "reference": 3,
+      "written": 0,
+      "both": 0,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0
+     },
+     "happy": {
+      "reference": 66,
+      "written": 21,
+      "both": 17,
+      "precision": 0.8095,
+      "recall": 0.2576,
+      "f1": 0.3908
+     },
+     "sad": {
+      "reference": 6,
+      "written": 0,
+      "both": 0,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0
+     },
+     "angry": {
+      "reference": 1,
+      "written": 0,
+      "both": 0,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0
+     }
+    }
+   },
+   "outside": {
+    "nvspeech": {
+     "clips": 10000,
+     "per_kind": {
+      "laughs": {
+       "reference": 1093,
+       "written": 463,
+       "both": 404,
+       "precision": 0.8726,
+       "recall": 0.3696,
+       "f1": 0.5193
+      },
+      "breathes": {
+       "reference": 4155,
+       "written": 3543,
+       "both": 2533,
+       "precision": 0.7149,
+       "recall": 0.6096,
+       "f1": 0.6581
+      },
+      "coughs": {
+       "reference": 218,
+       "written": 17,
+       "both": 9,
+       "precision": 0.5294,
+       "recall": 0.0413,
+       "f1": 0.0766
+      },
+      "sighs": {
+       "reference": 422,
+       "written": 33,
+       "both": 19,
+       "precision": 0.5758,
+       "recall": 0.045,
+       "f1": 0.0835
+      },
+      "sniffs": {
+       "reference": 0,
+       "written": 44,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "clears throat": {
+       "reference": 0,
+       "written": 25,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "cries": {
+       "reference": 3,
+       "written": 1,
+       "both": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "groans": {
+       "reference": 0,
+       "written": 1,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "happy": {
+       "reference": 0,
+       "written": 1450,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "sad": {
+       "reference": 0,
+       "written": 33,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "angry": {
+       "reference": 0,
+       "written": 1438,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "fearful": {
+       "reference": 0,
+       "written": 72,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "disgusted": {
+       "reference": 0,
+       "written": 4,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "surprised": {
+       "reference": 0,
+       "written": 394,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      }
+     }
+    },
+    "scribe": {
+     "clips": 15824,
+     "per_kind": {
+      "laughs": {
+       "reference": 5062,
+       "written": 925,
+       "both": 906,
+       "precision": 0.9795,
+       "recall": 0.179,
+       "f1": 0.3027
+      },
+      "breathes": {
+       "reference": 130,
+       "written": 2393,
+       "both": 43,
+       "precision": 0.018,
+       "recall": 0.3308,
+       "f1": 0.0341
+      },
+      "coughs": {
+       "reference": 139,
+       "written": 68,
+       "both": 23,
+       "precision": 0.3382,
+       "recall": 0.1655,
+       "f1": 0.2222
+      },
+      "sighs": {
+       "reference": 244,
+       "written": 3,
+       "both": 3,
+       "precision": 1.0,
+       "recall": 0.0123,
+       "f1": 0.0243
+      },
+      "sniffs": {
+       "reference": 83,
+       "written": 30,
+       "both": 13,
+       "precision": 0.4333,
+       "recall": 0.1566,
+       "f1": 0.2301
+      },
+      "clears throat": {
+       "reference": 451,
+       "written": 65,
+       "both": 58,
+       "precision": 0.8923,
+       "recall": 0.1286,
+       "f1": 0.2248
+      },
+      "cries": {
+       "reference": 4,
+       "written": 0,
+       "both": 0,
+       "precision": null,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "groans": {
+       "reference": 0,
+       "written": 1,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "happy": {
+       "reference": 0,
+       "written": 1035,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "sad": {
+       "reference": 0,
+       "written": 54,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "angry": {
+       "reference": 0,
+       "written": 227,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "fearful": {
+       "reference": 0,
+       "written": 3,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "disgusted": {
+       "reference": 0,
+       "written": 3,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "surprised": {
+       "reference": 0,
+       "written": 43,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      }
+     }
+    }
+   },
+   "round6_rows": {
+    "rows": 2617,
+    "wer_words": 0.122,
+    "cer_words": 0.0532,
+    "all_tags": {
+     "ref": 4145,
+     "hyp": 4118,
+     "recall": 0.7501,
+     "precision": 0.755
+    },
+    "untagged_rows_given_a_tag": [
+     45,
+     200
+    ],
+    "per_kind": {
+     "angry": {
+      "ref": 230,
+      "hyp": 201,
+      "recall": 0.8261,
+      "precision": 0.9453
+     },
+     "breathes": {
+      "ref": 590,
+      "hyp": 880,
+      "recall": 0.9322,
+      "precision": 0.625
+     },
+     "clears throat": {
+      "ref": 34,
+      "hyp": 78,
+      "recall": 1.0,
+      "precision": 0.4359
+     },
+     "coughs": {
+      "ref": 118,
+      "hyp": 145,
+      "recall": 0.8898,
+      "precision": 0.7241
+     },
+     "cries": {
+      "ref": 39,
+      "hyp": 31,
+      "recall": 0.4615,
+      "precision": 0.5806
+     },
+     "disgusted": {
+      "ref": 24,
+      "hyp": 18,
+      "recall": 0.6667,
+      "precision": 0.8889
+     },
+     "fearful": {
+      "ref": 39,
+      "hyp": 27,
+      "recall": 0.5897,
+      "precision": 0.8519
+     },
+     "gasps": {
+      "ref": 156,
+      "hyp": 88,
+      "recall": 0.4936,
+      "precision": 0.875
+     },
+     "happy": {
+      "ref": 825,
+      "hyp": 804,
+      "recall": 0.8909,
+      "precision": 0.9142
+     },
+     "laughs": {
+      "ref": 432,
+      "hyp": 711,
+      "recall": 0.9097,
+      "precision": 0.5527
+     },
+     "pause": {
+      "ref": 205,
+      "hyp": 70,
+      "recall": 0.2878,
+      "precision": 0.8429
+     },
+     "sad": {
+      "ref": 202,
+      "hyp": 173,
+      "recall": 0.7673,
+      "precision": 0.896
+     },
+     "shout": {
+      "ref": 1,
+      "hyp": 0,
+      "recall": 0.0,
+      "precision": null
+     },
+     "sighs": {
+      "ref": 27,
+      "hyp": 15,
+      "recall": 0.5556,
+      "precision": 1.0
+     },
+     "sniffs": {
+      "ref": 200,
+      "hyp": 164,
+      "recall": 0.795,
+      "precision": 0.9695
+     },
+     "surprised": {
+      "ref": 66,
+      "hyp": 55,
+      "recall": 0.8333,
+      "precision": 1.0
+     },
+     "whisper": {
+      "ref": 0,
+      "hyp": 1,
+      "recall": null,
+      "precision": 0.0
+     }
+    }
+   },
+   "yodas_test": {
+    "all_tags": {
+     "ref": 4029,
+     "hyp": 2906,
+     "recall": 0.4957,
+     "precision": 0.6872
+    },
+    "rows": 8736,
+    "by_language": {
+     "de": {
+      "rows": 2585,
+      "error_rate": 0.0533,
+      "unit": "word",
+      "recall": 0.6406,
+      "precision": 0.7794
+     },
+     "en": {
+      "rows": 132,
+      "error_rate": 0.228,
+      "unit": "word",
+      "recall": 0.3548,
+      "precision": 0.3056
+     },
+     "fr": {
+      "rows": 2073,
+      "error_rate": 0.0472,
+      "unit": "word",
+      "recall": 0.3066,
+      "precision": 0.6019
+     },
+     "ja": {
+      "rows": 1773,
+      "error_rate": 0.085,
+      "unit": "character",
+      "recall": 0.4113,
+      "precision": 0.6687
+     },
+     "ko": {
+      "rows": 433,
+      "error_rate": 0.0353,
+      "unit": "character",
+      "recall": 0.6194,
+      "precision": 0.7182
+     },
+     "zh": {
+      "rows": 1740,
+      "error_rate": 0.0644,
+      "unit": "character",
+      "recall": 0.3752,
+      "precision": 0.5195
+     }
+    }
+   },
+   "expressive_test": {
+    "eleven": {
+     "rows": 93,
+     "wer_words": 0.0206,
+     "cer_words": 0.0067,
+     "all_tags": {
+      "ref": 289,
+      "hyp": 262,
+      "recall": 0.481,
+      "precision": 0.5305
+     },
+     "untagged_rows_given_a_tag": [
+      7,
+      13
+     ],
+     "per_kind": {
+      "angry": {
+       "ref": 1,
+       "hyp": 1,
+       "recall": 1.0,
+       "precision": 1.0
+      },
+      "breathes": {
+       "ref": 117,
+       "hyp": 208,
+       "recall": 0.9316,
+       "precision": 0.524
+      },
+      "cries": {
+       "ref": 2,
+       "hyp": 0,
+       "recall": 0.0,
+       "precision": null
+      },
+      "fearful": {
+       "ref": 1,
+       "hyp": 0,
+       "recall": 0.0,
+       "precision": null
+      },
+      "gasps": {
+       "ref": 28,
+       "hyp": 6,
+       "recall": 0.1071,
+       "precision": 0.5
+      },
+      "happy": {
+       "ref": 5,
+       "hyp": 0,
+       "recall": 0.0,
+       "precision": null
+      },
+      "laughs": {
+       "ref": 20,
+       "hyp": 12,
+       "recall": 0.5,
+       "precision": 0.8333
+      },
+      "pause": {
+       "ref": 36,
+       "hyp": 8,
+       "recall": 0.1667,
+       "precision": 0.75
+      },
+      "sad": {
+       "ref": 40,
+       "hyp": 8,
+       "recall": 0.075,
+       "precision": 0.375
+      },
+      "sighs": {
+       "ref": 32,
+       "hyp": 17,
+       "recall": 0.2188,
+       "precision": 0.4118
+      },
+      "surprised": {
+       "ref": 5,
+       "hyp": 0,
+       "recall": 0.0,
+       "precision": null
+      },
+      "whisper": {
+       "ref": 0,
+       "hyp": 2,
+       "recall": null,
+       "precision": 0.0
+      }
+     }
+    },
+    "gbursts": {
+     "rows": 1344,
+     "wer_words": 0.0432,
+     "cer_words": 0.0112,
+     "all_tags": {
+      "ref": 2497,
+      "hyp": 3287,
+      "recall": 0.5755,
+      "precision": 0.4372
+     },
+     "untagged_rows_given_a_tag": [
+      254,
+      414
+     ],
+     "per_kind": {
+      "angry": {
+       "ref": 4,
+       "hyp": 1,
+       "recall": 0.25,
+       "precision": 1.0
+      },
+      "breathes": {
+       "ref": 1247,
+       "hyp": 2894,
+       "recall": 0.9695,
+       "precision": 0.4178
+      },
+      "clears throat": {
+       "ref": 0,
+       "hyp": 8,
+       "recall": null,
+       "precision": 0.0
+      },
+      "coughs": {
+       "ref": 10,
+       "hyp": 17,
+       "recall": 1.0,
+       "precision": 0.5882
+      },
+      "cries": {
+       "ref": 3,
+       "hyp": 5,
+       "recall": 0.3333,
+       "precision": 0.2
+      },
+      "disgusted": {
+       "ref": 21,
+       "hyp": 5,
+       "recall": 0.0476,
+       "precision": 0.2
+      },
+      "fearful": {
+       "ref": 1,
+       "hyp": 0,
+       "recall": 0.0,
+       "precision": null
+      },
+      "gasps": {
+       "ref": 2,
+       "hyp": 1,
+       "recall": 0.0,
+       "precision": 0.0
+      },
+      "happy": {
+       "ref": 193,
+       "hyp": 18,
+       "recall": 0.0259,
+       "precision": 0.2778
+      },
+      "laughs": {
+       "ref": 72,
+       "hyp": 95,
+       "recall": 0.6389,
+       "precision": 0.4842
+      },
+      "pause": {
+       "ref": 697,
+       "hyp": 167,
+       "recall": 0.2209,
+       "precision": 0.9222
+      },
+      "sad": {
+       "ref": 170,
+       "hyp": 20,
+       "recall": 0.0235,
+       "precision": 0.2
+      },
+      "sighs": {
+       "ref": 32,
+       "hyp": 28,
+       "recall": 0.0938,
+       "precision": 0.1071
+      },
+      "sniffs": {
+       "ref": 1,
+       "hyp": 15,
+       "recall": 1.0,
+       "precision": 0.0667
+      },
+      "surprised": {
+       "ref": 42,
+       "hyp": 7,
+       "recall": 0.0238,
+       "precision": 0.1429
+      }
+     }
+    },
+    "gemini": {
+     "rows": 1131,
+     "wer_words": 0.0412,
+     "cer_words": 0.0107,
+     "all_tags": {
+      "ref": 1887,
+      "hyp": 2828,
+      "recall": 0.6698,
+      "precision": 0.447
+     },
+     "untagged_rows_given_a_tag": [
+      237,
+      380
+     ],
+     "per_kind": {
+      "angry": {
+       "ref": 2,
+       "hyp": 1,
+       "recall": 0.5,
+       "precision": 1.0
+      },
+      "breathes": {
+       "ref": 1122,
+       "hyp": 2498,
+       "recall": 0.9554,
+       "precision": 0.4291
+      },
+      "clears throat": {
+       "ref": 1,
+       "hyp": 6,
+       "recall": 1.0,
+       "precision": 0.1667
+      },
+      "coughs": {
+       "ref": 10,
+       "hyp": 13,
+       "recall": 0.8,
+       "precision": 0.6154
+      },
+      "cries": {
+       "ref": 1,
+       "hyp": 4,
+       "recall": 0.0,
+       "precision": 0.0
+      },
+      "disgusted": {
+       "ref": 7,
+       "hyp": 4,
+       "recall": 0.0,
+       "precision": 0.0
+      },
+      "gasps": {
+       "ref": 0,
+       "hyp": 1,
+       "recall": null,
+       "precision": 0.0
+      },
+      "happy": {
+       "ref": 35,
+       "hyp": 14,
+       "recall": 0.0,
+       "precision": 0.0
+      },
+      "laughs": {
+       "ref": 82,
+       "hyp": 81,
+       "recall": 0.622,
+       "precision": 0.6296
+      },
+      "pause": {
+       "ref": 579,
+       "hyp": 139,
+       "recall": 0.2211,
+       "precision": 0.9209
+      },
+      "sad": {
+       "ref": 13,
+       "hyp": 16,
+       "recall": 0.0769,
+       "precision": 0.0625
+      },
+      "sighs": {
+       "ref": 22,
+       "hyp": 25,
+       "recall": 0.0909,
+       "precision": 0.08
+      },
+      "sniffs": {
+       "ref": 1,
+       "hyp": 14,
+       "recall": 0.0,
+       "precision": 0.0
+      },
+      "surprised": {
+       "ref": 12,
+       "hyp": 6,
+       "recall": 0.0,
+       "precision": 0.0
+      }
+     }
+    },
+    "manglish": {
+     "rows": 485,
+     "wer_words": 0.0511,
+     "cer_words": 0.0163,
+     "all_tags": {
+      "ref": 171,
+      "hyp": 172,
+      "recall": 0.6433,
+      "precision": 0.6395
+     },
+     "untagged_rows_given_a_tag": [
+      35,
+      341
+     ],
+     "per_kind": {
+      "angry": {
+       "ref": 4,
+       "hyp": 3,
+       "recall": 0.25,
+       "precision": 0.3333
+      },
+      "breathes": {
+       "ref": 45,
+       "hyp": 78,
+       "recall": 0.9556,
+       "precision": 0.5513
+      },
+      "clears throat": {
+       "ref": 0,
+       "hyp": 1,
+       "recall": null,
+       "precision": 0.0
+      },
+      "coughs": {
+       "ref": 0,
+       "hyp": 2,
+       "recall": null,
+       "precision": 0.0
+      },
+      "cries": {
+       "ref": 1,
+       "hyp": 0,
+       "recall": 0.0,
+       "precision": null
+      },
+      "fearful": {
+       "ref": 6,
+       "hyp": 7,
+       "recall": 0.6667,
+       "precision": 0.5714
+      },
+      "happy": {
+       "ref": 46,
+       "hyp": 34,
+       "recall": 0.4565,
+       "precision": 0.6176
+      },
+      "laughs": {
+       "ref": 15,
+       "hyp": 18,
+       "recall": 1.0,
+       "precision": 0.8333
+      },
+      "pause": {
+       "ref": 37,
+       "hyp": 15,
+       "recall": 0.4054,
+       "precision": 1.0
+      },
+      "sad": {
+       "ref": 3,
+       "hyp": 2,
+       "recall": 0.3333,
+       "precision": 0.5
+      },
+      "sighs": {
+       "ref": 10,
+       "hyp": 10,
+       "recall": 1.0,
+       "precision": 1.0
+      },
+      "surprised": {
+       "ref": 2,
+       "hyp": 1,
+       "recall": 0.0,
+       "precision": 0.0
+      },
+      "whisper": {
+       "ref": 2,
+       "hyp": 0,
+       "recall": 0.0,
+       "precision": null
+      }
+     }
+    },
+    "vabursts": {
+     "rows": 394,
+     "wer_words": 0.0169,
+     "cer_words": 0.0069,
+     "all_tags": {
+      "ref": 395,
+      "hyp": 502,
+      "recall": 0.5797,
+      "precision": 0.4562
+     },
+     "untagged_rows_given_a_tag": [
+      68,
+      113
+     ],
+     "per_kind": {
+      "breathes": {
+       "ref": 120,
+       "hyp": 288,
+       "recall": 0.8833,
+       "precision": 0.3681
+      },
+      "clears throat": {
+       "ref": 2,
+       "hyp": 0,
+       "recall": 0.0,
+       "precision": null
+      },
+      "coughs": {
+       "ref": 20,
+       "hyp": 22,
+       "recall": 0.8,
+       "precision": 0.7273
+      },
+      "cries": {
+       "ref": 12,
+       "hyp": 16,
+       "recall": 0.75,
+       "precision": 0.5625
+      },
+      "gasps": {
+       "ref": 15,
+       "hyp": 8,
+       "recall": 0.4667,
+       "precision": 0.875
+      },
+      "laughs": {
+       "ref": 33,
+       "hyp": 32,
+       "recall": 0.6061,
+       "precision": 0.625
+      },
+      "pause": {
+       "ref": 119,
+       "hyp": 37,
+       "recall": 0.2185,
+       "precision": 0.7027
+      },
+      "sighs": {
+       "ref": 11,
+       "hyp": 4,
+       "recall": 0.0,
+       "precision": 0.0
+      },
+      "sniffs": {
+       "ref": 3,
+       "hyp": 8,
+       "recall": 0.6667,
+       "precision": 0.25
+      }
+     }
+    },
+    "vbasr": {
+     "rows": 1669,
+     "wer_words": 0.077,
+     "cer_words": 0.0338,
+     "all_tags": {
+      "ref": 830,
+      "hyp": 1285,
+      "recall": 0.7398,
+      "precision": 0.4778
+     },
+     "untagged_rows_given_a_tag": [
+      218,
+      1051
+     ],
+     "per_kind": {
+      "breathes": {
+       "ref": 341,
+       "hyp": 831,
+       "recall": 0.8827,
+       "precision": 0.3622
+      },
+      "clears throat": {
+       "ref": 34,
+       "hyp": 39,
+       "recall": 0.9412,
+       "precision": 0.8205
+      },
+      "coughs": {
+       "ref": 18,
+       "hyp": 24,
+       "recall": 1.0,
+       "precision": 0.75
+      },
+      "cries": {
+       "ref": 69,
+       "hyp": 74,
+       "recall": 0.8551,
+       "precision": 0.7973
+      },
+      "gasps": {
+       "ref": 24,
+       "hyp": 18,
+       "recall": 0.625,
+       "precision": 0.8333
+      },
+      "happy": {
+       "ref": 0,
+       "hyp": 8,
+       "recall": null,
+       "precision": 0.0
+      },
+      "laughs": {
+       "ref": 86,
+       "hyp": 102,
+       "recall": 0.8721,
+       "precision": 0.7353
+      },
+      "pause": {
+       "ref": 121,
+       "hyp": 29,
+       "recall": 0.1405,
+       "precision": 0.5862
+      },
+      "sighs": {
+       "ref": 31,
+       "hyp": 23,
+       "recall": 0.4194,
+       "precision": 0.5652
+      },
+      "sniffs": {
+       "ref": 6,
+       "hyp": 18,
+       "recall": 0.6667,
+       "precision": 0.2222
+      },
+      "surprised": {
+       "ref": 0,
+       "hyp": 2,
+       "recall": null,
+       "precision": 0.0
+      }
+     }
+    }
+   },
+   "fleurs": {
+    "ms": {
+     "clips": 749,
+     "unit": "word",
+     "error_rate": 0.0952,
+     "reference_units": 14556,
+     "clips_given_a_tag": 86,
+     "clips_returned_empty": 0,
+     "tags_written": {
+      "breathes": 88,
+      "soft": 18,
+      "clears throat": 5,
+      "sad": 4,
+      "laughs": 1,
+      "pause": 1
+     }
+    },
+    "en": {
+     "clips": 647,
+     "unit": "word",
+     "error_rate": 0.0621,
+     "reference_units": 14485,
+     "clips_given_a_tag": 1,
+     "clips_returned_empty": 0,
+     "tags_written": {
+      "soft": 1
+     }
+    },
+    "id": {
+     "clips": 687,
+     "unit": "word",
+     "error_rate": 0.0762,
+     "reference_units": 13392,
+     "clips_given_a_tag": 9,
+     "clips_returned_empty": 0,
+     "tags_written": {
+      "breathes": 10,
+      "pause": 1
+     }
+    },
+    "zh": {
+     "clips": 945,
+     "unit": "character",
+     "error_rate": 0.1447,
+     "reference_units": 35696,
+     "clips_given_a_tag": 13,
+     "clips_returned_empty": 0,
+     "tags_written": {
+      "breathes": 13
+     }
+    }
+   }
+  },
+  "expre": {
+   "nonverbaltts": {
+    "clips": 359,
+    "wer": 0.1024,
+    "per_kind": {
+     "laughs": {
+      "reference": 56,
+      "written": 55,
+      "both": 39,
+      "precision": 0.7091,
+      "recall": 0.6964,
+      "f1": 0.7027
+     },
+     "breathes": {
+      "reference": 306,
+      "written": 143,
+      "both": 134,
+      "precision": 0.9371,
+      "recall": 0.4379,
+      "f1": 0.5969
+     },
+     "coughs": {
+      "reference": 29,
+      "written": 19,
+      "both": 17,
+      "precision": 0.8947,
+      "recall": 0.5862,
+      "f1": 0.7083
+     },
+     "clears throat": {
+      "reference": 0,
+      "written": 4,
+      "both": 0,
+      "precision": 0.0,
+      "recall": null,
+      "f1": 0.0
+     },
+     "groans": {
+      "reference": 3,
+      "written": 0,
+      "both": 0,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0
+     },
+     "happy": {
+      "reference": 66,
+      "written": 36,
+      "both": 29,
+      "precision": 0.8056,
+      "recall": 0.4394,
+      "f1": 0.5686
+     },
+     "sad": {
+      "reference": 6,
+      "written": 0,
+      "both": 0,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0
+     },
+     "angry": {
+      "reference": 1,
+      "written": 2,
+      "both": 1,
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6667
+     },
+     "fearful": {
+      "reference": 0,
+      "written": 1,
+      "both": 0,
+      "precision": 0.0,
+      "recall": null,
+      "f1": 0.0
+     }
+    }
+   },
+   "outside": {
+    "nvspeech": {
+     "clips": 10000,
+     "per_kind": {
+      "laughs": {
+       "reference": 1093,
+       "written": 532,
+       "both": 463,
+       "precision": 0.8703,
+       "recall": 0.4236,
+       "f1": 0.5698
+      },
+      "breathes": {
+       "reference": 4155,
+       "written": 3494,
+       "both": 2521,
+       "precision": 0.7215,
+       "recall": 0.6067,
+       "f1": 0.6592
+      },
+      "coughs": {
+       "reference": 218,
+       "written": 28,
+       "both": 19,
+       "precision": 0.6786,
+       "recall": 0.0872,
+       "f1": 0.1545
+      },
+      "sighs": {
+       "reference": 422,
+       "written": 34,
+       "both": 19,
+       "precision": 0.5588,
+       "recall": 0.045,
+       "f1": 0.0833
+      },
+      "sniffs": {
+       "reference": 0,
+       "written": 41,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "clears throat": {
+       "reference": 0,
+       "written": 28,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "cries": {
+       "reference": 3,
+       "written": 0,
+       "both": 0,
+       "precision": null,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "groans": {
+       "reference": 0,
+       "written": 2,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "happy": {
+       "reference": 0,
+       "written": 2311,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "sad": {
+       "reference": 0,
+       "written": 65,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "angry": {
+       "reference": 0,
+       "written": 1838,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "fearful": {
+       "reference": 0,
+       "written": 95,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "disgusted": {
+       "reference": 0,
+       "written": 2,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "surprised": {
+       "reference": 0,
+       "written": 868,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      }
+     }
+    },
+    "scribe": {
+     "clips": 15824,
+     "per_kind": {
+      "laughs": {
+       "reference": 5062,
+       "written": 1763,
+       "both": 1694,
+       "precision": 0.9609,
+       "recall": 0.3347,
+       "f1": 0.4964
+      },
+      "breathes": {
+       "reference": 130,
+       "written": 2561,
+       "both": 47,
+       "precision": 0.0184,
+       "recall": 0.3615,
+       "f1": 0.0349
+      },
+      "coughs": {
+       "reference": 139,
+       "written": 164,
+       "both": 44,
+       "precision": 0.2683,
+       "recall": 0.3165,
+       "f1": 0.2904
+      },
+      "sighs": {
+       "reference": 244,
+       "written": 4,
+       "both": 3,
+       "precision": 0.75,
+       "recall": 0.0123,
+       "f1": 0.0242
+      },
+      "sniffs": {
+       "reference": 83,
+       "written": 36,
+       "both": 18,
+       "precision": 0.5,
+       "recall": 0.2169,
+       "f1": 0.3025
+      },
+      "clears throat": {
+       "reference": 451,
+       "written": 122,
+       "both": 109,
+       "precision": 0.8934,
+       "recall": 0.2417,
+       "f1": 0.3805
+      },
+      "cries": {
+       "reference": 4,
+       "written": 0,
+       "both": 0,
+       "precision": null,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "groans": {
+       "reference": 0,
+       "written": 1,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "happy": {
+       "reference": 0,
+       "written": 2275,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "sad": {
+       "reference": 0,
+       "written": 89,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "angry": {
+       "reference": 0,
+       "written": 389,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "fearful": {
+       "reference": 0,
+       "written": 16,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "disgusted": {
+       "reference": 0,
+       "written": 7,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      },
+      "surprised": {
+       "reference": 0,
+       "written": 90,
+       "both": 0,
+       "precision": 0.0,
+       "recall": null,
+       "f1": 0.0
+      }
+     }
+    }
+   },
+   "round6_rows": {
+    "rows": 2617,
+    "wer_words": 0.1156,
+    "cer_words": 0.0478,
+    "all_tags": {
+     "ref": 4145,
+     "hyp": 4247,
+     "recall": 0.7585,
+     "precision": 0.7403
+    },
+    "untagged_rows_given_a_tag": [
+     44,
+     200
+    ],
+    "per_kind": {
+     "angry": {
+      "ref": 230,
+      "hyp": 199,
+      "recall": 0.8304,
+      "precision": 0.9598
+     },
+     "breathes": {
+      "ref": 590,
+      "hyp": 932,
+      "recall": 0.9525,
+      "precision": 0.603
+     },
+     "clears throat": {
+      "ref": 34,
+      "hyp": 69,
+      "recall": 1.0,
+      "precision": 0.4928
+     },
+     "coughs": {
+      "ref": 118,
+      "hyp": 154,
+      "recall": 0.9322,
+      "precision": 0.7143
+     },
+     "cries": {
+      "ref": 39,
+      "hyp": 27,
+      "recall": 0.5128,
+      "precision": 0.7407
+     },
+     "disgusted": {
+      "ref": 24,
+      "hyp": 16,
+      "recall": 0.625,
+      "precision": 0.9375
+     },
+     "fearful": {
+      "ref": 39,
+      "hyp": 24,
+      "recall": 0.5385,
+      "precision": 0.875
+     },
+     "gasps": {
+      "ref": 156,
+      "hyp": 86,
+      "recall": 0.4872,
+      "precision": 0.8837
+     },
+     "happy": {
+      "ref": 825,
+      "hyp": 841,
+      "recall": 0.9091,
+      "precision": 0.8918
+     },
+     "laughs": {
+      "ref": 432,
+      "hyp": 785,
+      "recall": 0.9537,
+      "precision": 0.5248
+     },
+     "pause": {
+      "ref": 205,
+      "hyp": 70,
+      "recall": 0.3024,
+      "precision": 0.8857
+     },
+     "sad": {
+      "ref": 202,
+      "hyp": 164,
+      "recall": 0.7277,
+      "precision": 0.8963
+     },
+     "shout": {
+      "ref": 1,
+      "hyp": 0,
+      "recall": 0.0,
+      "precision": null
+     },
+     "sighs": {
+      "ref": 27,
+      "hyp": 14,
+      "recall": 0.5185,
+      "precision": 1.0
+     },
+     "sniffs": {
+      "ref": 200,
+      "hyp": 158,
+      "recall": 0.775,
+      "precision": 0.981
+     },
+     "surprised": {
+      "ref": 66,
+      "hyp": 54,
+      "recall": 0.8182,
+      "precision": 1.0
+     },
+     "whisper": {
+      "ref": 0,
+      "hyp": 3,
+      "recall": null,
+      "precision": 0.0
+     }
+    }
+   },
+   "yodas_test": {
+    "all_tags": {
+     "ref": 4029,
+     "hyp": 3197,
+     "recall": 0.5431,
+     "precision": 0.6844
+    },
+    "rows": 8736,
+    "by_language": {
+     "de": {
+      "rows": 2585,
+      "error_rate": 0.0529,
+      "unit": "word",
+      "recall": 0.6858,
+      "precision": 0.7615
+     },
+     "en": {
+      "rows": 132,
+      "error_rate": 0.2355,
+      "unit": "word",
+      "recall": 0.4839,
+      "precision": 0.3261
+     },
+     "fr": {
+      "rows": 2073,
+      "error_rate": 0.0439,
+      "unit": "word",
+      "recall": 0.3785,
+      "precision": 0.5858
+     },
+     "ja": {
+      "rows": 1773,
+      "error_rate": 0.0757,
+      "unit": "character",
+      "recall": 0.4491,
+      "precision": 0.7
+     },
+     "ko": {
+      "rows": 433,
+      "error_rate": 0.0349,
+      "unit": "character",
+      "recall": 0.6323,
+      "precision": 0.7519
+     },
+     "zh": {
+      "rows": 1740,
+      "error_rate": 0.0628,
+      "unit": "character",
+      "recall": 0.4248,
+      "precision": 0.5399
+     }
+    }
+   },
+   "expressive_test": {
+    "eleven": {
+     "rows": 93,
+     "wer_words": 0.0202,
+     "cer_words": 0.0059,
+     "all_tags": {
+      "ref": 289,
+      "hyp": 296,
+      "recall": 0.4913,
+      "precision": 0.4797
+     },
+     "untagged_rows_given_a_tag": [
+      7,
+      13
+     ],
+     "per_kind": {
+      "angry": {
+       "ref": 1,
+       "hyp": 7,
+       "recall": 1.0,
+       "precision": 0.1429
+      },
+      "breathes": {
+       "ref": 117,
+       "hyp": 218,
+       "recall": 0.9402,
+       "precision": 0.5046
+      },
+      "cries": {
+       "ref": 2,
+       "hyp": 0,
+       "recall": 0.0,
+       "precision": null
+      },
+      "fearful": {
+       "ref": 1,
+       "hyp": 13,
+       "recall": 1.0,
+       "precision": 0.0769
+      },
+      "gasps": {
+       "ref": 28,
+       "hyp": 6,
+       "recall": 0.1429,
+       "precision": 0.6667
+      },
+      "happy": {
+       "ref": 5,
+       "hyp": 6,
+       "recall": 0.4,
+       "precision": 0.3333
+      },
+      "laughs": {
+       "ref": 20,
+       "hyp": 19,
+       "recall": 0.7,
+       "precision": 0.7368
+      },
+      "pause": {
+       "ref": 36,
+       "hyp": 11,
+       "recall": 0.2222,
+       "precision": 0.7273
+      },
+      "sad": {
+       "ref": 40,
+       "hyp": 6,
+       "recall": 0.0,
+       "precision": 0.0
+      },
+      "sighs": {
+       "ref": 32,
+       "hyp": 9,
+       "recall": 0.0625,
+       "precision": 0.2222
+      },
+      "surprised": {
+       "ref": 5,
+       "hyp": 0,
+       "recall": 0.0,
+       "precision": null
+      },
+      "whisper": {
+       "ref": 0,
+       "hyp": 1,
+       "recall": null,
+       "precision": 0.0
+      }
+     }
+    },
+    "gbursts": {
+     "rows": 1344,
+     "wer_words": 0.0487,
+     "cer_words": 0.0124,
+     "all_tags": {
+      "ref": 2497,
+      "hyp": 3952,
+      "recall": 0.6159,
+      "precision": 0.3892
+     },
+     "untagged_rows_given_a_tag": [
+      296,
+      414
+     ],
+     "per_kind": {
+      "angry": {
+       "ref": 4,
+       "hyp": 7,
+       "recall": 0.5,
+       "precision": 0.2857
+      },
+      "breathes": {
+       "ref": 1247,
+       "hyp": 2994,
+       "recall": 0.9687,
+       "precision": 0.4035
+      },
+      "clears throat": {
+       "ref": 0,
+       "hyp": 22,
+       "recall": null,
+       "precision": 0.0
+      },
+      "coughs": {
+       "ref": 10,
+       "hyp": 24,
+       "recall": 1.0,
+       "precision": 0.4167
+      },
+      "cries": {
+       "ref": 3,
+       "hyp": 5,
+       "recall": 0.6667,
+       "precision": 0.4
+      },
+      "disgusted": {
+       "ref": 21,
+       "hyp": 9,
+       "recall": 0.0476,
+       "precision": 0.1111
+      },
+      "fearful": {
+       "ref": 1,
+       "hyp": 27,
+       "recall": 0.0,
+       "precision": 0.0
+      },
+      "gasps": {
+       "ref": 2,
+       "hyp": 1,
+       "recall": 0.0,
+       "precision": 0.0
+      },
+      "happy": {
+       "ref": 193,
+       "hyp": 179,
+       "recall": 0.3057,
+       "precision": 0.3296
+      },
+      "laughs": {
+       "ref": 72,
+       "hyp": 169,
+       "recall": 0.7639,
+       "precision": 0.3254
+      },
+      "pause": {
+       "ref": 697,
+       "hyp": 170,
+       "recall": 0.2238,
+       "precision": 0.9176
+      },
+      "sad": {
+       "ref": 170,
+       "hyp": 50,
+       "recall": 0.1294,
+       "precision": 0.44
+      },
+      "sighs": {
+       "ref": 32,
+       "hyp": 16,
+       "recall": 0.0625,
+       "precision": 0.125
+      },
+      "sniffs": {
+       "ref": 1,
+       "hyp": 14,
+       "recall": 1.0,
+       "precision": 0.0714
+      },
+      "surprised": {
+       "ref": 42,
+       "hyp": 257,
+       "recall": 0.4762,
+       "precision": 0.0778
+      },
+      "whisper": {
+       "ref": 0,
+       "hyp": 2,
+       "recall": null,
+       "precision": 0.0
+      }
+     }
+    },
+    "gemini": {
+     "rows": 1131,
+     "wer_words": 0.0463,
+     "cer_words": 0.0118,
+     "all_tags": {
+      "ref": 1887,
+      "hyp": 3400,
+      "recall": 0.6879,
+      "precision": 0.3818
+     },
+     "untagged_rows_given_a_tag": [
+      281,
+      380
+     ],
+     "per_kind": {
+      "angry": {
+       "ref": 2,
+       "hyp": 6,
+       "recall": 0.5,
+       "precision": 0.1667
+      },
+      "breathes": {
+       "ref": 1122,
+       "hyp": 2583,
+       "recall": 0.9572,
+       "precision": 0.4158
+      },
+      "clears throat": {
+       "ref": 1,
+       "hyp": 19,
+       "recall": 1.0,
+       "precision": 0.0526
+      },
+      "coughs": {
+       "ref": 10,
+       "hyp": 19,
+       "recall": 0.9,
+       "precision": 0.4737
+      },
+      "cries": {
+       "ref": 1,
+       "hyp": 3,
+       "recall": 0.0,
+       "precision": 0.0
+      },
+      "disgusted": {
+       "ref": 7,
+       "hyp": 8,
+       "recall": 0.1429,
+       "precision": 0.125
+      },
+      "fearful": {
+       "ref": 0,
+       "hyp": 26,
+       "recall": null,
+       "precision": 0.0
+      },
+      "gasps": {
+       "ref": 0,
+       "hyp": 1,
+       "recall": null,
+       "precision": 0.0
+      },
+      "happy": {
+       "ref": 35,
+       "hyp": 154,
+       "recall": 0.2571,
+       "precision": 0.0584
+      },
+      "laughs": {
+       "ref": 82,
+       "hyp": 143,
+       "recall": 0.8171,
+       "precision": 0.4685
+      },
+      "pause": {
+       "ref": 579,
+       "hyp": 144,
+       "recall": 0.2263,
+       "precision": 0.9097
+      },
+      "sad": {
+       "ref": 13,
+       "hyp": 35,
+       "recall": 0.0769,
+       "precision": 0.0286
+      },
+      "sighs": {
+       "ref": 22,
+       "hyp": 14,
+       "recall": 0.0455,
+       "precision": 0.0714
+      },
+      "sniffs": {
+       "ref": 1,
+       "hyp": 15,
+       "recall": 0.0,
+       "precision": 0.0
+      },
+      "surprised": {
+       "ref": 12,
+       "hyp": 224,
+       "recall": 0.25,
+       "precision": 0.0134
+      },
+      "whisper": {
+       "ref": 0,
+       "hyp": 2,
+       "recall": null,
+       "precision": 0.0
+      }
+     }
+    },
+    "manglish": {
+     "rows": 485,
+     "wer_words": 0.0494,
+     "cer_words": 0.0146,
+     "all_tags": {
+      "ref": 171,
+      "hyp": 417,
+      "recall": 0.7544,
+      "precision": 0.3094
+     },
+     "untagged_rows_given_a_tag": [
+      168,
+      341
+     ],
+     "per_kind": {
+      "angry": {
+       "ref": 4,
+       "hyp": 10,
+       "recall": 1.0,
+       "precision": 0.4
+      },
+      "breathes": {
+       "ref": 45,
+       "hyp": 84,
+       "recall": 0.9556,
+       "precision": 0.5119
+      },
+      "clears throat": {
+       "ref": 0,
+       "hyp": 2,
+       "recall": null,
+       "precision": 0.0
+      },
+      "coughs": {
+       "ref": 0,
+       "hyp": 2,
+       "recall": null,
+       "precision": 0.0
+      },
+      "cries": {
+       "ref": 1,
+       "hyp": 0,
+       "recall": 0.0,
+       "precision": null
+      },
+      "fearful": {
+       "ref": 6,
+       "hyp": 3,
+       "recall": 0.3333,
+       "precision": 0.6667
+      },
+      "happy": {
+       "ref": 46,
+       "hyp": 142,
+       "recall": 0.8043,
+       "precision": 0.2606
+      },
+      "laughs": {
+       "ref": 15,
+       "hyp": 31,
+       "recall": 1.0,
+       "precision": 0.4839
+      },
+      "pause": {
+       "ref": 37,
+       "hyp": 20,
+       "recall": 0.4595,
+       "precision": 0.85
+      },
+      "sad": {
+       "ref": 3,
+       "hyp": 10,
+       "recall": 0.3333,
+       "precision": 0.1
+      },
+      "sighs": {
+       "ref": 10,
+       "hyp": 10,
+       "recall": 1.0,
+       "precision": 1.0
+      },
+      "surprised": {
+       "ref": 2,
+       "hyp": 5,
+       "recall": 0.0,
+       "precision": 0.0
+      },
+      "whisper": {
+       "ref": 2,
+       "hyp": 0,
+       "recall": 0.0,
+       "precision": null
+      }
+     }
+    },
+    "vabursts": {
+     "rows": 394,
+     "wer_words": 0.0246,
+     "cer_words": 0.0166,
+     "all_tags": {
+      "ref": 395,
+      "hyp": 563,
+      "recall": 0.6051,
+      "precision": 0.4245
+     },
+     "untagged_rows_given_a_tag": [
+      67,
+      113
+     ],
+     "per_kind": {
+      "angry": {
+       "ref": 0,
+       "hyp": 2,
+       "recall": null,
+       "precision": 0.0
+      },
+      "breathes": {
+       "ref": 120,
+       "hyp": 292,
+       "recall": 0.8667,
+       "precision": 0.3562
+      },
+      "clears throat": {
+       "ref": 2,
+       "hyp": 0,
+       "recall": 0.0,
+       "precision": null
+      },
+      "coughs": {
+       "ref": 20,
+       "hyp": 26,
+       "recall": 0.95,
+       "precision": 0.7308
+      },
+      "cries": {
+       "ref": 12,
+       "hyp": 18,
+       "recall": 0.75,
+       "precision": 0.5
+      },
+      "gasps": {
+       "ref": 15,
+       "hyp": 9,
+       "recall": 0.4,
+       "precision": 0.6667
+      },
+      "happy": {
+       "ref": 0,
+       "hyp": 6,
+       "recall": null,
+       "precision": 0.0
+      },
+      "laughs": {
+       "ref": 33,
+       "hyp": 83,
+       "recall": 0.9091,
+       "precision": 0.3614
+      },
+      "pause": {
+       "ref": 119,
+       "hyp": 36,
+       "recall": 0.2185,
+       "precision": 0.7222
+      },
+      "sighs": {
+       "ref": 11,
+       "hyp": 5,
+       "recall": 0.0,
+       "precision": 0.0
+      },
+      "sniffs": {
+       "ref": 3,
+       "hyp": 9,
+       "recall": 0.6667,
+       "precision": 0.2222
+      },
+      "surprised": {
+       "ref": 0,
+       "hyp": 1,
+       "recall": null,
+       "precision": 0.0
+      }
+     }
+    },
+    "vbasr": {
+     "rows": 1669,
+     "wer_words": 0.0879,
+     "cer_words": 0.0403,
+     "all_tags": {
+      "ref": 830,
+      "hyp": 1637,
+      "recall": 0.7458,
+      "precision": 0.3781
+     },
+     "untagged_rows_given_a_tag": [
+      315,
+      1051
+     ],
+     "per_kind": {
+      "angry": {
+       "ref": 0,
+       "hyp": 39,
+       "recall": null,
+       "precision": 0.0
+      },
+      "breathes": {
+       "ref": 341,
+       "hyp": 766,
+       "recall": 0.8944,
+       "precision": 0.3982
+      },
+      "clears throat": {
+       "ref": 34,
+       "hyp": 37,
+       "recall": 0.9118,
+       "precision": 0.8378
+      },
+      "coughs": {
+       "ref": 18,
+       "hyp": 65,
+       "recall": 1.0,
+       "precision": 0.2769
+      },
+      "cries": {
+       "ref": 69,
+       "hyp": 71,
+       "recall": 0.8406,
+       "precision": 0.8169
+      },
+      "fearful": {
+       "ref": 0,
+       "hyp": 1,
+       "recall": null,
+       "precision": 0.0
+      },
+      "gasps": {
+       "ref": 24,
+       "hyp": 17,
+       "recall": 0.625,
+       "precision": 0.8824
+      },
+      "happy": {
+       "ref": 0,
+       "hyp": 82,
+       "recall": null,
+       "precision": 0.0
+      },
+      "laughs": {
+       "ref": 86,
+       "hyp": 316,
+       "recall": 0.9535,
+       "precision": 0.2595
+      },
+      "pause": {
+       "ref": 121,
+       "hyp": 35,
+       "recall": 0.157,
+       "precision": 0.5429
+      },
+      "sad": {
+       "ref": 0,
+       "hyp": 2,
+       "recall": null,
+       "precision": 0.0
+      },
+      "shout": {
+       "ref": 0,
+       "hyp": 2,
+       "recall": null,
+       "precision": 0.0
+      },
+      "sighs": {
+       "ref": 31,
+       "hyp": 19,
+       "recall": 0.3548,
+       "precision": 0.5789
+      },
+      "sniffs": {
+       "ref": 6,
+       "hyp": 21,
+       "recall": 0.6667,
+       "precision": 0.1905
+      },
+      "surprised": {
+       "ref": 0,
+       "hyp": 5,
+       "recall": null,
+       "precision": 0.0
+      }
+     }
+    }
+   },
+   "fleurs": {
+    "ms": {
+     "clips": 749,
+     "unit": "word",
+     "error_rate": 0.096,
+     "reference_units": 14556,
+     "clips_given_a_tag": 107,
+     "clips_returned_empty": 0,
+     "tags_written": {
+      "breathes": 92,
+      "soft": 24,
+      "sad": 15,
+      "laughs": 7,
+      "clears throat": 6,
+      "coughs": 2,
+      "pause": 2
+     }
+    },
+    "en": {
+     "clips": 647,
+     "unit": "word",
+     "error_rate": 0.0618,
+     "reference_units": 14485,
+     "clips_given_a_tag": 2,
+     "clips_returned_empty": 0,
+     "tags_written": {
+      "laughs": 1,
+      "soft": 1
+     }
+    },
+    "id": {
+     "clips": 687,
+     "unit": "word",
+     "error_rate": 0.0753,
+     "reference_units": 13392,
+     "clips_given_a_tag": 12,
+     "clips_returned_empty": 0,
+     "tags_written": {
+      "breathes": 12,
+      "pause": 1,
+      "sad": 1,
+      "laughs": 1,
+      "slow": 1
+     }
+    },
+    "zh": {
+     "clips": 945,
+     "unit": "character",
+     "error_rate": 0.1451,
+     "reference_units": 35696,
+     "clips_given_a_tag": 14,
+     "clips_returned_empty": 0,
+     "tags_written": {
+      "breathes": 15
+     }
+    }
+   }
+  }
+ }
+}
