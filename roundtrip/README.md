@@ -511,6 +511,16 @@ reference (median 0.02 s), and 99% of its word segments start within 0.2 s. Mult
 its breaths on NonverbalTTS (0.89). The release check now also asks for timestamps (`stt_release.py check
 --timestamps`).
 
+As the judge of the generated speech it agrees with the third version (`roundtrip/judge_compare.py`,
+`results/roundtrip/rejudge_v4.json` against round 6's recogniser, `rejudge_v4_v3.json` against the third version).
+Over eleven tagged generations of round 6's rows, recall is within 0.01 of the third version's and precision level
+with it or 0.01 lower:
+round 6's TTS with no speaker named 0.59 / 0.64 (the third version 0.60 / 0.65, round 6's recogniser 0.53 / 0.76),
+guided at scale 2 0.73 / 0.64, self-training round 4 0.69 / 0.65 with short sounds 0.54. On the 2,617 untagged
+generations with no speaker it writes 787 tags (the third version 816, round 6's recogniser 458). The tags it
+writes unasked are mostly breaths and laughs: with no speaker named it finds 0.85 of the asked breaths and 0.80 of
+the asked laughs at 0.49 and 0.60 precision, where round 6's recogniser found 0.72 and 0.60 at 0.68 and 0.93.
+
 **The third version** (2026-12-13, `roundtrip/retext.py`, `roundtrip/bench_report.py`, `results/roundtrip/stt_v3*.json`)
 continues the second over Melati's own labels only: round 6's podcast rows with their sounds re-drawn at the `agreed`
 thresholds and the release's four confirmed tags (126,308 rows changed), 60,000 film and cartoon rows, the YODAS2

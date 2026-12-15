@@ -3,6 +3,8 @@
 
     python -m roundtrip.judge_compare --rt $MELATI_DATA/roundtrip6 --new v3j --old ft --old guided --old c16 \\
         --old x16 --old x26 --old x36 --old x46 --old x56 --out results/roundtrip/rejudge_v3.json
+    python -m roundtrip.judge_compare --rt $MELATI_DATA/roundtrip6 --new v4j --old v3j \\
+        --out results/roundtrip/rejudge_v4_v3.json
 
 Reads <rt>/eval/<judge>/score.json (roundtrip/stt_eval.py). For every generation the new judge scored and one of the
 old folders scored too: recall and precision over every emotion and sound tag the prompt asked for, and the recall
