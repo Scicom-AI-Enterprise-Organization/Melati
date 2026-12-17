@@ -1,0 +1,83 @@
+{
+ "paired_rows": 2614,
+ "paired": {
+  "fast": {
+   "rate": {
+    "rows": 272,
+    "median": 1.055,
+    "mean": 1.063,
+    "share_the_tags_way": 0.768
+   },
+   "loud": {
+    "rows": 272,
+    "median": 0.134,
+    "mean": -0.048
+   }
+  },
+  "slow": {
+   "rate": {
+    "rows": 250,
+    "median": -1.265,
+    "mean": -1.379,
+    "share_the_tags_way": 0.852
+   },
+   "loud": {
+    "rows": 250,
+    "median": 0.2,
+    "mean": 0.376
+   }
+  },
+  "loud": {
+   "rate": {
+    "rows": 217,
+    "median": 0.08,
+    "mean": -0.006
+   },
+   "loud": {
+    "rows": 217,
+    "median": 3.186,
+    "mean": 3.98,
+    "share_the_tags_way": 0.839
+   }
+  },
+  "soft": {
+   "rate": {
+    "rows": 209,
+    "median": -0.157,
+    "mean": -0.221
+   },
+   "loud": {
+    "rows": 209,
+    "median": -8.777,
+    "mean": -9.026,
+    "share_the_tags_way": 0.919
+   }
+  },
+  "shout": {
+   "rate": {
+    "rows": 1,
+    "median": -0.982,
+    "mean": -0.982
+   },
+   "loud": {
+    "rows": 1,
+    "median": -3.041,
+    "mean": -3.041,
+    "share_the_tags_way": 0.0
+   }
+  },
+  "no delivery tag": {
+   "rate": {
+    "rows": 1696,
+    "median": -0.107,
+    "mean": -0.272
+   },
+   "loud": {
+    "rows": 1696,
+    "median": 0.078,
+    "mean": 0.58
+   }
+  }
+ },
+ "inserted": {}
+}

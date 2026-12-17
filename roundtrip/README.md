@@ -521,6 +521,37 @@ generations with no speaker it writes 787 tags (the third version 816, round 6's
 writes unasked are mostly breaths and laughs: with no speaker named it finds 0.85 of the asked breaths and 0.80 of
 the asked laughs at 0.49 and 0.60 precision, where round 6's recogniser found 0.72 and 0.60 at 0.68 and 0.93.
 
+Whether those unasked tags are sounds in the audio is asked of AudioSet's frame taggers, which never saw a Melati tag
+(`roundtrip/unasked_check.py`, `results/roundtrip/unasked_v4.json`: each kind's rows split by asked or not and written
+or not, with the taggers' peak in each group). Breaths are there: where the fourth version writes a breath nobody
+asked for, the taggers hear one in 83% of rows (round 6's TTS, no speaker), against 98% for asked breaths it found and
+26% for rows with neither; in the recorded rows the same split gives 84%. So round 6's labels leave out breaths that
+real speech holds, and the TTS learned to breathe where none is written. Unasked laughs are faint: a median peak of
+0.01 to 0.03, against 0.48 for asked laughs found, which is where the `agreed` laugh threshold (0.02) sits. A missed
+cough is missing (median 0.005). Pauses are measured on the audio (`roundtrip/pause_check.py`,
+`results/roundtrip/pause_round6.json`: the longest silence between the first and last speech frame, tagged against the
+same row spoken plain): asked for a pause, round 6's TTS with no speaker makes that silence 0.26 s against 0.10 s and
+longer in 65% of rows (guided 73%), against 48% in rows that ask none, while its Whisper judge finds 0.13 of the
+pauses. A labelled pause in the recorded rows is 0.22 s against 0.12 s.
+
+A TTS trained on the fourth version's labels does not perform more of them (round 8: `roundtrip/restore.py`,
+`roundtrip/swap_text.py`, `roundtrip/pair_compare.py`, `results/roundtrip/round8_vs_round6.json`,
+`score_round8b.json`, `sounds_round8b.json`, `unasked_round8b.json`, `pause_round8b.json`, `delivery_round8b_*.json`).
+Round 6's training rows were given the `--keep laughs --keep breathes` vote's text (125,561 rows changed) and the TTS
+trained again from the released model with round 6's recipe; a control trained on round 6's own text with the same
+rows and steps, since round 6's model was lost with its box. The control reproduces round 6 (no speaker named, the
+fourth version judging: 0.58 / 0.62 against 0.59 / 0.64). On the same rows and the same asked tags, with no speaker
+named, round 8 returns 0.53 / 0.71 of the tags against the control's 0.60 / 0.69 (round 8's text) and 0.53 / 0.65
+against 0.58 / 0.62 (round 6's text); short sounds 0.27 against 0.31 and 0.32; word error 0.29 against 0.32 and 0.28
+against 0.28. The loss is in laughs (0.50 against 0.73 and 0.62 against 0.79) and throat clearing (0.37 against 0.71);
+surprise rises (0.57 against 0.35) and gasp and pause precision with it. The outside taggers say why: a laugh round 8
+was asked for peaks at a median 0.02 against the control's 0.23 (AUC 0.83 against 0.93). Most likely the vote put back
+laughs as faint as the `agreed` threshold allows, and the TTS learned the tag as a faint laugh. Round 8 writes
+fewer unasked breaths (239 rows against 390) and laughs (124 against 176). Guided at scale 2, round 8 returns 0.72 /
+0.73 on its own text and the control 0.72 / 0.62 on round 6's (not the same asked tags). Delivery is unchanged
+(loud +3.2 dB against +3.8, soft -8.8 against -8.5, fast +1.05 syl/s against +0.95). Ran on one shared box from
+the parts that survive: round 1's rows, the Hub's `roundtrip` configuration and the vote's folder.
+
 **The third version** (2026-12-13, `roundtrip/retext.py`, `roundtrip/bench_report.py`, `results/roundtrip/stt_v3*.json`)
 continues the second over Melati's own labels only: round 6's podcast rows with their sounds re-drawn at the `agreed`
 thresholds and the release's four confirmed tags (126,308 rows changed), 60,000 film and cartoon rows, the YODAS2
