@@ -27,6 +27,10 @@ spoken here) and should be read beside a judge that took no part in the choice. 
     python -m roundtrip.self_train sounds --rt $RT --name s1_0                 # .venv-sed
     python -m roundtrip.self_train select --rt $RT --names s1_0,s1_1,... --stt-name self6 \\
         --judge results/roundtrip/sounds_round6.json --mix 40000 --out $RT/self/r1/data
+    python -m roundtrip.self_train guided_rows --rows $RT/self/r1/rows.jsonl --n 4 --out $RT/self/g1
+
+`guided_rows` writes each row N times a voice for roundtrip/tts_guided.py (`named.jsonl` for the row's own speaker,
+`unnamed.jsonl` for --voice melati), with take ids `<row>~g<s|n>~<k>`, so `select` reads guided takes beside vLLM's.
 """
 import argparse
 import json
@@ -143,6 +147,9 @@ def select(a):
         toks = {}
         for line in open(a.rt / "gen" / name / "tokens.jsonl"):
             r = json.loads(line)
+            if r.get("finished") is False:       # tts_guided.py keeps a take that hit its token limit
+                continue
+            r.setdefault("row", r["id"].split("~")[0])
             toks[r["id"]] = r
         st["takes"] += len(toks)
         hyp = {r["id"]: r["hyp"] for r in map(json.loads, open(a.rt / "eval" / a.stt_name / f"gen_{name}.jsonl"))}
@@ -181,7 +188,7 @@ def select(a):
         for line in open(a.rt / "gen" / name / "tokens.jsonl"):
             r = json.loads(line)
             for k in set(tags(r["tagged_text"])) & set(KINDS):
-                asked_rows[k].add(r["row"])
+                asked_rows[k].add(r.get("row") or r["id"].split("~")[0])
     out = a.out
     (out / "codes").mkdir(parents=True, exist_ok=True)
     ids = [f"self-{r['id']}" for r in kept]
@@ -218,6 +225,23 @@ def select(a):
     print("SELF_SELECT_DONE")
 
 
+def guided_rows(a):
+    a.out.mkdir(parents=True, exist_ok=True)
+    n = {"named": 0, "unnamed": 0}
+    with open(a.out / "named.jsonl", "w") as fs, open(a.out / "unnamed.jsonl", "w") as fn:
+        for line in open(a.rows):
+            r = json.loads(line)
+            for k in range(a.n):
+                base = {"tagged_text": r["tagged_text"], "language": r["language"]}
+                if r["speaker"]:
+                    fs.write(json.dumps({**base, "id": f"{r['id']}~gs~{k}", "voice": r["speaker"]},
+                                        ensure_ascii=False) + "\n")
+                    n["named"] += 1
+                fn.write(json.dumps({**base, "id": f"{r['id']}~gn~{k}", "voice": ""}, ensure_ascii=False) + "\n")
+                n["unnamed"] += 1
+    print(json.dumps(n))
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -235,13 +259,16 @@ def main():
     s = sub.add_parser("sounds")
     s.add_argument("--rt", type=Path, required=True); s.add_argument("--name", required=True)
     s.add_argument("--batch", type=int, default=48)
+    q = sub.add_parser("guided_rows")
+    q.add_argument("--rows", type=Path, required=True); q.add_argument("--n", type=int, default=4)
+    q.add_argument("--out", type=Path, required=True)
     c = sub.add_parser("select")
     c.add_argument("--rt", type=Path, required=True); c.add_argument("--names", required=True)
     c.add_argument("--stt-name", required=True); c.add_argument("--judge", required=True)
     c.add_argument("--max-cer", type=float, default=0.15); c.add_argument("--mix", type=int, default=0)
     c.add_argument("--out", type=Path, required=True)
     a = ap.parse_args()
-    {"rows": rows, "gen": gen, "sounds": sounds, "select": select}[a.cmd](a)
+    {"rows": rows, "gen": gen, "sounds": sounds, "guided_rows": guided_rows, "select": select}[a.cmd](a)
 
 
 if __name__ == "__main__":

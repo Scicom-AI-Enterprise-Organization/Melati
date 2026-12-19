@@ -1,0 +1,577 @@
+{
+ "pairs": {
+  "c5_n_tagged:n6_tagged": {
+   "c5_n_tagged": {
+    "rows": 2617,
+    "tags_asked": 3149,
+    "recall": 0.5907,
+    "precision": 0.6301,
+    "tags_written": 2952,
+    "short_sounds_asked": 790,
+    "short_recall": 0.3367,
+    "wer_words": 0.3044
+   },
+   "n6_tagged": {
+    "rows": 2617,
+    "tags_asked": 3149,
+    "recall": 0.5843,
+    "precision": 0.6154,
+    "tags_written": 2990,
+    "short_sounds_asked": 790,
+    "short_recall": 0.3228,
+    "wer_words": 0.2835
+   },
+   "recall_diff": 0.0064,
+   "precision_diff": 0.0147,
+   "per_kind": {
+    "angry": {
+     "asked": 223,
+     "recall": [
+      0.4798,
+      0.4529
+     ],
+     "precision": [
+      0.7483,
+      0.7594
+     ]
+    },
+    "breathes": {
+     "asked": 572,
+     "recall": [
+      0.8374,
+      0.8671
+     ],
+     "precision": [
+      0.4948,
+      0.4644
+     ]
+    },
+    "clears throat": {
+     "asked": 35,
+     "recall": [
+      0.6857,
+      0.7143
+     ],
+     "precision": [
+      0.4528,
+      0.5435
+     ]
+    },
+    "coughs": {
+     "asked": 120,
+     "recall": [
+      0.35,
+      0.2917
+     ],
+     "precision": [
+      0.75,
+      0.8333
+     ]
+    },
+    "cries": {
+     "asked": 39,
+     "recall": [
+      0.1026,
+      0.1795
+     ],
+     "precision": [
+      0.3636,
+      0.4375
+     ]
+    },
+    "disgusted": {
+     "asked": 24,
+     "recall": [
+      0.4167,
+      0.5833
+     ],
+     "precision": [
+      1.0,
+      0.9333
+     ]
+    },
+    "fearful": {
+     "asked": 43,
+     "recall": [
+      0.1395,
+      0.1628
+     ],
+     "precision": [
+      0.3158,
+      0.5385
+     ]
+    },
+    "gasps": {
+     "asked": 159,
+     "recall": [
+      0.0566,
+      0.0503
+     ],
+     "precision": [
+      0.75,
+      0.5333
+     ]
+    },
+    "happy": {
+     "asked": 817,
+     "recall": [
+      0.6744,
+      0.6756
+     ],
+     "precision": [
+      0.7376,
+      0.751
+     ]
+    },
+    "laughs": {
+     "asked": 401,
+     "recall": [
+      0.8055,
+      0.7855
+     ],
+     "precision": [
+      0.5789,
+      0.5707
+     ]
+    },
+    "pause": {
+     "asked": 207,
+     "recall": [
+      0.1787,
+      0.1401
+     ],
+     "precision": [
+      0.5068,
+      0.4531
+     ]
+    },
+    "sad": {
+     "asked": 202,
+     "recall": [
+      0.4158,
+      0.3713
+     ],
+     "precision": [
+      0.9333,
+      0.9036
+     ]
+    },
+    "sighs": {
+     "asked": 29,
+     "recall": [
+      0.7241,
+      0.5172
+     ],
+     "precision": [
+      0.6774,
+      0.7143
+     ]
+    },
+    "sniffs": {
+     "asked": 201,
+     "recall": [
+      0.6418,
+      0.6766
+     ],
+     "precision": [
+      0.9348,
+      0.8947
+     ]
+    },
+    "surprised": {
+     "asked": 69,
+     "recall": [
+      0.4493,
+      0.3333
+     ],
+     "precision": [
+      0.8158,
+      0.8846
+     ]
+    }
+   }
+  },
+  "c5_f_tagged:f6_tagged": {
+   "c5_f_tagged": {
+    "rows": 2617,
+    "tags_asked": 3149,
+    "recall": 0.4579,
+    "precision": 0.5891,
+    "tags_written": 2448,
+    "short_sounds_asked": 790,
+    "short_recall": 0.2595,
+    "wer_words": 0.2809
+   },
+   "f6_tagged": {
+    "rows": 2617,
+    "tags_asked": 3149,
+    "recall": 0.457,
+    "precision": 0.5976,
+    "tags_written": 2408,
+    "short_sounds_asked": 790,
+    "short_recall": 0.257,
+    "wer_words": 0.303
+   },
+   "recall_diff": 0.0009,
+   "precision_diff": -0.0085,
+   "per_kind": {
+    "angry": {
+     "asked": 223,
+     "recall": [
+      0.1211,
+      0.1211
+     ],
+     "precision": [
+      0.75,
+      0.8182
+     ]
+    },
+    "breathes": {
+     "asked": 572,
+     "recall": [
+      0.7343,
+      0.7168
+     ],
+     "precision": [
+      0.4225,
+      0.4197
+     ]
+    },
+    "clears throat": {
+     "asked": 35,
+     "recall": [
+      0.5429,
+      0.5429
+     ],
+     "precision": [
+      0.475,
+      0.4872
+     ]
+    },
+    "coughs": {
+     "asked": 120,
+     "recall": [
+      0.3083,
+      0.25
+     ],
+     "precision": [
+      0.7872,
+      0.75
+     ]
+    },
+    "cries": {
+     "asked": 39,
+     "recall": [
+      0.0256,
+      0.1282
+     ],
+     "precision": [
+      0.3333,
+      0.5556
+     ]
+    },
+    "disgusted": {
+     "asked": 24,
+     "recall": [
+      0.0,
+      0.0
+     ],
+     "precision": [
+      null,
+      null
+     ]
+    },
+    "fearful": {
+     "asked": 43,
+     "recall": [
+      0.0,
+      0.0465
+     ],
+     "precision": [
+      0.0,
+      0.5
+     ]
+    },
+    "gasps": {
+     "asked": 159,
+     "recall": [
+      0.0692,
+      0.0314
+     ],
+     "precision": [
+      0.7333,
+      0.625
+     ]
+    },
+    "happy": {
+     "asked": 817,
+     "recall": [
+      0.5422,
+      0.552
+     ],
+     "precision": [
+      0.7664,
+      0.7657
+     ]
+    },
+    "laughs": {
+     "asked": 401,
+     "recall": [
+      0.7706,
+      0.7805
+     ],
+     "precision": [
+      0.6131,
+      0.6494
+     ]
+    },
+    "pause": {
+     "asked": 207,
+     "recall": [
+      0.1063,
+      0.1208
+     ],
+     "precision": [
+      0.449,
+      0.5814
+     ]
+    },
+    "sad": {
+     "asked": 202,
+     "recall": [
+      0.0941,
+      0.0792
+     ],
+     "precision": [
+      0.8261,
+      1.0
+     ]
+    },
+    "sighs": {
+     "asked": 29,
+     "recall": [
+      0.3793,
+      0.4828
+     ],
+     "precision": [
+      0.7333,
+      0.7368
+     ]
+    },
+    "sniffs": {
+     "asked": 201,
+     "recall": [
+      0.5174,
+      0.5224
+     ],
+     "precision": [
+      0.8889,
+      0.84
+     ]
+    },
+    "surprised": {
+     "asked": 69,
+     "recall": [
+      0.2609,
+      0.2174
+     ],
+     "precision": [
+      0.7826,
+      0.6818
+     ]
+    }
+   }
+  },
+  "c5_g2:n6_g2": {
+   "c5_g2": {
+    "rows": 2617,
+    "tags_asked": 3149,
+    "recall": 0.719,
+    "precision": 0.6247,
+    "tags_written": 3624,
+    "short_sounds_asked": 790,
+    "short_recall": 0.3848,
+    "wer_words": 0.3286
+   },
+   "n6_g2": {
+    "rows": 2617,
+    "tags_asked": 3149,
+    "recall": 0.7167,
+    "precision": 0.6195,
+    "tags_written": 3643,
+    "short_sounds_asked": 790,
+    "short_recall": 0.3759,
+    "wer_words": 0.3528
+   },
+   "recall_diff": 0.0023,
+   "precision_diff": 0.0052,
+   "per_kind": {
+    "angry": {
+     "asked": 223,
+     "recall": [
+      0.7578,
+      0.7489
+     ],
+     "precision": [
+      0.7972,
+      0.7661
+     ]
+    },
+    "breathes": {
+     "asked": 572,
+     "recall": [
+      0.9196,
+      0.9318
+     ],
+     "precision": [
+      0.4676,
+      0.4729
+     ]
+    },
+    "clears throat": {
+     "asked": 35,
+     "recall": [
+      0.6286,
+      0.5714
+     ],
+     "precision": [
+      0.4783,
+      0.3636
+     ]
+    },
+    "coughs": {
+     "asked": 120,
+     "recall": [
+      0.3417,
+      0.25
+     ],
+     "precision": [
+      0.7193,
+      0.5556
+     ]
+    },
+    "cries": {
+     "asked": 39,
+     "recall": [
+      0.2821,
+      0.2051
+     ],
+     "precision": [
+      0.5,
+      0.4211
+     ]
+    },
+    "disgusted": {
+     "asked": 24,
+     "recall": [
+      0.1667,
+      0.25
+     ],
+     "precision": [
+      0.8,
+      1.0
+     ]
+    },
+    "fearful": {
+     "asked": 43,
+     "recall": [
+      0.3256,
+      0.5116
+     ],
+     "precision": [
+      0.5385,
+      0.88
+     ]
+    },
+    "gasps": {
+     "asked": 159,
+     "recall": [
+      0.1698,
+      0.1447
+     ],
+     "precision": [
+      0.75,
+      0.7931
+     ]
+    },
+    "happy": {
+     "asked": 817,
+     "recall": [
+      0.836,
+      0.8348
+     ],
+     "precision": [
+      0.7606,
+      0.7732
+     ]
+    },
+    "laughs": {
+     "asked": 401,
+     "recall": [
+      0.9377,
+      0.9377
+     ],
+     "precision": [
+      0.5088,
+      0.5067
+     ]
+    },
+    "pause": {
+     "asked": 207,
+     "recall": [
+      0.2464,
+      0.3285
+     ],
+     "precision": [
+      0.6145,
+      0.5191
+     ]
+    },
+    "sad": {
+     "asked": 202,
+     "recall": [
+      0.7426,
+      0.6287
+     ],
+     "precision": [
+      0.9259,
+      0.9203
+     ]
+    },
+    "sighs": {
+     "asked": 29,
+     "recall": [
+      0.5517,
+      0.4828
+     ],
+     "precision": [
+      0.7273,
+      0.7778
+     ]
+    },
+    "sniffs": {
+     "asked": 201,
+     "recall": [
+      0.6766,
+      0.6667
+     ],
+     "precision": [
+      0.9189,
+      0.8993
+     ]
+    },
+    "surprised": {
+     "asked": 69,
+     "recall": [
+      0.5362,
+      0.6522
+     ],
+     "precision": [
+      0.925,
+      0.9574
+     ]
+    }
+   }
+  }
+ }
+}

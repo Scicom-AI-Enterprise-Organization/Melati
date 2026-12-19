@@ -770,6 +770,50 @@ all tags but delivery as recall / precision (`score_self*.json`):
   the word error rate rises from 0.20 to 0.23, though more takes pass (17.7%). The named voices still gain (clean
   0.38 to 0.43, carrying 0.48 to 0.53), as does guidance (0.58 to 0.62).
 
+### Again, from round 6's control and judged by the fourth version
+
+The models above were lost with their box. The loop ran again from round 6's control (the TTS retrained for round 8),
+with the released fourth version as the Whisper judge in place of round 6's. Each row also gets guided takes at
+scale 2 (`self_train.py guided_rows`: 4 a row and voice for short sounds, 2 for the rest), beside vLLM's 32 and 8.
+Each round keeps the best passing take of a row beside 60,000 recorded rows and trains 2 epochs at learning rate 1e-5
+(`self4j_e*_select.json`, `self4j_e*_pack.json`).
+
+| round | takes | passed | kept (rows) | coughs kept | gasps kept | crying kept |
+|---|---|---|---|---|---|---|
+| 1 | 364,742 | 6.1% | 8,187 (6,653) | 49 | 179 | 38 |
+| 2 | 364,180 | 11.2% | 11,096 (8,771) | 75 | 520 | 56 |
+| 3 | 363,467 | 15.6% | 12,820 (9,867) | 107 | 987 | 87 |
+| 4 | 363,215 | 18.9% | 13,677 (10,323) | 132 | 1,247 | 99 |
+
+Round 6's rows and tags, the fourth version judging (`compare_self4j_e*.json`; the control is round 6's control):
+
+| | control | round 1 | round 2 | round 3 | round 4 |
+|---|---|---|---|---|---|
+| no speaker, all tags | 0.58 / 0.62 | 0.64 / 0.64 | 0.67 / 0.65 | 0.70 / 0.64 | 0.71 / 0.64 |
+| no speaker, short sounds | 0.32 | 0.36 | 0.43 | 0.48 | 0.50 |
+| clean voices, all tags | 0.46 / 0.60 | 0.47 / 0.59 | 0.50 / 0.60 | 0.51 / 0.60 | 0.52 / 0.60 |
+| clean voices, short sounds | 0.26 | 0.30 | 0.36 | 0.36 | 0.41 |
+| guidance 2, all tags | 0.72 / 0.62 | 0.76 / 0.65 | 0.77 / 0.61 | 0.79 / 0.62 | 0.78 / 0.64 |
+| guidance 2, short sounds | 0.38 | 0.42 | 0.47 | 0.51 | 0.49 |
+| no speaker, word error rate | 0.28 | 0.26 | 0.26 | 0.25 | 0.26 |
+
+- **The judge sees a gain every round, shrinking**: 0.04, 0.06, 0.05 and 0.02 on short sounds with no speaker named,
+  and none with guidance in round 4. By kind, round 4 against the control: coughs 0.44 against 0.29, gasps 0.28
+  against 0.05, pauses 0.42 against 0.14, sadness 0.77 against 0.37, surprise 0.78 against 0.33; crying flat (0.15
+  against 0.18).
+- **The outside judge hears less of it than in the first run** (`sounds_self4j_e*.json`). A generated cough's median
+  probability is 0.005 for the control, 0.009 after round 1 and 0.07 after round 4 (recorded 0.41); gasps 0.06 to
+  0.12 (0.17); laughs 0.27 to 0.50 (0.55). Few takes of the faint kinds pass the loudness bar: 12% of round 4's cough
+  takes peak at the recorded median, 5% of crying takes, against 92% of the emotion takes.
+- **Delivery holds** (`delivery_self4j_e*_n.json`): after round 4 with no speaker, fast +1.20 syllables a second, slow
+  -1.21, loud +4.2 dB, soft -10.5 dB.
+
+The expressive sets were tried as training rows from the same control (`expressive_x5_vs_c5.json`): 23,726 rows (143
+h) of acted and synthetic speech asking a sound or emotion beyond breaths and pauses, beside the same 60,000 recorded
+rows, against those 60,000 alone. They make the TTS worse: with no speaker named 0.53 / 0.55 against 0.59 / 0.63,
+sadness 0.19 against 0.42, throat clearing 0.40 against 0.69; only crying rises (0.23 against 0.10). Guided, short
+sounds rise (0.45 against 0.38) at lower precision (0.50 against 0.62).
+
 ## Tags re-drawn by agreement with outside labellers (`roundtrip/agree.py`, `roundtrip/outside.py`, `scripts/agreed_release.py`)
 
 The release's thresholds favour precision, so short sounds are rare in it. Here they are set by two outside

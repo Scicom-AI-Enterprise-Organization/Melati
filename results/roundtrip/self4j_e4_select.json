@@ -1,0 +1,141 @@
+{
+ "judge": {
+  "whisper": "v4j",
+  "sounds": "BEATs+ATST-F+M2D",
+  "bar": "median peak of recorded rows",
+  "bars": {
+   "laughs": 0.5333,
+   "breathes": 0.6256,
+   "sniffs": 0.2539,
+   "coughs": 0.4155,
+   "clears throat": 0.2513,
+   "sighs": 0.1684,
+   "gasps": 0.1666,
+   "cries": 0.2457,
+   "screams": 0.0118,
+   "groans": 0.2028,
+   "shout": 0.2172
+  },
+  "max_cer": 0.15
+ },
+ "takes": 363215,
+ "judged": 363211,
+ "passed": 68638,
+ "kept": 13677,
+ "rows_kept": 10323,
+ "mixed_rows": 60000,
+ "by_kind": {
+  "clears throat": {
+   "rows_asked": 105,
+   "takes": 7161,
+   "whisper_back": 0.6695,
+   "loud_enough": 0.0391,
+   "passed": 0.0047,
+   "kept": 24
+  },
+  "coughs": {
+   "rows_asked": 502,
+   "takes": 29819,
+   "whisper_back": 0.341,
+   "loud_enough": 0.1176,
+   "passed": 0.0078,
+   "kept": 132
+  },
+  "cries": {
+   "rows_asked": 703,
+   "takes": 39166,
+   "whisper_back": 0.1251,
+   "loud_enough": 0.0495,
+   "passed": 0.0056,
+   "kept": 99
+  },
+  "disgusted": {
+   "rows_asked": 416,
+   "takes": 4784,
+   "whisper_back": 0.1904,
+   "loud_enough": 0.8186,
+   "passed": 0.106,
+   "kept": 212
+  },
+  "fearful": {
+   "rows_asked": 933,
+   "takes": 11460,
+   "whisper_back": 0.3959,
+   "loud_enough": 0.7066,
+   "passed": 0.2301,
+   "kept": 709
+  },
+  "gasps": {
+   "rows_asked": 1620,
+   "takes": 93313,
+   "whisper_back": 0.2486,
+   "loud_enough": 0.1818,
+   "passed": 0.0531,
+   "kept": 1247
+  },
+  "groans": {
+   "rows_asked": 76,
+   "takes": 3600,
+   "whisper_back": 0.1708,
+   "loud_enough": 0.0911,
+   "passed": 0.0083,
+   "kept": 21
+  },
+  "pause": {
+   "rows_asked": 4096,
+   "takes": 68039,
+   "whisper_back": 0.3542,
+   "loud_enough": 0.9276,
+   "passed": 0.2597,
+   "kept": 5283
+  },
+  "sad": {
+   "rows_asked": 2739,
+   "takes": 34934,
+   "whisper_back": 0.6392,
+   "loud_enough": 0.9241,
+   "passed": 0.456,
+   "kept": 2985
+  },
+  "screams": {
+   "rows_asked": 86,
+   "takes": 3958,
+   "whisper_back": 0.0874,
+   "loud_enough": 0.2678,
+   "passed": 0.0366,
+   "kept": 36
+  },
+  "shout": {
+   "rows_asked": 118,
+   "takes": 5541,
+   "whisper_back": 0.0922,
+   "loud_enough": 0.2758,
+   "passed": 0.0209,
+   "kept": 48
+  },
+  "sighs": {
+   "rows_asked": 231,
+   "takes": 11102,
+   "whisper_back": 0.4837,
+   "loud_enough": 0.4061,
+   "passed": 0.1942,
+   "kept": 219
+  },
+  "sniffs": {
+   "rows_asked": 670,
+   "takes": 46035,
+   "whisper_back": 0.6894,
+   "loud_enough": 0.5079,
+   "passed": 0.3428,
+   "kept": 1135
+  },
+  "surprised": {
+   "rows_asked": 2085,
+   "takes": 22148,
+   "whisper_back": 0.5291,
+   "loud_enough": 0.8729,
+   "passed": 0.4027,
+   "kept": 1721
+  }
+ }
+}

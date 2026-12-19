@@ -1,0 +1,81 @@
+{
+ "speech_db_under_p95": 30,
+ "real": {
+  "asked": {
+   "rows": 202,
+   "longest_median": 0.23,
+   "silence_median": 0.68
+  },
+  "not_asked": {
+   "rows": 2415,
+   "longest_median": 0.12,
+   "silence_median": 0.3
+  }
+ },
+ "pairs": {
+  "e3_n_tagged:e3_n_plain": {
+   "asked": {
+    "rows": 202,
+    "longest": {
+     "tagged_median": 0.36,
+     "plain_median": 0.08,
+     "diff_median": 0.19,
+     "tagged_longer": 0.782
+    },
+    "silence": {
+     "tagged_median": 1.06,
+     "plain_median": 0.19,
+     "diff_median": 0.56,
+     "tagged_longer": 0.802
+    }
+   },
+   "not_asked": {
+    "rows": 2414,
+    "longest": {
+     "tagged_median": 0.1,
+     "plain_median": 0.06,
+     "diff_median": 0.02,
+     "tagged_longer": 0.527
+    },
+    "silence": {
+     "tagged_median": 0.24,
+     "plain_median": 0.1,
+     "diff_median": 0.04,
+     "tagged_longer": 0.556
+    }
+   }
+  },
+  "e3_f_tagged:e3_f_plain": {
+   "asked": {
+    "rows": 202,
+    "longest": {
+     "tagged_median": 0.4,
+     "plain_median": 0.23,
+     "diff_median": 0.14,
+     "tagged_longer": 0.782
+    },
+    "silence": {
+     "tagged_median": 1.26,
+     "plain_median": 0.57,
+     "diff_median": 0.62,
+     "tagged_longer": 0.891
+    }
+   },
+   "not_asked": {
+    "rows": 2412,
+    "longest": {
+     "tagged_median": 0.14,
+     "plain_median": 0.12,
+     "diff_median": 0.0,
+     "tagged_longer": 0.47
+    },
+    "silence": {
+     "tagged_median": 0.34,
+     "plain_median": 0.3,
+     "diff_median": 0.02,
+     "tagged_longer": 0.509
+    }
+   }
+  }
+ }
+}

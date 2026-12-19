@@ -1,0 +1,918 @@
+{
+ "model": "BEATs+ATST-F+M2D",
+ "threshold": {
+  "laughs": 0.3,
+  "breathes": 0.3,
+  "sniffs": 0.15,
+  "coughs": 0.5,
+  "clears throat": 0.2,
+  "sighs": 0.3,
+  "gasps": 0.3,
+  "sneezes": 0.3,
+  "cries": 0.3,
+  "hums": 0.3,
+  "screams": 0.3,
+  "groans": 0.3,
+  "whisper": 0.3,
+  "shout": 0.3
+ },
+ "pairs": {
+  "c5_n_tagged:c5_n_plain": {
+   "rows": 2617,
+   "kinds": {
+    "laughs": {
+     "asked": {
+      "rows": 344,
+      "real_median": 0.549,
+      "tagged_median": 0.289,
+      "plain_median": 0.0014,
+      "real_at_threshold": 0.7849,
+      "tagged_at_threshold": 0.4884,
+      "plain_at_threshold": 0.0087,
+      "tagged_above_plain": 0.9331
+     },
+     "not_asked": {
+      "rows": 2273,
+      "real_at_threshold": 0.011,
+      "tagged_at_threshold": 0.0053
+     },
+     "auc": {
+      "real": 0.9883,
+      "tagged": 0.9385
+     }
+    },
+    "breathes": {
+     "asked": {
+      "rows": 444,
+      "real_median": 0.6298,
+      "tagged_median": 0.7137,
+      "plain_median": 0.2927,
+      "real_at_threshold": 0.9369,
+      "tagged_at_threshold": 0.9414,
+      "plain_at_threshold": 0.4955,
+      "tagged_above_plain": 0.786
+     },
+     "not_asked": {
+      "rows": 2173,
+      "real_at_threshold": 0.3396,
+      "tagged_at_threshold": 0.3649
+     },
+     "auc": {
+      "real": 0.8529,
+      "tagged": 0.8582
+     }
+    },
+    "sniffs": {
+     "asked": {
+      "rows": 198,
+      "real_median": 0.2515,
+      "tagged_median": 0.1663,
+      "plain_median": 0.0006,
+      "real_at_threshold": 0.9343,
+      "tagged_at_threshold": 0.5354,
+      "plain_at_threshold": 0.0051,
+      "tagged_above_plain": 0.9747
+     },
+     "not_asked": {
+      "rows": 2419,
+      "real_at_threshold": 0.0021,
+      "tagged_at_threshold": 0.0025
+     },
+     "auc": {
+      "real": 0.9981,
+      "tagged": 0.9595
+     }
+    },
+    "coughs": {
+     "asked": {
+      "rows": 117,
+      "real_median": 0.4139,
+      "tagged_median": 0.0124,
+      "plain_median": 0.0002,
+      "real_at_threshold": 0.3504,
+      "tagged_at_threshold": 0.0513,
+      "plain_at_threshold": 0.0,
+      "tagged_above_plain": 0.8376
+     },
+     "not_asked": {
+      "rows": 2500,
+      "real_at_threshold": 0.0008,
+      "tagged_at_threshold": 0.0004
+     },
+     "auc": {
+      "real": 0.9872,
+      "tagged": 0.8139
+     }
+    },
+    "clears throat": {
+     "asked": {
+      "rows": 35,
+      "real_median": 0.2504,
+      "tagged_median": 0.0507,
+      "plain_median": 0.0001,
+      "real_at_threshold": 0.8,
+      "tagged_at_threshold": 0.0286,
+      "plain_at_threshold": 0.0,
+      "tagged_above_plain": 0.9429
+     },
+     "not_asked": {
+      "rows": 2582,
+      "real_at_threshold": 0.0023,
+      "tagged_at_threshold": 0.0
+     },
+     "auc": {
+      "real": 0.9974,
+      "tagged": 0.9558
+     }
+    },
+    "sighs": {
+     "asked": {
+      "rows": 28,
+      "real_median": 0.1963,
+      "tagged_median": 0.2211,
+      "plain_median": 0.0042,
+      "real_at_threshold": 0.3214,
+      "tagged_at_threshold": 0.2857,
+      "plain_at_threshold": 0.0,
+      "tagged_above_plain": 0.9286
+     },
+     "not_asked": {
+      "rows": 2589,
+      "real_at_threshold": 0.0,
+      "tagged_at_threshold": 0.0
+     },
+     "auc": {
+      "real": 0.9957,
+      "tagged": 0.9606
+     }
+    },
+    "gasps": {
+     "asked": {
+      "rows": 158,
+      "real_median": 0.1676,
+      "tagged_median": 0.0582,
+      "plain_median": 0.0026,
+      "real_at_threshold": 0.0127,
+      "tagged_at_threshold": 0.0063,
+      "plain_at_threshold": 0.0,
+      "tagged_above_plain": 0.9304
+     },
+     "not_asked": {
+      "rows": 2459,
+      "real_at_threshold": 0.0,
+      "tagged_at_threshold": 0.0
+     },
+     "auc": {
+      "real": 0.9419,
+      "tagged": 0.8272
+     }
+    },
+    "sneezes": {
+     "asked": {
+      "rows": 0,
+      "real_median": null,
+      "tagged_median": null,
+      "plain_median": null,
+      "real_at_threshold": null,
+      "tagged_at_threshold": null,
+      "plain_at_threshold": null,
+      "tagged_above_plain": null
+     },
+     "not_asked": {
+      "rows": 2617,
+      "real_at_threshold": 0.0004,
+      "tagged_at_threshold": 0.0008
+     },
+     "auc": {
+      "real": null,
+      "tagged": null
+     }
+    },
+    "cries": {
+     "asked": {
+      "rows": 34,
+      "real_median": 0.2456,
+      "tagged_median": 0.0604,
+      "plain_median": 0.0004,
+      "real_at_threshold": 0.3235,
+      "tagged_at_threshold": 0.1765,
+      "plain_at_threshold": 0.0,
+      "tagged_above_plain": 0.9412
+     },
+     "not_asked": {
+      "rows": 2583,
+      "real_at_threshold": 0.0019,
+      "tagged_at_threshold": 0.0004
+     },
+     "auc": {
+      "real": 0.9722,
+      "tagged": 0.9024
+     }
+    },
+    "hums": {
+     "asked": {
+      "rows": 0,
+      "real_median": null,
+      "tagged_median": null,
+      "plain_median": null,
+      "real_at_threshold": null,
+      "tagged_at_threshold": null,
+      "plain_at_threshold": null,
+      "tagged_above_plain": null
+     },
+     "not_asked": {
+      "rows": 2617,
+      "real_at_threshold": 0.0,
+      "tagged_at_threshold": 0.0
+     },
+     "auc": {
+      "real": null,
+      "tagged": null
+     }
+    },
+    "screams": {
+     "asked": {
+      "rows": 4,
+      "real_median": 0.0118,
+      "tagged_median": 0.0099,
+      "plain_median": 0.0002,
+      "real_at_threshold": 0.0,
+      "tagged_at_threshold": 0.0,
+      "plain_at_threshold": 0.0,
+      "tagged_above_plain": 0.75
+     },
+     "not_asked": {
+      "rows": 2613,
+      "real_at_threshold": 0.0,
+      "tagged_at_threshold": 0.0
+     },
+     "auc": {
+      "real": 0.9946,
+      "tagged": 0.9691
+     }
+    },
+    "groans": {
+     "asked": {
+      "rows": 3,
+      "real_median": 0.202,
+      "tagged_median": 0.0594,
+      "plain_median": 0.0013,
+      "real_at_threshold": 0.0,
+      "tagged_at_threshold": 0.0,
+      "plain_at_threshold": 0.0,
+      "tagged_above_plain": 0.6667
+     },
+     "not_asked": {
+      "rows": 2614,
+      "real_at_threshold": 0.0,
+      "tagged_at_threshold": 0.0
+     },
+     "auc": {
+      "real": 1.0,
+      "tagged": 0.9878
+     }
+    },
+    "whisper": {
+     "asked": {
+      "rows": 0,
+      "real_median": null,
+      "tagged_median": null,
+      "plain_median": null,
+      "real_at_threshold": null,
+      "tagged_at_threshold": null,
+      "plain_at_threshold": null,
+      "tagged_above_plain": null
+     },
+     "not_asked": {
+      "rows": 2617,
+      "real_at_threshold": 0.0015,
+      "tagged_at_threshold": 0.0008
+     },
+     "auc": {
+      "real": null,
+      "tagged": null
+     }
+    },
+    "shout": {
+     "asked": {
+      "rows": 1,
+      "real_median": 0.2172,
+      "tagged_median": 0.1706,
+      "plain_median": 0.0168,
+      "real_at_threshold": 0.0,
+      "tagged_at_threshold": 0.0,
+      "plain_at_threshold": 0.0,
+      "tagged_above_plain": 1.0
+     },
+     "not_asked": {
+      "rows": 2616,
+      "real_at_threshold": 0.0,
+      "tagged_at_threshold": 0.0008
+     },
+     "auc": {
+      "real": 0.9996,
+      "tagged": 0.9981
+     }
+    }
+   }
+  },
+  "c5_f_tagged:c5_f_plain": {
+   "rows": 2617,
+   "kinds": {
+    "laughs": {
+     "asked": {
+      "rows": 344,
+      "real_median": 0.549,
+      "tagged_median": 0.316,
+      "plain_median": 0.0007,
+      "real_at_threshold": 0.7849,
+      "tagged_at_threshold": 0.5087,
+      "plain_at_threshold": 0.0087,
+      "tagged_above_plain": 0.9564
+     },
+     "not_asked": {
+      "rows": 2273,
+      "real_at_threshold": 0.011,
+      "tagged_at_threshold": 0.0062
+     },
+     "auc": {
+      "real": 0.9883,
+      "tagged": 0.9519
+     }
+    },
+    "breathes": {
+     "asked": {
+      "rows": 444,
+      "real_median": 0.6298,
+      "tagged_median": 0.745,
+      "plain_median": 0.1904,
+      "real_at_threshold": 0.9369,
+      "tagged_at_threshold": 0.9167,
+      "plain_at_threshold": 0.4369,
+      "tagged_above_plain": 0.7793
+     },
+     "not_asked": {
+      "rows": 2173,
+      "real_at_threshold": 0.3396,
+      "tagged_at_threshold": 0.3364
+     },
+     "auc": {
+      "real": 0.8529,
+      "tagged": 0.8606
+     }
+    },
+    "sniffs": {
+     "asked": {
+      "rows": 198,
+      "real_median": 0.2515,
+      "tagged_median": 0.153,
+      "plain_median": 0.0004,
+      "real_at_threshold": 0.9343,
+      "tagged_at_threshold": 0.5051,
+      "plain_at_threshold": 0.0051,
+      "tagged_above_plain": 0.9747
+     },
+     "not_asked": {
+      "rows": 2419,
+      "real_at_threshold": 0.0021,
+      "tagged_at_threshold": 0.0058
+     },
+     "auc": {
+      "real": 0.9981,
+      "tagged": 0.9313
+     }
+    },
+    "coughs": {
+     "asked": {
+      "rows": 117,
+      "real_median": 0.4139,
+      "tagged_median": 0.0065,
+      "plain_median": 0.0001,
+      "real_at_threshold": 0.3504,
+      "tagged_at_threshold": 0.0598,
+      "plain_at_threshold": 0.0,
+      "tagged_above_plain": 0.8547
+     },
+     "not_asked": {
+      "rows": 2500,
+      "real_at_threshold": 0.0008,
+      "tagged_at_threshold": 0.0
+     },
+     "auc": {
+      "real": 0.9872,
+      "tagged": 0.8089
+     }
+    },
+    "clears throat": {
+     "asked": {
+      "rows": 35,
+      "real_median": 0.2504,
+      "tagged_median": 0.0087,
+      "plain_median": 0.0001,
+      "real_at_threshold": 0.8,
+      "tagged_at_threshold": 0.0286,
+      "plain_at_threshold": 0.0,
+      "tagged_above_plain": 0.9429
+     },
+     "not_asked": {
+      "rows": 2582,
+      "real_at_threshold": 0.0023,
+      "tagged_at_threshold": 0.0
+     },
+     "auc": {
+      "real": 0.9974,
+      "tagged": 0.8432
+     }
+    },
+    "sighs": {
+     "asked": {
+      "rows": 28,
+      "real_median": 0.1963,
+      "tagged_median": 0.1121,
+      "plain_median": 0.0003,
+      "real_at_threshold": 0.3214,
+      "tagged_at_threshold": 0.0357,
+      "plain_at_threshold": 0.0,
+      "tagged_above_plain": 0.9286
+     },
+     "not_asked": {
+      "rows": 2589,
+      "real_at_threshold": 0.0,
+      "tagged_at_threshold": 0.0004
+     },
+     "auc": {
+      "real": 0.9957,
+      "tagged": 0.931
+     }
+    },
+    "gasps": {
+     "asked": {
+      "rows": 158,
+      "real_median": 0.1676,
+      "tagged_median": 0.0485,
+      "plain_median": 0.0012,
+      "real_at_threshold": 0.0127,
+      "tagged_at_threshold": 0.0,
+      "plain_at_threshold": 0.0,
+      "tagged_above_plain": 0.9557
+     },
+     "not_asked": {
+      "rows": 2459,
+      "real_at_threshold": 0.0,
+      "tagged_at_threshold": 0.0
+     },
+     "auc": {
+      "real": 0.9419,
+      "tagged": 0.8679
+     }
+    },
+    "sneezes": {
+     "asked": {
+      "rows": 0,
+      "real_median": null,
+      "tagged_median": null,
+      "plain_median": null,
+      "real_at_threshold": null,
+      "tagged_at_threshold": null,
+      "plain_at_threshold": null,
+      "tagged_above_plain": null
+     },
+     "not_asked": {
+      "rows": 2617,
+      "real_at_threshold": 0.0004,
+      "tagged_at_threshold": 0.0008
+     },
+     "auc": {
+      "real": null,
+      "tagged": null
+     }
+    },
+    "cries": {
+     "asked": {
+      "rows": 34,
+      "real_median": 0.2456,
+      "tagged_median": 0.0176,
+      "plain_median": 0.0001,
+      "real_at_threshold": 0.3235,
+      "tagged_at_threshold": 0.0294,
+      "plain_at_threshold": 0.0,
+      "tagged_above_plain": 1.0
+     },
+     "not_asked": {
+      "rows": 2583,
+      "real_at_threshold": 0.0019,
+      "tagged_at_threshold": 0.0004
+     },
+     "auc": {
+      "real": 0.9722,
+      "tagged": 0.8988
+     }
+    },
+    "hums": {
+     "asked": {
+      "rows": 0,
+      "real_median": null,
+      "tagged_median": null,
+      "plain_median": null,
+      "real_at_threshold": null,
+      "tagged_at_threshold": null,
+      "plain_at_threshold": null,
+      "tagged_above_plain": null
+     },
+     "not_asked": {
+      "rows": 2617,
+      "real_at_threshold": 0.0,
+      "tagged_at_threshold": 0.0
+     },
+     "auc": {
+      "real": null,
+      "tagged": null
+     }
+    },
+    "screams": {
+     "asked": {
+      "rows": 4,
+      "real_median": 0.0118,
+      "tagged_median": 0.0008,
+      "plain_median": 0.0001,
+      "real_at_threshold": 0.0,
+      "tagged_at_threshold": 0.0,
+      "plain_at_threshold": 0.0,
+      "tagged_above_plain": 0.5
+     },
+     "not_asked": {
+      "rows": 2613,
+      "real_at_threshold": 0.0,
+      "tagged_at_threshold": 0.0
+     },
+     "auc": {
+      "real": 0.9946,
+      "tagged": 0.6177
+     }
+    },
+    "groans": {
+     "asked": {
+      "rows": 3,
+      "real_median": 0.202,
+      "tagged_median": 0.001,
+      "plain_median": 0.0009,
+      "real_at_threshold": 0.0,
+      "tagged_at_threshold": 0.0,
+      "plain_at_threshold": 0.0,
+      "tagged_above_plain": 1.0
+     },
+     "not_asked": {
+      "rows": 2614,
+      "real_at_threshold": 0.0,
+      "tagged_at_threshold": 0.0004
+     },
+     "auc": {
+      "real": 1.0,
+      "tagged": 0.8509
+     }
+    },
+    "whisper": {
+     "asked": {
+      "rows": 0,
+      "real_median": null,
+      "tagged_median": null,
+      "plain_median": null,
+      "real_at_threshold": null,
+      "tagged_at_threshold": null,
+      "plain_at_threshold": null,
+      "tagged_above_plain": null
+     },
+     "not_asked": {
+      "rows": 2617,
+      "real_at_threshold": 0.0015,
+      "tagged_at_threshold": 0.0004
+     },
+     "auc": {
+      "real": null,
+      "tagged": null
+     }
+    },
+    "shout": {
+     "asked": {
+      "rows": 1,
+      "real_median": 0.2172,
+      "tagged_median": 0.153,
+      "plain_median": 0.0005,
+      "real_at_threshold": 0.0,
+      "tagged_at_threshold": 0.0,
+      "plain_at_threshold": 0.0,
+      "tagged_above_plain": 1.0
+     },
+     "not_asked": {
+      "rows": 2616,
+      "real_at_threshold": 0.0,
+      "tagged_at_threshold": 0.0004
+     },
+     "auc": {
+      "real": 0.9996,
+      "tagged": 0.9996
+     }
+    }
+   }
+  },
+  "c5_g2:c5_n_plain": {
+   "rows": 2617,
+   "kinds": {
+    "laughs": {
+     "asked": {
+      "rows": 344,
+      "real_median": 0.549,
+      "tagged_median": 0.5846,
+      "plain_median": 0.0014,
+      "real_at_threshold": 0.7849,
+      "tagged_at_threshold": 0.7413,
+      "plain_at_threshold": 0.0087,
+      "tagged_above_plain": 0.9913
+     },
+     "not_asked": {
+      "rows": 2273,
+      "real_at_threshold": 0.011,
+      "tagged_at_threshold": 0.0097
+     },
+     "auc": {
+      "real": 0.9883,
+      "tagged": 0.9821
+     }
+    },
+    "breathes": {
+     "asked": {
+      "rows": 444,
+      "real_median": 0.6298,
+      "tagged_median": 0.7106,
+      "plain_median": 0.2927,
+      "real_at_threshold": 0.9369,
+      "tagged_at_threshold": 0.9392,
+      "plain_at_threshold": 0.4955,
+      "tagged_above_plain": 0.7973
+     },
+     "not_asked": {
+      "rows": 2173,
+      "real_at_threshold": 0.3396,
+      "tagged_at_threshold": 0.3281
+     },
+     "auc": {
+      "real": 0.8529,
+      "tagged": 0.8768
+     }
+    },
+    "sniffs": {
+     "asked": {
+      "rows": 198,
+      "real_median": 0.2515,
+      "tagged_median": 0.1986,
+      "plain_median": 0.0006,
+      "real_at_threshold": 0.9343,
+      "tagged_at_threshold": 0.6465,
+      "plain_at_threshold": 0.0051,
+      "tagged_above_plain": 0.9697
+     },
+     "not_asked": {
+      "rows": 2419,
+      "real_at_threshold": 0.0021,
+      "tagged_at_threshold": 0.0045
+     },
+     "auc": {
+      "real": 0.9981,
+      "tagged": 0.9742
+     }
+    },
+    "coughs": {
+     "asked": {
+      "rows": 117,
+      "real_median": 0.4139,
+      "tagged_median": 0.0303,
+      "plain_median": 0.0002,
+      "real_at_threshold": 0.3504,
+      "tagged_at_threshold": 0.094,
+      "plain_at_threshold": 0.0,
+      "tagged_above_plain": 0.8889
+     },
+     "not_asked": {
+      "rows": 2500,
+      "real_at_threshold": 0.0008,
+      "tagged_at_threshold": 0.0004
+     },
+     "auc": {
+      "real": 0.9872,
+      "tagged": 0.8562
+     }
+    },
+    "clears throat": {
+     "asked": {
+      "rows": 35,
+      "real_median": 0.2504,
+      "tagged_median": 0.0275,
+      "plain_median": 0.0001,
+      "real_at_threshold": 0.8,
+      "tagged_at_threshold": 0.0286,
+      "plain_at_threshold": 0.0,
+      "tagged_above_plain": 0.8857
+     },
+     "not_asked": {
+      "rows": 2582,
+      "real_at_threshold": 0.0023,
+      "tagged_at_threshold": 0.0
+     },
+     "auc": {
+      "real": 0.9974,
+      "tagged": 0.9067
+     }
+    },
+    "sighs": {
+     "asked": {
+      "rows": 28,
+      "real_median": 0.1963,
+      "tagged_median": 0.0941,
+      "plain_median": 0.0042,
+      "real_at_threshold": 0.3214,
+      "tagged_at_threshold": 0.1429,
+      "plain_at_threshold": 0.0,
+      "tagged_above_plain": 0.8571
+     },
+     "not_asked": {
+      "rows": 2589,
+      "real_at_threshold": 0.0,
+      "tagged_at_threshold": 0.0004
+     },
+     "auc": {
+      "real": 0.9957,
+      "tagged": 0.9714
+     }
+    },
+    "gasps": {
+     "asked": {
+      "rows": 158,
+      "real_median": 0.1676,
+      "tagged_median": 0.0878,
+      "plain_median": 0.0026,
+      "real_at_threshold": 0.0127,
+      "tagged_at_threshold": 0.0,
+      "plain_at_threshold": 0.0,
+      "tagged_above_plain": 0.9494
+     },
+     "not_asked": {
+      "rows": 2459,
+      "real_at_threshold": 0.0,
+      "tagged_at_threshold": 0.0
+     },
+     "auc": {
+      "real": 0.9419,
+      "tagged": 0.8499
+     }
+    },
+    "sneezes": {
+     "asked": {
+      "rows": 0,
+      "real_median": null,
+      "tagged_median": null,
+      "plain_median": null,
+      "real_at_threshold": null,
+      "tagged_at_threshold": null,
+      "plain_at_threshold": null,
+      "tagged_above_plain": null
+     },
+     "not_asked": {
+      "rows": 2617,
+      "real_at_threshold": 0.0004,
+      "tagged_at_threshold": 0.0004
+     },
+     "auc": {
+      "real": null,
+      "tagged": null
+     }
+    },
+    "cries": {
+     "asked": {
+      "rows": 34,
+      "real_median": 0.2456,
+      "tagged_median": 0.1066,
+      "plain_median": 0.0004,
+      "real_at_threshold": 0.3235,
+      "tagged_at_threshold": 0.2353,
+      "plain_at_threshold": 0.0,
+      "tagged_above_plain": 1.0
+     },
+     "not_asked": {
+      "rows": 2583,
+      "real_at_threshold": 0.0019,
+      "tagged_at_threshold": 0.0027
+     },
+     "auc": {
+      "real": 0.9722,
+      "tagged": 0.9535
+     }
+    },
+    "hums": {
+     "asked": {
+      "rows": 0,
+      "real_median": null,
+      "tagged_median": null,
+      "plain_median": null,
+      "real_at_threshold": null,
+      "tagged_at_threshold": null,
+      "plain_at_threshold": null,
+      "tagged_above_plain": null
+     },
+     "not_asked": {
+      "rows": 2617,
+      "real_at_threshold": 0.0,
+      "tagged_at_threshold": 0.0004
+     },
+     "auc": {
+      "real": null,
+      "tagged": null
+     }
+    },
+    "screams": {
+     "asked": {
+      "rows": 4,
+      "real_median": 0.0118,
+      "tagged_median": 0.0003,
+      "plain_median": 0.0002,
+      "real_at_threshold": 0.0,
+      "tagged_at_threshold": 0.0,
+      "plain_at_threshold": 0.0,
+      "tagged_above_plain": 0.5
+     },
+     "not_asked": {
+      "rows": 2613,
+      "real_at_threshold": 0.0,
+      "tagged_at_threshold": 0.0
+     },
+     "auc": {
+      "real": 0.9946,
+      "tagged": 0.7377
+     }
+    },
+    "groans": {
+     "asked": {
+      "rows": 3,
+      "real_median": 0.202,
+      "tagged_median": 0.1687,
+      "plain_median": 0.0013,
+      "real_at_threshold": 0.0,
+      "tagged_at_threshold": 0.3333,
+      "plain_at_threshold": 0.0,
+      "tagged_above_plain": 1.0
+     },
+     "not_asked": {
+      "rows": 2614,
+      "real_at_threshold": 0.0,
+      "tagged_at_threshold": 0.0
+     },
+     "auc": {
+      "real": 1.0,
+      "tagged": 0.9893
+     }
+    },
+    "whisper": {
+     "asked": {
+      "rows": 0,
+      "real_median": null,
+      "tagged_median": null,
+      "plain_median": null,
+      "real_at_threshold": null,
+      "tagged_at_threshold": null,
+      "plain_at_threshold": null,
+      "tagged_above_plain": null
+     },
+     "not_asked": {
+      "rows": 2617,
+      "real_at_threshold": 0.0015,
+      "tagged_at_threshold": 0.0023
+     },
+     "auc": {
+      "real": null,
+      "tagged": null
+     }
+    },
+    "shout": {
+     "asked": {
+      "rows": 1,
+      "real_median": 0.2172,
+      "tagged_median": 0.4163,
+      "plain_median": 0.0168,
+      "real_at_threshold": 0.0,
+      "tagged_at_threshold": 1.0,
+      "plain_at_threshold": 0.0,
+      "tagged_above_plain": 1.0
+     },
+     "not_asked": {
+      "rows": 2616,
+      "real_at_threshold": 0.0,
+      "tagged_at_threshold": 0.0
+     },
+     "auc": {
+      "real": 0.9996,
+      "tagged": 1.0
+     }
+    }
+   }
+  }
+ }
+}

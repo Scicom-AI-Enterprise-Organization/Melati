@@ -156,5 +156,10 @@ if __name__ == "__main__":
         key = source + ("_timed" if args.timestamps else "")
         scores[key] = score(out)
         print(key, json.dumps(scores[key]))
-        json.dump(scores, open(d / "score.json", "w"), indent=1)
+        # read again and write whole: other runs may judge into the same folder at the same time
+        now = json.load(open(d / "score.json")) if (d / "score.json").exists() else {}
+        now[key] = scores[key]
+        tmp = d / f"score.json.{os.getpid()}"
+        json.dump(now, open(tmp, "w"), indent=1)
+        os.replace(tmp, d / "score.json")
     print("STT_EVAL_DONE")
